@@ -1,0 +1,376 @@
+/* =========================================
+   TOPBAR ACTIONS
+   ========================================= */
+
+.admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+  min-width: 0;
+}
+
+.admin-topbar-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-topbar-heading > span {
+  color: #7c8dab;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.admin-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: #eaf1ff;
+  color: #1d4ed8;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* =========================================
+   BELL ROOT
+   ========================================= */
+
+.admin-bell {
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   BELL BUTTON
+   ========================================= */
+
+.admin-bell-trigger {
+  position: relative;
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+}
+
+.admin-bell-trigger:hover,
+.admin-bell-trigger--active {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.admin-bell-trigger:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* =========================================
+   UNREAD BADGE
+   ========================================= */
+
+.admin-bell-badge {
+  position: absolute;
+  top: -6px;
+  right: -7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* =========================================
+   DROPDOWN PANEL
+   ========================================= */
+
+.admin-bell-panel {
+  position: absolute;
+  z-index: 150;
+  top: calc(100% + 13px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: 370px;
+  max-height: min(550px, calc(100dvh - 100px));
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow:
+    0 18px 50px rgba(15, 23, 42, 0.18);
+}
+
+/* =========================================
+   PANEL HEADER
+   ========================================= */
+
+.admin-bell-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-shrink: 0;
+  padding: 19px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-bell-panel-header h2 {
+  margin: 0 0 5px;
+  color: #17233b;
+  font-size: 17px;
+}
+
+.admin-bell-panel-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.admin-bell-refresh {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.admin-bell-refresh:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.admin-bell-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   NOTIFICATION LIST
+   ========================================= */
+
+.admin-bell-list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.admin-bell-item {
+  border-bottom: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.admin-bell-item:last-child {
+  border-bottom: none;
+}
+
+.admin-bell-item--unread {
+  background: #f7fbff;
+}
+
+.admin-bell-item-button {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 15px 18px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-bell-item-button:hover {
+  background: rgba(37, 99, 235, 0.04);
+}
+
+.admin-bell-item-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: -3px;
+}
+
+.admin-bell-item-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-bell-item-heading strong {
+  color: #17233b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.admin-bell-unread-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #2563eb;
+}
+
+.admin-bell-item-preview {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.admin-bell-item-button time {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* =========================================
+   EXPANDED CONTENT
+   ========================================= */
+
+.admin-bell-item-detail {
+  padding: 0 18px 17px;
+}
+
+.admin-bell-item-detail p {
+  margin: 0 0 13px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-bell-item-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-bell-text-button,
+.admin-bell-text-link {
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-bell-text-button:hover:not(:disabled),
+.admin-bell-text-link:hover {
+  text-decoration: underline;
+}
+
+.admin-bell-text-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   PANEL MESSAGES
+   ========================================= */
+
+.admin-bell-message {
+  margin: 0;
+  padding: 30px 18px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.admin-bell-error {
+  margin: 12px;
+  padding: 11px;
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   PANEL FOOTER
+   ========================================= */
+
+.admin-bell-panel-footer {
+  flex-shrink: 0;
+  padding: 15px 18px;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+  text-align: center;
+}
+
+.admin-bell-view-all {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.admin-bell-view-all:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 600px) {
+  .admin-topbar-actions {
+    gap: 10px;
+  }
+
+  .admin-bell-trigger {
+    width: 39px;
+    height: 39px;
+  }
+
+  .admin-bell-panel {
+    position: fixed;
+    top: 70px;
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-height: calc(100dvh - 85px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-bell-trigger {
+    transition: none;
+  }
+}

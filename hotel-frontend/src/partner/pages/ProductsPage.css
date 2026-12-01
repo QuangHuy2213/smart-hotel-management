@@ -1,0 +1,44 @@
+
+
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-products ===== */
+.pms-hotel-partner .pms-products .hotel-work-toolbar{display:flex;flex-wrap:wrap;gap:11px;align-items:end}
+.pms-hotel-partner .pms-products .hotel-work-toolbar label{display:grid;gap:6px;flex:1 1 220px}
+.pms-hotel-partner .pms-products .pms-products-body{display:grid;grid-template-columns:minmax(0,1fr)minmax(235px,275px);gap:14px;align-items:start}
+.pms-hotel-partner .pms-products .pms-products-body > .hotel-work-table-scroll{grid-column:1;grid-row:1;min-width:0;width:100%;margin:0;border:1px solid #dce9ee;background:#fff;border-radius:13px;overflow-x:auto}
+.pms-hotel-partner .pms-products .pms-products-body > .voy-stock-alert{grid-column:2;grid-row:1;position:sticky;top:78px;margin:0;padding:16px;border:1px solid #f1dfc7;border-radius:13px;background:#fffaf4}
+.pms-hotel-partner .pms-products .pms-products-body:not(:has(.voy-stock-alert)){grid-template-columns:1fr}
+.pms-hotel-partner .pms-products .voy-stock-alert-items{display:grid;grid-template-columns:1fr;gap:8px}
+.pms-hotel-partner .pms-products .voy-stock-alert-items button{width:100%;text-align:left;border-radius:8px;border:1px solid #f0e0d4;background:white}
+.pms-hotel-partner .pms-products .hotel-work-table{min-width:820px;width:100%}
+.pms-hotel-partner .pms-products .product-name-cell{display:flex;align-items:center;gap:9px;min-width:0}
+.pms-hotel-partner .pms-products .product-name-cell img{width:42px;height:42px;object-fit:cover;border-radius:8px}
+@media(max-width:1150px){.pms-hotel-partner .pms-products .pms-products-body{display:flex;flex-direction:column-reverse}.pms-hotel-partner .pms-products .pms-products-body>*{width:100%}.pms-hotel-partner .pms-products .voy-stock-alert{position:static!important}}
+
+/* Form Thêm / Chỉnh sửa sản phẩm trong PopupDialog. */
+.pms-hotel-partner .pms-products .hotel-work-table td {
+  font-size: 13px;
+}
+.pms-hotel-partner .pms-products .voy-stock-alert h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+body:has(.pms-hotel-partner) .sh-popup-dialog:has(.inventory-form-grid) {
+  width: min(760px, calc(100vw - 24px));
+}
+body:has(.pms-hotel-partner) .sh-popup-dialog .inventory-form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 15px;
+}
+body:has(.pms-hotel-partner) .sh-popup-dialog .inventory-form-grid .wide {
+  grid-column: 1 / -1;
+}
+body:has(.pms-hotel-partner) .sh-popup-dialog .inventory-form-grid label {
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (max-width: 620px) {
+  body:has(.pms-hotel-partner) .sh-popup-dialog .inventory-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

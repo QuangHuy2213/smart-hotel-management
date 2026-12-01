@@ -1,0 +1,46 @@
+{
+  "savedAt": "2026-11-22T10:01:57.231Z",
+  "source": "cleanup_demo_hotel_text.ts",
+  "hotels": [
+    {
+      "id": "21b51736-d6db-4c02-b957-2a88b6e10bd0",
+      "slug": "vn-osm-hcm-node-13504233437",
+      "name": "CHOWA HOME by DNM Hospitality",
+      "status": "ACTIVE",
+      "oldDescription": "[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/13504233437\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+      "newDescription": "Không gian lưu trú hiện đại, phù hợp cho chuyến đi công tác và nghỉ ngơi ngắn ngày tại TP.HCM."
+    },
+    {
+      "id": "11d33ba3-da9c-42e6-b8f2-27b7fce47d99",
+      "slug": "vn-osm-hanoi-way-704147259",
+      "name": "Conifer Boutique Hotel",
+      "status": "ACTIVE",
+      "oldDescription": "[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/704147259\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+      "newDescription": "Khách sạn boutique ấm cúng giữa trung tâm Hà Nội, thuận tiện khám phá phố cổ và các điểm tham quan nổi bật."
+    },
+    {
+      "id": "ddb55d89-98e4-43d4-a812-e25f7b8e4a8d",
+      "slug": "vn-osm-danang-node-12171202636",
+      "name": "Sontra Sea Hotel",
+      "status": "ACTIVE",
+      "oldDescription": "[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/12171202636\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+      "newDescription": "Điểm dừng chân gần biển tại Đà Nẵng, phù hợp cho kỳ nghỉ thư giãn với không gian thoáng đãng và tiện nghi."
+    },
+    {
+      "id": "e7817b85-877c-49ec-9c7c-ceb74169b4e9",
+      "slug": "vn-osm-dalat-node-14269707929",
+      "name": "LeCloud Đà lạt Hotel",
+      "status": "ACTIVE",
+      "oldDescription": "[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/14269707929\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+      "newDescription": "Khách sạn mang phong cách nhẹ nhàng tại Đà Lạt, thích hợp cho chuyến nghỉ dưỡng và khám phá thành phố sương mù."
+    },
+    {
+      "id": "9a7d2366-aea3-4018-a01b-0c81a53c6be7",
+      "slug": "vn-osm-nhatrang-node-1997696104",
+      "name": "Ha Van Hotel Nha Trang",
+      "status": "ACTIVE",
+      "oldDescription": "[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/1997696104\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+      "newDescription": "Khách sạn thuận tiện tại Nha Trang, phù hợp cho du khách muốn kết hợp nghỉ dưỡng và khám phá thành phố biển."
+    }
+  ]
+}

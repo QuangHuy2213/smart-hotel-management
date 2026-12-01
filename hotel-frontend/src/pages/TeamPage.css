@@ -1,0 +1,25 @@
+
+
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-team ===== */
+.pms-hotel-partner .pms-team .biz-filters{display:flex;flex-wrap:wrap;gap:11px;align-items:end}
+.pms-hotel-partner .pms-team .pms-team-workspace{display:grid;grid-template-columns:minmax(0,1fr)minmax(260px,340px);align-items:start;gap:14px}
+.pms-hotel-partner .pms-team .pms-team-workspace>.biz-panel{min-width:0;margin:0;border:1px solid #dce8ed;background:#fff;border-radius:13px}
+.pms-hotel-partner .pms-team .biz-panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px}
+.pms-hotel-partner .pms-team .biz-table-wrap{max-width:100%;overflow:auto}
+.pms-hotel-partner .pms-team .biz-table{width:100%;min-width:580px}
+.pms-hotel-partner .pms-team .biz-badge{border-radius:99px}
+.pms-hotel-partner .pms-team .biz-panel:nth-child(2){position:sticky;top:78px}
+@media(max-width:1150px){.pms-hotel-partner .pms-team .pms-team-workspace{grid-template-columns:1fr}.pms-hotel-partner .pms-team .biz-panel:nth-child(2){position:static}}
+
+/* Danh sách nhân viên và form mời / phân quyền. */
+.pms-hotel-partner .pms-team .biz-table td {
+  font-size: 13px;
+}
+.pms-hotel-partner .pms-team .biz-panel-head h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+body:has(.pms-hotel-partner) .sh-popup-dialog .biz-dialog-form label {
+  font-size: 13px;
+  font-weight: 600;
+}

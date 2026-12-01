@@ -1,0 +1,370 @@
+.partner-detail {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e7ef;
+  border-radius: 14px;
+}
+
+.partner-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.partner-detail p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.partner-detail textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: 1px solid #d9e0eb;
+  border-radius: 8px;
+  font: inherit;
+  resize: vertical;
+}
+
+.partner-items {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .partner-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* VOYNESTA — partner network */
+
+.voy-partners-page {
+  max-width: 1440px;
+  margin: auto;
+  padding: 25px;
+  background: #f4f7fe;
+  color: #244d62;
+  font-family: 'Be Vietnam Pro','Segoe UI',sans-serif;
+}
+
+.voy-partners-page>.finance-heading {
+  align-items: center;
+  margin-bottom: 23px;
+}
+
+.voy-partners-page .finance-heading h1 {
+  font-size: 26px;
+  letter-spacing: -.035em;
+  margin: 7px 0 10px;
+}
+
+.voy-partners-page .finance-heading>div>span:not(.voy-eyebrow) {
+  font-size: 12px;
+  color: #7b9aac;
+}
+
+.voy-partner-metrics {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.voy-partner-metrics article {
+  padding: 22px 20px;
+  border: 1px solid #e1ebf6;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 8px #143c5003;
+  min-width: 0;
+}
+
+.voy-partner-metrics article>span {
+  color: #7395ab;
+  font-size: 10px;
+}
+
+.voy-partner-metrics article>strong {
+  display: block;
+  font-size: 30px;
+  letter-spacing: -.03em;
+  color: #1c4e64;
+  margin: 13px 0 16px;
+  font-weight: 650;
+}
+
+.voy-partner-metrics article>small {
+  display: block;
+  font-size: 9px;
+  line-height: 1.8;
+  color: #8aa8ba;
+  padding-top: 13px;
+  border-top: 1px solid #eef3f9;
+}
+
+.voy-partner-metrics article:nth-child(3)>strong {
+  color: #cf7162;
+}
+
+.voy-partner-metrics article:nth-child(2)>strong {
+  color: #008573;
+}
+
+.voy-partner-tabs {
+  display: flex;
+  gap: 9px;
+  white-space: nowrap;
+  overflow-x: auto;
+  padding: 13px 15px;
+  background: white;
+  border: 1px solid #e4edf7;
+  border-radius: 10px 10px 0 0;
+}
+
+.voy-partner-tabs button {
+  border: 0;
+  padding: 9px 12px;
+  background: transparent;
+  color: #7094aa;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+}
+
+.voy-partner-tabs button[aria-pressed=true] {
+  color: #fff;
+  background: #007e74;
+}
+
+.voy-partners-page>.finance-filters {
+  margin-top: 0;
+  padding: 17px;
+  background: white;
+  border: 1px solid #e4edf7;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  gap: 14px;
+}
+
+.voy-partners-page .finance-filters label {
+  font-size: 10px;
+  color: #789aae;
+}
+
+.voy-partners-page .finance-filters :is(input,select) {
+  min-height: 39px;
+  border-color: #e0ebf6;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: #436d84;
+  font-size: 11px;
+}
+
+.voy-partners-page .finance-filters button,
+.voy-partners-page>.finance-heading>button {
+  border: 1px solid #cfe6e5;
+  border-radius: 7px;
+  background: #007e74;
+  color: #fff;
+  font-size: 11px;
+  padding: 11px 15px;
+}
+
+.voy-partners-page>.finance-table-wrap {
+  border: 1px solid #e0eaf5;
+  border-radius: 11px;
+  overflow-x: auto;
+  background: white;
+}
+
+.voy-partners-page .finance-table {
+  min-width: 970px;
+}
+
+.voy-partners-page .finance-table th {
+  padding: 15px 17px;
+  background: #edf5ff;
+  color: #6a91aa;
+  font-size: 9px;
+  font-weight: 550;
+  letter-spacing: .03em;
+  border-bottom: 1px solid #e4edf7;
+}
+
+.voy-partners-page .finance-table td {
+  padding: 18px 17px;
+  color: #5c8097;
+  font-size: 11px;
+  border-bottom: 1px solid #edf3f9;
+}
+
+.voy-partners-page .finance-table td small {
+  font-size: 9px;
+  line-height: 1.9;
+  color: #8ba7b9;
+  white-space: normal;
+  max-width: 235px;
+  margin-top: 4px;
+}
+
+.voy-partners-page .finance-table td>strong,
+.voy-partners-page .finance-table td>b {
+  font-size: 11px;
+  color: #315f76;
+  font-weight: 500;
+}
+
+.voy-partners-page .finance-table td>button {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #edf7f4;
+  border: 1px solid #d9eee5;
+  color: #3a8a7b;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.voy-partner-identity {
+  display: flex;
+  gap: 12px;
+  align-items: start;
+}
+
+.voy-partner-identity>i {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  background: #e4f4f6;
+  color: #238e90;
+  font-size: 22px;
+  font-style: normal;
+}
+
+.voy-partner-identity strong {
+  color: #24566e;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.voy-partner-status {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 6px 9px;
+  border-radius: 99px;
+  background: #e8f4f0;
+  color: #438b79;
+  font-size: 9px;
+}
+
+.voy-partner-status--pending {
+  background: #fff0d8;
+  color: #b48c4a;
+}
+
+.voy-partner-status--suspended,
+.voy-partner-status--rejected {
+  background: #fcebe7;
+  color: #bb7c6d;
+}
+
+.voy-partner-status--inactive {
+  background: #edf1f5;
+  color: #8c9daa;
+}
+
+.voy-partners-page>.finance-pagination {
+  font-size: 11px;
+  color: #7e9caf;
+}
+
+.voy-partners-page .finance-pagination button {
+  background: white;
+  color: #5e8ba3;
+  border-color: #dfebf6;
+  font-size: 10px;
+}
+
+.sh-popup-dialog:has(.voy-partner-detail) {
+  width: min(850px,calc(100vw - 30px));
+}
+
+.voy-partner-detail {
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.voy-partner-detail .partner-info {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.voy-partner-detail .partner-items {
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.voy-partner-detail .finance-heading h2 {
+  font-size: 21px;
+}
+
+.voy-partner-detail .finance-filters {
+  padding: 18px;
+  border-radius: 10px;
+  background: #f0f6ff;
+}
+
+.voy-partner-detail h3 {
+  font-size: 15px;
+  color: #355f74;
+  margin-top: 24px;
+}
+
+@media (max-width:1050px) {
+  .voy-partner-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .voy-partners-page .finance-heading h1 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width:600px) {
+  .voy-partners-page {
+    padding: 20px 15px;
+  }
+  .voy-partner-metrics {
+    gap: 11px;
+  }
+  .voy-partner-metrics article {
+    padding: 17px 14px;
+  }
+  .voy-partner-metrics article>strong {
+    font-size: 27px;
+  }
+  .voy-partners-page>.finance-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+  .voy-partner-detail .partner-info {
+    grid-template-columns: 1fr;
+  }
+  .voy-partner-tabs {
+    gap: 5px;
+    padding: 12px;
+  }
+  .voy-partner-tabs button {
+    padding: 8px 10px;
+  }
+}

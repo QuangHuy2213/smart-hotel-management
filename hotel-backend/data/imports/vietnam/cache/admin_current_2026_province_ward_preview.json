@@ -1,0 +1,3633 @@
+{
+  "source": "https://diachiviet.com/api/v1/",
+  "retrieved_at": "2026-11-22T08:40:56.241Z",
+  "publication_date": "2026-11-05",
+  "law_effective_through": "20/09/2026",
+  "provinces": [
+    {
+      "code": "01",
+      "name": "Thành phố Hà Nội"
+    },
+    {
+      "code": "46",
+      "name": "Thành phố Huế"
+    },
+    {
+      "code": "48",
+      "name": "Thành phố Đà Nẵng"
+    },
+    {
+      "code": "56",
+      "name": "Tỉnh Khánh Hòa"
+    },
+    {
+      "code": "68",
+      "name": "Tỉnh Lâm Đồng"
+    },
+    {
+      "code": "79",
+      "name": "Thành phố Hồ Chí Minh"
+    },
+    {
+      "code": "91",
+      "name": "Tỉnh An Giang"
+    }
+  ],
+  "wards": [
+    {
+      "code": "00004",
+      "name": "Phường Ba Đình",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00008",
+      "name": "Phường Ngọc Hà",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00025",
+      "name": "Phường Giảng Võ",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00070",
+      "name": "Phường Hoàn Kiếm",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00082",
+      "name": "Phường Cửa Nam",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00091",
+      "name": "Phường Phú Thượng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00097",
+      "name": "Phường Hồng Hà",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00103",
+      "name": "Phường Tây Hồ",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00118",
+      "name": "Phường Bồ Đề",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00127",
+      "name": "Phường Việt Hưng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00136",
+      "name": "Phường Phúc Lợi",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00145",
+      "name": "Phường Long Biên",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00160",
+      "name": "Phường Nghĩa Đô",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00166",
+      "name": "Phường Cầu Giấy",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00175",
+      "name": "Phường Yên Hòa",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00190",
+      "name": "Phường Ô Chợ Dừa",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00199",
+      "name": "Phường Láng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00226",
+      "name": "Phường Văn Miếu - Quốc Tử Giám",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00229",
+      "name": "Phường Kim Liên",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00235",
+      "name": "Phường Đống Đa",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00256",
+      "name": "Phường Hai Bà Trưng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00283",
+      "name": "Phường Vĩnh Tuy",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00292",
+      "name": "Phường Bạch Mai",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00301",
+      "name": "Phường Vĩnh Hưng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00316",
+      "name": "Phường Định Công",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00322",
+      "name": "Phường Tương Mai",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00328",
+      "name": "Phường Lĩnh Nam",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00331",
+      "name": "Phường Hoàng Mai",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00337",
+      "name": "Phường Hoàng Liệt",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00340",
+      "name": "Phường Yên Sở",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00352",
+      "name": "Phường Phương Liệt",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00364",
+      "name": "Phường Khương Đình",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00367",
+      "name": "Phường Thanh Xuân",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00376",
+      "name": "Xã Sóc Sơn",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00382",
+      "name": "Xã Kim Anh",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00385",
+      "name": "Xã Trung Giã",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00430",
+      "name": "Xã Đa Phúc",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00433",
+      "name": "Xã Nội Bài",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00454",
+      "name": "Xã Đông Anh",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00466",
+      "name": "Xã Phúc Thịnh",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00475",
+      "name": "Xã Thư Lâm",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00493",
+      "name": "Xã Thiên Lộc",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00508",
+      "name": "Xã Vĩnh Thanh",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00541",
+      "name": "Xã Phù Đổng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00562",
+      "name": "Xã Thuận An",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00565",
+      "name": "Xã Gia Lâm",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00577",
+      "name": "Xã Bát Tràng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00592",
+      "name": "Phường Từ Liêm",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00598",
+      "name": "Phường Thượng Cát",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00602",
+      "name": "Phường Đông Ngạc",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00611",
+      "name": "Phường Xuân Đỉnh",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00613",
+      "name": "Phường Tây Tựu",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00619",
+      "name": "Phường Phú Diễn",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00622",
+      "name": "Phường Xuân Phương",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00634",
+      "name": "Phường Tây Mỗ",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00637",
+      "name": "Phường Đại Mỗ",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00640",
+      "name": "Xã Thanh Trì",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00643",
+      "name": "Phường Thanh Liệt",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00664",
+      "name": "Xã Đại Thanh",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00679",
+      "name": "Xã Ngọc Hồi",
+      "provinceCode": "01"
+    },
+    {
+      "code": "00685",
+      "name": "Xã Nam Phù",
+      "provinceCode": "01"
+    },
+    {
+      "code": "04930",
+      "name": "Xã Yên Xuân",
+      "provinceCode": "01"
+    },
+    {
+      "code": "08974",
+      "name": "Xã Quang Minh",
+      "provinceCode": "01"
+    },
+    {
+      "code": "08980",
+      "name": "Xã Yên Lãng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "08995",
+      "name": "Xã Tiến Thắng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09022",
+      "name": "Xã Mê Linh",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09552",
+      "name": "Phường Kiến Hưng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09556",
+      "name": "Phường Hà Đông",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09562",
+      "name": "Phường Yên Nghĩa",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09568",
+      "name": "Phường Phú Lương",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09574",
+      "name": "Phường Sơn Tây",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09604",
+      "name": "Phường Tùng Thiện",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09616",
+      "name": "Xã Đoài Phương",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09619",
+      "name": "Xã Quảng Oai",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09634",
+      "name": "Xã Cổ Đô",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09661",
+      "name": "Xã Minh Châu",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09664",
+      "name": "Xã Vật Lại",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09676",
+      "name": "Xã Bất Bạt",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09694",
+      "name": "Xã Suối Hai",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09700",
+      "name": "Xã Ba Vì",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09706",
+      "name": "Xã Yên Bài",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09715",
+      "name": "Xã Phúc Thọ",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09739",
+      "name": "Xã Phúc Lộc",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09772",
+      "name": "Xã Hát Môn",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09784",
+      "name": "Xã Đan Phượng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09787",
+      "name": "Xã Liên Minh",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09817",
+      "name": "Xã Ô Diên",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09832",
+      "name": "Xã Hoài Đức",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09856",
+      "name": "Xã Dương Hòa",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09871",
+      "name": "Xã Sơn Đồng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09877",
+      "name": "Xã An Khánh",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09886",
+      "name": "Phường Dương Nội",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09895",
+      "name": "Xã Quốc Oai",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09910",
+      "name": "Xã Kiều Phú",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09931",
+      "name": "Xã Hưng Đạo",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09952",
+      "name": "Xã Phú Cát",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09955",
+      "name": "Xã Thạch Thất",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09982",
+      "name": "Xã Hạ Bằng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "09988",
+      "name": "Xã Hòa Lạc",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10003",
+      "name": "Xã Tây Phương",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10015",
+      "name": "Phường Chương Mỹ",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10030",
+      "name": "Xã Phú Nghĩa",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10045",
+      "name": "Xã Xuân Mai",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10072",
+      "name": "Xã Quảng Bị",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10081",
+      "name": "Xã Trần Phú",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10096",
+      "name": "Xã Hòa Phú",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10114",
+      "name": "Xã Thanh Oai",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10126",
+      "name": "Xã Bình Minh",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10144",
+      "name": "Xã Tam Hưng",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10180",
+      "name": "Xã Dân Hòa",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10183",
+      "name": "Xã Thường Tín",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10210",
+      "name": "Xã Hồng Vân",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10231",
+      "name": "Xã Thượng Phúc",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10237",
+      "name": "Xã Chương Dương",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10273",
+      "name": "Xã Phú Xuyên",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10279",
+      "name": "Xã Phượng Dực",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10330",
+      "name": "Xã Chuyên Mỹ",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10342",
+      "name": "Xã Đại Xuyên",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10354",
+      "name": "Xã Vân Đình",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10369",
+      "name": "Xã Ứng Thiên",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10402",
+      "name": "Xã Ứng Hòa",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10417",
+      "name": "Xã Hòa Xá",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10441",
+      "name": "Xã Mỹ Đức",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10459",
+      "name": "Xã Phúc Sơn",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10465",
+      "name": "Xã Hồng Sơn",
+      "provinceCode": "01"
+    },
+    {
+      "code": "10489",
+      "name": "Xã Hương Sơn",
+      "provinceCode": "01"
+    },
+    {
+      "code": "19753",
+      "name": "Phường Phú Xuân",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19774",
+      "name": "Phường Kim Long",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19777",
+      "name": "Phường Vỹ Dạ",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19789",
+      "name": "Phường Thuận Hóa",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19804",
+      "name": "Phường Hương An",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19813",
+      "name": "Phường Thủy Xuân",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19815",
+      "name": "Phường An Cựu",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19819",
+      "name": "Phường Phong Điền",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19828",
+      "name": "Phường Phong Phú",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19831",
+      "name": "Phường Phong Dinh",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19858",
+      "name": "Phường Phong Thái",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19867",
+      "name": "Xã Quảng Điền",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19873",
+      "name": "Phường Phong Quảng",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19885",
+      "name": "Xã Đan Điền",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19900",
+      "name": "Phường Thuận An",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19909",
+      "name": "Phường Dương Nỗ",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19918",
+      "name": "Xã Phú Hồ",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19930",
+      "name": "Phường Mỹ Thượng",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19942",
+      "name": "Xã Phú Vang",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19945",
+      "name": "Xã Phú Vinh",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19960",
+      "name": "Phường Phú Bài",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19969",
+      "name": "Phường Thanh Thủy",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19975",
+      "name": "Phường Hương Thủy",
+      "provinceCode": "46"
+    },
+    {
+      "code": "19996",
+      "name": "Phường Hương Trà",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20014",
+      "name": "Phường Hóa Châu",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20017",
+      "name": "Phường Kim Trà",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20035",
+      "name": "Xã Bình Điền",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20044",
+      "name": "Xã A Lưới 2",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20050",
+      "name": "Xã A Lưới 5",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20056",
+      "name": "Xã A Lưới 1",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20071",
+      "name": "Xã A Lưới 3",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20101",
+      "name": "Xã A Lưới 4",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20107",
+      "name": "Xã Phú Lộc",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20122",
+      "name": "Xã Vinh Lộc",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20131",
+      "name": "Xã Hưng Lộc",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20137",
+      "name": "Xã Chân Mây - Lăng Cô",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20140",
+      "name": "Xã Lộc An",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20161",
+      "name": "Xã Khe Tre",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20179",
+      "name": "Xã Nam Đông",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20182",
+      "name": "Xã Long Quảng",
+      "provinceCode": "46"
+    },
+    {
+      "code": "20194",
+      "name": "Phường Hải Vân",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20197",
+      "name": "Phường Liên Chiểu",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20200",
+      "name": "Phường Hòa Khánh",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20209",
+      "name": "Phường Thanh Khê",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20242",
+      "name": "Phường Hải Châu",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20257",
+      "name": "Phường Hòa Cường",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20260",
+      "name": "Phường Cẩm Lệ",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20263",
+      "name": "Phường Sơn Trà",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20275",
+      "name": "Phường An Hải",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20285",
+      "name": "Phường Ngũ Hành Sơn",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20305",
+      "name": "Phường An Khê",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20308",
+      "name": "Xã Bà Nà",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20314",
+      "name": "Phường Hòa Xuân",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20320",
+      "name": "Xã Hòa Vang",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20332",
+      "name": "Xã Hòa Tiến",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20333",
+      "name": "Đặc khu Hoàng Sa",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20335",
+      "name": "Phường Bàn Thạch",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20341",
+      "name": "Phường Tam Kỳ",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20350",
+      "name": "Phường Hương Trà",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20356",
+      "name": "Phường Quảng Phú",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20364",
+      "name": "Xã Chiên Đàn",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20380",
+      "name": "Xã Tây Hồ",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20392",
+      "name": "Xã Phú Ninh",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20401",
+      "name": "Phường Hội An Tây",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20410",
+      "name": "Phường Hội An",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20413",
+      "name": "Phường Hội An Đông",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20434",
+      "name": "Xã Tân Hiệp",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20443",
+      "name": "Xã Hùng Sơn",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20455",
+      "name": "Xã Tây Giang",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20458",
+      "name": "Xã Avương",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20467",
+      "name": "Xã Đông Giang",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20476",
+      "name": "Xã Sông Kôn",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20485",
+      "name": "Xã Sông Vàng",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20494",
+      "name": "Xã Bến Hiên",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20500",
+      "name": "Xã Đại Lộc",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20506",
+      "name": "Xã Thượng Đức",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20515",
+      "name": "Xã Hà Nha",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20539",
+      "name": "Xã Vu Gia",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20542",
+      "name": "Xã Phú Thuận",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20551",
+      "name": "Phường Điện Bàn",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20557",
+      "name": "Phường Điện Bàn Bắc",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20569",
+      "name": "Xã Điện Bàn Tây",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20575",
+      "name": "Phường An Thắng",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20579",
+      "name": "Phường Điện Bàn Đông",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20587",
+      "name": "Xã Gò Nổi",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20599",
+      "name": "Xã Nam Phước",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20611",
+      "name": "Xã Thu Bồn",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20623",
+      "name": "Xã Duy Xuyên",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20635",
+      "name": "Xã Duy Nghĩa",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20641",
+      "name": "Xã Quế Sơn",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20650",
+      "name": "Xã Xuân Phú",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20656",
+      "name": "Xã Nông Sơn",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20662",
+      "name": "Xã Quế Sơn Trung",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20669",
+      "name": "Xã Quế Phước",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20695",
+      "name": "Xã Thạnh Mỹ",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20698",
+      "name": "Xã La Êê",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20704",
+      "name": "Xã La Dêê",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20707",
+      "name": "Xã Nam Giang",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20710",
+      "name": "Xã Bến Giằng",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20716",
+      "name": "Xã Đắc Pring",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20722",
+      "name": "Xã Khâm Đức",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20728",
+      "name": "Xã Phước Hiệp",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20734",
+      "name": "Xã Phước Năng",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20740",
+      "name": "Xã Phước Chánh",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20752",
+      "name": "Xã Phước Thành",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20767",
+      "name": "Xã Việt An",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20770",
+      "name": "Xã Phước Trà",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20779",
+      "name": "Xã Hiệp Đức",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20791",
+      "name": "Xã Thăng Bình",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20794",
+      "name": "Xã Thăng An",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20818",
+      "name": "Xã Đồng Dương",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20827",
+      "name": "Xã Thăng Phú",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20836",
+      "name": "Xã Thăng Trường",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20848",
+      "name": "Xã Thăng Điền",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20854",
+      "name": "Xã Tiên Phước",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20857",
+      "name": "Xã Sơn Cẩm Hà",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20875",
+      "name": "Xã Lãnh Ngọc",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20878",
+      "name": "Xã Thạnh Bình",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20900",
+      "name": "Xã Trà My",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20908",
+      "name": "Xã Trà Liên",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20920",
+      "name": "Xã Trà Đốc",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20923",
+      "name": "Xã Trà Tân",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20929",
+      "name": "Xã Trà Giáp",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20938",
+      "name": "Xã Trà Leng",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20941",
+      "name": "Xã Trà Tập",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20944",
+      "name": "Xã Nam Trà My",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20950",
+      "name": "Xã Trà Linh",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20959",
+      "name": "Xã Trà Vân",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20965",
+      "name": "Xã Núi Thành",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20971",
+      "name": "Xã Tam Xuân",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20977",
+      "name": "Xã Đức Phú",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20984",
+      "name": "Xã Tam Anh",
+      "provinceCode": "48"
+    },
+    {
+      "code": "20992",
+      "name": "Xã Tam Hải",
+      "provinceCode": "48"
+    },
+    {
+      "code": "21004",
+      "name": "Xã Tam Mỹ",
+      "provinceCode": "48"
+    },
+    {
+      "code": "22333",
+      "name": "Phường Bắc Nha Trang",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22366",
+      "name": "Phường Nha Trang",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22390",
+      "name": "Phường Tây Nha Trang",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22402",
+      "name": "Phường Nam Nha Trang",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22411",
+      "name": "Phường Bắc Cam Ranh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22420",
+      "name": "Phường Cam Ranh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22423",
+      "name": "Phường Ba Ngòi",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22432",
+      "name": "Phường Cam Linh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22435",
+      "name": "Xã Cam Hiệp",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22453",
+      "name": "Xã Cam Lâm",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22465",
+      "name": "Xã Cam An",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22480",
+      "name": "Xã Nam Cam Ranh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22489",
+      "name": "Xã Vạn Ninh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22498",
+      "name": "Xã Tu Bông",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22504",
+      "name": "Xã Đại Lãnh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22516",
+      "name": "Xã Vạn Thắng",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22525",
+      "name": "Xã Vạn Hưng",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22528",
+      "name": "Phường Ninh Hòa",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22546",
+      "name": "Xã Bắc Ninh Hòa",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22552",
+      "name": "Xã Tây Ninh Hòa",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22558",
+      "name": "Xã Hòa Trí",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22561",
+      "name": "Phường Đông Ninh Hòa",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22576",
+      "name": "Xã Tân Định",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22591",
+      "name": "Phường Hòa Thắng",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22597",
+      "name": "Xã Nam Ninh Hòa",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22609",
+      "name": "Xã Khánh Vĩnh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22612",
+      "name": "Xã Trung Khánh Vĩnh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22615",
+      "name": "Xã Bắc Khánh Vĩnh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22624",
+      "name": "Xã Tây Khánh Vĩnh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22648",
+      "name": "Xã Nam Khánh Vĩnh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22651",
+      "name": "Xã Diên Khánh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22657",
+      "name": "Xã Diên Điền",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22660",
+      "name": "Xã Diên Lâm",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22672",
+      "name": "Xã Diên Thọ",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22678",
+      "name": "Xã Diên Lạc",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22702",
+      "name": "Xã Suối Hiệp",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22708",
+      "name": "Xã Suối Dầu",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22714",
+      "name": "Xã Khánh Sơn",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22720",
+      "name": "Xã Tây Khánh Sơn",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22732",
+      "name": "Xã Đông Khánh Sơn",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22736",
+      "name": "Đặc khu Trường Sa",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22738",
+      "name": "Phường Đô Vinh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22741",
+      "name": "Phường Bảo An",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22759",
+      "name": "Phường Phan Rang",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22780",
+      "name": "Phường Đông Hải",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22786",
+      "name": "Xã Bác Ái Tây",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22795",
+      "name": "Xã Bác Ái",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22801",
+      "name": "Xã Bác Ái Đông",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22810",
+      "name": "Xã Ninh Sơn",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22813",
+      "name": "Xã Lâm Sơn",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22822",
+      "name": "Xã Mỹ Sơn",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22828",
+      "name": "Xã Anh Dũng",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22834",
+      "name": "Phường Ninh Chử",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22840",
+      "name": "Xã Công Hải",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22846",
+      "name": "Xã Vĩnh Hải",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22849",
+      "name": "Xã Thuận Bắc",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22852",
+      "name": "Xã Ninh Hải",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22861",
+      "name": "Xã Xuân Hải",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22870",
+      "name": "Xã Ninh Phước",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22873",
+      "name": "Xã Phước Hậu",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22888",
+      "name": "Xã Phước Dinh",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22891",
+      "name": "Xã Phước Hữu",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22897",
+      "name": "Xã Thuận Nam",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22900",
+      "name": "Xã Phước Hà",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22909",
+      "name": "Xã Cà Ná",
+      "provinceCode": "56"
+    },
+    {
+      "code": "22918",
+      "name": "Phường Mũi Né",
+      "provinceCode": "68"
+    },
+    {
+      "code": "22924",
+      "name": "Phường Phú Thủy",
+      "provinceCode": "68"
+    },
+    {
+      "code": "22933",
+      "name": "Phường Hàm Thắng",
+      "provinceCode": "68"
+    },
+    {
+      "code": "22945",
+      "name": "Phường Phan Thiết",
+      "provinceCode": "68"
+    },
+    {
+      "code": "22954",
+      "name": "Phường Tiến Thành",
+      "provinceCode": "68"
+    },
+    {
+      "code": "22960",
+      "name": "Phường Bình Thuận",
+      "provinceCode": "68"
+    },
+    {
+      "code": "22963",
+      "name": "Xã Tuyên Quang",
+      "provinceCode": "68"
+    },
+    {
+      "code": "22969",
+      "name": "Xã Liên Hương",
+      "provinceCode": "68"
+    },
+    {
+      "code": "22972",
+      "name": "Xã Phan Rí Cửa",
+      "provinceCode": "68"
+    },
+    {
+      "code": "22978",
+      "name": "Xã Tuy Phong",
+      "provinceCode": "68"
+    },
+    {
+      "code": "22981",
+      "name": "Xã Vĩnh Hảo",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23005",
+      "name": "Xã Bắc Bình",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23008",
+      "name": "Xã Phan Sơn",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23020",
+      "name": "Xã Hải Ninh",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23023",
+      "name": "Xã Sông Lũy",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23032",
+      "name": "Xã Lương Sơn",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23041",
+      "name": "Xã Hồng Thái",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23053",
+      "name": "Xã Hòa Thắng",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23059",
+      "name": "Xã Hàm Thuận",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23065",
+      "name": "Xã La Dạ",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23074",
+      "name": "Xã Đông Giang",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23086",
+      "name": "Xã Hồng Sơn",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23089",
+      "name": "Xã Hàm Thuận Bắc",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23095",
+      "name": "Xã Hàm Liêm",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23110",
+      "name": "Xã Hàm Thuận Nam",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23122",
+      "name": "Xã Hàm Thạnh",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23128",
+      "name": "Xã Hàm Kiệm",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23134",
+      "name": "Xã Tân Lập",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23143",
+      "name": "Xã Tân Thành",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23149",
+      "name": "Xã Tánh Linh",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23152",
+      "name": "Xã Bắc Ruộng",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23158",
+      "name": "Xã Nghị Đức",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23173",
+      "name": "Xã Đồng Kho",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23188",
+      "name": "Xã Suối Kiết",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23191",
+      "name": "Xã Đức Linh",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23194",
+      "name": "Xã Hoài Đức",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23200",
+      "name": "Xã Nam Thành",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23227",
+      "name": "Xã Trà Tân",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23230",
+      "name": "Xã Tân Minh",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23231",
+      "name": "Phường Phước Hội",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23235",
+      "name": "Phường La Gi",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23236",
+      "name": "Xã Hàm Tân",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23246",
+      "name": "Xã Tân Hải",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23266",
+      "name": "Xã Sơn Mỹ",
+      "provinceCode": "68"
+    },
+    {
+      "code": "23272",
+      "name": "Đặc khu Phú Quý",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24611",
+      "name": "Phường Bắc Gia Nghĩa",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24615",
+      "name": "Phường Nam Gia Nghĩa",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24616",
+      "name": "Xã Quảng Sơn",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24617",
+      "name": "Phường Đông Gia Nghĩa",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24620",
+      "name": "Xã Quảng Hòa",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24631",
+      "name": "Xã Quảng Khê",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24637",
+      "name": "Xã Tà Đùng",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24640",
+      "name": "Xã Cư Jút",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24646",
+      "name": "Xã Đắk Wil",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24649",
+      "name": "Xã Nam Dong",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24664",
+      "name": "Xã Đức Lập",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24670",
+      "name": "Xã Đắk Mil",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24678",
+      "name": "Xã Đắk Sắk",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24682",
+      "name": "Xã Thuận An",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24688",
+      "name": "Xã Krông Nô",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24697",
+      "name": "Xã Nam Đà",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24703",
+      "name": "Xã Nâm Nung",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24712",
+      "name": "Xã Quảng Phú",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24717",
+      "name": "Xã Đức An",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24718",
+      "name": "Xã Đắk Song",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24722",
+      "name": "Xã Thuận Hạnh",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24730",
+      "name": "Xã Trường Xuân",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24733",
+      "name": "Xã Kiến Đức",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24736",
+      "name": "Xã Quảng Trực",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24739",
+      "name": "Xã Tuy Đức",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24748",
+      "name": "Xã Quảng Tân",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24751",
+      "name": "Xã Nhân Cơ",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24760",
+      "name": "Xã Quảng Tín",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24778",
+      "name": "Phường Lâm Viên - Đà Lạt",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24781",
+      "name": "Phường Xuân Hương - Đà Lạt",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24787",
+      "name": "Phường Cam Ly - Đà Lạt",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24805",
+      "name": "Phường Xuân Trường - Đà Lạt",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24820",
+      "name": "Phường 2 Bảo Lộc",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24823",
+      "name": "Phường 1 Bảo Lộc",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24829",
+      "name": "Phường B'Lao",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24841",
+      "name": "Phường 3 Bảo Lộc",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24846",
+      "name": "Phường Lang Biang - Đà Lạt",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24848",
+      "name": "Xã Lạc Dương",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24853",
+      "name": "Xã Đam Rông 4",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24868",
+      "name": "Xã Nam Ban Lâm Hà",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24871",
+      "name": "Xã Đinh Văn Lâm Hà",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24875",
+      "name": "Xã Đam Rông 3",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24877",
+      "name": "Xã Đam Rông 2",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24883",
+      "name": "Xã Nam Hà Lâm Hà",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24886",
+      "name": "Xã Đam Rông 1",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24895",
+      "name": "Xã Phú Sơn Lâm Hà",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24907",
+      "name": "Xã Phúc Thọ Lâm Hà",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24916",
+      "name": "Xã Tân Hà Lâm Hà",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24931",
+      "name": "Xã Đơn Dương",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24934",
+      "name": "Xã D'Ran",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24943",
+      "name": "Xã Ka Đô",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24955",
+      "name": "Xã Quảng Lập",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24958",
+      "name": "Xã Đức Trọng",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24967",
+      "name": "Xã Hiệp Thạnh",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24976",
+      "name": "Xã Tân Hội",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24985",
+      "name": "Xã Ninh Gia",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24988",
+      "name": "Xã Tà Năng",
+      "provinceCode": "68"
+    },
+    {
+      "code": "24991",
+      "name": "Xã Tà Hine",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25000",
+      "name": "Xã Di Linh",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25007",
+      "name": "Xã Đinh Trang Thượng",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25015",
+      "name": "Xã Gia Hiệp",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25018",
+      "name": "Xã Bảo Thuận",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25036",
+      "name": "Xã Hòa Ninh",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25042",
+      "name": "Xã Hòa Bắc",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25051",
+      "name": "Xã Sơn Điền",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25054",
+      "name": "Xã Bảo Lâm 1",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25057",
+      "name": "Xã Bảo Lâm 5",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25063",
+      "name": "Xã Bảo Lâm 4",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25084",
+      "name": "Xã Bảo Lâm 2",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25093",
+      "name": "Xã Bảo Lâm 3",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25099",
+      "name": "Xã Đạ Huoai",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25105",
+      "name": "Xã Đạ Huoai 2",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25114",
+      "name": "Xã Đạ Huoai 3",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25126",
+      "name": "Xã Đạ Tẻh",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25135",
+      "name": "Xã Đạ Tẻh 3",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25138",
+      "name": "Xã Đạ Tẻh 2",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25159",
+      "name": "Xã Cát Tiên",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25162",
+      "name": "Xã Cát Tiên 3",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25180",
+      "name": "Xã Cát Tiên 2",
+      "provinceCode": "68"
+    },
+    {
+      "code": "25747",
+      "name": "Phường Thủ Dầu Một",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25750",
+      "name": "Phường Phú Lợi",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25760",
+      "name": "Phường Bình Dương",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25768",
+      "name": "Phường Phú An",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25771",
+      "name": "Phường Chánh Hiệp",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25777",
+      "name": "Xã Dầu Tiếng",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25780",
+      "name": "Xã Minh Thạnh",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25792",
+      "name": "Xã Long Hòa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25807",
+      "name": "Xã Thanh An",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25813",
+      "name": "Phường Bến Cát",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25819",
+      "name": "Xã Trừ Văn Thố",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25822",
+      "name": "Xã Bàu Bàng",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25837",
+      "name": "Phường Chánh Phú Hòa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25840",
+      "name": "Phường Long Nguyên",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25843",
+      "name": "Phường Tây Nam",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25846",
+      "name": "Phường Thới Hòa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25849",
+      "name": "Phường Hòa Lợi",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25858",
+      "name": "Xã Phú Giáo",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25864",
+      "name": "Xã Phước Thành",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25867",
+      "name": "Xã An Long",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25882",
+      "name": "Xã Phước Hòa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25888",
+      "name": "Phường Tân Uyên",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25891",
+      "name": "Phường Tân Khánh",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25906",
+      "name": "Xã Bắc Tân Uyên",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25909",
+      "name": "Xã Thường Tân",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25912",
+      "name": "Phường Vĩnh Tân",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25915",
+      "name": "Phường Bình Cơ",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25920",
+      "name": "Phường Tân Hiệp",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25942",
+      "name": "Phường Dĩ An",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25945",
+      "name": "Phường Tân Đông Hiệp",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25951",
+      "name": "Phường Đông Hòa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25966",
+      "name": "Phường Lái Thiêu",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25969",
+      "name": "Phường Thuận Giao",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25975",
+      "name": "Phường An Phú",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25978",
+      "name": "Phường Thuận An",
+      "provinceCode": "79"
+    },
+    {
+      "code": "25987",
+      "name": "Phường Bình Hòa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26506",
+      "name": "Phường Vũng Tàu",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26526",
+      "name": "Phường Tam Thắng",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26536",
+      "name": "Phường Rạch Dừa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26542",
+      "name": "Phường Phước Thắng",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26545",
+      "name": "Xã Long Sơn",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26560",
+      "name": "Phường Bà Rịa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26566",
+      "name": "Phường Long Hương",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26572",
+      "name": "Phường Tam Long",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26575",
+      "name": "Xã Ngãi Giao",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26584",
+      "name": "Xã Xuân Sơn",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26590",
+      "name": "Xã Bình Giã",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26596",
+      "name": "Xã Châu Đức",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26608",
+      "name": "Xã Kim Long",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26617",
+      "name": "Xã Nghĩa Thành",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26620",
+      "name": "Xã Hồ Tràm",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26632",
+      "name": "Xã Xuyên Mộc",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26638",
+      "name": "Xã Bàu Lâm",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26641",
+      "name": "Xã Hòa Hội",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26647",
+      "name": "Xã Hòa Hiệp",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26656",
+      "name": "Xã Bình Châu",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26659",
+      "name": "Xã Long Điền",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26662",
+      "name": "Xã Long Hải",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26680",
+      "name": "Xã Đất Đỏ",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26686",
+      "name": "Xã Phước Hải",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26704",
+      "name": "Phường Phú Mỹ",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26710",
+      "name": "Phường Tân Hải",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26713",
+      "name": "Phường Tân Phước",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26725",
+      "name": "Phường Tân Thành",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26728",
+      "name": "Xã Châu Pha",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26732",
+      "name": "Đặc khu Côn Đảo",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26737",
+      "name": "Phường Tân Định",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26740",
+      "name": "Phường Sài Gòn",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26743",
+      "name": "Phường Bến Thành",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26758",
+      "name": "Phường Cầu Ông Lãnh",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26767",
+      "name": "Phường An Phú Đông",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26773",
+      "name": "Phường Thới An",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26782",
+      "name": "Phường Tân Thới Hiệp",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26785",
+      "name": "Phường Trung Mỹ Tây",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26791",
+      "name": "Phường Đông Hưng Thuận",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26800",
+      "name": "Phường Linh Xuân",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26803",
+      "name": "Phường Tam Bình",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26809",
+      "name": "Phường Hiệp Bình",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26824",
+      "name": "Phường Thủ Đức",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26833",
+      "name": "Phường Long Bình",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26842",
+      "name": "Phường Tăng Nhơn Phú",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26848",
+      "name": "Phường Phước Long",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26857",
+      "name": "Phường Long Phước",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26860",
+      "name": "Phường Long Trường",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26876",
+      "name": "Phường An Nhơn",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26878",
+      "name": "Phường An Hội Đông",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26882",
+      "name": "Phường An Hội Tây",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26884",
+      "name": "Phường Gò Vấp",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26890",
+      "name": "Phường Hạnh Thông",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26898",
+      "name": "Phường Thông Tây Hội",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26905",
+      "name": "Phường Bình Lợi Trung",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26911",
+      "name": "Phường Bình Quới",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26929",
+      "name": "Phường Bình Thạnh",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26944",
+      "name": "Phường Gia Định",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26956",
+      "name": "Phường Thạnh Mỹ Tây",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26968",
+      "name": "Phường Tân Sơn Nhất",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26977",
+      "name": "Phường Tân Sơn Hòa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26983",
+      "name": "Phường Bảy Hiền",
+      "provinceCode": "79"
+    },
+    {
+      "code": "26995",
+      "name": "Phường Tân Hòa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27004",
+      "name": "Phường Tân Bình",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27007",
+      "name": "Phường Tân Sơn",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27013",
+      "name": "Phường Tây Thạnh",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27019",
+      "name": "Phường Tân Sơn Nhì",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27022",
+      "name": "Phường Phú Thọ Hòa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27028",
+      "name": "Phường Phú Thạnh",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27031",
+      "name": "Phường Tân Phú",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27043",
+      "name": "Phường Đức Nhuận",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27058",
+      "name": "Phường Cầu Kiệu",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27073",
+      "name": "Phường Phú Nhuận",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27094",
+      "name": "Phường An Khánh",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27097",
+      "name": "Phường Bình Trưng",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27112",
+      "name": "Phường Cát Lái",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27139",
+      "name": "Phường Xuân Hòa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27142",
+      "name": "Phường Nhiêu Lộc",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27154",
+      "name": "Phường Bàn Cờ",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27163",
+      "name": "Phường Hòa Hưng",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27169",
+      "name": "Phường Diên Hồng",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27190",
+      "name": "Phường Vườn Lài",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27211",
+      "name": "Phường Hòa Bình",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27226",
+      "name": "Phường Phú Thọ",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27232",
+      "name": "Phường Bình Thới",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27238",
+      "name": "Phường Minh Phụng",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27259",
+      "name": "Phường Xóm Chiếu",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27265",
+      "name": "Phường Khánh Hội",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27286",
+      "name": "Phường Vĩnh Hội",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27301",
+      "name": "Phường Chợ Quán",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27316",
+      "name": "Phường An Đông",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27343",
+      "name": "Phường Chợ Lớn",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27349",
+      "name": "Phường Phú Lâm",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27364",
+      "name": "Phường Bình Phú",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27367",
+      "name": "Phường Bình Tây",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27373",
+      "name": "Phường Bình Tiên",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27418",
+      "name": "Phường Chánh Hưng",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27424",
+      "name": "Phường Bình Đông",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27427",
+      "name": "Phường Phú Định",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27439",
+      "name": "Phường Bình Hưng Hòa",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27442",
+      "name": "Phường Bình Tân",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27448",
+      "name": "Phường Bình Trị Đông",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27457",
+      "name": "Phường Tân Tạo",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27460",
+      "name": "Phường An Lạc",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27475",
+      "name": "Phường Tân Hưng",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27478",
+      "name": "Phường Tân Thuận",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27484",
+      "name": "Phường Phú Thuận",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27487",
+      "name": "Phường Tân Mỹ",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27496",
+      "name": "Xã Tân An Hội",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27508",
+      "name": "Xã An Nhơn Tây",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27511",
+      "name": "Xã Nhuận Đức",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27526",
+      "name": "Xã Thái Mỹ",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27541",
+      "name": "Xã Phú Hòa Đông",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27544",
+      "name": "Xã Bình Mỹ",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27553",
+      "name": "Xã Củ Chi",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27559",
+      "name": "Xã Hóc Môn",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27568",
+      "name": "Xã Đông Thạnh",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27577",
+      "name": "Xã Xuân Thới Sơn",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27592",
+      "name": "Xã Bà Điểm",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27595",
+      "name": "Xã Tân Nhựt",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27601",
+      "name": "Xã Vĩnh Lộc",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27604",
+      "name": "Xã Tân Vĩnh Lộc",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27610",
+      "name": "Xã Bình Lợi",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27619",
+      "name": "Xã Bình Hưng",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27628",
+      "name": "Xã Hưng Long",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27637",
+      "name": "Xã Bình Chánh",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27655",
+      "name": "Xã Nhà Bè",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27658",
+      "name": "Xã Hiệp Phước",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27664",
+      "name": "Xã Cần Giờ",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27667",
+      "name": "Xã Bình Khánh",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27673",
+      "name": "Xã An Thới Đông",
+      "provinceCode": "79"
+    },
+    {
+      "code": "27676",
+      "name": "Xã Thạnh An",
+      "provinceCode": "79"
+    },
+    {
+      "code": "30292",
+      "name": "Phường Bình Đức",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30301",
+      "name": "Phường Mỹ Thới",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30307",
+      "name": "Phường Long Xuyên",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30313",
+      "name": "Xã Mỹ Hòa Hưng",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30316",
+      "name": "Phường Châu Đốc",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30325",
+      "name": "Phường Vĩnh Tế",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30337",
+      "name": "Xã An Phú",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30341",
+      "name": "Xã Khánh Bình",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30346",
+      "name": "Xã Nhơn Hội",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30352",
+      "name": "Xã Phú Hữu",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30367",
+      "name": "Xã Vĩnh Hậu",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30376",
+      "name": "Phường Tân Châu",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30377",
+      "name": "Phường Long Phú",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30385",
+      "name": "Xã Vĩnh Xương",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30388",
+      "name": "Xã Tân An",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30403",
+      "name": "Xã Châu Phong",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30406",
+      "name": "Xã Phú Tân",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30409",
+      "name": "Xã Chợ Vàm",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30421",
+      "name": "Xã Phú Lâm",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30430",
+      "name": "Xã Hòa Lạc",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30436",
+      "name": "Xã Phú An",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30445",
+      "name": "Xã Bình Thạnh Đông",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30463",
+      "name": "Xã Châu Phú",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30469",
+      "name": "Xã Mỹ Đức",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30478",
+      "name": "Xã Vĩnh Thạnh Trung",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30481",
+      "name": "Xã Thạnh Mỹ Tây",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30487",
+      "name": "Xã Bình Mỹ",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30502",
+      "name": "Phường Thới Sơn",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30505",
+      "name": "Phường Chi Lăng",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30520",
+      "name": "Phường Tịnh Biên",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30526",
+      "name": "Xã An Cư",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30538",
+      "name": "Xã Núi Cấm",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30544",
+      "name": "Xã Tri Tôn",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30547",
+      "name": "Xã Ba Chúc",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30568",
+      "name": "Xã Vĩnh Gia",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30577",
+      "name": "Xã Ô Lâm",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30580",
+      "name": "Xã Cô Tô",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30589",
+      "name": "Xã An Châu",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30595",
+      "name": "Xã Cần Đăng",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30604",
+      "name": "Xã Vĩnh An",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30607",
+      "name": "Xã Bình Hòa",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30619",
+      "name": "Xã Vĩnh Hanh",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30628",
+      "name": "Xã Chợ Mới",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30631",
+      "name": "Xã Long Điền",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30643",
+      "name": "Xã Cù Lao Giêng",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30658",
+      "name": "Xã Nhơn Mỹ",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30664",
+      "name": "Xã Long Kiến",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30673",
+      "name": "Xã Hội An",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30682",
+      "name": "Xã Thoại Sơn",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30685",
+      "name": "Xã Phú Hòa",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30688",
+      "name": "Xã Óc Eo",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30691",
+      "name": "Xã Tây Phú",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30697",
+      "name": "Xã Vĩnh Trạch",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30709",
+      "name": "Xã Định Mỹ",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30742",
+      "name": "Phường Rạch Giá",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30760",
+      "name": "Phường Vĩnh Thông",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30766",
+      "name": "Phường Tô Châu",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30769",
+      "name": "Phường Hà Tiên",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30781",
+      "name": "Xã Tiên Hải",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30787",
+      "name": "Xã Kiên Lương",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30790",
+      "name": "Xã Hòa Điền",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30793",
+      "name": "Xã Vĩnh Điều",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30796",
+      "name": "Xã Giang Thành",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30811",
+      "name": "Xã Sơn Hải",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30814",
+      "name": "Xã Hòn Nghệ",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30817",
+      "name": "Xã Hòn Đất",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30823",
+      "name": "Xã Bình Sơn",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30826",
+      "name": "Xã Bình Giang",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30835",
+      "name": "Xã Sơn Kiên",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30838",
+      "name": "Xã Mỹ Thuận",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30850",
+      "name": "Xã Tân Hiệp",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30856",
+      "name": "Xã Tân Hội",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30874",
+      "name": "Xã Thạnh Đông",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30880",
+      "name": "Xã Châu Thành",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30886",
+      "name": "Xã Thạnh Lộc",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30898",
+      "name": "Xã Bình An",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30904",
+      "name": "Xã Giồng Riềng",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30910",
+      "name": "Xã Thạnh Hưng",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30928",
+      "name": "Xã Ngọc Chúc",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30934",
+      "name": "Xã Hòa Hưng",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30943",
+      "name": "Xã Long Thạnh",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30949",
+      "name": "Xã Hòa Thuận",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30952",
+      "name": "Xã Gò Quao",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30958",
+      "name": "Xã Định Hòa",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30970",
+      "name": "Xã Vĩnh Hòa Hưng",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30982",
+      "name": "Xã Vĩnh Tuy",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30985",
+      "name": "Xã An Biên",
+      "provinceCode": "91"
+    },
+    {
+      "code": "30988",
+      "name": "Xã Tây Yên",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31006",
+      "name": "Xã Đông Thái",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31012",
+      "name": "Xã Vĩnh Hòa",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31018",
+      "name": "Xã An Minh",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31024",
+      "name": "Xã Đông Hòa",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31027",
+      "name": "Xã U Minh Thượng",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31031",
+      "name": "Xã Tân Thạnh",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31036",
+      "name": "Xã Đông Hưng",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31042",
+      "name": "Xã Vân Khánh",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31051",
+      "name": "Xã Vĩnh Phong",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31064",
+      "name": "Xã Vĩnh Bình",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31069",
+      "name": "Xã Vĩnh Thuận",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31078",
+      "name": "Đặc khu Phú Quốc",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31105",
+      "name": "Đặc khu Thổ Châu",
+      "provinceCode": "91"
+    },
+    {
+      "code": "31108",
+      "name": "Đặc khu Kiên Hải",
+      "provinceCode": "91"
+    }
+  ]
+}

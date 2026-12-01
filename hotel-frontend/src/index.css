@@ -1,0 +1,2299 @@
+:root {
+  font-family: Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #0f172a;
+  background: #f8fafc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* VOYNESTA — brand and the shared booking pass */
+:root {
+  --voy-ink: #0b3445;
+  --voy-teal: #007e76;
+  --voy-mint: #dff4ed;
+  --voy-canvas: #f4f7fe;
+  --voy-muted: #6d8fa3;
+}
+
+.voynesta-logo-mark {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.voynesta-logo-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.site-header__logo.voynesta-logo-mark {
+  width: 48px;
+  height: 43px;
+  padding: 0;
+  border-radius: 0;
+}
+
+.site-header__brand .voynesta-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 2px;
+  color: #0b3445;
+  font-size: 19px;
+  letter-spacing: .06em;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.site-header__brand .voynesta-wordmark small {
+  font-size: 8px;
+  letter-spacing: .03em;
+  color: #658497;
+  font-weight: 400;
+}
+
+.admin-brand-logo.voynesta-logo-mark {
+  width: 40px;
+  height: 39px;
+  background: #e8f5f0 !important;
+  border-radius: 9px;
+  padding: 2px;
+}
+
+.admin-brand-text>strong {
+  letter-spacing: .06em;
+  font-size: 16px;
+}
+
+.guest-brand>span.voynesta-logo-mark {
+  width: 46px;
+  height: 42px;
+  padding: 0;
+  border-radius: 0;
+}
+
+.guest-brand strong {
+  letter-spacing: .06em;
+  font-size: 19px;
+}
+
+.guest-brand small {
+  font-size: 8px;
+  letter-spacing: .015em;
+}
+
+.voynesta-footer-brand {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: .055em;
+}
+
+.voynesta-footer-brand img {
+  object-fit: contain;
+}
+
+.voynesta-footer-brand>span {
+  display: none;
+}
+
+.voynesta-home-tagline {
+  color: #83d7c5;
+  font: 500 12px/1.7 'Be Vietnam Pro',sans-serif;
+  letter-spacing: .06em;
+}
+
+.voy-eyebrow {
+  display: block;
+  margin: 0 0 8px;
+  color: #008778;
+  font: 600 10px/1.6 'Be Vietnam Pro','Segoe UI',sans-serif;
+  letter-spacing: .055em;
+}
+
+.voy-booking-pass {
+  align-self: start;
+  min-width: 0;
+  padding: 23px 20px;
+  border-radius: 15px;
+  background: radial-gradient(ellipse at 100% 0,#1c6267,transparent 65%),#0a3041;
+  color: #e5f3f1;
+  font-family: 'Be Vietnam Pro','Segoe UI',sans-serif;
+  box-shadow: 0 8px 20px #143b4a14;
+  text-align: center;
+  overflow: hidden;
+}
+
+.voy-booking-pass * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.voy-booking-pass>header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ffffff18;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+
+.voy-booking-pass>header>img {
+  width: 35px;
+  height: 33px;
+  padding: 3px;
+  background: #e1f5ec;
+  border-radius: 7px;
+  object-fit: contain;
+}
+
+.voy-booking-pass>header>div {
+  display: grid;
+  gap: 4px;
+}
+
+.voy-booking-pass header b {
+  font-size: 12px;
+  color: white;
+  letter-spacing: .035em;
+}
+
+.voy-booking-pass header span {
+  font-size: 9px;
+  color: #a2c6d1;
+}
+
+.voy-pass-qr {
+  max-width: 220px;
+  padding: 4px;
+  background: white;
+  border-radius: 12px;
+  margin: 0 auto 18px;
+  line-height: 0;
+}
+
+.voy-pass-qr img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+.voy-pass-code {
+  display: block;
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: .07em;
+  color: #91e0d2;
+  overflow-wrap: anywhere;
+}
+
+.voy-booking-pass>p:not(.voy-pass-note) {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #abc8d2;
+  margin: 9px 0 17px;
+}
+
+.voy-booking-pass ol {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0;
+  padding: 15px 15px 15px 30px;
+  border-radius: 8px;
+  background: #ffffff0c;
+  text-align: left;
+  font-size: 10px;
+  line-height: 1.9;
+  color: #b8d4dc;
+}
+
+.voy-booking-pass>small {
+  display: block;
+  color: #83a8ba;
+  font-size: 9px;
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+.voy-pass-download {
+  display: block;
+  padding: 11px 15px;
+  border-radius: 7px;
+  background: #dff5ec;
+  color: #006f67;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.voy-pass-refresh {
+  display: block;
+  width: 100%;
+  padding: 9px 12px;
+  margin-top: 9px;
+  background: transparent;
+  color: #a5d7ce;
+  border: 1px solid #3d6b76;
+  border-radius: 7px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 10px;
+}
+
+.voy-pass-refresh:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.voy-booking-pass .voy-pass-note {
+  font-size: 9px;
+  color: #7da4b5;
+  line-height: 1.9;
+  margin: 16px 0 0;
+}
+
+.voy-pass-state {
+  padding: 24px 10px;
+  min-height: 110px;
+  display: grid;
+  place-items: center;
+}
+
+.voy-booking-pass :is(a,button):focus-visible {
+  outline: 3px solid #90dcca;
+  outline-offset: 3px;
+}
+
+.sh-popup-dialog:has(.voy-booking-pass) {
+  width: min(440px,calc(100vw - 30px));
+}
+
+.sh-popup-dialog:has(.voy-booking-pass) .sh-popup-body {
+  padding: 16px;
+}
+
+@media (max-width:760px) {
+  .site-header__brand .voynesta-wordmark {
+    font-size: 17px;
+  }
+
+  .site-header__brand .voynesta-wordmark small {
+    font-size: 7px;
+  }
+
+  .site-header__logo.voynesta-logo-mark {
+    width: 41px;
+    height: 37px;
+  }
+
+}
+
+/* VOYNESTA — clear, high-contrast typography */
+:root {
+  --voy-ink: #183848;
+  --voy-muted: #405568;
+  --hotel-muted: #405568;
+  --voy-line: #d4e2ea;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  color: #183848;
+}
+
+body {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+body :is(input, select, textarea) {
+  font-size: 14px !important;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+body :is(input, textarea)::placeholder {
+  color: #596d7d;
+  opacity: 1;
+}
+
+body :is(label, th) {
+  font-weight: 600;
+}
+
+body :is(p, td, dd, li) {
+  line-height: 1.75;
+}
+
+body :is(button, a):focus-visible {
+  outline: 3px solid #43bda8;
+  outline-offset: 3px;
+}
+
+body :is(.admin-page-content, .admin-main-wrapper, .partner-application, .hv-page) h1 {
+  letter-spacing: -.035em;
+  line-height: 1.35;
+}
+
+body :is(.admin-sidebar-nav, .admin-account-info, .admin-sidebar-bottom) {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+body .site-header__brand .voynesta-wordmark small,
+body .guest-brand small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #405568;
+}
+
+body .admin-brand-text > span,
+body .admin-menu-search input,
+body .management-group-toggle,
+body .management-group-items .admin-nav-link,
+body .admin-menu-empty,
+body .admin-account-info strong,
+body .admin-account-info span,
+body .admin-back-link,
+body .admin-role-badge,
+body .management-clean .admin-page-content table th,
+body .management-clean .admin-page-content table td,
+body .management-clean .admin-page-content :is(.admin-hotels-btn, .admin-dashboard-refresh, .biz-button),
+body .management-clean .admin-hotels-overview span,
+body .management-clean .admin-hotels-overview small,
+body .management-clean .admin-hotels-overview-note strong,
+body .management-clean .dashboard-overview-heading p,
+body .management-clean .dashboard-overview-heading a,
+body .management-clean .dashboard-overview .finance-cards article > span,
+body .management-clean .dashboard-overview .finance-cards a,
+body .management-clean .management-finance-details > summary,
+body .management-clean .management-finance-figures span,
+body .management-clean .management-finance-details .finance-note,
+body .management-clean .admin-dashboard-metric-top,
+body .management-clean .admin-dashboard-metric p,
+body .management-clean .admin-dashboard-metric > a,
+body .management-clean .admin-dashboard-panel-header p,
+body .management-clean .admin-dashboard-view-all,
+body .management-clean .admin-dashboard-updated,
+body .admin-topbar-heading > strong,
+body .management-list-summary,
+body .management-clean .admin-dashboard-subtitle,
+body .admin-layout .admin-brand-text > span,
+body .admin-layout .admin-account-info strong,
+body .admin-layout .admin-account-info span,
+body .admin-layout .management-footer-actions > *,
+body .admin-layout .admin-role-badge,
+body .admin-topbar-heading > span,
+body .admin-bell-badge,
+body .admin-bell-panel-header p,
+body .admin-bell-item-preview,
+body .admin-bell-item-button time,
+body .admin-bell-item-detail p,
+body .admin-bell-text-button,
+body .admin-bell-text-link,
+body .admin-bell-error,
+body .admin-bookings-heading p,
+body .admin-booking-total span,
+body .admin-booking-total small,
+body .admin-booking-table th,
+body .admin-booking-status,
+body .admin-booking-detail-grid span,
+body .admin-dashboard-metric p,
+body .admin-dashboard-table th,
+body .admin-dashboard-status,
+body .admin-dashboard-updated,
+body .dashboard-quick-links strong,
+body .dashboard-quick-links small,
+body .admin-dashboard-metric-top,
+body .admin-dashboard-metric > a,
+body .dashboard-overview-heading p,
+body .dashboard-overview-heading > a,
+body .dashboard-overview .finance-cards article > span,
+body .dashboard-overview .finance-cards a,
+body .dashboard-overview .finance-note,
+body .finance-heading p,
+body .business-hero p,
+body .business-actions button,
+body .business-period small,
+body .business-card small,
+body .business-panel > header p,
+body .business-segments button,
+body .business-chart-legend,
+body .business-chart-column small,
+body .business-sources p,
+body .business-source-counts span,
+body .business-detail-tabs button,
+body .business-notes ul,
+body .business-table,
+body .admin-hotels-btn,
+body .admin-hotels-overview span,
+body .admin-hotels-overview small,
+body .admin-hotels-filter label,
+body .admin-hotels-table th,
+body .admin-hotels-table td,
+body .admin-hotels-identity small,
+body .admin-hotels-review-count,
+body .admin-hotels-status,
+body .admin-hotels-row-actions
+.admin-hotels-btn,
+body .admin-hotels-detail-link,
+body .admin-hotels-modal-heading p,
+body .admin-hotels-modal-note,
+body .admin-hotels-form-error,
+body .admin-notifications-button,
+body .admin-notifications-type,
+body .admin-notifications-unread,
+body .admin-notifications-item-meta time,
+body .admin-notifications-modal-header span,
+body .admin-notifications-modal-info span,
+body .voy-partner-metrics article>span,
+body .voy-partner-metrics article>small,
+body .voy-partner-tabs button,
+body .voy-partners-page .finance-filters label,
+body .voy-partners-page .finance-filters :is(input,select),
+body .voy-partners-page .finance-filters button,
+body .voy-partners-page>.finance-heading>button,
+body .voy-partners-page .finance-table th,
+body .voy-partners-page .finance-table td,
+body .voy-partners-page .finance-table td small,
+body .voy-partners-page .finance-table td>strong,
+body .voy-partners-page .finance-table td>b,
+body .voy-partners-page .finance-table td>button,
+body .voy-partner-identity strong,
+body .voy-partner-status,
+body .voy-partners-page>.finance-pagination,
+body .voy-partners-page .finance-pagination button,
+body .voy-partner-detail .partner-info,
+body .voy-partner-detail .partner-items,
+body .admin-payments-button,
+body .admin-payments-filters label,
+body .admin-payments-summary > small,
+body .admin-payments-table th,
+body .admin-payments-table td,
+body .admin-payments-table td strong,
+body .admin-payments-table td small,
+body .admin-payments-status,
+body .admin-payment-modal-heading p,
+body .admin-payment-modal-heading span,
+body .admin-payment-modal-grid > div > span,
+body .admin-payment-modal-transactions span,
+body .admin-payment-modal-transactions small,
+body .admin-payment-modal-note,
+body .admin-reviews-button,
+body .admin-reviews-field,
+body .admin-reviews-filters label,
+body .admin-reviews-table th,
+body .admin-reviews-table td,
+body .admin-reviews-table td strong,
+body .admin-reviews-status,
+body .admin-reviews-modal-heading p,
+body .admin-reviews-detail-grid > div > span,
+body .admin-rt-button,
+body .admin-rt-stats span,
+body .admin-rt-table th,
+body .admin-rt-table td,
+body .admin-rt-description,
+body .admin-rt-secondary,
+body .admin-rt-status,
+body .night-rate-panel label,
+body .night-rate-panel button,
+body .night-rate-note,
+body .night-rate-legend,
+body .night-rate-weekday,
+body .night-rate-panel .night-rate-day,
+body .night-rate-day strong,
+body .night-rate-presets button,
+body .night-price-breakdown,
+body .night-price-breakdown p,
+body .available-room-price .night-price-breakdown strong,
+body .voy-inventory-state,
+body .voy-inventory-specs dt,
+body .voy-inventory-amenities > span,
+body .admin-rooms-page button,
+body .room-board-selector label,
+body .room-board-hotel-pages span,
+body .room-board-summary article > span,
+body .room-board-summary article small,
+body .room-board-status-filters button,
+body .room-board-floor h2 span,
+body .room-board-card > span:not(.room-board-card-state),
+body .room-board-card small,
+body .room-board-card-state,
+body .room-board-table th,
+body .room-board-table td,
+body .room-board-updated,
+body .room-inspection-hero span,
+body .room-inspection-hero p,
+body .room-inspection-stats span,
+body .room-inspection-stats small,
+body .room-inspection-stay span,
+body .room-inspection-history header span,
+body .room-inspection-history footer,
+body .room-inspection-footer p,
+body .room-inspection-preview > div,
+body .availability-label,
+body .availability-heading p,
+body .availability-field label,
+body .availability-field input,
+body .availability-form>button,
+body .availability-summary,
+body .availability-summary>span,
+body .availability-empty,
+body .available-room-image>div,
+body .available-room-main p,
+body .room-information span,
+body .available-room-main .room-amenities span,
+body .available-room-count,
+body .available-room-price>span,
+body .available-room-price>small,
+body .available-room-price>b,
+body .room-selection-control>span,
+body .room-quantity-stepper output,
+body .room-selection-basket p,
+body .room-selection-basket small,
+body .room-selection-basket li,
+body .room-selection-basket li>strong,
+body .room-selection-basket li>button,
+body .room-selection-basket-total,
+body .room-selection-basket>button,
+body .bchange-status,
+body .bchange-dates span,
+body .bchange-card small,
+body .favorite-control__error,
+body .hd-explore label,
+body .hd-admin label,
+body .hd-center-editor label,
+body .hd-route label,
+body .hd-place-results > button span,
+body .hd-origin,
+body .hd-filters > div:first-child button,
+body .hd-filters summary,
+body .hd-result-heading p,
+body .hd-hotel-copy p,
+body .hd-hotel-copy > small,
+body .hd-rating,
+body .hd-rating b,
+body .hd-tags span,
+body .hd-room-offer,
+body .hd-hotel-price > span,
+body .hd-hotel-price > small,
+body .hd-map-column > p,
+body .hd-map-area,
+body .hd-map-pin,
+body .hd-map-unavailable p,
+body .hd-pager,
+body .hd-compare-tray span,
+body .hd-compare > p,
+body .hd-center-note small,
+body .hd-nearby-categories button,
+body .hd-radius,
+body .hd-place-number,
+body .hd-nearby-list p,
+body .hd-nearby-list small,
+body .hd-place-actions button,
+body .hd-place-actions a,
+body .hd-google-attribution,
+body .hd-google-attribution > span,
+body .hd-admin-table th,
+body .hd-center-editor p,
+body .hd-qr-trigger,
+body .hd-qr-lookup p,
+body .hd-qr-lookup small,
+body .hd-qr-lookup label,
+body .hd-qr-camera span,
+body .hd-explore .hd-hero>div>span,
+body .hd-explore .hd-hero p,
+body .hd-explore .hd-button,
+body .hd-explore .hd-destination-search>summary,
+body .hd-explore .hd-search-form label,
+body .hd-explore .hd-search-form input,
+body .hd-explore .hd-filters,
+body .hd-explore .hd-filters input,
+body .hd-explore .hd-filters select,
+body .hd-explore .hd-filters label,
+body .hd-explore .hd-result-heading p,
+body .hd-explore .hd-result-heading select,
+body .hd-result-view button,
+body .hd-explore .hd-hotel-copy p,
+body .hd-explore .hd-hotel-copy small,
+body .hd-explore .hd-hotel-price>div>span,
+body .hd-explore .hd-hotel-price small,
+body .hotel-offers-heading p,
+body .hotel-offers-tag,
+body .hotel-offers-ticket ul,
+body .hotel-offers-ticket button,
+body .hotel-offers-refresh,
+body .hotel-offers-pagination button,
+body .hotel-reviews__summary small,
+body .hotel-reviews__author small,
+body .hotel-reviews__room,
+body .sh-popup-heading span,
+body .site-header__account-summary,
+body .site-header__dropdown-account small,
+body .site-header__link,
+body .site-header--home .site-header__login,
+body .site-header--home .site-header__link,
+body .hotel-notification__badge,
+body .hotel-notification__subtitle,
+body .hotel-notification__mark-all,
+body .hotel-notification__body,
+body .hotel-notification__time,
+body .hotel-notification__error,
+body .hotel-notification__footer button,
+body .voy-booking-pass header b,
+body .voy-booking-pass header span,
+body .voy-booking-pass>p:not(.voy-pass-note),
+body .voy-booking-pass ol,
+body .voy-booking-pass>small,
+body .voy-pass-download,
+body .voy-pass-refresh,
+body .voy-booking-pass .voy-pass-note,
+body .checkout-header>button,
+body .checkout-header p,
+body .checkout-progress li,
+body .checkout-progress small,
+body .checkout-section-number,
+body .booking-room-guest-note,
+body .booking-room-guest>button,
+body .booking-room-guest-grid label,
+body .booking-room-guest-grid :is(input,textarea),
+body .checkout-voucher input,
+body .checkout-voucher button,
+body .checkout-voucher .hotel-offers-choose,
+body .checkout-voucher>small,
+body .booking-checkout-page .gx-policy-notice,
+body .booking-checkout-page .gx-check,
+body .payment-buttons button,
+body .checkout-voucher-release,
+body .checkout-summary-cover>span,
+body .checkout-summary-cover p,
+body .summary-room>span,
+body .summary-room>small,
+body .summary-row span,
+body .summary-row strong,
+body .summary-price span,
+body .summary-price small,
+body .bsp-page label,
+body .bsp-customer-conversation label,
+body .bsp-modal label,
+body .bsp-panel-heading > span,
+body .bsp-ticket p,
+body .bsp-ticket footer,
+body .bsp-badge,
+body .bsp-priority,
+body .bsp-pagination,
+body .bsp-thread-heading p,
+body .bsp-thread-meta,
+body .bsp-thread-actions button,
+body .bsp-message strong,
+body .bsp-message span,
+body .bsp-message time,
+body .bsp-timeline > span,
+body .bsp-timeline strong,
+body .bsp-timeline p,
+body .bsp-composer small,
+body .bsp-hint,
+body .bsp-booking-link,
+body .bsp-breadcrumb,
+body .bsp-hero-actions a,
+body .bsp-art-footer,
+body .bsp-art-footer > span,
+body .bsp-art-tag,
+body .bsp-topic small,
+body .bsp-customer .bsp-refresh-button,
+body .bsp-retry-button,
+body .bsp-status-tabs button,
+body .bsp-customer .bsp-customer-search input,
+body .bsp-filter-summary,
+body .bsp-filter-summary button,
+body .bsp-request-category,
+body .bsp-request-info > span:not(.bsp-request-category),
+body .bsp-request-info time,
+body .bsp-open-request,
+body .bsp-customer-empty p,
+body .bsp-help-booking p,
+body .bsp-help-booking a,
+body .bsp-help-booking > small,
+body .bsp-faq p,
+body .bsp-extra-options summary,
+body .bsp-extra-options small,
+body .bsp-requests-heading p,
+body .sh-destination-tag,
+body .sh-payment-tags > span,
+body .home-stitch .sh-destination-tag,
+body .sh-hotel-tags span,
+body .room-types-heading p,
+body .room-price span,
+body .hotel-products-heading p,
+body .hotel-product-stock,
+body .hotel-product-code,
+body .hotel-detail-breadcrumb,
+body .hotel-heading p,
+body .detail-rating,
+body .hotel-section-tabs a,
+body .hotel-description-card p,
+body .hotel-smart-card>span,
+body .hotel-smart-card p,
+body .hotel-smart-card ul,
+body .hotel-sidebar-card p,
+body .hotel-sidebar-amenities,
+body .hotel-sidebar-card details,
+body .hotel-policy-times span,
+body .hotel-room-catalog>summary span,
+body .hotel-room-catalog>p,
+body .hotel-stay-main .room-type-title p,
+body .hotel-stay-main :is(.room-specifications,.room-amenities) span,
+body .hotel-stay-main .check-room-button,
+body .hotel-gallery-more,
+body .hv-hero p,
+body .hv-filters label,
+body .hv-form label,
+body .hv-metrics span,
+body .hv-card-top,
+body .hv-card h2 small,
+body .hv-card dl div,
+body .hv-quota span,
+body .hv-discount-total,
+body .invoice-brand,
+body .invoice-heading p,
+body .invoice-info p,
+body .invoice-payments p,
+body .invoice-table,
+body .invoice-totals,
+body .invoice-signatures p,
+body .invoice-note,
+body .invoice-table th,
+body .invoice-table td,
+body .guest-auth-header nav,
+body .guest-auth-header>div>a:last-child:not(.guest-brand),
+body .guest-brand>span,
+body .guest-auth-story-badge,
+body .guest-auth-story-benefits b,
+body .guest-auth-story-benefits small,
+body .guest-auth-story-note>span,
+body .guest-auth-story-note small,
+body .guest-auth-info p,
+body .guest-auth-info small,
+body .guest-auth-form label,
+body .guest-auth-label-row>a,
+body .guest-auth-divider,
+body .guest-auth-bottom,
+body .guest-auth-fineprint,
+body .guest-password-guidance,
+body .guest-auth-steps li,
+body .guest-auth-footer,
+body .guest-site-footer h3,
+body .guest-site-footer p,
+body .guest-site-footer-grid>div>span,
+body .guest-site-footer-grid>div>a:not(.guest-brand),
+body .guest-payment-tags span,
+body .guest-site-footer-bottom,
+body .guest-auth-story>p,
+body .booking-status,
+body .voy-my-bookings .my-bookings-header p,
+body .voy-my-bookings .my-bookings-header>div>a,
+body .voy-my-bookings .my-bookings-header>button,
+body .voy-my-bookings .booking-filter label,
+body .voy-my-bookings .booking-filter select,
+body .voy-booking-tabs button,
+body .voy-my-bookings .gx-actions a,
+body .voy-my-bookings .my-bookings-container>.bchange-trigger,
+body .voy-trip-card-top .booking-status,
+body .voy-payment-badge,
+body .voy-trip-card-top>a,
+body .voy-trip-hotel>div>span,
+body .voy-trip-hotel p,
+body .voy-trip-dates span,
+body .voy-trip-dates strong,
+body .voy-room-index,
+body .voy-trip-room strong,
+body .voy-trip-room p,
+body .voy-trip-room p>b,
+body .voy-trip-room small,
+body .voy-trip-pass>button,
+body .voy-trip-total>span,
+body .voy-trip-total small,
+body .voy-trip-actions>a,
+body .voy-trip-actions>button,
+body .voy-trip-actions .brep-trigger,
+body .voy-my-bookings .bookings-pagination,
+body .voy-my-bookings .bookings-pagination button,
+body .favorites-count span,
+body .favorites-card__location,
+body .favorites-card__rating strong,
+body .favorites-card__rating span,
+body .favorites-card__footer span,
+body .favorites-card__footer small,
+body .favorites-card__footer button,
+body .my-reviews-total span,
+body .my-review-card__heading p,
+body .my-review-card__status,
+body .my-review-card__rating time,
+body .my-review-card__form small,
+body .voy-payment-steps li,
+body .voy-payment-steps li>b,
+body .voy-payment-banner p,
+body .voy-payment-code span,
+body .voy-payment-toolbar a,
+body .voy-payment-receipt header p,
+body .voy-payment-state,
+body .voy-payment-data dt,
+body .voy-payment-data dd,
+body .voy-payment-total>span,
+body .voy-payment-total>small,
+body .voy-payment-check-actions :is(a,button),
+body .voy-payment-note,
+body .voy-payment-help p,
+body .voy-payment-help>a,
+body .partner-layout .hotel-work-toolbar label,
+body .partner-layout .partner-dashboard-primary,
+body .partner-layout .partner-dashboard-section-heading > span,
+body .partner-layout .partner-dashboard-section-heading a,
+body .partner-layout .partner-dashboard-stat > span,
+body .partner-layout .partner-dashboard-stat small,
+body .partner-layout .partner-dashboard-highlights span,
+body .partner-layout .partner-dashboard-highlights small,
+body .partner-layout .partner-dashboard-highlights a,
+body .partner-layout .partner-dashboard-table-panel .hotel-work-table td > a,
+body .partner-layout .partner-dashboard-table-panel .hotel-work-table td small,
+body .partner-layout .partner-dashboard-table-panel .partner-dashboard-section-heading > div > span,
+body .partner-layout .partner-dashboard-status,
+body .partner-layout .fd-hero-copy p,
+body .partner-layout .management-tools-menu > summary,
+body .partner-layout .fd-hero-tools .fd-policy-trigger,
+body .partner-layout .fd-workspace-switch > span,
+body .partner-layout .fd-view-switch button,
+body .partner-layout .management-room-filters > summary,
+body .partner-layout .management-room-filters > summary > span,
+body .partner-layout .fd-board-heading span,
+body .partner-layout .fd-summary-strip button,
+body .partner-layout .fd-room-card-head > span,
+body .partner-layout .fd-room-footer button,
+body .partner-layout .fd-room-footer > span,
+body .fd-cashbook label,
+body .fd-cashbook-scope,
+body .fd-cashbook-metric > span,
+body .fd-cashbook table th,
+body .fd-cashbook table td,
+body .fd-cashbook-reference,
+body .fd-cashbook-footer,
+body .fd-live,
+body .fd-button,
+body .fd-primary,
+body .fd-outline,
+body .fd-toolbar label,
+body .fd-filters label,
+body .fd-form-section label,
+body .fd-payment-summary label,
+body .fd-receipt-form label,
+body .fd-toolbar input,
+body .fd-toolbar select,
+body .fd-filters select,
+body .fd-booking-dialog input,
+body .fd-booking-dialog select,
+body .fd-booking-dialog textarea,
+body .fd-receipt-form input,
+body .fd-receipt-form select,
+body .fd-receipt-form textarea,
+body .fd-filters h3,
+body .fd-filter,
+body .fd-filter b,
+body .fd-filter-help,
+body .fd-board-heading span,
+body .fd-view-switch button,
+body .fd-summary-strip button,
+body .fd-floor-group h3 span,
+body .fd-room-card-head span,
+body .fd-room-name,
+body .fd-room-card > small,
+body .fd-room-main span,
+body .fd-room-main em,
+body .fd-room-footer > span,
+body .fd-room-footer button,
+body .fd-room-footer a,
+body .fd-timeline-head,
+body .fd-timeline-row > button,
+body .fd-timeline-row small,
+body .fd-time-stay,
+body .fd-context-bar,
+body .fd-section-title > b,
+body .fd-section-title > span,
+body .fd-guest-results button,
+body .fd-extra-fields summary,
+body .fd-room-lines,
+body .fd-room-lines th,
+body .fd-room-lines td small,
+body .fd-text-button,
+body .fd-field-note,
+body .fd-summary-line,
+body .fd-grand-total span,
+body .fd-summary-note,
+body .fd-quote-state,
+body .fd-dialog-footer > span,
+body .fd-stay-heading p,
+body .fd-stay-heading > div > span,
+body .fd-stay-heading .fd-stay-badge,
+body .fd-stay-dates span,
+body .fd-stay-dates b,
+body .fd-stay-tabs button,
+body .fd-stay-info,
+body .fd-stay-notes,
+body .fd-invoice-link,
+body .fd-progress,
+body .fd-receipt-form > p,
+body .fd-receipt-context span,
+body .fd-transfer-inline,
+body .fd-transfer-route small,
+body .fd-transfer-route p,
+body .fd-transfer-checkbox,
+body .fd-transfer-option-top i,
+body .fd-transfer-option > span:not(:first-child),
+body .fd-transfer-option small,
+body .fd-transfer-history p,
+body .fd-transfer-history small,
+body .fd-charge-rate-grid label > span,
+body .fd-charge-suggestion,
+body .fd-charge-totals span,
+body .fd-charge-kind,
+body .fd-charge-item p,
+body .fd-charge-item small,
+body .fd-charge-item-actions > span,
+body .fd-reservation-dialog label,
+body .fd-edit-preview span,
+body .fd-refund-amount span,
+body .fd-refund-summary > span,
+body .fd-workspace-switch > span,
+body .fd-list-counter span,
+body .fd-list-filters label,
+body .fd-list-date-filter label,
+body .fd-list-pagination label,
+body .fd-list-quick-dates button,
+body .fd-list-status-tabs button,
+body .fd-list-applied,
+body .fd-reservation-table,
+body .fd-reservation-table th,
+body .fd-reservation-table small,
+body .fd-list-row-actions button,
+body .fd-list-row-actions a,
+body .fd-list-pagination > span,
+body .fd-list-pagination b,
+body .voy-desk-steps button,
+body .voy-desk-steps b,
+body .voy-desk-booking .fd-context-bar,
+body .voy-desk-booking .fd-section-title>b,
+body .voy-desk-booking .fd-section-title>span,
+body .voy-desk-booking :is(label,.fd-form-section>label),
+body .voy-desk-booking :is(input,select,textarea),
+body .voy-desk-booking .fd-extra-fields summary,
+body .voy-desk-room-picker button>div>span,
+body .voy-desk-room-picker button>b,
+body .voy-desk-room-picker button>small,
+body .voy-desk-room-picker button>footer,
+body .voy-desk-booking .fd-room-lines th,
+body .voy-desk-booking .fd-room-lines td,
+body .voy-desk-booking .fd-room-lines select,
+body .voy-desk-booking .fd-field-note,
+body .voy-desk-booking .fd-summary-line,
+body .voy-stay-detail .fd-summary-line,
+body .voy-desk-booking .fd-summary-line b,
+body .voy-stay-detail .fd-summary-line b,
+body .voy-desk-booking .fd-grand-total>span,
+body .voy-stay-detail .fd-grand-total>span,
+body .voy-desk-booking .fd-summary-note,
+body .voy-stay-detail .fd-summary-note,
+body .voy-desk-booking .fd-quote-state,
+body .voy-desk-booking .fd-dialog-footer>span,
+body .voy-stay-detail .fd-dialog-footer>span,
+body .voy-desk-booking .fd-primary,
+body .voy-stay-detail .fd-primary,
+body .voy-desk-booking .fd-outline,
+body .voy-stay-detail .fd-outline,
+body .voy-stay-detail .fd-stay-heading p,
+body .voy-stay-detail .fd-stay-heading span,
+body .voy-stay-detail .fd-stay-dates span,
+body .voy-stay-detail .fd-stay-dates b,
+body .voy-stay-detail .fd-stay-tabs button,
+body .voy-stay-detail .fd-payment-summary .fd-invoice-link,
+body .voy-stay-detail .fd-room-lines th,
+body .voy-stay-detail .fd-room-lines td,
+body .voy-stay-detail .fd-transfer-history,
+body .voy-stay-detail .admin-booking-actions button,
+body .voy-management-detail .admin-booking-detail-grid span,
+body .voy-management-detail .admin-booking-actions :is(a,button),
+body .voy-stay-checklist span,
+body .ops-hero p,
+body .ops-page label,
+body .ops-dialog label,
+body .ops-metric span,
+body .ops-card small,
+body .ops-badge,
+body .ops-card-row,
+body .ops-card-bottom,
+body .ops-help,
+body .ops-detail-times,
+body .ops-history small,
+body .ops-history article,
+body .ops-history article span,
+body .biz-page label,
+body .biz-metric span,
+body .biz-metric small,
+body .biz-table th,
+body .biz-badge,
+body .biz-pager,
+body .biz-note,
+body .biz-chart-legend,
+body .biz-chart-labels,
+body .biz-hotel-body p,
+body .biz-reasons span,
+body .biz-hotel-footer small,
+body .biz-reward p,
+body .biz-topic-row,
+body .biz-audit-code,
+body .biz-json-grid pre,
+body .biz-security-links,
+body .biz-progress,
+body .biz-check-help,
+body .voy-stock-alert > div > span,
+body .voy-stock-alert-items span,
+body .gx-page a,
+body .gx-form a,
+body .gx-page button,
+body .gx-form button,
+body .gx-compare-bar button,
+body .gx-compare-button,
+body .gx-page label,
+body .gx-form label,
+body .gx-card-heading p,
+body .gx-badge,
+body .gx-money-grid dt,
+body .gx-note,
+body .gx-info,
+body .gx-transfers h3,
+body .gx-transfer p,
+body .gx-transfer small,
+body .gx-pagination,
+body .gx-product small,
+body .gx-product p,
+body .gx-account-nav > small,
+body .gx-travellers p,
+body .gx-travellers small,
+body .gx-email-row small,
+body .gx-policy-text,
+body .gx-policy-text small,
+body .gx-traveller-options label,
+body .gx-compare-bar-title,
+body .gx-compare-bar-title span,
+body .gx-compare-picks span,
+body .gx-compare-bar a,
+body .gx-compare-table th,
+body .gx-compare-table td,
+body .gx-compare-table tr > :first-child,
+body .gx-compare-hotel > span,
+body .gx-compare-bar .gx-actions > *,
+body .hotel-work-heading p,
+body .calendar-legend,
+body .hotel-calendar th small,
+body .calendar-booking,
+body .partner-dashboard-stat small {
+  font-size: 13px;
+}
+
+body .admin-menu-search,
+body .admin-menu-search input::placeholder,
+body .management-group-toggle,
+body .admin-menu-empty,
+body .admin-topbar-eyebrow,
+body .admin-topbar-eyebrow > span,
+body .management-clean .admin-page-content table th,
+body .management-clean .admin-hotels-overview span,
+body .management-clean .admin-hotels-overview small,
+body .management-clean .admin-hotels-overview-note strong,
+body .management-clean .dashboard-overview-heading p,
+body .management-clean .dashboard-overview .finance-cards article > span,
+body .management-clean .management-finance-details > summary,
+body .management-clean .management-finance-figures span,
+body .management-clean .management-finance-details .finance-note,
+body .management-clean .admin-dashboard-metric p,
+body .management-clean .admin-dashboard-metric > a,
+body .management-hotel-actions > p,
+body .management-list-summary,
+body .management-clean .admin-dashboard-subtitle,
+body .admin-layout .admin-menu-search,
+body .admin-layout .admin-menu-search input::placeholder,
+body .admin-layout .management-footer-actions > *,
+body .admin-layout .admin-topbar-eyebrow,
+body .admin-topbar-heading > span,
+body .admin-bell-panel-header p,
+body .admin-bell-item-preview,
+body .admin-bell-item-button time,
+body .admin-bell-message,
+body .admin-bookings-heading span,
+body .admin-booking-detail-grid span,
+body .admin-booking-actions p,
+body .admin-booking-hint,
+body .admin-booking-empty,
+body .admin-booking-loading,
+body .admin-booking-products-heading p,
+body .admin-booking-products-voided,
+body .admin-dashboard-subtitle,
+body .admin-dashboard-metric-top,
+body .admin-dashboard-metric p,
+body .admin-dashboard-panel-header p,
+body .admin-dashboard-shortcut p,
+body .admin-dashboard-table th,
+body .admin-dashboard-loading,
+body .admin-dashboard-empty,
+body .admin-dashboard-updated,
+body .dashboard-overview-heading p,
+body .dashboard-quick-links small,
+body .dashboard-overview .finance-cards article > span,
+body .dashboard-overview .finance-note,
+body .finance-heading p,
+body .finance-heading span,
+body .finance-period,
+body .finance-cards article span,
+body .finance-note,
+body .finance-table th,
+body .finance-table small,
+body .finance-empty,
+body .finance-view-tabs button,
+body .business-card span,
+body .business-card small,
+body .business-panel > header p,
+body .business-segments button,
+body .business-chart-legend,
+body .business-chart-column small,
+body .business-sources p,
+body .business-source-counts span,
+body .business-notes ul,
+body .business-loading,
+body .admin-hotels-subtitle,
+body .admin-hotels-overview small,
+body .admin-hotels-placeholder,
+body .admin-hotels-identity small,
+body .admin-hotels-review-count,
+body .admin-hotels-modal-note,
+body .admin-hotels-services-heading p,
+body .admin-hotels-services-note,
+body .admin-notifications-heading p:last-child,
+body .admin-notifications-stats span,
+body .admin-notifications-message,
+body .admin-notifications-item-meta time,
+body .admin-notifications-item p,
+body .admin-notifications-modal-info span,
+body .voy-partners-page .finance-heading>div>span:not(.voy-eyebrow),
+body .voy-partner-metrics article>span,
+body .voy-partner-metrics article>small,
+body .voy-partner-tabs button,
+body .voy-partners-page .finance-filters label,
+body .voy-partners-page .finance-table th,
+body .voy-partners-page .finance-table td,
+body .voy-partners-page .finance-table td small,
+body .voy-partners-page .finance-table td>button,
+body .voy-partners-page>.finance-pagination,
+body .voy-partners-page .finance-pagination button,
+body .admin-payments-heading p:last-child,
+body .admin-payments-message,
+body .admin-payments-summary > small,
+body .admin-payments-table td small,
+body .admin-payment-modal-heading span,
+body .admin-payment-modal-grid > div > span,
+body .admin-payment-modal-transactions span,
+body .admin-payment-modal-transactions small,
+body .admin-reviews-heading p:last-child,
+body .admin-reviews-section-heading p,
+body .admin-reviews-message,
+body .admin-reviews-excerpt,
+body .admin-reviews-detail-grid > div > span,
+body .admin-rt-heading > div > p:last-child,
+body .admin-rt-section-heading p,
+body .admin-rt-form-heading p,
+body .admin-rt-message,
+body .admin-rt-description,
+body .admin-rt-secondary,
+body .night-rate-note,
+body .night-rate-legend,
+body .night-rate-weekday,
+body .night-rate-panel .night-rate-day,
+body .night-rate-empty,
+body .admin-rooms-heading p:last-child,
+body .room-board-hotel-pages span,
+body .room-board-summary article small,
+body .room-board-floor h2 span,
+body .room-board-card > span:not(.room-board-card-state),
+body .room-board-empty,
+body .room-board-table th,
+body .room-board-updated,
+body .room-board-detail dt,
+body .room-inspection-hero span,
+body .room-inspection-hero p,
+body .room-inspection-stats span,
+body .room-inspection-stats small,
+body .room-inspection-tabs button,
+body .room-inspection-content p,
+body .room-inspection-meta dt,
+body .room-inspection-stay span,
+body .room-inspection-history header span,
+body .room-inspection-footer p,
+body .room-inspection-loading,
+body .room-inspection-preview small,
+body .availability-heading p,
+body .availability-field label,
+body .availability-summary,
+body .availability-empty,
+body .available-room-image>div,
+body .available-room-main p,
+body .room-information span,
+body .available-room-main .room-amenities span,
+body .available-room-count,
+body .available-room-price>span,
+body .available-room-price>small,
+body .available-room-price>b,
+body .room-selection-control>span,
+body .night-price-breakdown,
+body .room-selection-basket p,
+body .room-selection-basket small,
+body .room-selection-basket li>strong,
+body .room-selection-basket li>button,
+body .bchange-intro,
+body .bchange-note,
+body .bchange-empty,
+body .bchange-card > header p,
+body .bchange-dates span,
+body .bchange-prices dt,
+body .bchange-card small,
+body .hd-explore label,
+body .hd-admin label,
+body .hd-center-editor label,
+body .hd-route label,
+body .hd-place-results > button span,
+body .hd-result-heading p,
+body .hd-hotel-image > span,
+body .hd-hotel-copy p,
+body .hd-hotel-copy > small,
+body .hd-rating,
+body .hd-tags span,
+body .hd-hotel-price > span,
+body .hd-hotel-price > small,
+body .hd-map-column > p,
+body .hd-map-unavailable,
+body .hd-empty,
+body .hd-compare-tray span,
+body .hd-compare-tray > button:not(.hd-button),
+body .hd-compare > p,
+body .hd-compare > small,
+body .hd-center-note small,
+body .hd-nearby-categories button,
+body .hd-radius,
+body .hd-nearby-list p,
+body .hd-nearby-list small,
+body .hd-admin-heading p,
+body .hd-admin-table th,
+body .hd-admin-table td small,
+body .hd-center-editor p,
+body .hd-qr-card small,
+body .hd-qr-lookup p,
+body .hd-qr-lookup small,
+body .hd-explore .hd-hero>div>span,
+body .hd-explore .hd-hero p,
+body .hd-explore .hd-button-white,
+body .hd-explore .hd-destination-search>summary,
+body .hd-explore .hd-search-form label,
+body .hd-explore .hd-filters label,
+body .hd-explore .hd-result-heading p,
+body .hd-result-view button,
+body .hd-explore .hd-hotel-copy p,
+body .hd-explore .hd-hotel-price>div>span,
+body .hd-explore .hd-hotel-price small,
+body .hotel-offers-intro p,
+body .hotel-offers-tag--empty,
+body .hotel-offers-ticket ul,
+body .hotel-offers-empty,
+body .hotel-reviews__heading p:not(
+  .hotel-reviews__eyebrow
+),
+body .hotel-reviews__summary small,
+body .hotel-reviews__author small,
+body .hotel-reviews__room,
+body .hotel-reviews__state,
+body .hotel-reviews__form-card > p,
+body .site-header__account-summary,
+body .site-header__dropdown-account small,
+body .hotel-notification__subtitle,
+body .hotel-notification__mark-all:disabled,
+body .hotel-notification__time,
+body .hotel-notification__state,
+body .hotel-notification__empty,
+body .site-header__brand .voynesta-wordmark small,
+body .checkout-header p,
+body .checkout-field input:disabled,
+body .checkout-field textarea:disabled,
+body .summary-hotel span,
+body .summary-room span,
+body .summary-row span,
+body .summary-price span,
+body .summary-hotel small,
+body .summary-price small,
+body .checkout-empty-card p,
+body .checkout-voucher > small,
+body .checkout-header>button,
+body .checkout-progress li,
+body .checkout-progress li>b,
+body .checkout-progress .complete,
+body .booking-room-guest-note,
+body .booking-room-guest>button,
+body .booking-room-guest-grid label,
+body .booking-room-guest-grid :is(input,textarea):disabled,
+body .checkout-voucher button.checkout-voucher-clear,
+body .checkout-voucher>small,
+body .checkout-voucher-release,
+body .checkout-summary-cover p,
+body .summary-room>span,
+body .summary-room>small,
+body .summary-row strong,
+body .bsp-heading > div > p:last-child,
+body .bsp-page .bsp-stat,
+body .bsp-scope,
+body .bsp-panel-heading > span,
+body .bsp-ticket p,
+body .bsp-ticket footer,
+body .bsp-empty,
+body .bsp-welcome p,
+body .bsp-thread-heading p,
+body .bsp-thread-meta,
+body .bsp-message span,
+body .bsp-message time,
+body .bsp-timeline > span,
+body .bsp-timeline strong,
+body .bsp-timeline p,
+body .bsp-composer small,
+body .bsp-hint,
+body .bsp-breadcrumb,
+body .bsp-breadcrumb a,
+body .bsp-hero-description,
+body .bsp-art-footer,
+body .bsp-section-heading p,
+body .bsp-topic small,
+body .bsp-topic > svg,
+body .bsp-customer .bsp-refresh-button,
+body .bsp-retry-button,
+body .bsp-customer-search button,
+body .bsp-filter-summary,
+body .bsp-request-category,
+body .bsp-request-info > span:not(.bsp-request-category),
+body .bsp-request-info time,
+body .bsp-customer-empty p,
+body .bsp-help-booking p,
+body .bsp-help-booking > small,
+body .bsp-faq p,
+body .bsp-extra-options summary,
+body .bsp-extra-options small,
+body .sh-trip-fields label,
+body .sh-trip-guests small,
+body .sh-trip-dates > span,
+body .sh-quick-search,
+body .sh-section-heading p,
+body .sh-footnote,
+body .sh-view-switch button,
+body .sh-list-filters label > span,
+body .sh-filter-clear,
+body .sh-hotel-placeholder,
+body .sh-hotel-stars,
+body .sh-hotel-location,
+body .sh-hotel-description,
+body .sh-hotel-price small,
+body .home-stitch .sh-hotel-body > .gx-compare-button,
+body .sh-empty > svg,
+body .sh-empty p,
+body .home-stitch .sh-recommendations .biz-heading p,
+body .sh-experience > p,
+body .sh-benefit-grid p,
+body .sh-steps p,
+body .sh-guest-popup > p,
+body .sh-offers-popup > p,
+body .sh-offers-popup article > span,
+body .sh-offers-popup article > p,
+body .sh-hotel-tabs :is(button,a),
+body .sh-advanced-filters > summary,
+body .home-stitch .sh-hotel-location,
+body .sh-hotel-tags span,
+body .home-stitch .sh-experience > p,
+body .home-stitch .sh-benefit-grid p,
+body .home-stitch .sh-benefit-grid a > span:last-child,
+body .home-stitch .sh-steps p,
+body .sh-coupon-code > span,
+body .hotel-heading p,
+body .detail-rating span,
+body .hotel-policy-card span,
+body .amenity-item small,
+body .room-types-heading > span,
+body .room-type-title p,
+body .room-price span,
+body .no-room-types,
+body .hotel-products-heading > span,
+body .hotel-product-code,
+body .hotel-product-price span,
+body .hotel-products-state,
+body .hotel-products-pagination,
+body .hotel-products-note,
+body .hotel-detail-breadcrumb,
+body .hotel-detail-breadcrumb a,
+body .hotel-section-tabs a,
+body .hotel-description-card p,
+body .hotel-smart-card p,
+body .hotel-sidebar-card p,
+body .hotel-sidebar-amenities,
+body .hotel-policy-times span,
+body .hotel-room-catalog>summary span,
+body .hotel-room-catalog>p,
+body .hotel-stay-main .room-type-title p,
+body .hotel-stay-main :is(.room-specifications,.room-amenities) span,
+body .hv-hero span,
+body .hv-help,
+body .hv-form input:disabled,
+body .hv-form select:disabled,
+body .hv-metrics span,
+body .hv-card-top,
+body .hv-ended,
+body .hv-card h2 small,
+body .hv-card dt,
+body .hv-quota span,
+body .hv-discount-total,
+body .hv-empty,
+body .invoice-heading p,
+body .invoice-signatures p,
+body .invoice-note,
+body .guest-auth-header nav,
+body .guest-auth-header>div>a:last-child:not(.guest-brand),
+body .guest-brand small,
+body .guest-auth-story>p,
+body .guest-auth-story-benefits small,
+body .guest-auth-story-note small,
+body .guest-auth-intro,
+body .guest-auth-info small,
+body .guest-auth-form input::placeholder,
+body .guest-password-field>button,
+body .guest-auth-divider,
+body .guest-auth-bottom,
+body .guest-auth-fineprint,
+body .guest-password-guidance,
+body .guest-auth-steps li,
+body .guest-auth-footer,
+body .guest-site-footer p,
+body .guest-site-footer-grid>div>span,
+body .guest-site-footer-grid>div>a:not(.guest-brand),
+body .guest-payment-tags span,
+body .guest-site-footer-bottom,
+body .my-bookings-header p,
+body .booking-image-placeholder,
+body .booking-title-row p,
+body .booking-details span,
+body .booking-footer span,
+body .bookings-empty p,
+body .voy-my-bookings .my-bookings-header p,
+body .voy-my-bookings .my-bookings-header>div>a,
+body .voy-my-bookings .booking-filter label,
+body .voy-booking-tabs button,
+body .voy-my-bookings .gx-actions a,
+body .voy-my-bookings .my-bookings-container>.bchange-trigger,
+body .voy-trip-card-top>a,
+body .voy-trip-dates span,
+body .voy-room-index,
+body .voy-trip-room p,
+body .voy-trip-room p>b,
+body .voy-trip-room small,
+body .voy-trip-pass>button,
+body .voy-trip-total>span,
+body .voy-trip-total small,
+body .voy-trip-actions>a,
+body .voy-trip-actions>button,
+body .voy-trip-actions .brep-trigger,
+body .voy-my-bookings .bookings-pagination,
+body .voy-my-bookings .bookings-pagination button,
+body .favorites-description,
+body .favorites-card__address,
+body .favorites-card__rating span,
+body .favorites-card__footer span,
+body .favorites-card__footer small,
+body .favorites-loading,
+body .favorites-empty p,
+body .favorites-state p,
+body .my-reviews-heading p:last-child,
+body .my-review-card__heading p,
+body .my-review-card__rating time,
+body .my-review-card__form small,
+body .my-reviews-state,
+body .my-reviews-empty,
+body .voy-payment-steps,
+body .voy-payment-steps .current>b,
+body .voy-payment-toolbar a,
+body .voy-payment-receipt header p,
+body .voy-payment-state,
+body .voy-payment-data dt,
+body .voy-payment-total>span,
+body .voy-payment-total>small,
+body .voy-payment-note,
+body .voy-payment-help p,
+body .partner-layout .partner-dashboard-section-heading > span,
+body .partner-layout .partner-dashboard-stat small,
+body .partner-layout .partner-dashboard-highlights span,
+body .partner-layout .partner-dashboard-highlights small,
+body .partner-layout .partner-dashboard-table-panel .partner-dashboard-section-heading > div > span,
+body .partner-layout .partner-dashboard-failure,
+body .partner-layout .fd-workspace-switch > span,
+body .partner-layout .management-room-filters > summary > span,
+body .partner-layout .fd-summary-strip button,
+body .partner-layout .partner-dashboard-highlights > section:first-child > small,
+body .fd-cashbook-heading p,
+body .fd-cashbook label,
+body .fd-cashbook-scope,
+body .fd-cashbook-metric > span,
+body .fd-cashbook-metric small,
+body .fd-cashbook table th,
+body .fd-cashbook-table td small,
+body .fd-cashbook-reference,
+body .fd-cashbook-footer,
+body .fd-filters h3,
+body .fd-filter-help p,
+body .fd-board-heading span,
+body .fd-view-switch button,
+body .fd-summary-strip button,
+body .fd-floor-group h3 span,
+body .fd-room-name,
+body .fd-room-card > small,
+body .fd-room-main span,
+body .fd-room-footer > span,
+body .fd-empty,
+body .fd-timeline-head,
+body .fd-timeline-row small,
+body .fd-context-bar,
+body .fd-section-title > span,
+body .fd-guest-results button,
+body .fd-extra-fields summary,
+body .fd-room-lines th,
+body .fd-room-lines td,
+body .fd-room-lines td small,
+body .fd-field-note,
+body .fd-payment-summary > .fd-eyebrow,
+body .fd-summary-line,
+body .fd-summary-note,
+body .fd-quote-state,
+body .fd-dialog-footer > span,
+body .fd-stay-heading p,
+body .fd-stay-heading > div > span,
+body .fd-stay-dates span,
+body .fd-stay-dates b,
+body .fd-stay-tabs button,
+body .fd-stay-info,
+body .fd-stay-notes,
+body .fd-invoice-link,
+body .fd-progress,
+body .fd-receipt-context span,
+body .fd-transfer-context p,
+body .fd-transfer-route small,
+body .fd-transfer-route p,
+body .fd-transfer-option > span:not(:first-child),
+body .fd-transfer-option small,
+body .fd-transfer-price p,
+body .fd-transfer-history p,
+body .fd-transfer-history small,
+body .fd-charge-intro p,
+body .fd-charge-panel-head p,
+body .fd-charge-rate-grid label > span,
+body .fd-charge-suggestion small,
+body .fd-charge-totals span,
+body .fd-charge-item p,
+body .fd-charge-item small,
+body .fd-charge-item-actions > span,
+body .fd-charge-item.is-void .fd-charge-item-actions strong,
+body .fd-reservation-intro p,
+body .fd-edit-mode button,
+body .fd-edit-preview span,
+body .fd-refund-amount span,
+body .fd-refund-summary > span,
+body .fd-workspace-switch > span,
+body .fd-list-heading p,
+body .fd-reservation-list input:disabled,
+body .fd-list-applied,
+body .fd-reservation-table th,
+body .fd-reservation-table small,
+body .fd-list-pagination > span,
+body .voy-desk-steps button,
+body .voy-desk-booking .fd-context-bar,
+body .voy-desk-booking .fd-section-title>span,
+body .voy-desk-booking :is(label,.fd-form-section>label),
+body .voy-desk-booking :is(input,select,textarea),
+body .voy-desk-booking .fd-extra-fields summary,
+body .voy-desk-room-picker>button,
+body .voy-desk-room-picker button>div>span,
+body .voy-desk-room-picker button>b,
+body .voy-desk-room-picker button>small,
+body .voy-desk-room-picker button>footer,
+body .voy-desk-booking .fd-room-lines th,
+body .voy-desk-booking .fd-room-lines td,
+body .voy-desk-booking .fd-field-note,
+body .voy-desk-booking .fd-payment-summary>.fd-eyebrow,
+body .voy-stay-detail .fd-payment-summary>.fd-eyebrow,
+body .voy-desk-booking .fd-summary-line,
+body .voy-stay-detail .fd-summary-line,
+body .voy-desk-booking .fd-summary-line b,
+body .voy-stay-detail .fd-summary-line b,
+body .voy-desk-booking .fd-summary-note,
+body .voy-stay-detail .fd-summary-note,
+body .voy-desk-booking .fd-quote-state,
+body .voy-desk-booking .fd-dialog-footer>span,
+body .voy-stay-detail .fd-dialog-footer>span,
+body .voy-desk-booking .fd-outline,
+body .voy-stay-detail .fd-outline,
+body .voy-stay-detail .fd-stay-heading p,
+body .voy-stay-detail .fd-stay-heading span,
+body .voy-stay-detail .fd-stay-dates span,
+body .voy-stay-detail .fd-stay-tabs button,
+body .voy-stay-detail .fd-payment-summary .fd-invoice-link,
+body .voy-stay-detail .fd-room-lines th,
+body .voy-stay-detail .fd-room-lines td,
+body .voy-stay-detail .fd-transfer-history,
+body .voy-management-detail .admin-booking-detail-grid span,
+body .voy-management-detail .admin-booking-actions :is(a,button),
+body .ops-hero span,
+body .ops-hotel-bar small,
+body .ops-metric span,
+body .ops-section-heading p,
+body .ops-kind-tabs button,
+body .ops-card small,
+body .ops-card-row span,
+body .ops-card-bottom span,
+body .ops-empty,
+body .ops-help,
+body .ops-detail-times dt,
+body .ops-history small,
+body .ops-history article span,
+body .biz-metric span,
+body .biz-metric small,
+body .biz-table th,
+body .biz-table td small,
+body .biz-pager,
+body .biz-empty,
+body .biz-note,
+body .biz-chart-legend,
+body .biz-chart-labels,
+body .biz-hotel-body p,
+body .biz-hotel-footer small,
+body .biz-reward p,
+body .biz-security-card p,
+body .biz-progress,
+body .biz-invitation p,
+body .biz-check-help,
+body .biz-page .biz-muted,
+body .biz-detail-list,
+body .gx-heading > div > p:last-child,
+body .gx-page label,
+body .gx-form label,
+body :is(.gx-page, .gx-form) input[readonly],
+body .gx-card-heading p,
+body .gx-money-grid dt,
+body .gx-note,
+body .gx-note strong,
+body .gx-info,
+body .gx-transfers h3,
+body .gx-transfer p,
+body .gx-transfer small,
+body .gx-empty,
+body .gx-pagination,
+body .gx-product > img,
+body .gx-product-placeholder,
+body .gx-product small,
+body .gx-product p,
+body .gx-account-nav > small,
+body .gx-account-nav nav button,
+body .gx-travellers strong,
+body .gx-travellers p,
+body .gx-travellers small,
+body .gx-email-row small,
+body .gx-email-icon,
+body .gx-policy-text,
+body .gx-policy-text small,
+body .gx-traveller-options label,
+body .gx-compare-bar-title span,
+body .gx-compare-picks button,
+body .gx-compare-table th,
+body .gx-compare-table td,
+body .gx-compare-table tr > :first-child,
+body .gx-compare-hotel > span,
+body .gx-compare-hotel .gx-compare-remove,
+body .hotel-work-table small,
+body .hotel-work-empty,
+body .hotel-calendar th small,
+body .inventory-editor-title p,
+body .inventory-amenities small,
+body .inventory-image-editor p,
+body .partner-dashboard-stat small,
+body .partner-dashboard-highlights span {
+  color: #405568;
+}
+
+body .admin-nav-heading,
+body .admin-topbar-eyebrow,
+body .admin-layout .admin-nav-heading,
+body .admin-dashboard-eyebrow,
+body .admin-rooms-eyebrow,
+body .hd-hero > div > span,
+body .hd-eyebrow,
+body .site-header__brand .voynesta-wordmark small,
+body .guest-brand small,
+body .checkout-eyebrow,
+body .guest-auth-eyebrow,
+body .voy-payment-eyebrow,
+body .fd-eyebrow,
+body .voy-desk-booking .fd-payment-summary>.fd-eyebrow,
+body .voy-stay-detail .fd-payment-summary>.fd-eyebrow,
+body .gx-eyebrow {
+  font-size: 11px;
+}
+
+body .voy-booking-pass > small,
+body .voy-booking-pass .voy-pass-note,
+body .voy-booking-pass header span,
+body .voy-payment-banner p,
+body .voy-payment-code span {
+  color: #d7e9ed;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+
+}
+
+/* Shared vector logo and type sizing that follows the available space. */
+.voynesta-logo-mark > .voynesta-mark {
+  display: block;
+  margin: auto;
+}
+
+.admin-brand-logo.voynesta-logo-mark {
+  width: 40px;
+  height: 40px;
+  padding: 3px;
+  border-radius: 11px;
+  background: #edf5ff !important;
+}
+
+.voy-booking-pass > header > .voynesta-mark {
+  padding: 4px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+body .admin-layout :is(.business-hero, .hv-hero) {
+  border-color: #dceaf6;
+  background: linear-gradient(120deg, #edf5ff, #f1fbfc);
+}
+
+body .admin-layout :is(.finance-heading, .hotel-work-heading, .admin-rt-heading, .admin-rooms-heading) h1 {
+  font-size: clamp(23px, 2.1vw, 29px);
+  line-height: 1.3;
+}
+
+body .admin-layout :is(.finance-cards, .business-cards, .partner-dashboard-metrics) strong {
+  font-size: clamp(23px, 2vw, 29px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+body .admin-layout .voy-inventory-card h3 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+body .admin-layout .voy-inventory-price {
+  font-size: 20px !important;
+}
+
+body .admin-layout :is(.voy-inventory-card-actions, .fd-dialog-footer) button {
+  font-size: 13px;
+  font-weight: 600;
+}
+/* VOYNESTA — Shared customer design */
+
+.voy-customer-page {
+  --voy-ink: #142e3d;
+  --voy-muted: #506675;
+  --voy-teal: #007f7c;
+  --voy-teal-deep: #006966;
+  --voy-navy: #102f3e;
+  --voy-border: #dae6eb;
+  --voy-surface: #fff;
+  --voy-wash: #eef8f8;
+  --voy-focus: #57bdb4;
+
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--voy-ink);
+  background: #f5f8fc;
+  box-sizing: border-box;
+}
+
+.voy-customer-page *,
+.voy-customer-page *::before,
+.voy-customer-page *::after {
+  box-sizing: border-box;
+}
+
+.voy-customer-page :is(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+.voy-customer-page :is(
+  a, button, input, select, textarea, summary
+):focus-visible {
+  outline: 3px solid var(--voy-focus);
+  outline-offset: 3px;
+}
+
+.voy-customer-page :is(h1, h2, h3) {
+  color: var(--voy-ink);
+  letter-spacing: -.025em;
+}
+
+.voy-customer-page :is(p, li) {
+  overflow-wrap: anywhere;
+}
+
+/* Breadcrumb */
+
+.voy-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  max-width: 1240px;
+  margin: 0 auto 15px;
+  color: #718693;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.voy-customer-page .voy-breadcrumb a {
+  color: #456573;
+  font-size: inherit;
+  text-decoration: none;
+}
+
+.voy-customer-page .voy-breadcrumb a:hover {
+  color: var(--voy-teal);
+  text-decoration: underline;
+}
+
+.voy-breadcrumb [aria-current='page'] {
+  color: var(--voy-teal-deep);
+  font-weight: 750;
+}
+
+/* Information strip */
+
+.voy-guide-strip {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 17px 20px;
+  margin: 0 0 22px;
+  border: 1px solid #cfe7e6;
+  border-radius: 15px;
+  background: linear-gradient(
+    110deg, #f0fbfa 0%, #e8f5fb 100%
+  );
+  color: var(--voy-ink);
+}
+
+.voy-guide-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #d7f3ee;
+  color: #006965;
+  font-size: 21px;
+  font-weight: 750;
+}
+
+.voy-guide-strip > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.voy-guide-strip strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.voy-guide-strip p {
+  margin: 3px 0 0;
+  color: #536e7a;
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.voy-customer-page .voy-guide-link,
+.voy-guide-count {
+  flex: 0 0 auto;
+  color: #006966;
+  font-size: 11px;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.voy-guide-count {
+  padding: 8px 12px;
+  border-radius: 30px;
+  background: white;
+  border: 1px solid #d2e8e7;
+}
+
+/* Shared layout */
+
+body .gx-page.voy-customer-page {
+  max-width: 1296px;
+  min-height: 65vh;
+  padding: 30px 28px 70px;
+  color: var(--voy-ink);
+  background: #f5f8fc;
+}
+
+body .gx-page.voy-customer-page > .gx-heading {
+  padding: 32px 35px;
+  margin: 0 0 19px;
+  min-height: 166px;
+  border: 1px solid #c9e4e2;
+  border-radius: 21px;
+  background:
+    radial-gradient(circle at 92% 8%, #bcece7, transparent 35%),
+    linear-gradient(115deg, #fff, #e9f9f8);
+  box-shadow: 0 12px 30px #0d485c08;
+}
+
+body .gx-page.voy-customer-page .gx-eyebrow {
+  display: inline-flex;
+  padding: 5px 10px;
+  margin: 0 0 10px;
+  border-radius: 30px;
+  border: 1px solid #d2ebe6;
+  color: #007773;
+  background: #fff9;
+  letter-spacing: .065em;
+}
+
+body .gx-page.voy-customer-page .gx-heading h1 {
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.32;
+  margin: 0 0 9px;
+  color: #102f3e;
+  font-weight: 800;
+}
+
+body .gx-page.voy-customer-page .gx-heading > div > p:last-child {
+  color: #526b78;
+  font-size: 13px;
+}
+
+body .gx-page.voy-customer-page :is(h2, h3) {
+  color: #17384a;
+}
+
+body .gx-page.voy-customer-page a {
+  color: #006e6b;
+  font-weight: 700;
+}
+
+body .gx-page.voy-customer-page a:hover {
+  color: #00534f;
+}
+
+body .gx-page.voy-customer-page button,
+body .gx-page.voy-customer-page .gx-link-button {
+  padding: 10px 15px;
+  min-height: 38px;
+  border: 1px solid #ccdde4;
+  border-radius: 10px;
+  background: #fff;
+  color: #265564;
+  font-weight: 700;
+  transition:
+    background .15s,
+    border-color .15s,
+    box-shadow .15s;
+}
+
+body .gx-page.voy-customer-page button:hover:not(:disabled),
+body .gx-page.voy-customer-page .gx-link-button:hover {
+  border-color: #9ed3ce;
+  background: #f0fbf9;
+}
+
+body .gx-page.voy-customer-page .gx-primary,
+body .gx-page.voy-customer-page .gx-link-button.gx-primary {
+  border-color: #007f7c;
+  background: #007f7c;
+  color: #fff;
+  box-shadow: 0 5px 12px #007f7c20;
+}
+
+body .gx-page.voy-customer-page .gx-primary:hover:not(:disabled),
+body .gx-page.voy-customer-page .gx-link-button.gx-primary:hover {
+  background: #006966;
+  border-color: #006966;
+  color: #fff;
+}
+
+body .gx-page.voy-customer-page :is(
+  input:not([type='checkbox']), select, textarea
+) {
+  border-color: #cfdee4;
+  border-radius: 10px;
+  background: #fff;
+  color: #1c4250;
+  min-height: 39px;
+}
+
+body .gx-page.voy-customer-page :is(
+  .gx-card, .gx-product, .gx-empty
+) {
+  background: #fff;
+  border: 1px solid #dce8ed;
+  border-radius: 17px;
+  box-shadow: 0 6px 22px #11324407;
+}
+
+body .gx-page.voy-customer-page .gx-card {
+  padding: 21px;
+}
+
+body .gx-page.voy-customer-page .gx-note {
+  color: #647b89;
+}
+
+body .gx-page.voy-customer-page .gx-section-heading {
+  margin: 23px 0 14px;
+}
+
+body .gx-page.voy-customer-page .gx-section-heading h2 {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+body .gx-page.voy-customer-page .gx-toolbar {
+  padding: 16px 18px;
+  border: 1px solid #e0e9ed;
+  border-radius: 14px;
+  background: white;
+  margin-bottom: 19px;
+}
+
+body .gx-page.voy-customer-page .gx-empty {
+  padding: 55px 25px;
+  text-align: center;
+}
+
+body .gx-page.voy-customer-page .gx-empty-symbol {
+  color: #007f7c;
+}
+
+body .gx-page.voy-customer-page .gx-info {
+  border-color: #bfe8e2;
+  background: #eafaf7;
+  color: #185f5a;
+}
+
+body .gx-page.voy-customer-page .gx-badge {
+  border-color: #d1e6e2;
+  background: #eff8f6;
+  color: #1c6762;
+  border-radius: 30px;
+  font-weight: 800;
+}
+
+/* Shared favorite/review headings */
+
+body .favorites-page.voy-customer-page,
+body .my-reviews-page.voy-customer-page {
+  padding: 30px 28px 75px;
+  color: var(--voy-ink);
+}
+
+body .voy-favorites-page .favorites-container,
+body .voy-reviews-page .my-reviews-container {
+  width: min(100%, 1240px);
+}
+
+body .voy-favorites-page .favorites-heading,
+body .voy-reviews-page .my-reviews-heading {
+  min-height: 162px;
+  padding: 30px 34px;
+  align-items: center;
+  border: 1px solid #cde6e4;
+  border-radius: 21px;
+  margin-bottom: 21px;
+  background:
+    radial-gradient(circle at 92% 8%, #c4efe9, transparent 35%),
+    linear-gradient(112deg, #fff, #eaf9f8);
+  box-shadow: 0 11px 27px #123e480a;
+}
+
+body .voy-favorites-page .favorites-eyebrow,
+body .voy-reviews-page .my-reviews-eyebrow {
+  display: inline-flex;
+  padding: 4px 10px;
+  margin: 0 0 9px;
+  border-radius: 30px;
+  border: 1px solid #c8e5e0;
+  color: #00716e;
+  background: #fff9;
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+body .voy-favorites-page .favorites-heading h1,
+body .voy-reviews-page .my-reviews-heading h1 {
+  color: #102f3e;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.3;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+body .voy-favorites-page .favorites-count,
+body .voy-reviews-page .my-reviews-total {
+  min-width: 116px;
+  padding: 14px 20px;
+  border: 1px solid #cbe4e0;
+  border-radius: 15px;
+  background: #fffdfdf0;
+}
+
+body .voy-favorites-page .favorites-count strong,
+body .voy-reviews-page .my-reviews-total strong {
+  font-size: 28px;
+  color: #007f7c;
+}
+
+/* Responsive shared */
+
+@media (max-width: 800px) {
+  body .gx-page.voy-customer-page,
+  body .bsp-page.voy-support-page,
+  body .voy-recommendations.biz-page,
+  body .favorites-page.voy-customer-page,
+  body .my-reviews-page.voy-customer-page {
+    padding: 23px 18px 52px;
+  }
+
+  body .voy-favorites-page .favorites-heading,
+  body .voy-reviews-page .my-reviews-heading,
+  body .gx-page.voy-customer-page > .gx-heading {
+    padding: 25px;
+  }
+
+  .voy-guide-strip {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 570px) {
+  body .gx-page.voy-customer-page,
+  body .bsp-page.voy-support-page,
+  body .voy-recommendations.biz-page,
+  body .favorites-page.voy-customer-page,
+  body .my-reviews-page.voy-customer-page {
+    padding: 16px 13px 42px;
+  }
+
+  body .gx-page.voy-customer-page > .gx-heading,
+  body .voy-favorites-page .favorites-heading,
+  body .voy-reviews-page .my-reviews-heading {
+    padding: 22px 18px;
+    border-radius: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .voy-guide-strip {
+    gap: 11px;
+    padding: 15px;
+  }
+
+  .voy-guide-icon {
+    width: 37px;
+    height: 37px;
+    flex-basis: 37px;
+  }
+
+  .voy-guide-strip > div {
+    flex-basis: calc(100% - 53px);
+  }
+}
+
+/* Footer */
+
+body:has(.voy-customer-page) .guest-site-footer {
+  background: #eaf3fc;
+  color: #284958;
+  padding-top: 38px;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+}
+
+body:has(.voy-customer-page) .guest-site-footer-grid {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+body:has(.voy-customer-page) .guest-site-footer h3 {
+  color: #365968;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .05em;
+}
+
+body:has(.voy-customer-page) .guest-site-footer-bottom {
+  border-color: #d4e6eb;
+  color: #728b99;
+}

@@ -1,0 +1,150 @@
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-calendar ===== */
+.pms-hotel-partner .pms-calendar .hotel-work-heading {
+  margin-bottom: 13px;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-work-toolbar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #d9e8ec;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-work-toolbar label {
+  display: grid;
+  gap: 5px;
+  min-width: 130px;
+  flex: 1 1 140px;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-work-toolbar label:first-child {
+  flex: 2 1 215px;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-work-toolbar input,
+.pms-hotel-partner .pms-calendar .hotel-work-toolbar select {
+  min-height: 39px;
+  padding: 8px 10px;
+}
+
+.pms-hotel-partner .pms-calendar .calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 0 12px;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-calendar-scroll {
+  max-height: 70vh;
+  overflow: auto;
+  border: 1px solid #d9e8ec;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-calendar {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-calendar th,
+.pms-hotel-partner .pms-calendar .hotel-calendar td {
+  min-width: 133px;
+  width: 133px;
+  height: 65px;
+  vertical-align: top;
+  border-bottom: 1px solid #e8eff2;
+  border-right: 1px solid #e8eff2;
+  padding: 7px;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-calendar thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #e8f4f5;
+  color: #34616b;
+  text-align: center;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-calendar thead th:first-child {
+  left: 0;
+  z-index: 5;
+  min-width: 198px;
+  width: 198px;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-calendar tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  min-width: 198px;
+  width: 198px;
+  text-align: left;
+  background: #fff;
+  box-shadow: 3px 0 8px #1233440a;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-calendar tbody th strong,
+.pms-hotel-partner .pms-calendar .hotel-calendar tbody th small {
+  display: block;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-calendar tbody th small {
+  margin-top: 5px;
+  color: #708b96;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-calendar .calendar-booking {
+  display: block;
+  margin: 2px 0;
+  padding: 7px;
+  border-left: 3px solid currentColor;
+  border-radius: 7px;
+  text-decoration: none;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 10px;
+}
+
+.pms-hotel-partner .pms-calendar .calendar-booking :is(strong,small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+.pms-hotel-partner .pms-calendar .hotel-calendar td.disabled {
+  background: #f3f5f6;
+}
+
+/* Lịch phòng: tên khách và ngày tháng rõ, không quá đậm. */
+.pms-hotel-partner .pms-calendar .hotel-calendar thead th {
+  font-size: 12px;
+  font-weight: 700;
+}
+.pms-hotel-partner .pms-calendar .hotel-calendar tbody th strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+.pms-hotel-partner .pms-calendar .hotel-calendar tbody th small {
+  font-size: 11.5px;
+  font-weight: 450;
+}
+.pms-hotel-partner .pms-calendar .calendar-booking {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.pms-hotel-partner .pms-calendar .calendar-booking small {
+  font-size: 11px;
+  font-weight: 450;
+}

@@ -1,0 +1,35 @@
+
+
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-emails ===== */
+.pms-hotel-partner .pms-emails .pms-email-workspace{display:grid;grid-template-columns:minmax(0,1fr)minmax(320px,.92fr);gap:13px;align-items:start}
+.pms-hotel-partner .pms-emails .pms-email-list{min-width:0}
+.pms-hotel-partner .pms-emails .pms-email-list .gx-list{display:block}
+.pms-hotel-partner .pms-emails .pms-email-list .gx-email-row{display:grid;grid-template-columns:39px minmax(0,1fr);gap:8px 11px;min-width:0;margin:0 0 9px;padding:13px;border:1px solid #dce8ed;border-left:3px solid transparent;border-radius:11px;background:#fff}
+.pms-hotel-partner .pms-emails .pms-email-list .gx-email-row.pms-email-selected{border-left-color:#007c76;background:#eff9f6}
+.pms-hotel-partner .pms-emails .gx-email-row>.gx-actions{grid-column:2;justify-content:start}
+.pms-hotel-partner .pms-emails .pms-email-reader{position:sticky;top:75px;max-height:calc(100vh - 90px);min-height:330px;overflow:auto;background:#fff;border:1px solid #dce8ed;border-radius:13px}
+.pms-hotel-partner .pms-emails .pms-reader-heading{display:flex;justify-content:space-between;align-items:start;gap:10px;border-bottom:1px solid #e3edf0;padding:17px}
+.pms-hotel-partner .pms-emails .pms-reader-heading h2{margin:5px 0 0;font-size:15px}
+.pms-hotel-partner .pms-emails .pms-reader-body,.pms-hotel-partner .pms-emails .pms-reader-placeholder{padding:17px}
+.pms-hotel-partner .pms-emails .pms-reader-body iframe{width:100%;min-height:540px;border:1px solid #e1ebef;border-radius:8px;background:#fff}
+@media(max-width:1050px){.pms-hotel-partner .pms-emails .pms-email-workspace{grid-template-columns:1fr}.pms-hotel-partner .pms-emails .pms-email-reader{position:static;max-height:none}}
+
+/* Danh sách email: phân cấp tiêu đề / người nhận / nội dung. */
+.pms-hotel-partner .pms-emails .gx-email-row h2 {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+.pms-hotel-partner .pms-emails .gx-email-row :is(p,small) {
+  font-size: 12px;
+  font-weight: 450;
+}
+.pms-hotel-partner .pms-emails .pms-reader-heading h2 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.pms-hotel-partner .pms-emails .pms-reader-body {
+  font-size: 13.5px;
+  line-height: 1.7;
+}

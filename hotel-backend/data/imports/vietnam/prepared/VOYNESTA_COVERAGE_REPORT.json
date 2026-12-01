@@ -1,0 +1,76 @@
+{
+  "hcm": {
+    "city": "TP.HCM",
+    "quota": 20,
+    "loaded": 575,
+    "valid_unique": 569,
+    "selected": 20,
+    "status": "OK"
+  },
+  "hanoi": {
+    "city": "Hà Nội",
+    "quota": 20,
+    "loaded": 531,
+    "valid_unique": 523,
+    "selected": 20,
+    "status": "OK"
+  },
+  "danang": {
+    "city": "Đà Nẵng",
+    "quota": 20,
+    "loaded": 435,
+    "valid_unique": 431,
+    "selected": 20,
+    "status": "OK"
+  },
+  "dalat": {
+    "city": "Đà Lạt",
+    "quota": 15,
+    "loaded": 208,
+    "valid_unique": 207,
+    "selected": 15,
+    "status": "OK"
+  },
+  "nhatrang": {
+    "city": "Nha Trang",
+    "quota": 15,
+    "loaded": 236,
+    "valid_unique": 233,
+    "selected": 15,
+    "status": "OK"
+  },
+  "phuquoc": {
+    "city": "Phú Quốc",
+    "quota": 15,
+    "loaded": 171,
+    "valid_unique": 170,
+    "selected": 15,
+    "status": "OK"
+  },
+  "hue": {
+    "city": "Huế",
+    "quota": 8,
+    "loaded": 110,
+    "valid_unique": 103,
+    "selected": 8,
+    "status": "OK"
+  },
+  "hoian": {
+    "city": "Hội An",
+    "quota": 7,
+    "loaded": 215,
+    "valid_unique": 212,
+    "selected": 7,
+    "status": "OK"
+  },
+  "summary": {
+    "expected": 120,
+    "selected": 120,
+    "remaining": 0,
+    "staff_A": 60,
+    "staff_B": 60,
+    "missing_region_keys": [],
+    "photos_verified": 1,
+    "database_imported": false
+  }
+}

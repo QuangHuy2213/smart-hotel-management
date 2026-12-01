@@ -1,0 +1,799 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap');
+
+/* VOYNESTA: Hotel management visual system — STAFF only */
+.pms-hotel-partner{--pms-night:#062430;--pms-deep:#0d3442;--pms-teal:#007c76;--pms-ink:#102e3e;--pms-muted:#56717d;--pms-border:#e0eaf0;--pms-bg:#f3f7fb;background:var(--pms-bg);font-family:'Be Vietnam Pro','Segoe UI',sans-serif;color:var(--pms-ink);font-size:12px}
+.pms-hotel-partner *{box-sizing:border-box}
+/* Dark hotel sidebar with persistent grouped navigation */
+.pms-hotel-partner .admin-sidebar{background:var(--pms-night);border-color:#1a424d;color:#deeff0;box-shadow:4px 0 22px #0d2e3d13}
+.pms-hotel-partner .admin-sidebar-brand,.pms-hotel-partner .admin-sidebar-brand strong{color:#f3ffff}
+.pms-hotel-partner .admin-sidebar-brand span,.pms-hotel-partner .admin-nav-heading{color:#96b8c1}
+.pms-hotel-partner .admin-sidebar-nav{scrollbar-color:#2b5660 transparent}
+.pms-hotel-partner .admin-nav-link{border-radius:8px;color:#c5dbe0;font-size:11px}
+.pms-hotel-partner .admin-nav-link svg{color:#a3c3cb}
+.pms-hotel-partner .admin-nav-link:hover{background:#1b4551;color:white}
+.pms-hotel-partner .admin-nav-link--active,.pms-hotel-partner .admin-nav-link[aria-current='page']{background:#007c76;color:#fff;border-color:#007c76;box-shadow:inset 3px 0 #8ef2d9}
+.pms-hotel-partner .admin-nav-link--active svg{color:#fff}
+.pms-hotel-partner .management-group-toggle{color:#c4dee1}
+.pms-hotel-partner .management-group-toggle:hover{background:#153a46;color:#fff}
+.pms-hotel-partner .admin-menu-search{border-color:#2a5560;background:#143944;color:#9fc3c8}
+.pms-hotel-partner .admin-menu-search input{color:white;background:transparent}
+.pms-hotel-partner .admin-sidebar-bottom{background:#05212d;border-color:#29505c}
+.pms-hotel-partner .admin-sidebar-account{border-color:#315b65;background:#103543}
+.pms-hotel-partner .admin-account-info strong,.pms-hotel-partner .admin-sidebar-bottom a{color:#e1f1f3}
+.pms-hotel-partner .admin-account-info span{color:#a3bec4}
+.pms-hotel-partner .admin-topbar{background:#ffffffed;border-bottom:1px solid #dce7ea;border-radius:0;backdrop-filter:blur(9px);box-shadow:0 4px 17px #1c40500a}
+.pms-hotel-partner .admin-topbar-heading strong{color:#102f3c;font-size:14px}
+.pms-hotel-partner .admin-topbar-eyebrow{color:#6a8290}
+.pms-hotel-partner .admin-page-content{min-width:0;background:#f3f7fb}
+/* Shared base dimensions and compact surface language */
+.pms-hotel-partner .admin-page-content>.pms-page{width:100%;max-width:1550px;min-width:0;margin:0 auto;padding:20px 22px 40px;background:transparent;color:#142f3f}
+.pms-hotel-partner .pms-page :is(h1,h2,h3){color:#102e3d;letter-spacing:-.018em}
+.pms-hotel-partner .pms-page :is(.hotel-work-heading,.ops-hero,.gx-heading,.bsp-heading,.biz-heading,.hv-hero,.fd-hero,.finance-heading,.admin-bookings-heading,.admin-payments-heading,.admin-hotels-header,.admin-rt-heading,.admin-rooms-heading){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;min-height:103px;margin:0 0 15px;padding:21px 24px;border:1px solid #cfebe4;border-radius:16px;background:linear-gradient(110deg,#fff 45%,#e5f7f4 100%);box-shadow:0 5px 21px #16414c0a}
+.pms-hotel-partner .pms-page :is(.hotel-work-heading,.ops-hero,.gx-heading,.bsp-heading,.biz-heading,.hv-hero,.fd-hero,.finance-heading,.admin-bookings-heading,.admin-payments-heading,.admin-hotels-header,.admin-rt-heading,.admin-rooms-heading) h1{font-size:clamp(22px,2.2vw,30px);line-height:1.3;color:#0d2e3e;font-weight:800;margin:3px 0 7px}
+.pms-hotel-partner .pms-page :is(.hotel-work-heading,.ops-hero,.gx-heading,.bsp-heading,.biz-heading,.hv-hero,.fd-hero,.finance-heading,.admin-bookings-heading,.admin-payments-heading,.admin-hotels-header,.admin-rt-heading,.admin-rooms-heading) :is(p,span){line-height:1.6}
+.pms-hotel-partner .pms-page :is(.biz-filters,.hotel-work-toolbar,.ops-hotel-bar,.ops-filters,.gx-toolbar,.bsp-filters,.finance-filters,.hv-filters,.fd-filters,.admin-booking-filters,.admin-payments-filters,.admin-hotels-filter,.admin-rt-filters,.room-board-filters){gap:11px;margin-bottom:14px;padding:14px 15px;border:1px solid var(--pms-border);border-radius:12px;background:#fff;box-shadow:0 3px 16px #15405208}
+.pms-hotel-partner .pms-page :is(input:not([type=checkbox]),select,textarea){min-width:0;border-radius:9px;border-color:#cddfe6;color:#234655;font:inherit}
+.pms-hotel-partner .pms-page :is(button,.biz-button,.gx-link-button){border-radius:9px;font-weight:700}
+.pms-hotel-partner .pms-page :is(.biz-primary,.gx-primary,.bsp-primary,.hv-actions button:not(.hv-secondary),.sh-button-primary,.fd-primary,.admin-rooms-primary,.admin-rt-button--primary,.admin-hotels-btn--primary){background:#007c76;border-color:#007c76;color:white}
+.pms-hotel-partner .pms-page :is(.biz-primary,.gx-primary,.sh-button-primary,.fd-primary):hover:not(:disabled){background:#006760;border-color:#006760;color:white}
+.pms-hotel-partner .pms-page :is(button,input,select,textarea,a):focus-visible{outline:3px solid #72cbbd;outline-offset:2px}
+.pms-hotel-partner .pms-page :is(.biz-panel,.gx-card,.ops-card,.hotel-module-card,.hv-card,.admin-hotels-panel,.admin-rt-panel,.admin-rooms-panel,.finance-panel,.admin-booking-panel){min-width:0;border-color:#dce9ef;border-radius:13px;background:#fff;box-shadow:0 5px 20px #173a4a09}
+.pms-hotel-partner .pms-page :is(.biz-table-wrap,.hotel-work-table-scroll,.admin-booking-table-scroll,.admin-payments-table-wrap,.admin-hotels-table-scroll,.admin-rt-table-wrap,.finance-table-wrap,.room-board-table-wrap){max-width:100%;overflow-x:auto;border:1px solid #e0eaf0;border-radius:11px;background:#fff}
+.pms-hotel-partner .pms-page table{font-variant-numeric:tabular-nums}
+.pms-hotel-partner .pms-page table th{background:#eaf3f7;color:#446677;font-size:10px;font-weight:800;padding:11px 10px}
+.pms-hotel-partner .pms-page table td{border-color:#ebf1f4;color:#29485a;font-size:11px;padding:11px 10px}
+.pms-hotel-partner .pms-page table tbody tr:hover{background:#f1faf8}
+.pms-hotel-partner .pms-page :is(.biz-empty,.gx-empty,.hotel-work-empty,.ops-empty){min-height:105px;border:1px dashed #cde0e6;background:#fff;padding:23px;border-radius:12px}
+/* Reusable truthful live summary, never hard-coded business data */
+.pms-hotel-partner .pms-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 15px}
+.pms-hotel-partner .pms-stat{display:flex;flex-direction:column;gap:7px;min-width:0;min-height:115px;padding:17px 18px;border:1px solid #dce7ed;border-radius:13px;background:#fff;box-shadow:0 4px 15px #173b4d08}
+.pms-hotel-partner .pms-stat>small{font-size:10px;font-weight:800;letter-spacing:.035em;color:#54717f;text-transform:uppercase}
+.pms-hotel-partner .pms-stat>strong{font-size:clamp(22px,2.4vw,30px);font-weight:850;line-height:1.2;color:#007c76;overflow-wrap:anywhere}
+.pms-hotel-partner .pms-stat>span{font-size:10px;color:#6d8490;line-height:1.5}
+.pms-hotel-partner .pms-stat--blue>strong{color:#153b68}
+.pms-hotel-partner .pms-stat--amber>strong{color:#ae6e27}
+.pms-hotel-partner .pms-stat--red>strong{color:#c04347}
+/* Booking management: keep detailed booking panel and all actions intact */
+.pms-hotel-partner .pms-bookings .pm-bookings-kpis{gap:12px}
+.pms-hotel-partner .pms-bookings .pm-bookings-workspace{gap:13px;grid-template-columns:minmax(0,1fr) minmax(225px,255px)}
+.pms-hotel-partner .pms-bookings .admin-booking-table{min-width:900px}
+.pms-hotel-partner .pms-bookings .pm-bookings-side-card{background:#fff}
+/* Room calendar: a real room-by-date grid */
+.pms-hotel-partner .pms-calendar .hotel-work-toolbar{display:flex;flex-wrap:wrap;align-items:end}
+.pms-hotel-partner .pms-calendar .hotel-work-toolbar label{flex:1 1 145px;max-width:none}
+.pms-hotel-partner .pms-calendar .hotel-work-toolbar button{white-space:nowrap}
+.pms-hotel-partner .pms-calendar .hotel-calendar-scroll{max-height:70vh;overflow:auto;border:1px solid #dce8ed;border-radius:13px;background:#fff;box-shadow:0 5px 20px #153d4d09}
+.pms-hotel-partner .pms-calendar .hotel-calendar{width:max-content;min-width:100%;border-collapse:separate;border-spacing:0}
+.pms-hotel-partner .pms-calendar .hotel-calendar th,.pms-hotel-partner .pms-calendar .hotel-calendar td{height:66px;min-width:130px;max-width:145px;padding:6px;border-bottom:1px solid #e5edf1;border-right:1px solid #e5edf1;vertical-align:top}
+.pms-hotel-partner .pms-calendar .hotel-calendar thead th{position:sticky;top:0;z-index:3;background:#eaf5f5}
+.pms-hotel-partner .pms-calendar .hotel-calendar thead th:first-child{left:0;z-index:5}
+.pms-hotel-partner .pms-calendar .hotel-calendar tbody th{position:sticky;left:0;z-index:4;min-width:190px;background:#fff;text-align:left;box-shadow:3px 0 8px #133a4c0d}
+.pms-hotel-partner .pms-calendar .calendar-booking{display:block;padding:7px;margin:2px 0;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;font-size:10px}
+.pms-hotel-partner .pms-calendar .calendar-booking strong,.pms-hotel-partner .pms-calendar .calendar-booking small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Maintenance: denser work cards */
+.pms-hotel-partner .pms-operations .ops-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:11px}
+.pms-hotel-partner .pms-operations .ops-card{padding:15px;min-height:230px;text-align:left}
+.pms-hotel-partner .pms-operations .ops-card:hover{border-color:#9ddad2}
+.pms-hotel-partner .pms-operations .ops-progress>span{background:#007c76}
+/* Service & refund requests: two columns on larger screens */
+.pms-hotel-partner .pms-services .gx-list,.pms-hotel-partner .pms-cancellations .gx-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:13px}
+.pms-hotel-partner .pms-services .gx-card,.pms-hotel-partner .pms-cancellations .gx-card{margin:0;padding:16px}
+.pms-hotel-partner .pms-cancellations .gx-money-grid{background:#ecf7f6;border-color:#cfebe5}
+/* Products: table and actionable low stock sidebar from real inventory */
+.pms-hotel-partner .pms-products .pms-products-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,275px);align-items:start;gap:14px;margin-bottom:12px}
+.pms-hotel-partner .pms-products .pms-products-body>.hotel-work-table-scroll{grid-column:1;grid-row:1;min-width:0;margin:0}
+.pms-hotel-partner .pms-products .pms-products-body>.voy-stock-alert{grid-column:2;grid-row:1;position:sticky;top:82px;display:block;margin:0;padding:16px;border:1px solid #f2e2ce;border-radius:13px;background:#fffaf2}
+.pms-hotel-partner .pms-products .voy-stock-alert-items{display:grid;grid-template-columns:1fr;gap:7px}
+.pms-hotel-partner .pms-products .hotel-work-summary{display:none}
+.pms-hotel-partner .pms-products .pms-products-body:not(:has(.voy-stock-alert)){grid-template-columns:1fr}
+/* Staff list on left, invitations on right */
+.pms-hotel-partner .pms-team .pms-team-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:14px;align-items:start}
+.pms-hotel-partner .pms-team .pms-team-workspace>.biz-panel{margin:0;min-width:0}
+/* Feedback: customer reviews and topic analysis side-by-side */
+.pms-hotel-partner .pms-quality .pms-quality-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);gap:13px;align-items:start}
+.pms-hotel-partner .pms-quality .pms-quality-workspace>.biz-panel{min-width:0;margin:0}
+.pms-hotel-partner .pms-quality .pms-quality-workspace>.biz-panel:first-child{grid-column:2;grid-row:1;position:sticky;top:82px}
+.pms-hotel-partner .pms-quality .pms-quality-workspace>.biz-panel:nth-child(2){grid-column:1;grid-row:1}
+.pms-hotel-partner .pms-quality .biz-review{padding:17px;border-bottom:1px solid #e6eef0}
+/* Emails: existing API list and actual email HTML reader, no fake open-rate KPI */
+.pms-hotel-partner .pms-emails .pms-email-workspace{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,.9fr);gap:13px;align-items:start}
+.pms-hotel-partner .pms-emails .pms-email-list{min-width:0}
+.pms-hotel-partner .pms-emails .pms-email-list .gx-list{display:block}
+.pms-hotel-partner .pms-emails .pms-email-list .gx-email-row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px 12px;margin:0 0 8px;padding:13px;border-left:3px solid transparent}
+.pms-hotel-partner .pms-emails .pms-email-list .gx-email-row.pms-email-selected{border-left-color:#007c76;background:#f1fbf7}
+.pms-hotel-partner .pms-emails .pms-email-list .gx-email-row>.gx-actions{grid-column:2;justify-content:flex-start}
+.pms-hotel-partner .pms-emails .pms-email-reader{position:sticky;top:82px;max-height:calc(100vh - 96px);overflow:auto;min-width:0;min-height:320px;border:1px solid #dce8ed;border-radius:13px;background:#fff;box-shadow:0 5px 22px #153d4c0b}
+.pms-hotel-partner .pms-emails .pms-reader-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;border-bottom:1px solid #e4edf0}
+.pms-hotel-partner .pms-emails .pms-reader-heading small{font-size:10px;color:#007c76;font-weight:800}
+.pms-hotel-partner .pms-emails .pms-reader-heading h2{margin:5px 0 0;font-size:15px}
+.pms-hotel-partner .pms-emails .pms-reader-body,.pms-hotel-partner .pms-emails .pms-reader-placeholder{padding:17px}
+.pms-hotel-partner .pms-emails .pms-reader-body iframe{display:block;width:100%;height:540px;border:1px solid #deeaee;border-radius:9px;background:white}
+/* Reception, financial tables and configuration panels */
+.pms-hotel-partner .pms-page :is(.finance-cards,.hv-metrics,.admin-payments-summary,.admin-rt-stats,.room-board-summary){gap:11px;margin-bottom:14px}
+.pms-hotel-partner .pms-page :is(.finance-cards>*,.hv-metrics>*,.admin-payments-summary>*,.admin-rt-stats>*,.room-board-summary>*){min-width:0;background:#fff;border:1px solid #dce8ed;border-radius:12px;box-shadow:0 5px 18px #153b4d08}
+.pms-hotel-partner .pms-page :is(.hv-grid,.hotel-module-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:13px}
+.pms-hotel-partner .pms-page :is(.room-board-grid,.fd-room-grid){gap:11px}
+.pms-hotel-partner .pms-page .biz-panel-head h2,.pms-hotel-partner .pms-page .gx-section-heading h2{font-size:16px;font-weight:800}
+/* Adapt layouts without hiding real tables and actions */
+@media(max-width:1190px){.pms-hotel-partner .pms-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pms-hotel-partner .pms-bookings .pm-bookings-workspace{grid-template-columns:1fr}.pms-hotel-partner .pms-team .pms-team-workspace,.pms-hotel-partner .pms-quality .pms-quality-workspace,.pms-hotel-partner .pms-products .pms-products-body{display:block}.pms-hotel-partner .pms-quality .pms-quality-workspace>.biz-panel:first-child,.pms-hotel-partner .pms-products .pms-products-body>.voy-stock-alert{position:static}.pms-hotel-partner .pms-quality .pms-quality-workspace>.biz-panel,.pms-hotel-partner .pms-team .pms-team-workspace>.biz-panel{margin-bottom:12px}}
+@media(max-width:850px){.pms-hotel-partner .pms-emails .pms-email-workspace{grid-template-columns:1fr}.pms-hotel-partner .pms-emails .pms-email-reader{position:static;max-height:none}.pms-hotel-partner .pms-services .gx-list,.pms-hotel-partner .pms-cancellations .gx-list{grid-template-columns:1fr}.pms-hotel-partner .admin-page-content>.pms-page{padding:16px 13px 28px}}
+@media(max-width:580px){.pms-hotel-partner .pms-stats{gap:8px}.pms-hotel-partner .pms-stat{padding:12px;min-height:100px}.pms-hotel-partner .pms-stat>strong{font-size:22px}.pms-hotel-partner .pms-page :is(.hotel-work-heading,.ops-hero,.gx-heading,.bsp-heading,.biz-heading,.hv-hero,.fd-hero,.finance-heading,.admin-bookings-heading,.admin-payments-heading,.admin-hotels-header,.admin-rt-heading,.admin-rooms-heading){padding:16px}.pms-hotel-partner .pms-calendar .hotel-calendar tbody th{min-width:125px}}
+@media print{.pms-hotel-partner .admin-sidebar,.pms-hotel-partner .admin-topbar{display:none}.pms-hotel-partner .admin-main-wrapper{margin-left:0}.pms-hotel-partner .admin-page-content>.pms-page{padding:0}}
+
+
+/* ==============================================================
+   VOYNESTA PMS — TYPOGRAPHY & FORM REFINEMENT · 2026-11
+   Chữ mềm, dễ đọc; nút Thêm/Sửa và form nhất quán.
+   Không tác động đến giao diện CUSTOMER / ADMIN độc lập.
+   ============================================================== */
+
+.pms-hotel-partner {
+  --pms-font: 'Nunito Sans', 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  --pms-text: #284654;
+  --pms-heading: #173848;
+  --pms-subtle: #6c8490;
+  --pms-focus: #128b80;
+  font-family: var(--pms-font);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.pms-hotel-partner :is(button, input, select, textarea, optgroup),
+.pms-hotel-partner .pms-page {
+  font-family: var(--pms-font);
+  letter-spacing: normal;
+}
+
+.pms-hotel-partner .pms-page {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--pms-text);
+}
+
+.pms-hotel-partner .pms-page :is(h1, h2, h3, h4) {
+  font-family: var(--pms-font);
+  letter-spacing: -0.025em;
+  color: var(--pms-heading);
+  line-height: 1.35;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+
+.pms-hotel-partner .pms-page h1 {
+  font-size: clamp(25px, 2.1vw, 30px);
+  font-weight: 700;
+}
+
+.pms-hotel-partner .pms-page h2 {
+  font-size: clamp(18px, 1.45vw, 21px);
+}
+
+.pms-hotel-partner .pms-page h3 {
+  font-size: 16px;
+}
+
+.pms-hotel-partner .pms-page :is(p, li, dd, dt) {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.pms-hotel-partner .pms-page :is(small, .biz-note, .gx-note) {
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 450;
+  color: var(--pms-subtle);
+}
+
+/* Tiêu đề trang và phần mô tả */
+.pms-hotel-partner .pms-page :is(
+  .hotel-work-heading,
+  .ops-hero,
+  .gx-heading,
+  .bsp-heading,
+  .biz-heading,
+  .hv-hero,
+  .fd-hero,
+  .finance-heading,
+  .admin-bookings-heading,
+  .admin-payments-heading,
+  .admin-hotels-header,
+  .admin-rt-heading,
+  .admin-rooms-heading
+) h1 {
+  font-size: clamp(25px, 2.2vw, 31px);
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: -0.033em;
+}
+
+.pms-hotel-partner .pms-page :is(
+  .hotel-work-heading,
+  .ops-hero,
+  .gx-heading,
+  .bsp-heading,
+  .biz-heading,
+  .hv-hero,
+  .fd-hero,
+  .finance-heading,
+  .admin-bookings-heading,
+  .admin-payments-heading,
+  .admin-hotels-header,
+  .admin-rt-heading,
+  .admin-rooms-heading
+) > div:first-child > :is(p, span) {
+  font-size: 13px;
+  line-height: 1.65;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+
+.pms-hotel-partner .pms-page :is(
+  .hotel-work-heading,
+  .ops-hero,
+  .gx-heading,
+  .bsp-heading,
+  .biz-heading,
+  .hv-hero,
+  .fd-hero,
+  .finance-heading,
+  .admin-bookings-heading,
+  .admin-payments-heading,
+  .admin-hotels-header,
+  .admin-rt-heading,
+  .admin-rooms-heading
+) > div:first-child > p:first-child {
+  color: #238177;
+  font-weight: 650;
+  font-size: 11px;
+  letter-spacing: 0.045em;
+}
+
+/* Điều hướng: giảm độ đậm và tăng cỡ chữ */
+.pms-hotel-partner .admin-sidebar-nav .admin-nav-link {
+  font-family: var(--pms-font);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 550;
+  letter-spacing: 0;
+  padding-block: 10px;
+}
+
+.pms-hotel-partner .admin-sidebar-nav .admin-nav-link--active {
+  font-weight: 700;
+}
+
+.pms-hotel-partner .admin-nav-heading,
+.pms-hotel-partner .management-group-toggle {
+  font-family: var(--pms-font);
+  font-size: 11.5px;
+  letter-spacing: 0.025em;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.pms-hotel-partner .admin-menu-search input {
+  font-size: 13px;
+  font-weight: 450;
+}
+
+.pms-hotel-partner .admin-topbar-heading strong {
+  font-family: var(--pms-font);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+}
+
+.pms-hotel-partner .admin-topbar-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.pms-hotel-partner .admin-account-info strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* Chữ trong KPI và bảng */
+.pms-hotel-partner .pms-stat > small {
+  font-size: 12px;
+  color: #607986;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+  text-transform: none;
+}
+
+.pms-hotel-partner .pms-stat > strong {
+  font-size: clamp(27px, 2.4vw, 33px);
+  font-weight: 750;
+  letter-spacing: -0.045em;
+}
+
+.pms-hotel-partner .pms-stat > span {
+  font-size: 12px;
+  font-weight: 450;
+}
+
+.pms-hotel-partner .pms-page table th {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 700;
+  letter-spacing: 0;
+  padding: 12px 13px;
+  text-transform: none;
+}
+
+.pms-hotel-partner .pms-page table td {
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 450;
+  padding: 12px 13px;
+}
+
+.pms-hotel-partner .pms-page table td strong {
+  font-weight: 650;
+}
+
+/* Chữ nhãn và trường nhập trong tất cả trang STAFF */
+.pms-hotel-partner .pms-page label {
+  font-family: var(--pms-font);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #496675;
+  letter-spacing: 0;
+}
+
+.pms-hotel-partner .pms-page :is(
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea
+) {
+  min-height: 44px;
+  padding: 10px 13px;
+  background: #fff;
+  border: 1px solid #cbdfe5;
+  border-radius: 11px;
+  color: #213f4f;
+  font-family: var(--pms-font);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  transition: border-color .16s ease,
+    box-shadow .16s ease,
+    background-color .16s ease;
+}
+
+.pms-hotel-partner .pms-page :is(input, textarea)::placeholder {
+  color: #93a7b0;
+  opacity: 1;
+  font-weight: 400;
+}
+
+.pms-hotel-partner .pms-page :is(
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea
+):focus {
+  border-color: #1f968a;
+  outline: 0;
+  box-shadow: 0 0 0 3px #1f968a22;
+}
+
+.pms-hotel-partner .pms-page textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.pms-hotel-partner .pms-page :is(
+  input[type='checkbox'],
+  input[type='radio']
+) {
+  width: 17px;
+  height: 17px;
+  accent-color: #007f79;
+}
+
+.pms-hotel-partner .pms-page :is(input, select, textarea):disabled {
+  background: #f3f7f8;
+  color: #8599a3;
+  cursor: not-allowed;
+}
+
+/* Nút: chữ êm, padding đều; thao tác phụ vẫn giữ phân cấp */
+.pms-hotel-partner .pms-page button,
+.pms-hotel-partner .pms-page .sh-button-primary,
+.pms-hotel-partner .pms-page :is(.biz-button, .gx-link-button) {
+  font-family: var(--pms-font);
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 650;
+  letter-spacing: 0;
+  border-radius: 10px;
+  transition: background-color .16s ease,
+    border-color .16s ease,
+    box-shadow .16s ease,
+    transform .16s ease;
+}
+
+.pms-hotel-partner .pms-page button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.pms-hotel-partner .pms-page :is(
+  button[type='submit'],
+  .sh-button-primary,
+  .biz-primary,
+  .gx-primary,
+  .bsp-primary,
+  .fd-primary,
+  .admin-hotels-btn--primary,
+  .admin-rt-button--primary,
+  .admin-rooms-primary
+) {
+  background: #07847b;
+  color: #fff;
+  border-color: #07847b;
+  font-weight: 700;
+  box-shadow: 0 3px 8px #007c761a;
+}
+
+.pms-hotel-partner .pms-page :is(
+  button[type='submit'],
+  .sh-button-primary,
+  .biz-primary,
+  .gx-primary,
+  .bsp-primary,
+  .fd-primary
+):hover:not(:disabled) {
+  background: #006f68;
+  border-color: #006f68;
+}
+
+.pms-hotel-partner .pms-page :is(
+  .sh-popup-actions,
+  .biz-actions,
+  .gx-actions,
+  .inventory-form-grid .wide.sh-popup-actions,
+  .admin-hotels-form-actions,
+  .admin-rt-form-actions,
+  .ops-dialog-actions
+) {
+  column-gap: 10px;
+  row-gap: 9px;
+}
+
+/* ==============================================================
+   Portal PopupDialog — render ra document.body, nằm ngoài .partner
+   Dùng :has để chỉ áp dụng khi đang ở STAFF PMS.
+   ============================================================== */
+body:has(.pms-hotel-partner) .sh-popup-dialog {
+  font-family: 'Nunito Sans', 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.58;
+  color: #254653;
+  border: 1px solid #d6e5e8;
+  border-radius: 19px;
+  box-shadow: 0 24px 70px #103c4d32;
+  -webkit-font-smoothing: antialiased;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-heading {
+  padding: 20px 25px;
+  background: linear-gradient(105deg, #fff 54%, #e9f8f5);
+  border-bottom: 1px solid #dbe9e9;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-heading span {
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.055em;
+  font-weight: 700;
+  color: #15867b;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-heading h2 {
+  font-family: inherit;
+  margin-top: 5px;
+  color: #173847;
+  font-weight: 700;
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-body {
+  padding: 23px 25px;
+  color: #2b4a57;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog label {
+  color: #486675;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog :is(
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea
+) {
+  font-family: inherit;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 13px;
+  background: #fff;
+  border: 1px solid #cedfe5;
+  border-radius: 10px;
+  color: #213f4f;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  transition: border-color .16s ease,
+    box-shadow .16s ease;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog
+:is(input, textarea)::placeholder {
+  color: #91a5af;
+  font-weight: 400;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog :is(
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea
+):focus {
+  outline: 0;
+  border-color: #148e84;
+  box-shadow: 0 0 0 3px #148e8422;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog :is(
+  input[type='checkbox'],
+  input[type='radio']
+) {
+  width: 17px;
+  height: 17px;
+  accent-color: #07847b;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog button {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.45;
+  letter-spacing: 0;
+  border-radius: 10px;
+  transition: background-color .16s ease,
+    border-color .16s ease;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog :is(
+  .sh-button-primary,
+  button[type='submit']:not(.sh-button-danger)
+) {
+  background: #07847b;
+  border-color: #07847b;
+  color: #fff;
+  font-weight: 700;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog :is(
+  .sh-button-primary,
+  button[type='submit']:not(.sh-button-danger)
+):hover:not(:disabled) {
+  background: #006f68;
+  border-color: #006f68;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-close {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #f0f6f7;
+  color: #486771;
+  font-size: 22px;
+  border-radius: 50%;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog :is(
+  .gx-form,
+  .biz-dialog-form,
+  .inventory-form-grid,
+  .fd-form-grid,
+  .ops-form-grid
+) {
+  gap: 16px;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog :is(
+  .gx-form,
+  .biz-dialog-form,
+  .inventory-form-grid,
+  .fd-form-grid,
+  .ops-form-grid
+) label:not(:has(input[type='checkbox'])) {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+
+body:has(.pms-hotel-partner) .sh-popup-dialog :is(
+  .sh-popup-actions,
+  .gx-actions,
+  .biz-actions,
+  .ops-dialog-actions
+) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #e6eff0;
+}
+
+/* Trang Lễ tân có các popup đặc biệt rất rộng: không ép kích thước. */
+body:has(.pms-hotel-partner) .sh-popup-dialog:has(
+  .voy-desk-booking,
+  .voy-stay-detail,
+  .fd-cashbook
+) .sh-popup-body {
+  padding: 0;
+}
+
+@media (max-width: 720px) {
+  .pms-hotel-partner .pms-page {
+    font-size: 13.5px;
+  }
+
+  .pms-hotel-partner .pms-page table td {
+    font-size: 12.5px;
+  }
+
+  .pms-hotel-partner .pms-page h1 {
+    font-size: 25px;
+  }
+
+  body:has(.pms-hotel-partner) .sh-popup-heading {
+    padding: 16px 18px;
+  }
+
+  body:has(.pms-hotel-partner) .sh-popup-body {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pms-hotel-partner button,
+  .pms-hotel-partner :is(input, select, textarea),
+  body:has(.pms-hotel-partner) .sh-popup-dialog button {
+    transition: none;
+  }
+}
+
+/* ====================================
+   VOYNESTA — SIDEBAR ACCOUNT
+   Đồng bộ phần tài khoản nhân viên
+   ==================================== */
+
+body
+.admin-layout.pms-hotel-partner
+.admin-sidebar-bottom {
+  background: #0b2c39;
+  border-top: 1px solid #244956;
+  padding: 14px;
+}
+
+/* Thẻ thông tin tài khoản */
+
+body
+.admin-layout.pms-hotel-partner
+.admin-sidebar-account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px;
+  margin-bottom: 12px;
+
+  background: #173d4a;
+  border: 1px solid #2b5260;
+  border-radius: 12px;
+
+  box-shadow: none;
+}
+
+/* Avatar nhân viên */
+
+body
+.admin-layout.pms-hotel-partner
+.admin-account-avatar {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 11px;
+
+  background: #285b6d;
+  color: #eaf9ff;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Tên nhân viên */
+
+body
+.admin-layout.pms-hotel-partner
+.admin-account-info strong {
+  color: #f1f9fc;
+
+  font-size: 13px;
+  font-weight: 650;
+
+  line-height: 1.5;
+}
+
+/* Vai trò nhân viên */
+
+body
+.admin-layout.pms-hotel-partner
+.admin-account-info span {
+  color: #afcbd3;
+
+  font-size: 11px;
+  font-weight: 450;
+
+  line-height: 1.5;
+}
+
+/* Các nút phía dưới */
+
+body
+.admin-layout.pms-hotel-partner
+.management-footer-actions > * {
+  color: #b4ced5;
+
+  font-size: 12px;
+  font-weight: 550;
+
+  text-decoration: none;
+}
+
+/* Nút đăng xuất */
+
+body
+.admin-layout.pms-hotel-partner
+.admin-logout-button {
+  color: #edb6b6;
+  background: transparent;
+}
+
+/* Hiệu ứng hover */
+
+body
+.admin-layout.pms-hotel-partner
+.admin-back-link:hover {
+  color: #ffffff;
+}
+
+body
+.admin-layout.pms-hotel-partner
+.admin-logout-button:hover {
+  color: #ffd1d1;
+}

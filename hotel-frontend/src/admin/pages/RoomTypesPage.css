@@ -1,0 +1,1017 @@
+/* =========================================
+   ROOM TYPES PAGE
+   ========================================= */
+.admin-rt-page {
+  min-height: calc(100vh - 76px);
+  padding: 30px;
+  color: #17233b;
+}
+
+.admin-rt-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE HEADER
+   ========================================= */
+.admin-rt-heading {
+  margin-bottom: 26px;
+}
+
+.admin-rt-eyebrow {
+  margin: 0 0 10px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.admin-rt-heading h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
+
+.admin-rt-heading > div > p:last-child {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =========================================
+   PANELS
+   ========================================= */
+.admin-rt-panel {
+  margin-bottom: 24px;
+  padding: 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.admin-rt-panel > h2 {
+  margin: 0 0 20px;
+  font-size: 19px;
+}
+
+.admin-rt-section-heading,
+.admin-rt-form-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.admin-rt-section-heading h2,
+.admin-rt-form-heading h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.admin-rt-section-heading p,
+.admin-rt-form-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.admin-rt-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.admin-rt-button:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.admin-rt-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-rt-button--primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.admin-rt-button--primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.admin-rt-button--danger {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.admin-rt-button--danger:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.admin-rt-button--success {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.admin-rt-button--success:hover:not(:disabled) {
+  background: #dcfce7;
+}
+
+/* =========================================
+   FORM ELEMENTS
+   ========================================= */
+.admin-rt-field,
+.admin-rt-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-rt-page input,
+.admin-rt-page select,
+.admin-rt-page textarea {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+  color: #17233b;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.admin-rt-page textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.admin-rt-page input:focus,
+.admin-rt-page select:focus,
+.admin-rt-page textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* =========================================
+   HOTEL SELECTOR
+   ========================================= */
+.admin-rt-hotel-search {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.admin-rt-hotel-search input {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-rt-panel > .admin-rt-field {
+  max-width: 650px;
+}
+
+/* =========================================
+   SUMMARY CARDS
+   ========================================= */
+.admin-rt-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.admin-rt-stats > div {
+  display: flex;
+  min-width: 175px;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px 20px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+
+.admin-rt-stats span {
+  color: #475569;
+  font-size: 12px;
+}
+
+.admin-rt-stats strong {
+  color: #1d4ed8;
+  font-size: 25px;
+}
+
+/* =========================================
+   TOOLBAR
+   ========================================= */
+.admin-rt-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.admin-rt-toolbar input {
+  min-width: 170px;
+  flex: 2;
+}
+
+.admin-rt-toolbar select {
+  min-width: 165px;
+  flex: 1;
+}
+
+/* =========================================
+   CREATE / EDIT FORM
+   ========================================= */
+.admin-rt-form-panel {
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.admin-rt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-rt-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-rt-full-width {
+  grid-column: 1 / -1;
+}
+
+.admin-rt-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* =========================================
+   MESSAGES
+   ========================================= */
+.admin-rt-error,
+.admin-rt-success,
+.admin-rt-message {
+  margin: 15px 0;
+  padding: 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.admin-rt-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.admin-rt-success {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.admin-rt-message {
+  background: #f8fafc;
+  color: #64748b;
+  text-align: center;
+}
+
+/* =========================================
+   TABLE
+   ========================================= */
+.admin-rt-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.admin-rt-table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-rt-table th,
+.admin-rt-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12px;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.admin-rt-table th {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-rt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-rt-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.admin-rt-description {
+  display: block;
+  max-width: 230px;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.admin-rt-secondary {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* =========================================
+   STATUS AND ACTIONS
+   ========================================= */
+.admin-rt-status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-rt-status--active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-rt-status--inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.admin-rt-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* =========================================
+   PAGINATION
+   ========================================= */
+.admin-rt-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.admin-rt-pagination span {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 900px) {
+  .admin-rt-page {
+    padding: 24px;
+  }
+
+}
+
+@media (max-width: 600px) {
+  .admin-rt-page {
+    padding: 17px 13px;
+  }
+
+  .admin-rt-panel {
+    padding: 17px;
+  }
+
+  .admin-rt-heading h1 {
+    font-size: 25px;
+  }
+
+  .admin-rt-hotel-search,
+  .admin-rt-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-rt-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-rt-full-width {
+    grid-column: auto;
+  }
+
+  .admin-rt-form-panel {
+    padding: 16px;
+  }
+
+  .admin-rt-stats > div {
+    flex: 1;
+    min-width: 130px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-rt-button {
+    transition: none;
+  }
+
+}
+
+/* Lịch giá online theo ngày */
+.night-rate-panel {
+  padding: 0 24px 24px;
+  color: #1e3556;
+}
+
+.night-rate-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+}
+
+.night-rate-panel label {
+  display: grid;
+  gap: 8px;
+  color: #526783;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.night-rate-panel input {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #d1dff1;
+  border-radius: 9px;
+  background: #fff;
+  color: #19365e;
+  font: inherit;
+  font-size: 13px;
+}
+
+.night-rate-panel button {
+  padding: 10px 13px;
+  border: 1px solid #d1dff1;
+  border-radius: 9px;
+  background: #fff;
+  color: #28518c;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.night-rate-note {
+  margin: 16px 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.night-rate-legend {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 16px;
+  color: #4573bb;
+  font-size: 11px;
+}
+
+.night-rate-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.night-rate-weekday {
+  padding: 8px 0;
+  color: #8794a8;
+  font-size: 11px;
+  text-align: center;
+}
+
+.night-rate-panel .night-rate-day {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 9px 6px;
+  background: #fafcff;
+  color: #64748b;
+  font-size: 11px;
+  text-align: left;
+}
+
+.night-rate-day strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10px;
+}
+
+.night-rate-panel .night-rate-day--custom {
+  border-color: #93b9f4;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.night-rate-panel .night-rate-day--today {
+  box-shadow: inset 0 0 0 1px #2563eb;
+}
+
+.night-rate-panel button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.night-rate-form {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px dashed #d1dff1;
+}
+
+.night-rate-form h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.night-rate-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.night-rate-wide {
+  grid-column: 1 / -1;
+}
+
+.night-rate-select-weekdays,
+.night-rate-presets,
+.night-rate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.night-rate-select-weekdays button {
+  flex: 1;
+}
+
+.night-rate-select-weekdays button[aria-pressed='true'] {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.night-rate-presets button {
+  padding: 6px 9px;
+  background: #f8fbff;
+  font-size: 11px;
+}
+
+.night-rate-actions {
+  justify-content: flex-end;
+  padding-top: 18px;
+  border-top: 1px solid #e5edf8;
+}
+
+.night-rate-actions .night-rate-primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.night-rate-empty {
+  padding: 30px 12px;
+  color: #64748b;
+  text-align: center;
+}
+
+.night-rate-panel :focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.night-price-breakdown {
+  margin: 16px 0;
+  padding: 13px;
+  border: 1px dashed #bcd2f2;
+  border-radius: 10px;
+  background: #f8fbff;
+  color: #526783;
+  font-size: 12px;
+}
+
+.night-price-breakdown summary {
+  color: #1d4ed8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.night-price-breakdown p {
+  margin: 10px 0 0;
+  font-size: 11px;
+}
+
+.available-room-price .night-price-breakdown strong {
+  color: #1e40af;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .night-rate-panel {
+    padding: 0 16px 20px;
+  }
+
+  .night-rate-grid {
+    gap: 4px;
+  }
+
+  .night-rate-panel .night-rate-day {
+    padding: 7px 3px;
+  }
+
+  .night-rate-day strong {
+    font-size: 8px;
+  }
+
+  .night-rate-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+}
+
+/* VOYNESTA — consistent interface, October 2026 */
+.admin-rt-page {
+  max-width: 1500px;
+  padding: 28px;
+  color: #143343;
+}
+
+.admin-rt-heading h1 {
+  font-size: clamp(25px, 2.3vw, 32px);
+  letter-spacing: -.035em;
+}
+
+.admin-rt-panel {
+  border-radius: 16px;
+  border-color: #d9e5ed;
+  box-shadow: 0 5px 20px #153b4c04;
+}
+
+.voy-inventory-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 22px;
+  padding: 9px;
+  border: 1px solid #dae6ed;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.voy-inventory-tabs > * {
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  color: #365568;
+}
+
+.voy-inventory-tabs [aria-current] {
+  background: #0c5860;
+  color: #fff;
+}
+
+.voy-inventory-view {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin: 20px 0;
+}
+
+.voy-inventory-view > span {
+  margin-right: auto;
+  color: #455b6b;
+  font-size: 14px;
+}
+
+.voy-inventory-view button,
+.voy-inventory-card-actions button {
+  padding: 10px 13px;
+  border: 1px solid #cbdde4;
+  border-radius: 8px;
+  background: #f3f8fa;
+  color: #194858;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.voy-inventory-view [aria-pressed=true],
+.voy-inventory-card-actions .voy-inventory-primary {
+  color: #fff;
+  background: #007f79;
+  border-color: #007f79;
+}
+
+.voy-inventory-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.voy-inventory-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid #d8e5eb;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.voy-inventory-photo {
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+  background: #dceef0;
+}
+
+.voy-inventory-photo > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .25s;
+}
+
+.voy-inventory-card:hover .voy-inventory-photo > img {
+  transform: scale(1.035);
+}
+
+.voy-inventory-photo-fallback {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  padding: 20px;
+  color: #235763;
+  text-align: center;
+  background: linear-gradient(125deg, #dbeee9, #e8f1fc);
+}
+
+.voy-inventory-photo-fallback > span {
+  font-size: 40px;
+}
+
+.voy-inventory-state {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  padding: 6px 11px;
+  border-radius: 30px;
+  color: #fff;
+  background: #0b7365;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.voy-inventory-state--off {
+  background: #855140;
+}
+
+.voy-inventory-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.voy-inventory-card h3 {
+  margin: 0 0 10px;
+  color: #183c4c;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.voy-inventory-price {
+  margin: 0 0 18px;
+  color: #00786f;
+  font-size: 22px !important;
+  font-weight: 800;
+}
+
+.voy-inventory-price small {
+  color: #4e6470;
+  font-weight: 500;
+}
+
+.voy-inventory-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0 0 15px;
+  padding: 14px;
+  background: #eff6fb;
+  border-radius: 10px;
+}
+
+.voy-inventory-specs dt {
+  color: #496275;
+  font-size: 12px;
+}
+
+.voy-inventory-specs dd {
+  margin: 3px 0 0;
+  color: #183b4b;
+  font-weight: 700;
+}
+
+.voy-inventory-amenities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.voy-inventory-amenities > span {
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #e5f4ed;
+  color: #235e52;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.voy-inventory-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin: 0 0 15px;
+  color: #495e6e;
+}
+
+.voy-inventory-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #e2ebf0;
+}
+
+@media (max-width: 1200px) {
+  .voy-inventory-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 650px) {
+  .admin-rt-page {
+    padding: 18px 12px;
+  }
+
+  .voy-inventory-cards {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voy-inventory-photo > img {
+    transition: none;
+  }
+
+}
+
+.admin-rt-page > .admin-rt-panel:has(.admin-rt-hotel-search) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px 22px;
+  padding: 20px 23px;
+}
+.admin-rt-page > .admin-rt-panel:has(.admin-rt-hotel-search) h2 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 18px;
+}
+.admin-rt-hotel-search {
+  align-self: end;
+  margin: 0;
+}
+.admin-rt-page .admin-rt-field {
+  margin: 0;
+}
+.admin-rt-page > .admin-rt-panel:has(.admin-rt-hotel-search) .admin-rt-pagination {
+  grid-column: 1 / -1;
+  margin: 0;
+  justify-content: flex-end;
+}
+.admin-rt-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.admin-rt-stats > div {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .admin-rt-page > .admin-rt-panel:has(.admin-rt-hotel-search) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-roomtypes ===== */
+.pms-hotel-partner .pms-roomtypes .admin-rt-heading{background:linear-gradient(112deg,#fff 60%,#e5f7f4)}
+.pms-hotel-partner .pms-roomtypes .admin-rt-panel{border:1px solid #dce8ed;border-radius:13px;background:#fff;min-width:0}
+.pms-hotel-partner .pms-roomtypes .admin-rt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.pms-hotel-partner .pms-roomtypes .admin-rt-stats>*{min-width:0;border:1px solid #dce8ed;border-radius:12px;background:#fff;padding:15px}
+.pms-hotel-partner .pms-roomtypes .admin-rt-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:13px;background:#fff;border:1px solid #dce8ed;border-radius:12px}
+.pms-hotel-partner .pms-roomtypes .voy-inventory-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:13px}
+.pms-hotel-partner .pms-roomtypes .voy-inventory-card{border:1px solid #dce8ed;background:#fff;border-radius:13px;min-width:0;overflow:hidden;box-shadow:0 5px 18px #163c4b08}
+.pms-hotel-partner .pms-roomtypes .voy-inventory-photo{height:135px;object-fit:cover;width:100%}
+.pms-hotel-partner .pms-roomtypes .voy-inventory-card-body{padding:13px}
+.pms-hotel-partner .pms-roomtypes .night-rate-panel{background:#fff;border:1px solid #dce8ed;border-radius:13px;padding:15px;margin-top:15px}
+.pms-hotel-partner .pms-roomtypes .night-rate-grid{max-width:100%;overflow:auto}
+.pms-hotel-partner .pms-roomtypes .night-rate-primary{background:#007c76;color:#fff;border-color:#007c76}
+@media(max-width:940px){.pms-hotel-partner .pms-roomtypes .admin-rt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Hạng phòng: khung chỉnh sửa giá, cơ sở vật chất. */
+.pms-hotel-partner .pms-roomtypes .admin-rt-form-heading h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.pms-hotel-partner .pms-roomtypes .admin-rt-form-panel {
+  border-radius: 17px;
+  border-color: #dce8ea;
+  background: #fff;
+}
+.pms-hotel-partner .pms-roomtypes .admin-rt-form-grid {
+  column-gap: 17px;
+  row-gap: 15px;
+}
+.pms-hotel-partner .pms-roomtypes .admin-rt-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #496876;
+}
+.pms-hotel-partner .pms-roomtypes .admin-rt-form-actions {
+  padding-top: 16px;
+  border-top: 1px solid #e6eef0;
+}

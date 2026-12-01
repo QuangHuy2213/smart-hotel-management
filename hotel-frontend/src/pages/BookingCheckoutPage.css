@@ -1,0 +1,919 @@
+.booking-checkout-page {
+  min-height: 100vh;
+  padding: 48px 20px;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.booking-checkout-container {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.checkout-header {
+  margin-bottom: 28px;
+}
+
+.checkout-header > button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.checkout-header h1 {
+  margin: 16px 0 8px;
+  font-size: 34px;
+}
+
+.checkout-header p {
+  margin: 0;
+  color: #667085;
+}
+
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+.checkout-form-card,
+.booking-summary-card {
+  border: 1px solid #e4e7ec;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.06);
+}
+
+.checkout-form-card {
+  padding: 28px;
+}
+
+.checkout-form-card h2,
+.booking-summary-card h2 {
+  margin: 0 0 24px;
+  font-size: 22px;
+}
+
+.checkout-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.checkout-field label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.checkout-field input,
+.checkout-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d0d5dd;
+  border-radius: 9px;
+  padding: 12px 14px;
+  background: #ffffff;
+  color: #101828;
+  font: inherit;
+  outline: none;
+}
+
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.checkout-field input:disabled,
+.checkout-field textarea:disabled {
+  background: #f2f4f7;
+  color: #667085;
+}
+
+.create-hold-button {
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  padding: 14px 20px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.create-hold-button:hover {
+  background: #1d4ed8;
+}
+
+.create-hold-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.checkout-message {
+  margin-top: 18px;
+  border-radius: 9px;
+  padding: 13px 15px;
+  line-height: 1.5;
+}
+
+.checkout-error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b42318;
+}
+
+.checkout-success {
+  border: 1px solid #a7f3d0;
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+.payment-section {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid #eaecf0;
+}
+
+.hold-countdown {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 15px;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.hold-countdown strong {
+  font-size: 24px;
+}
+
+.hold-countdown-expired {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b42318;
+}
+
+.payment-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.payment-buttons button {
+  border: none;
+  border-radius: 9px;
+  padding: 13px 16px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.payment-buttons button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.cash-payment-button {
+  background: #16a34a;
+}
+
+.cash-payment-button:hover {
+  background: #15803d;
+}
+
+.vnpay-payment-button {
+  background: #dc2626;
+}
+
+.vnpay-payment-button:hover {
+  background: #b91c1c;
+}
+
+.booking-summary-card {
+  position: sticky;
+  top: 24px;
+  padding: 24px;
+}
+
+.summary-hotel,
+.summary-room {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #eaecf0;
+}
+
+.summary-hotel span,
+.summary-room span,
+.summary-row span,
+.summary-price span {
+  color: #667085;
+  font-size: 14px;
+}
+
+.summary-hotel strong,
+.summary-room strong {
+  font-size: 17px;
+}
+
+.summary-hotel small {
+  color: #667085;
+  line-height: 1.5;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 0;
+}
+
+.summary-row strong {
+  text-align: right;
+  font-size: 14px;
+}
+
+.summary-price {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 18px;
+  border-top: 1px solid #eaecf0;
+  padding-top: 20px;
+}
+
+.summary-price strong {
+  color: #dc2626;
+  font-size: 27px;
+}
+
+.summary-price small {
+  color: #667085;
+}
+
+.checkout-empty-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #f5f7fb;
+}
+
+.checkout-empty-card {
+  width: min(480px, 100%);
+  border-radius: 16px;
+  padding: 36px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(15, 23, 42, 0.08);
+}
+
+.checkout-empty-card h1 {
+  margin-top: 0;
+}
+
+.checkout-empty-card p {
+  color: #667085;
+  line-height: 1.6;
+}
+
+.checkout-empty-card a {
+  display: inline-block;
+  margin-top: 10px;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 850px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+  .booking-summary-card {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .booking-checkout-page {
+    padding: 28px 14px;
+  }
+  .checkout-form-card,
+  .booking-summary-card {
+    padding: 20px;
+  }
+  .checkout-header h1 {
+    font-size: 28px;
+  }
+  .payment-buttons {
+    grid-template-columns: 1fr;
+  }
+  .hold-countdown {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Mã giảm giá tại bước đặt phòng */
+
+.checkout-voucher {
+  margin: 24px 0;
+  padding: 18px;
+  border: 1px dashed #93b9f4;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.checkout-voucher > label {
+  display: block;
+  margin-bottom: 10px;
+  color: #1e40af;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.checkout-voucher-input {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.checkout-voucher input {
+  flex: 1;
+  min-width: 140px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #c4d7f1;
+  border-radius: 8px;
+  color: #1e3a8a;
+  background: #fff;
+  font: inherit;
+  font-weight: 700;
+}
+
+.checkout-voucher button {
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.checkout-voucher button.checkout-voucher-clear {
+  background: #e5efff;
+  color: #1e40af;
+}
+
+.checkout-voucher > small {
+  display: block;
+  margin-top: 10px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.checkout-voucher-success {
+  margin: 14px 0 0;
+  color: #047857;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.checkout-voucher-discount {
+  color: #047857;
+}
+
+.checkout-voucher-release {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #475569;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.checkout-voucher button:disabled,
+.checkout-voucher-release:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.checkout-voucher :focus-visible,
+.checkout-voucher-release:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* Guest checkout redesign */
+
+.booking-checkout-page {
+  padding: 27px 24px 55px;
+  background: #f4f7fe;
+  color: #285168;
+  font: 13px/1.7 'Be Vietnam Pro','Segoe UI',sans-serif;
+}
+
+.booking-checkout-page * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.booking-checkout-container {
+  width: min(1120px,100%);
+}
+
+.checkout-header {
+  margin-bottom: 25px;
+}
+
+.checkout-header>button {
+  color: #7196aa;
+  font: inherit;
+  font-size: 11px;
+}
+
+.checkout-eyebrow {
+  display: block;
+  margin: 20px 0 7px;
+  color: #008778;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+.checkout-header h1 {
+  margin: 0 0 10px;
+  font-size: clamp(24px,3vw,30px);
+  letter-spacing: -.04em;
+  color: #12394c;
+}
+
+.checkout-header p {
+  font-size: 12px;
+  color: #829eaf;
+}
+
+.checkout-progress {
+  display: flex;
+  list-style: none;
+  padding: 21px 24px;
+  gap: 25px;
+  margin: 0 0 25px;
+  background: white;
+  border: 1px solid #e6edf7;
+  border-radius: 11px;
+}
+
+.checkout-progress li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #99afbf;
+  font-size: 10px;
+}
+
+.checkout-progress li:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e7eef7;
+  margin-left: 8px;
+}
+
+.checkout-progress li>b {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  background: #eef4ff;
+  border-radius: 50%;
+  color: #96afc0;
+  font-size: 13px;
+}
+
+.checkout-progress small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.checkout-progress .complete {
+  color: #5a9086;
+}
+
+.checkout-progress .complete>b {
+  background: #e2f5ec;
+  color: #008171;
+}
+
+.checkout-progress .active {
+  color: #007e74;
+}
+
+.checkout-progress .active>b {
+  background: #007e74;
+  color: #fff;
+}
+
+.checkout-layout {
+  grid-template-columns: minmax(0,1fr) 340px;
+  gap: 24px;
+}
+
+.checkout-form-card,
+.booking-summary-card {
+  border: 1px solid #e4edf7;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px #103d5504;
+}
+
+.checkout-form-card {
+  padding: 25px;
+}
+
+.checkout-form-card h2 {
+  font-size: 19px;
+  letter-spacing: -.025em;
+  margin: 0 0 24px;
+}
+
+.checkout-section-number {
+  display: inline-grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  margin-right: 7px;
+  border-radius: 7px;
+  background: #e8f5ef;
+  color: #008475;
+  font-size: 11px;
+  vertical-align: middle;
+}
+
+.booking-checkout-page .booking-room-guest {
+  min-width: 0;
+  padding: 20px 0;
+  margin: 10px 0 18px;
+  border: 0;
+  border-top: 1px solid #e6eef7;
+  background: transparent;
+}
+
+.booking-room-guest legend {
+  padding-right: 12px;
+  font-size: 13px;
+  color: #3b647b;
+  font-weight: 600;
+}
+
+.booking-room-guest-note {
+  font-size: 11px;
+  color: #8ba6b7;
+  margin: 0 0 10px;
+}
+
+.booking-room-guest>button {
+  padding: 7px 11px;
+  margin: 4px 0 14px;
+  background: #edf5fb;
+  color: #57869c;
+  border: 0;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.booking-room-guest-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 15px;
+}
+
+.booking-room-guest-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #7091a7;
+  font-size: 11px;
+}
+
+.booking-room-guest-wide {
+  grid-column: 1/-1;
+}
+
+.booking-room-guest-grid :is(input,textarea) {
+  width: 100%;
+  padding: 12px;
+  min-height: 43px;
+  border: 1px solid #dfeaf6;
+  border-radius: 7px;
+  background: #eff6ff;
+  color: #345e76;
+  font: inherit;
+  font-size: 12px;
+  resize: vertical;
+}
+
+.booking-room-guest-grid :is(input,textarea):disabled {
+  background: #f4f8fb;
+  color: #8aa0b1;
+}
+
+.checkout-voucher {
+  padding: 20px;
+  border: 1px solid #cfe5ee;
+  border-radius: 9px;
+  background: #f6fbff;
+}
+
+.checkout-voucher>label {
+  font-size: 15px;
+  color: #2c5569;
+  margin-bottom: 15px;
+}
+
+.checkout-voucher input {
+  min-width: 100px;
+  border-color: #deebf6;
+  font-size: 12px;
+}
+
+.checkout-voucher button {
+  background: #007e74;
+  font-size: 11px;
+  border-radius: 6px;
+}
+
+.checkout-voucher button.checkout-voucher-clear {
+  color: #5c8b9e;
+  background: #eaf3fc;
+}
+
+.checkout-voucher .hotel-offers-choose {
+  margin-top: 12px;
+  background: transparent;
+  color: #008678;
+  font-size: 11px;
+  text-align: left;
+  border: 0;
+  padding-left: 0;
+}
+
+.checkout-voucher>small {
+  font-size: 10px;
+  color: #8ca7b9;
+}
+
+.booking-checkout-page .gx-policy-notice {
+  padding: 17px;
+  background: #f8fbff;
+  border: 1px solid #e1ebf6;
+  border-radius: 9px;
+  color: #7293a6;
+  font-size: 11px;
+  margin-bottom: 20px;
+}
+
+.booking-checkout-page .gx-check {
+  display: flex;
+  align-items: start;
+  gap: 9px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.booking-checkout-page .gx-check input {
+  margin: 4px 0 0;
+  accent-color: #007e74;
+  flex-shrink: 0;
+}
+
+.create-hold-button {
+  min-height: 48px;
+  background: #007e74;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.create-hold-button:hover {
+  background: #006a62;
+}
+
+.payment-buttons button {
+  font: inherit;
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+.cash-payment-button {
+  background: #007e74;
+}
+
+.cash-payment-button:hover {
+  background: #006a62;
+}
+
+.vnpay-payment-button {
+  background: #0d435d;
+}
+
+.vnpay-payment-button:hover {
+  background: #0b3449;
+}
+
+.checkout-voucher-release {
+  color: #7493a6;
+  border-color: #deebf6;
+  font-size: 11px;
+}
+
+.booking-summary-card {
+  padding: 0 23px 23px;
+  overflow: hidden;
+  top: 85px;
+  overflow-wrap: anywhere;
+}
+
+.checkout-summary-cover {
+  margin: 0 -23px 22px;
+  padding: 27px 24px;
+  color: white;
+  background: radial-gradient(ellipse at 100% 0,#206a70,transparent 70%),#0a3448;
+}
+
+.checkout-summary-cover>span {
+  color: #a2e1d1;
+  font-size: 9px;
+  letter-spacing: .05em;
+}
+
+.checkout-summary-cover h2 {
+  font-size: 23px;
+  line-height: 1.5;
+  color: white;
+  letter-spacing: -.035em;
+  margin: 13px 0 10px;
+}
+
+.checkout-summary-cover p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #a8c7d6;
+  margin: 0;
+}
+
+.booking-summary-card>.summary-hotel {
+  display: none;
+}
+
+.summary-room {
+  gap: 4px;
+  margin-bottom: 13px;
+  padding-bottom: 14px;
+  border-color: #e7eef6;
+}
+
+.summary-room>span {
+  font-size: 12px;
+  color: #7295aa;
+}
+
+.summary-room>strong {
+  font-size: 16px;
+  color: #315d73;
+}
+
+.summary-room>small {
+  font-size: 10px;
+  color: #94aebe;
+}
+
+.summary-row {
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.summary-row span {
+  font-size: 11px;
+  color: #87a2b6;
+}
+
+.summary-row strong {
+  font-size: 11px;
+  color: #537c91;
+  font-weight: 500;
+}
+
+.summary-price {
+  border-top: 1px dashed #caddea;
+  margin-top: 13px;
+  padding-top: 18px;
+  gap: 5px;
+}
+
+.summary-price span {
+  font-size: 12px;
+  color: #5c8398;
+}
+
+.summary-price strong {
+  color: #007e74;
+  font-size: 28px;
+}
+
+.summary-price small {
+  font-size: 10px;
+  color: #90aabd;
+}
+
+.booking-checkout-page :is(input,textarea,button):focus-visible {
+  outline: 3px solid #90d4c6;
+  outline-offset: 3px;
+}
+
+@media (max-width:900px) {
+  .checkout-layout {
+    grid-template-columns: minmax(0,1fr) 300px;
+    gap: 18px;
+  }
+  .checkout-form-card {
+    padding: 21px;
+  }
+}
+
+@media (max-width:760px) {
+  .checkout-layout {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .booking-summary-card {
+    position: static;
+    order: 0;
+  }
+  .checkout-progress {
+    gap: 12px;
+    padding: 17px;
+  }
+  .checkout-progress li {
+    flex-direction: column;
+    align-items: start;
+    gap: 7px;
+  }
+  .checkout-progress li::after {
+    display: none;
+  }
+  .checkout-progress small {
+    font-size: 10px;
+  }
+}
+
+@media (max-width:440px) {
+  .booking-checkout-page {
+    padding: 22px 15px 35px;
+  }
+  .checkout-form-card {
+    padding: 20px 16px;
+  }
+  .booking-room-guest-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .checkout-voucher {
+    padding: 16px;
+  }
+  .checkout-voucher-input {
+    gap: 7px;
+  }
+  .checkout-voucher input {
+    width: 100px;
+  }
+}

@@ -1,0 +1,559 @@
+.hv-page {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 28px;
+  color: #172b4d;
+}
+
+.hv-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 30px;
+  border: 1px solid #d8e7fc;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #eff6ff, #fff 75%);
+}
+
+.hv-hero p {
+  margin: 0 0 10px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.hv-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(23px, 3vw, 31px);
+}
+
+.hv-hero span,
+.hv-help {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.hv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hv-page button,
+.hv-form button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s,
+    box-shadow 0.15s;
+}
+
+.hv-page button:hover:not(:disabled),
+.hv-form button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.hv-page button.hv-secondary,
+.hv-form button.hv-secondary {
+  border-color: #d4e1f2;
+  background: #fff;
+  color: #28518c;
+}
+
+.hv-page button.hv-secondary:hover:not(:disabled),
+.hv-form button.hv-secondary:hover:not(:disabled) {
+  background: #eff6ff;
+}
+
+.hv-page button.hv-danger {
+  border-color: #fed7aa;
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.hv-page button:disabled,
+.hv-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hv-page :focus-visible,
+.hv-form :focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.hv-filters {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.3fr auto;
+  align-items: end;
+  gap: 14px;
+  margin: 22px 0;
+  padding: 20px;
+  border: 1px solid #e1e9f4;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.hv-filters label,
+.hv-form label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  color: #465a77;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hv-filters input,
+.hv-filters select,
+.hv-form input,
+.hv-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #d6e0ed;
+  border-radius: 9px;
+  background: #fff;
+  color: #172b4d;
+  font: inherit;
+  font-size: 13px;
+}
+
+.hv-form input:disabled,
+.hv-form select:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.hv-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hv-metrics article {
+  padding: 21px;
+  border: 1px solid #e0e9f6;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.hv-metrics span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.hv-metrics strong {
+  display: block;
+  margin-top: 12px;
+  color: #1d4ed8;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hv-help {
+  margin: 18px 0;
+}
+
+.hv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hv-card {
+  min-width: 0;
+  overflow: hidden;
+  padding: 23px;
+  border: 1px solid #dce6f4;
+  border-top: 4px solid #3b82f6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 26px #1e3a5f06;
+}
+
+.hv-card-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.hv-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+
+.hv-live {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.hv-upcoming {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.hv-ended {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.hv-inactive {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.hv-card h2 {
+  margin: 24px 0 8px;
+  color: #1d4ed8;
+  font-size: 34px;
+  overflow-wrap: anywhere;
+}
+
+.hv-card h2 small {
+  display: block;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.hv-card h3 {
+  margin: 14px 0;
+  font-size: 17px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hv-code,
+.hv-input-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hv-code {
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px dashed #93b9f4;
+  border-radius: 10px;
+  background: #f8fbff;
+}
+
+.hv-code code {
+  color: #1e40af;
+  font-size: 14px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.hv-code button,
+.hv-input-action button {
+  flex-shrink: 0;
+}
+
+.hv-card dl {
+  margin: 20px 0;
+}
+
+.hv-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.hv-card dt {
+  color: #64748b;
+}
+
+.hv-card dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 700;
+}
+
+.hv-quota {
+  display: grid;
+  gap: 6px;
+  padding: 15px 0;
+  border-top: 1px dashed #dbe4f2;
+  border-bottom: 1px dashed #dbe4f2;
+  font-size: 13px;
+}
+
+.hv-quota span,
+.hv-discount-total {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.hv-discount-total {
+  line-height: 1.6;
+}
+
+.hv-discount-total b {
+  color: #1e40af;
+}
+
+.hv-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.hv-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 24px;
+  font-size: 13px;
+}
+
+.hv-empty {
+  padding: 55px 20px;
+  border: 1px dashed #cddff7;
+  border-radius: 16px;
+  background: #fff;
+  color: #64748b;
+  text-align: center;
+}
+
+.hv-empty h2 {
+  color: #243e61;
+  font-size: 20px;
+}
+
+.hv-form {
+  padding: 0 24px 24px;
+}
+
+.hv-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.hv-wide {
+  grid-column: 1 / -1;
+}
+
+.hv-form .hv-check {
+  display: flex;
+  align-items: center;
+  align-self: end;
+  min-height: 43px;
+}
+
+.hv-form .hv-check input {
+  width: 18px;
+  min-height: 18px;
+  accent-color: #2563eb;
+}
+
+.hv-form-actions {
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+
+@media (max-width: 1200px) {
+  .hv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hv-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hv-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}
+
+@media (max-width: 650px) {
+  .hv-page {
+    padding: 16px;
+  }
+
+  .hv-hero {
+    padding: 22px;
+  }
+
+  .hv-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hv-metrics article {
+    padding: 16px;
+  }
+
+  .hv-grid,
+  .hv-filters,
+  .hv-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hv-card {
+    padding: 19px;
+  }
+
+  .hv-form {
+    padding: 0 18px 20px;
+  }
+
+  .hv-actions {
+    width: 100%;
+  }
+
+  .hv-actions button {
+    flex: 1;
+  }
+
+}
+
+/* VOYNESTA — consistent interface, October 2026 */
+.hv-page {
+  max-width: 1500px;
+  margin: auto;
+  color: #163848;
+}
+
+.hv-hero {
+  padding: 27px;
+  border: 1px solid #d6e4ea;
+  border-radius: 17px;
+  background: linear-gradient(120deg, #ebf3fa, #e5f4ed);
+}
+
+.hv-hero h1 {
+  font-size: clamp(25px, 2.4vw, 32px);
+  color: #17394a;
+}
+
+.hv-filters {
+  padding: 22px;
+  border-radius: 13px;
+  border-color: #d7e4eb;
+  background: #fff;
+}
+
+.hv-metrics article {
+  padding: 23px;
+  border-color: #d5e3eb;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 7px 24px #123b4c05;
+}
+
+.hv-metrics strong {
+  color: #124a56;
+  font-weight: 800;
+  font-size: 31px;
+}
+
+.voy-voucher-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.voy-voucher-tabs button {
+  padding: 10px 16px;
+  border: 1px solid #cfdee6;
+  border-radius: 30px;
+  background: #fff;
+  color: #315568;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.voy-voucher-tabs button[aria-pressed=true] {
+  color: #fff;
+  background: #0d6266;
+  border-color: #0d6266;
+}
+
+.hv-page table th {
+  background: #eef5fa;
+  color: #264f63;
+}
+
+.hv-page table td {
+  padding-block: 19px;
+  border-color: #e2ebf0;
+  color: #233e4e;
+}
+
+.hv-page table tbody tr:hover {
+  background: #f2faf7;
+}
+
+.hv-dialog {
+  width: min(820px, 100%);
+  color: #183c4c;
+}
+
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-vouchers ===== */
+.pms-hotel-partner .pms-vouchers .hv-hero{background:linear-gradient(115deg,#fff 50%,#e5f7f3)}
+.pms-hotel-partner .pms-vouchers .hv-filters{display:flex;flex-wrap:wrap;gap:11px;align-items:end;background:#fff;border:1px solid #dce8ed;padding:14px;border-radius:12px}
+.pms-hotel-partner .pms-vouchers .voy-voucher-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
+.pms-hotel-partner .pms-vouchers .hv-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pms-hotel-partner .pms-vouchers .hv-metrics>*{min-width:0;background:#fff;border:1px solid #dce8ed;border-radius:12px;padding:14px}
+.pms-hotel-partner .pms-vouchers .hv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,315px),1fr));gap:13px;align-items:start}
+.pms-hotel-partner .pms-vouchers .hv-card{min-width:0;margin:0;padding:17px;border:1px solid #dce8ed;border-radius:13px;background:#fff;box-shadow:0 4px 16px #173b4b08}
+.pms-hotel-partner .pms-vouchers .hv-card-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pms-hotel-partner .pms-vouchers .hv-code{color:#007e77;font-weight:800}
+.pms-hotel-partner .pms-vouchers .hv-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:800px){.pms-hotel-partner .pms-vouchers .hv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Khuyến mãi: form tạo / sửa voucher. */
+.pms-hotel-partner .pms-vouchers .hv-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.pms-hotel-partner .pms-vouchers .hv-form {
+  line-height: 1.6;
+  color: #315361;
+}
+.pms-hotel-partner .pms-vouchers .hv-form label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.pms-hotel-partner .pms-vouchers .hv-form-grid {
+  column-gap: 16px;
+  row-gap: 15px;
+}
+.pms-hotel-partner .pms-vouchers .hv-form-actions {
+  padding-top: 15px;
+  border-top: 1px solid #e3eef0;
+}

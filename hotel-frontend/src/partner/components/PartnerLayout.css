@@ -1,0 +1,1400 @@
+.partner-layout {
+  --sh-blue: #007f7c;
+  --sh-soft: #e1f2ee;
+  --sh-sidebar: #142e3d;
+  --hotel-blue: #007f7c;
+  --hotel-blue-dark: #006864;
+  background: radial-gradient(ellipse at 95% 0%, #d2ede7 0%, transparent 43%), radial-gradient(ellipse at 80% 100%, #ffece4 0%, transparent 38%), #eef3f5;
+}
+
+.partner-layout .admin-topbar {
+  background: #ffffffeb;
+  border-color: #ffffffdb;
+}
+
+.partner-layout .admin-role-badge {
+  border-color: #c9e7dd;
+  background: #e5f4ef;
+  color: #437366;
+}
+
+.partner-layout .admin-page-content .hotel-work-heading h1 {
+  margin: 0 0 8px;
+}
+
+.partner-layout .admin-page-content .hotel-work-toolbar {
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.partner-layout .hotel-work-toolbar label {
+  flex: 1;
+  max-width: 430px;
+  font-size: 11px;
+}
+
+.partner-layout .partner-dashboard-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-left: auto;
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 9px;
+  background: #128476;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.partner-layout .partner-dashboard-primary:hover {
+  background: #0c6c60;
+}
+
+.partner-layout .partner-dashboard-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 21px 0 13px;
+}
+
+.partner-layout .partner-dashboard-section-heading h2 {
+  margin: 0;
+  color: #324951;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.partner-layout .partner-dashboard-section-heading > span {
+  color: #71838d;
+  font-size: 11px;
+}
+
+.partner-layout .partner-dashboard-section-heading a {
+  color: #128476;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.partner-layout .partner-dashboard-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+}
+
+.partner-layout .partner-dashboard-stat {
+  min-width: 0;
+  padding: 18px 17px;
+  border: 1px solid #ffffffdc;
+  border-top: 1px solid #dce6e7;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 13px #25433404;
+  color: #425c63;
+}
+
+.partner-layout .partner-dashboard-stat > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.partner-layout .partner-dashboard-stat > span::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #219e73;
+  content: '';
+}
+
+.partner-layout .partner-dashboard-stat.occupied > span::before {
+  background: #5374e1;
+}
+
+.partner-layout .partner-dashboard-stat.cleaning > span::before {
+  background: #e4aa31;
+}
+
+.partner-layout .partner-dashboard-stat.maintenance > span::before {
+  background: #e48254;
+}
+
+.partner-layout .partner-dashboard-stat.out_of_service > span::before {
+  background: #84929d;
+}
+
+.partner-layout .partner-dashboard-stat strong {
+  display: block;
+  margin: 12px 0 6px;
+  color: #254754;
+  font-size: 29px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.partner-layout .partner-dashboard-stat small {
+  color: #738c96;
+  font-size: 9px;
+}
+
+.partner-layout .partner-dashboard-stat:hover {
+  border-color: #a8cfc6;
+}
+
+.partner-layout .partner-dashboard-highlights {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.partner-layout .partner-dashboard-highlights > section {
+  display: grid;
+  gap: 10px;
+  padding: 21px 23px;
+  border: 1px solid #ffffffdb;
+  border-radius: 17px;
+  background: #fff;
+}
+
+.partner-layout .partner-dashboard-highlights > section:first-child {
+  background: linear-gradient(120deg, #1c4354, #15636b);
+  border-color: #28616c;
+  box-shadow: 0 9px 22px #183d5217;
+}
+
+.partner-layout .partner-dashboard-highlights span {
+  color: #628178;
+  font-size: 11px;
+}
+
+.partner-layout .partner-dashboard-highlights strong {
+  color: #175f51;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+.partner-layout .partner-dashboard-highlights small {
+  color: #7e928e;
+  font-size: 10px;
+}
+
+.partner-layout .partner-dashboard-highlights a {
+  color: #217e6b;
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.partner-layout .partner-dashboard-table-panel {
+  overflow: hidden;
+  border: 1px solid #dbe4e7;
+  border-radius: 16px;
+  background: #fff;
+  border-color: #ffffffd9;
+  box-shadow: 0 4px 15px #36503d04;
+}
+
+.partner-layout .partner-dashboard-table-panel .partner-dashboard-section-heading {
+  margin: 0;
+  padding: 19px 20px;
+}
+
+.partner-layout .partner-dashboard-table-panel .hotel-work-table-scroll {
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.partner-layout .partner-dashboard-table-panel .hotel-work-table td > a {
+  color: #128476;
+  text-decoration: none;
+  font-size: 11px;
+}
+
+.partner-layout .partner-dashboard-table-panel .hotel-work-table td small {
+  font-size: 10px;
+}
+
+.partner-layout .partner-dashboard-table-panel .partner-dashboard-section-heading > div > span {
+  color: #7e9097;
+  font-size: 11px;
+}
+
+.partner-layout .partner-dashboard-stat.available {
+  border-top: 1px solid #dce6e7;
+}
+
+.partner-layout .partner-dashboard-stat.occupied {
+  border-top: 1px solid #dce6e7;
+}
+
+.partner-layout .partner-dashboard-stat.cleaning {
+  border-top: 1px solid #dce6e7;
+}
+
+.partner-layout .partner-dashboard-stat.maintenance {
+  border-top: 1px solid #dce6e7;
+}
+
+.partner-layout .partner-dashboard-stat.out_of_service {
+  border-top: 1px solid #dce6e7;
+}
+
+.partner-layout .partner-dashboard-status {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #edf2f7;
+  color: #526c7c;
+  font-size: 10px;
+}
+
+.partner-layout .partner-dashboard-status--checked_in {
+  background: #e6f5ee;
+  color: #27845b;
+}
+
+.partner-layout .partner-dashboard-status--confirmed {
+  background: #eaf0ff;
+  color: #4a68ad;
+}
+
+.partner-layout .partner-dashboard-status--pending_payment {
+  background: #fff5dc;
+  color: #9b751c;
+}
+
+.partner-layout .partner-dashboard-status--cancelled {
+  background: #fcebed;
+  color: #b55763;
+}
+
+.partner-layout .partner-dashboard-failure {
+  padding: 28px;
+  border: 1px dashed #cbd9dc;
+  border-radius: 12px;
+  background: #f8fbfb;
+  text-align: center;
+  color: #6a7f87;
+  font-size: 13px;
+}
+
+.partner-layout .partner-dashboard-failure p {
+  margin: 0 0 13px;
+}
+
+/* Front desk: one primary action; secondary tools open when requested. */
+.partner-layout .fd-page {
+  --fd-blue: #128476;
+  --fd-ink: #263e46;
+  background: transparent;
+}
+
+.partner-layout .fd-hero {
+  align-items: center;
+  padding: 0;
+  margin-bottom: 23px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #253b46;
+  box-shadow: none;
+}
+
+.partner-layout .fd-hero-copy h1 {
+  margin: 0 0 7px;
+  color: #253b46;
+  font-size: 27px;
+}
+
+.partner-layout .fd-hero-copy p {
+  color: #73858c;
+  font-size: 12px;
+}
+
+.partner-layout .fd-hero-copy > .fd-eyebrow,
+.partner-layout .fd-live {
+  display: none;
+}
+
+.partner-layout .fd-hero-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.partner-layout .fd-primary-white {
+  border-color: #128476;
+  background: #128476;
+  color: #fff;
+  box-shadow: none;
+}
+
+.partner-layout .fd-primary-white:hover:not(:disabled) {
+  background: #0c6c60;
+  color: #fff;
+}
+
+.partner-layout .management-tools-menu {
+  position: relative;
+}
+
+.partner-layout .management-tools-menu > summary {
+  padding: 11px 14px;
+  border: 1px solid #d5e0e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #526b75;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.partner-layout .management-tools-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.partner-layout .management-tools-menu[open] > summary {
+  border-color: #87b6ad;
+}
+
+.partner-layout .management-tools-menu .fd-hero-tools {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 30;
+  display: grid;
+  min-width: 245px;
+  padding: 8px;
+  border: 1px solid #dbe4e7;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 12px 30px #19393d1a;
+}
+
+.partner-layout .fd-hero-tools .fd-policy-trigger {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: #fff;
+  color: #435c68;
+  font-size: 11px;
+  text-align: left;
+}
+
+.partner-layout .fd-hero-tools .fd-policy-trigger:hover {
+  background: #edf6f3;
+}
+
+.partner-layout .fd-toolbar {
+  padding: 16px;
+  border: 1px solid #dce4e8;
+  border-radius: 14px;
+  box-shadow: 0 3px 13px #36503d03;
+  border-color: #e0e9e1;
+}
+
+.partner-layout .fd-workspace-switch {
+  margin-block: 16px;
+}
+
+.partner-layout .fd-workspace-switch > span {
+  color: #7f929a;
+  font-size: 11px;
+}
+
+.partner-layout .fd-view-switch {
+  padding: 4px;
+  border: 1px solid #dde5e7;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.partner-layout .fd-view-switch button {
+  padding: 8px 12px;
+  font-size: 11px;
+}
+
+.partner-layout .fd-view-switch button.active {
+  background: #e4f2ed;
+  color: #177e6e;
+  box-shadow: none;
+}
+
+.partner-layout .fd-content-layout {
+  display: block;
+}
+
+.partner-layout .fd-filters {
+  margin-bottom: 15px;
+  padding: 0;
+  border: 1px solid #dce5e7;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+  border-color: #e0e9e1;
+}
+
+.partner-layout .management-room-filters > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 17px;
+  color: #47616a;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.partner-layout .management-room-filters > summary::after {
+  content: '+';
+  color: #728a92;
+  font-size: 17px;
+}
+
+.partner-layout .management-room-filters[open] > summary::after {
+  content: '−';
+}
+
+.partner-layout .management-room-filters > summary > span {
+  margin-left: auto;
+  color: #87979c;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.partner-layout .management-room-filter-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 15px;
+  padding: 5px 17px 17px;
+}
+
+.partner-layout .management-room-filter-fields h3,
+.partner-layout .management-room-filter-fields .fd-filter-help {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.partner-layout .management-room-filter-fields label {
+  margin: 0;
+}
+
+.partner-layout .management-room-filter-fields .fd-filter {
+  margin: 0;
+}
+
+.partner-layout .fd-board {
+  padding: 19px;
+  border-color: #dce5e7;
+  border-radius: 13px;
+  box-shadow: none;
+}
+
+.partner-layout .fd-board-heading h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.partner-layout .fd-board-heading span {
+  font-size: 10px;
+}
+
+.partner-layout .fd-summary-strip {
+  gap: 8px;
+  margin: 15px 0 22px;
+}
+
+.partner-layout .fd-summary-strip button {
+  padding: 9px 12px;
+  background: #f7fafb;
+  border: 1px solid #e2eaed;
+  border-radius: 8px;
+  color: #5d727a;
+  font-size: 10px;
+}
+
+.partner-layout .fd-room-grid {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 13px;
+}
+
+.partner-layout .fd-room-card {
+  border: 1px solid #dce5e7;
+  border-top: 3px solid #249778;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 11px #36503d05;
+}
+
+.partner-layout .fd-room-card:hover {
+  box-shadow: 0 7px 19px #153d3a0b;
+}
+
+.partner-layout .fd-room-card--occupied {
+  border-top-color: #557ee4;
+}
+
+.partner-layout .fd-room-card--reserved {
+  border-top-color: #d9a347;
+}
+
+.partner-layout .fd-room-card--cleaning {
+  border-top-color: #e5b750;
+}
+
+.partner-layout .fd-room-card--maintenance {
+  border-top-color: #d9845b;
+}
+
+.partner-layout .fd-room-card--blocked {
+  border-top-color: #99a3ad;
+}
+
+.partner-layout .fd-room-card-head strong {
+  font-size: 23px;
+}
+
+.partner-layout .fd-room-card-head > span {
+  font-size: 9px;
+}
+
+.partner-layout .fd-room-main {
+  min-height: 101px;
+}
+
+.partner-layout .fd-room-footer {
+  border-top-color: #edf1f3;
+}
+
+.partner-layout .fd-room-footer button {
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.partner-layout .fd-room-footer > span {
+  font-size: 9px;
+}
+
+@media (max-width: 1250px) {
+  .partner-layout .partner-dashboard-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .partner-layout .fd-hero {
+    align-items: start;
+    gap: 17px;
+  }
+
+  .partner-layout .fd-hero-actions {
+    max-width: 360px;
+  }
+
+}
+
+@media (max-width: 700px) {
+  .partner-layout .partner-dashboard-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .partner-layout .partner-dashboard-stat {
+    padding: 16px;
+  }
+
+  .partner-layout .partner-dashboard-stat strong {
+    font-size: 28px;
+  }
+
+  .partner-layout .partner-dashboard-highlights {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .partner-layout .partner-dashboard-highlights strong {
+    font-size: 26px;
+  }
+
+  .partner-layout .hotel-work-toolbar label {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .partner-layout .partner-dashboard-primary {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .partner-layout .fd-hero {
+    flex-direction: column;
+  }
+
+  .partner-layout .fd-hero-actions {
+    width: 100%;
+    max-width: none;
+    justify-content: space-between;
+  }
+
+  .partner-layout .fd-workspace-switch {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .partner-layout .fd-workspace-switch > span {
+    display: none;
+  }
+
+  .partner-layout .fd-view-switch {
+    width: 100%;
+    display: flex;
+  }
+
+  .partner-layout .fd-view-switch button {
+    flex: 1;
+    padding: 8px 7px;
+    font-size: 10px;
+  }
+
+  .partner-layout .management-room-filter-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .partner-layout .management-room-filters > summary > span {
+    display: none;
+  }
+
+  .partner-layout .management-tools-menu .fd-hero-tools {
+    right: auto;
+    left: 0;
+  }
+
+  .partner-layout .fd-board {
+    padding: 14px;
+  }
+
+}
+
+/* =============================================================
+   VOYNESTA | HOTEL PARTNER — 2026-11-02
+   Bản điều chỉnh tổng thể: sidebar, topbar, KPI, lịch, form, bảng.
+   Giữ nguyên bố cục chức năng của dashboard và lễ tân ở trên.
+   Chỉ áp dụng cho .partner-layout.pms-hotel-partner.
+   ============================================================= */
+
+body .admin-layout.partner-layout.pms-hotel-partner {
+  --sh-blue: #007f7c;
+  --hotel-blue: #007f7c;
+  --hotel-blue-dark: #006c69;
+  --sh-soft: #e7f5f3;
+  --sh-sidebar: #ffffff;
+  --pms-teal: #007f7c;
+  --pms-ink: #173a4c;
+  --pms-muted: #597584;
+  --pms-border: #dce9ed;
+  --pms-bg: #f1f6f9;
+  --pms-night: #0d3448;
+  --pms-deep: #0d3448;
+  background:
+    radial-gradient(circle at 87% 2%, #dbefed 0, transparent 32%),
+    linear-gradient(145deg, #f5f9fb, #edf5f7 72%, #f2f8f9);
+  color: var(--pms-ink);
+  font: 14px/1.6 'Nunito Sans', 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-main-wrapper,
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content {
+  background: transparent;
+}
+
+/* SIDEBAR — cùng hệ xanh ngọc/navy với trang chủ */
+body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar {
+  color: #274d5d;
+  background: linear-gradient(165deg, #ffffff 12%, #f5fafb 100%);
+  border: 1px solid #dce9ed;
+  box-shadow: 0 12px 28px #0d344817;
+  overflow: hidden;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar-brand,
+body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar-brand strong {
+  color: #0d3448;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-brand-text > span,
+body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-heading {
+  color: #678391;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-brand-logo {
+  background: #edf7f7;
+  box-shadow: 0 5px 15px #0c455015;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-menu-search {
+  background: #f0f6f8;
+  color: #567788;
+  border-color: #d9e7ed;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-menu-search input {
+  background: transparent;
+  color: #183d4c;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-menu-search input::placeholder {
+  color: #708994;
+  opacity: 1;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar-nav {
+  scrollbar-color: #b9d7dc transparent;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .management-primary-nav,
+body .admin-layout.partner-layout.pms-hotel-partner .management-nav-group {
+  border-color: #e1edf0;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-link {
+  color: #3a6170;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-link:hover {
+  color: #006e6b;
+  background: #e9f5f3;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-link--active,
+body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-link--active:hover {
+  color: #006966;
+  background: #e0f3ef;
+  border-color: #b5ddd5;
+  box-shadow: inset 3px 0 #00877f;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-link--active::after {
+  background: #007f7c;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .management-group-toggle {
+  color: #2f5b6b;
+  background: #f0f6f8;
+  border: 1px solid #e0eaee;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .management-group-toggle:hover,
+body .admin-layout.partner-layout.pms-hotel-partner .management-group-toggle.is-current {
+  color: #006f6c;
+  background: #e5f3f1;
+  border-color: #c8e3de;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar-bottom {
+  padding: 12px;
+  background: #f1f8f9;
+  border-top: 1px solid #dce9ed;
+  min-width: 0;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar-account {
+  background: #ffffff;
+  border: 1px solid #d8e7e9;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px #0d34480c;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-account-avatar {
+  background: #def2ee;
+  color: #007571;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-account-info strong {
+  color: #143c4e;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-account-info span {
+  color: #667f8b;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-back-link {
+  color: #007572;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-logout-button {
+  color: #a8444d;
+}
+
+/* TOPBAR VÀ VÙNG NỘI DUNG */
+body .admin-layout.partner-layout.pms-hotel-partner .admin-topbar {
+  background: #ffffffed;
+  border: 1px solid #dfe9ed;
+  box-shadow: 0 5px 20px #0d34480a;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-role-badge {
+  color: #007673;
+  background: #e9f7f5;
+  border-color: #cae7e4;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content > :is(main, .biz-page) {
+  width: 100%;
+  min-width: 0;
+  max-width: 1560px;
+  padding: 22px 25px 36px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+/* TIÊU ĐỀ: dạng thẻ đồng bộ, không đẩy nút ra xa */
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-bookings-heading,
+  .hotel-work-heading,
+  .ops-hero,
+  .gx-heading,
+  .biz-heading,
+  .bsp-heading,
+  .hv-hero,
+  .fd-hero,
+  .finance-heading,
+  .admin-payments-heading,
+  .admin-hotels-header,
+  .admin-rt-heading,
+  .admin-rooms-heading
+) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  min-width: 0;
+  margin: 0 0 15px;
+  padding: 20px 24px;
+  border: 1px solid #d4e8e5;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #ffffff 50%, #eaf7f5);
+  box-shadow: 0 6px 18px #0d344809;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-bookings-heading,
+  .hotel-work-heading,
+  .ops-hero,
+  .gx-heading,
+  .biz-heading
+) > div:first-child {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-bookings-heading,
+  .hotel-work-heading,
+  .ops-hero,
+  .gx-heading,
+  .biz-heading
+) h1 {
+  margin: 3px 0 7px;
+  color: #143b4b;
+  font-size: clamp(23px, 2vw, 30px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-bookings-heading,
+  .hotel-work-heading,
+  .gx-heading
+) :is(p, span) {
+  line-height: 1.6;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .bchange-page-actions,
+  .pms-bookings-heading-actions,
+  .pms-calendar-header-actions
+) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .bchange-page-actions,
+  .pms-bookings-heading-actions,
+  .pms-calendar-header-actions
+) > :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  padding: 9px 14px;
+  border: 1px solid #cde2e4;
+  border-radius: 9px;
+  background: #fff;
+  color: #1d6067;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 3px 9px #0d344807;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .bchange-page-actions,
+  .pms-bookings-heading-actions
+) > button:first-of-type {
+  color: #ffffff;
+  background: #007f7c;
+  border-color: #007f7c;
+}
+
+/* KPI — KHẮC PHỤC CHỮ/SỐ DÍNH VÀO NHAU Ở NHIỀU TRANG */
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .pms-stats,
+  .pm-bookings-kpis,
+  .pms-bookings-kpis,
+  .pms-calendar-kpis,
+  .pms-products-kpis
+) {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 17px;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .pms-stats,
+  .pm-bookings-kpis,
+  .pms-bookings-kpis,
+  .pms-calendar-kpis,
+  .pms-products-kpis
+) > :is(.pms-stat, .pm-bookings-kpi, .pms-bookings-kpi, article) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 119px;
+  padding: 17px 19px;
+  border: 1px solid #dce8ed;
+  border-radius: 14px;
+  background: linear-gradient(165deg, #ffffff, #f8fcfc);
+  box-shadow: 0 6px 22px #0d34480b;
+  text-align: left;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .pms-stat,
+  .pm-bookings-kpi,
+  .pms-bookings-kpi,
+  .pms-calendar-kpis article,
+  .pms-products-kpis article
+) > :is(small, span):first-child {
+  display: block;
+  color: #53707e;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .pms-stat,
+  .pm-bookings-kpi,
+  .pms-bookings-kpi,
+  .pms-calendar-kpis article,
+  .pms-products-kpis article
+) > strong {
+  display: block;
+  margin: 0;
+  color: #007a75;
+  font-size: clamp(24px, 2.3vw, 30px);
+  font-weight: 750;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .pms-stat,
+  .pm-bookings-kpi,
+  .pms-bookings-kpi,
+  .pms-calendar-kpis article,
+  .pms-products-kpis article
+) > :is(small, span):last-child:not(:first-child) {
+  display: block;
+  color: #708896;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Không hiển thị thêm thẻ đếm trùng số KPI trên trang đặt phòng. */
+body .admin-layout.partner-layout.pms-hotel-partner
+.pms-bookings:has(> .pms-stats) > .admin-booking-total {
+  display: none;
+}
+
+/* BỘ LỌC, NÚT VÀ BẢNG DỮ LIỆU */
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-booking-filters,
+  .hotel-work-toolbar,
+  .pms-calendar-filter,
+  .biz-filters,
+  .gx-toolbar,
+  .ops-filters,
+  .finance-filters,
+  .hv-filters,
+  .fd-filters,
+  .admin-payments-filters,
+  .admin-rt-filters
+) {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+  padding: 15px 16px;
+  margin: 0 0 15px;
+  border: 1px solid #dce8ed;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 16px #0d344807;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-booking-filters,
+  .hotel-work-toolbar,
+  .pms-calendar-filter,
+  .biz-filters,
+  .gx-toolbar
+) > label {
+  display: flex;
+  flex: 1 1 170px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: #355767;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-booking-filters,
+  .hotel-work-toolbar,
+  .pms-calendar-filter
+) > label:first-child {
+  flex-grow: 1.4;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-booking-filters,
+  .hotel-work-toolbar,
+  .pms-calendar-filter,
+  .biz-filters,
+  .gx-toolbar
+) :is(input:not([type='checkbox']), select) {
+  width: 100%;
+  min-height: 41px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid #cfe0e6;
+  border-radius: 9px;
+  background: #fbfdfd;
+  color: #183e4f;
+  font-size: 12.5px;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-booking-filters,
+  .hotel-work-toolbar,
+  .pms-calendar-filter
+) > button {
+  flex: 0 0 auto;
+  min-height: 41px;
+  padding: 9px 14px;
+  border: 1px solid #cde4e0;
+  border-radius: 9px;
+  background: #eff8f6;
+  color: #006f6b;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content
+.admin-booking-filters > button[type='submit'] {
+  background: #007f7c;
+  color: #fff;
+  border-color: #007f7c;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-booking-table-scroll,
+  .hotel-work-table-scroll,
+  .biz-table-wrap,
+  .finance-table-wrap,
+  .pms-calendar-scroll,
+  .hotel-calendar-scroll
+) {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  border: 1px solid #dce8ed;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 18px #0d344808;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content table {
+  font-variant-numeric: tabular-nums;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content table th {
+  color: #3c5b6a;
+  background: #edf5f6;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content table td {
+  font-size: 12.5px;
+  color: #365766;
+  line-height: 1.5;
+}
+
+/* LỊCH PHÒNG: bảng có cuộn ngang bên trong, không kéo cả trang. */
+body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+.hotel-calendar-scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+.hotel-calendar {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+.hotel-calendar :is(th, td) {
+  min-width: 125px;
+  height: 65px;
+  padding: 7px;
+  border-right: 1px solid #e4edf0;
+  border-bottom: 1px solid #e4edf0;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+.hotel-calendar thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #eaf4f5;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+.hotel-calendar tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  min-width: 190px;
+  background: #fff;
+  text-align: left;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+.hotel-calendar thead th:first-child {
+  left: 0;
+  z-index: 5;
+  min-width: 190px;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+.calendar-booking {
+  display: block;
+  overflow: hidden;
+  margin: 2px 0;
+  padding: 7px;
+  border-left: 3px solid currentColor;
+  border-radius: 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+/* Một số trang có bảng phụ và panel hai cột. */
+body .admin-layout.partner-layout.pms-hotel-partner .pms-bookings
+.pms-booking-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(225px, 265px);
+  gap: 13px;
+  min-width: 0;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .pms-bookings
+.pms-booking-table-area {
+  min-width: 0;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .pms-bookings
+.pms-booking-side {
+  border: 1px solid #dce8ed;
+  border-radius: 13px;
+  background: #fff;
+  padding: 16px;
+  min-width: 0;
+}
+
+/* Tránh button mở form bị giữ kiểu trình duyệt mặc định. */
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-booking-table button,
+  .hotel-work-table button,
+  .pms-booking-side button
+) {
+  min-height: 33px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid #bfdfd8;
+  background: #eaf7f4;
+  color: #006f6b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  .admin-booking-table button,
+  .hotel-work-table button,
+  .pms-booking-side button
+):hover:not(:disabled) {
+  background: #d9f1ec;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content
+:focus-visible {
+  outline-color: #1a9b93;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1270px) {
+  body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+    .pms-stats,
+    .pm-bookings-kpis,
+    .pms-bookings-kpis,
+    .pms-calendar-kpis,
+    .pms-products-kpis
+  ) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body .admin-layout.partner-layout.pms-hotel-partner .pms-bookings
+  .pms-booking-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 740px) {
+  body .admin-layout.partner-layout.pms-hotel-partner
+  .admin-page-content > :is(main, .biz-page) {
+    padding: 15px 12px 27px;
+  }
+
+  body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+    .admin-bookings-heading,
+    .hotel-work-heading,
+    .ops-hero,
+    .gx-heading,
+    .biz-heading
+  ) {
+    padding: 17px;
+  }
+
+  body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+    .admin-booking-filters,
+    .hotel-work-toolbar,
+    .pms-calendar-filter
+  ) > label {
+    flex-basis: 180px;
+  }
+}
+
+@media (max-width: 520px) {
+  body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+    .pms-stats,
+    .pm-bookings-kpis,
+    .pms-bookings-kpis,
+    .pms-calendar-kpis,
+    .pms-products-kpis
+  ) {
+    gap: 9px;
+  }
+
+  body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+    .pms-stat,
+    .pm-bookings-kpi,
+    .pms-bookings-kpi,
+    .pms-calendar-kpis article,
+    .pms-products-kpis article
+  ) {
+    padding: 12px;
+  }
+}
+
+/* Panel nổi bật: luôn có tương phản đủ rõ khi dùng nền navy. */
+body .admin-layout.partner-layout.pms-hotel-partner
+.partner-dashboard-highlights > section:first-child > span {
+  color: #d7eff1;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner
+.partner-dashboard-highlights > section:first-child > strong {
+  color: #ffffff;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner
+.partner-dashboard-highlights > section:first-child > small {
+  color: #cce4e6;
+}
+
+body .admin-layout.partner-layout.pms-hotel-partner
+.partner-dashboard-highlights > section:first-child > a {
+  color: #aaf0dd;
+}

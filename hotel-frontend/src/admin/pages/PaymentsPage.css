@@ -1,0 +1,640 @@
+
+/* =========================================
+   PAYMENTS PAGE
+   ========================================= */
+
+.admin-payments-page {
+  min-height: calc(100vh - 76px);
+  padding: 30px;
+  color: #17233b;
+}
+
+.admin-payments-page * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+   ========================================= */
+
+.admin-payments-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+
+.admin-payments-eyebrow {
+  margin: 0 0 9px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.admin-payments-heading h1 {
+  margin: 0 0 10px;
+  font-size: 30px;
+}
+
+.admin-payments-heading p:last-child {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.admin-payments-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 41px;
+  padding: 10px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.admin-payments-button:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.admin-payments-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-payments-button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.admin-payments-button--primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.admin-payments-button--primary:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.admin-payments-button--success {
+  border-color: #15803d;
+  background: #15803d;
+  color: #ffffff;
+}
+
+.admin-payments-button--success:hover:not(:disabled) {
+  background: #166534;
+}
+
+/* =========================================
+   FEEDBACK
+   ========================================= */
+
+.admin-payments-success,
+.admin-payments-error,
+.admin-payments-message {
+  margin: 18px 0;
+  padding: 15px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.admin-payments-success {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.admin-payments-error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.admin-payments-message {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  text-align: center;
+}
+
+/* =========================================
+   FILTERS
+   ========================================= */
+
+.admin-payments-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.admin-payments-filters label {
+  display: flex;
+  min-width: 190px;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-payments-filters label:first-child {
+  flex: 2;
+}
+
+.admin-payments-filters input,
+.admin-payments-filters select {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #17233b;
+  font: inherit;
+}
+
+.admin-payments-filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* =========================================
+   SUMMARY
+   ========================================= */
+
+.admin-payments-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 17px 20px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+
+.admin-payments-summary > span {
+  color: #475569;
+  font-size: 13px;
+}
+
+.admin-payments-summary > strong {
+  color: #1d4ed8;
+  font-size: 24px;
+}
+
+.admin-payments-summary > small {
+  margin-left: auto;
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* =========================================
+   TABLE
+   ========================================= */
+
+.admin-payments-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.admin-payments-table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-payments-table th,
+.admin-payments-table td {
+  padding: 17px 15px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 12px;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.admin-payments-table th {
+  background: #f4f7fc;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-payments-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-payments-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.admin-payments-table td strong {
+  font-size: 12px;
+}
+
+.admin-payments-table td small {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* =========================================
+   STATUS BADGES
+   ========================================= */
+
+.admin-payments-status {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-payments-status--pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-payments-status--success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-payments-status--failed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.admin-payments-status--refunded,
+.admin-payments-status--partially_refunded {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* =========================================
+   PAGINATION
+   ========================================= */
+
+.admin-payments-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 26px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   MODAL BACKDROP
+   ========================================= */
+
+.admin-payment-modal-backdrop {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(3px);
+}
+
+/* =========================================
+   MODAL WINDOW
+   ========================================= */
+
+.admin-payment-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 850px);
+  max-height: calc(100dvh - 48px);
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+  outline: none;
+  background: #ffffff;
+  box-shadow:
+    0 25px 80px rgba(15, 23, 42, 0.3);
+}
+
+/* =========================================
+   MODAL HEADER
+   ========================================= */
+
+.admin-payment-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-payment-modal-heading p {
+  margin: 0 0 8px;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.admin-payment-modal-heading h2 {
+  margin: 0 0 9px;
+  color: #17233b;
+  font-size: 24px;
+}
+
+.admin-payment-modal-heading span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.admin-payment-modal-close {
+  display: grid;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #475569;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.admin-payment-modal-close:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.admin-payment-modal-close:focus-visible {
+  outline: 3px solid #93c5fd;
+}
+
+.admin-payment-modal-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   MODAL BODY
+   ========================================= */
+
+.admin-payment-modal-body {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 28px 20px;
+  overscroll-behavior: contain;
+}
+
+.admin-payment-modal-section {
+  padding: 23px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.admin-payment-modal-section:last-child {
+  border-bottom: none;
+}
+
+.admin-payment-modal-section h3 {
+  margin: 0 0 20px;
+  color: #1e40af;
+  font-size: 16px;
+}
+
+.admin-payment-modal-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.admin-payment-modal-grid > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.admin-payment-modal-grid > div > span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.admin-payment-modal-grid > div > strong {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  color: #17233b;
+  font-size: 14px;
+}
+
+/* =========================================
+   TRANSACTIONS
+   ========================================= */
+
+.admin-payment-modal-transactions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-payment-modal-transactions > div {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.admin-payment-modal-transactions > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-payment-modal-transactions strong {
+  font-size: 13px;
+}
+
+.admin-payment-modal-transactions span,
+.admin-payment-modal-transactions small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.admin-payment-modal-transactions small {
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.admin-payment-modal-note {
+  margin: 20px 0 0;
+  padding: 12px 15px;
+  border-radius: 9px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   MODAL FOOTER
+   ========================================= */
+
+.admin-payment-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 28px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 900px) {
+  .admin-payments-page {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-payments-page {
+    padding: 18px 13px;
+  }
+
+  .admin-payments-heading {
+    flex-direction: column;
+  }
+
+  .admin-payments-heading h1 {
+    font-size: 25px;
+  }
+
+  .admin-payments-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-payments-filters label {
+    width: 100%;
+  }
+
+  .admin-payments-filter-actions {
+    width: 100%;
+  }
+
+  .admin-payment-modal-backdrop {
+    padding: 10px;
+  }
+
+  .admin-payment-modal {
+    max-height: calc(100dvh - 20px);
+    border-radius: 13px;
+  }
+
+  .admin-payment-modal-heading,
+  .admin-payment-modal-footer {
+    padding: 17px;
+  }
+
+  .admin-payment-modal-body {
+    padding: 5px 17px 15px;
+  }
+
+  .admin-payment-modal-heading h2 {
+    font-size: 20px;
+  }
+
+  .admin-payment-modal-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-payments-button {
+    transition: none;
+  }
+}
+
+
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-payments ===== */
+.pms-hotel-partner .pms-payments .admin-payments-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:14px;padding:22px;background:linear-gradient(115deg,#fff 55%,#e6f6f4);border:1px solid #dce8ed;border-radius:15px}
+.pms-hotel-partner .pms-payments .admin-payments-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.pms-hotel-partner .pms-payments .admin-payments-summary>*,.pms-hotel-partner .pms-payments .admin-payments-summary article{border:1px solid #dce8ed;border-radius:12px;background:#fff;min-width:0;padding:15px;box-shadow:0 4px 17px #173b4b08}
+.pms-hotel-partner .pms-payments .admin-payments-filters{display:flex;flex-wrap:wrap;gap:11px;align-items:end;padding:14px;border:1px solid #dce8ed;border-radius:12px;background:#fff}
+.pms-hotel-partner .pms-payments .admin-payments-table-wrap{max-width:100%;overflow:auto;border:1px solid #dce8ed;border-radius:12px;background:#fff}
+.pms-hotel-partner .pms-payments .admin-payments-table{min-width:920px;width:100%}
+.pms-hotel-partner .pms-payments .admin-payment-modal{border-radius:15px}
+.pms-hotel-partner .pms-payments .admin-payments-button--primary{background:#007e77;color:#fff;border-color:#007e77}
+@media(max-width:950px){.pms-hotel-partner .pms-payments .admin-payments-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Thanh toán: form hoàn tiền / chi tiết giao dịch. */
+.pms-hotel-partner .pms-payments .admin-payments-summary strong {
+  font-weight: 750;
+  letter-spacing: -0.03em;
+}
+.pms-hotel-partner .pms-payments .admin-payment-modal {
+  color: #284754;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.pms-hotel-partner .pms-payments .admin-payment-modal-heading h2 {
+  color: #173847;
+  font-size: 21px;
+  font-weight: 700;
+}
+.pms-hotel-partner .pms-payments .admin-payment-modal-grid label {
+  color: #4e6b78;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pms-hotel-partner .pms-payments .admin-payment-modal-footer button {
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 10px;
+}

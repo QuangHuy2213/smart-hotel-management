@@ -1,0 +1,3516 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-11T13:53:09Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 1037736909,
+      "lat": 15.887589,
+      "lon": 108.3279837,
+      "tags": {
+        "addr:housenumber": "467",
+        "addr:street": "Hai Bà Trưng",
+        "name": "Golden Holiday",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1190580408,
+      "lat": 15.8804863,
+      "lon": 108.3427783,
+      "tags": {
+        "addr:housenumber": "397",
+        "addr:street": "Cửa Đại",
+        "email": "sunflowerhoian@gmail.com",
+        "name": "Sunflower Hotel",
+        "phone": "+845103939838",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1412287837,
+      "lat": 15.8824297,
+      "lon": 108.3251204,
+      "tags": {
+        "internet_access": "wired",
+        "internet_access:fee": "no",
+        "name": "Minh Quang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1500002352,
+      "lat": 15.8816219,
+      "lon": 108.3276885,
+      "tags": {
+        "name": "Hotel My Chau",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1984115166,
+      "lat": 15.8794633,
+      "lon": 108.3208587,
+      "tags": {
+        "addr:housenumber": "60",
+        "addr:street": "Hùng Vương",
+        "name": "Nhi Nhi Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2060866025,
+      "lat": 15.8744836,
+      "lon": 108.3235617,
+      "tags": {
+        "addr:housenumber": "127",
+        "addr:street": "Ngô Quyền",
+        "check_date": "2022-12-31",
+        "name": "Emerald Hoi An Riverside Resort",
+        "tourism": "hotel",
+        "website": "https://emeraldhoianriverside.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2076855914,
+      "lat": 15.877233,
+      "lon": 108.327529,
+      "tags": {
+        "addr:housenumber": "144",
+        "addr:street": "Trần Phú",
+        "name": "Khach San Phu Thinh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2076856055,
+      "lat": 15.8770406,
+      "lon": 108.3269156,
+      "tags": {
+        "addr:housenumber": "143",
+        "addr:street": "Trần Phú",
+        "check_date": "2023-01-01",
+        "name": "Vinh Hung",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2091401441,
+      "lat": 15.8761599,
+      "lon": 108.3245591,
+      "tags": {
+        "addr:housenumber": "69",
+        "name": "An Hoi",
+        "note": "add address",
+        "source": "survey",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2091401454,
+      "lat": 15.8761954,
+      "lon": 108.3249199,
+      "tags": {
+        "addr:housenumber": "61",
+        "addr:street": "Nguyễn Phúc Chu",
+        "check_date": "2022-12-31",
+        "fax": "+84 (510) 3911697",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Long Life Riverside",
+        "phone": "+84 (510) 3911696",
+        "tourism": "hotel",
+        "website": "http://longliferiverside.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2092582353,
+      "lat": 15.8772983,
+      "lon": 108.3319068,
+      "tags": {
+        "addr:housenumber": "7/2",
+        "addr:street": "hẻm Trần Phú",
+        "name": "Pho Hoi",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2269957318,
+      "lat": 15.875959,
+      "lon": 108.3228119,
+      "tags": {
+        "addr:housenumber": "2",
+        "addr:street": "Thoai Ngoc Hau",
+        "check_date": "2023-01-01",
+        "name": "Little Hoi An Boutique Hotel & Spa",
+        "source": "survey",
+        "tourism": "hotel",
+        "website": "https://www.littlehoiangroup.com/little-hoi-an"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2269957322,
+      "lat": 15.8813341,
+      "lon": 108.3505455,
+      "tags": {
+        "alt_name": "Bamboo Village",
+        "name": "Riverside Bamboo Resort",
+        "note": "add alt name",
+        "source": "survey",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2271214793,
+      "lat": 15.8774464,
+      "lon": 108.3359654,
+      "tags": {
+        "addr:housenumber": "1",
+        "addr:street": "Phạm Hồng Thái",
+        "brand": "Anantara",
+        "check_date": "2023-01-03",
+        "name": "Anantara Resort",
+        "source": "survey",
+        "tourism": "hotel",
+        "website": "https://www.anantara.com/en/hoi-an/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2461409077,
+      "lat": 15.8821066,
+      "lon": 108.3244743,
+      "tags": {
+        "name": "Phương Đông Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2461409080,
+      "lat": 15.882731,
+      "lon": 108.3242914,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:housenumber": "16",
+        "addr:street": "Bà Triệu",
+        "name": "Thien Thanh Boutique Hotel",
+        "phone": "+845103916545",
+        "tourism": "hotel",
+        "website": "https://www.hoianthienthanhhotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2483521469,
+      "lat": 15.8775122,
+      "lon": 108.3351504,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:housenumber": "6-8",
+        "addr:street": "Phan Bội Châu",
+        "check_date": "2023-01-03",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Ha An Hotel",
+        "tourism": "hotel",
+        "website": "https://www.haanhotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2576189183,
+      "lat": 15.8833375,
+      "lon": 108.3564643,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:street": "Thanh Dong",
+        "check_date": "2023-01-02",
+        "email": "info@ancienthousevillage.com",
+        "fax": "+84.510.3933378",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Ancient House Village Resort",
+        "name:de": "Ancient House Village Resort",
+        "phone": "+84.510.3933377",
+        "smoking": "yes",
+        "stars": "4",
+        "tourism": "hotel",
+        "website": "https://www.ancienthousevillage.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2921270066,
+      "lat": 15.881255,
+      "lon": 108.3260943,
+      "tags": {
+        "addr:housenumber": "696",
+        "addr:street": "Hai Bà Trưng",
+        "name": "Hoa Binh Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3093689361,
+      "lat": 15.8829536,
+      "lon": 108.327237,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:district": "Quang Nam",
+        "addr:housenumber": "39",
+        "addr:street": "Trần Cao Vân",
+        "name": "Phuoc An Hotel",
+        "phone": "(84.510) 3916757",
+        "tourism": "hotel",
+        "website": "http://www.phuocanhotelhoian.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3098817943,
+      "lat": 15.8850499,
+      "lon": 108.3492217,
+      "tags": {
+        "addr:housenumber": "330",
+        "addr:street": "Cửa Đại",
+        "disused:tourism": "hotel",
+        "email": "info@lanternboutiquehoian.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Lantern Boutique Hoi An",
+        "phone": "+84 (0) 235 3923 357",
+        "tourism": "hotel",
+        "website": "https://www.lanternboutiquehoian.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3103216234,
+      "lat": 15.8754728,
+      "lon": 108.3269217,
+      "tags": {
+        "addr:housenumber": "20",
+        "addr:street": "Nguyễn Phúc Tần",
+        "internet_access": "wlan",
+        "name": "Homestay The Corner",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3128739956,
+      "lat": 15.8784987,
+      "lon": 108.3378221,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:housenumber": "288",
+        "addr:street": "Nguyễn Duy Hiệu",
+        "addr:subdistrict": "Son Phong",
+        "brand": "Le Pavillion",
+        "name": "Le Pavillion Gallery Hotel & Spa",
+        "tourism": "hotel",
+        "website": "https://lepavillonhoiangroup.com/gallery-hotel-spa/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3205430512,
+      "lat": 15.8882007,
+      "lon": 108.352124,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Hoi An Trails Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3261120161,
+      "lat": 15.8798805,
+      "lon": 108.3367728,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:housenumber": "576",
+        "addr:street": "Cửa Đại",
+        "internet_access": "wlan",
+        "internet_access:ssid": "HaiYen.1.3",
+        "name": "Hai Yen Hotel",
+        "note": "accommodation",
+        "phone": "+842353862445",
+        "tourism": "hotel",
+        "website": "https://haiauhotels.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3280816789,
+      "lat": 15.8964889,
+      "lon": 108.3672024,
+      "tags": {
+        "name": "Hoi An Beach Resort",
+        "name:de": "Hoi An Beach Resort",
+        "tourism": "hotel",
+        "website": "https://www.hoianbeachresort.com.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3319583927,
+      "lat": 15.8724178,
+      "lon": 108.3361248,
+      "tags": {
+        "email": "nfo@windbellhomestay.com.vn",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Windbell Homestay Villa",
+        "phone": "+84 510 3930 888",
+        "tourism": "hotel",
+        "website": "http://www.windbellhomestay.com.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3403177036,
+      "lat": 15.8745452,
+      "lon": 108.3254367,
+      "tags": {
+        "addr:street": "Ngô Quyền",
+        "check_date": "2023-01-01",
+        "name": "The Village",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3488436830,
+      "lat": 15.8800171,
+      "lon": 108.3164695,
+      "tags": {
+        "name": "Essence Hotel & Spa Hoi An",
+        "source": "http://www.hoianessencehotel.com/",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3640168108,
+      "lat": 15.8886058,
+      "lon": 108.3277646,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:housenumber": "71",
+        "addr:street": "Thích Quảng Đức",
+        "name": "Tân Phương Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3640168115,
+      "lat": 15.8895164,
+      "lon": 108.3294909,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:housenumber": "5",
+        "addr:street": "Lê Đình Thám",
+        "name": "Salute Hotel & Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3640168117,
+      "lat": 15.8887615,
+      "lon": 108.3291767,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "201-203",
+        "addr:street": "Lý Thái Tổ",
+        "name": "Prince Hoàng Tử Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3671863956,
+      "lat": 15.8863418,
+      "lon": 108.3574263,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "Tổ 4, Khối Thanh Tây",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Cửa Đại",
+        "addr:subdistrict": "Cẩm Châu",
+        "name": "Hoi An Red Frangipani Villa",
+        "operator": "Biệt thự Du lịch Sứ Đỏ",
+        "phone": "+84 510 3941 555",
+        "smoking": "no",
+        "source": "https://www.facebook.com/pages/Hoi-An-Red-Frangipani-Villa/844296012305313?ref=settings",
+        "tourism": "hotel",
+        "website": "http://www.hoianredfrangipanivilla.com/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3810757357,
+      "lat": 15.8886867,
+      "lon": 108.3575479,
+      "tags": {
+        "addr:housenumber": "To. 4",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Rice Flower Homestay",
+        "phone": "+84 510 6268 573",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4142124495,
+      "lat": 15.8892378,
+      "lon": 108.3301425,
+      "tags": {
+        "addr:street": "Lê Đình Thám",
+        "email": "hoiansincerityhotel@gmail.com",
+        "internet_access": "wlan",
+        "name": "Sincerity",
+        "phone": "845103666188",
+        "tourism": "hotel",
+        "website": "https://hoiansincerityhotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4180358889,
+      "lat": 15.8788118,
+      "lon": 108.3466062,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Countryside Moon Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4201455789,
+      "lat": 15.8816388,
+      "lon": 108.3399278,
+      "tags": {
+        "name": "Green Glass Land Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4206176790,
+      "lat": 15.8793694,
+      "lon": 108.3442977,
+      "tags": {
+        "name": "Azalea Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4216598090,
+      "lat": 15.8888472,
+      "lon": 108.3294637,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Hoi An Viva Villa Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4237508194,
+      "lat": 15.9080889,
+      "lon": 108.3481878,
+      "tags": {
+        "air_conditioning": "yes",
+        "name": "Lam Hung Seaside Homestay Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4240709691,
+      "lat": 15.878582,
+      "lon": 108.3450488,
+      "tags": {
+        "addr:housenumber": "162",
+        "addr:street": "Trần Nhân Tông",
+        "email": "sales@betelgardenhomestay.com",
+        "internet_access": "wlan",
+        "name": "Betel Garden Homestay Villas",
+        "phone": "+84 510 3924 165",
+        "tourism": "hotel",
+        "website": "www.betelgardenhomestay.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4245851689,
+      "lat": 15.9035617,
+      "lon": 108.3294227,
+      "tags": {
+        "addr:street": "Hai Bà Trưng",
+        "internet_access": "wlan",
+        "name": "Osaka Villa hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4253872198,
+      "lat": 15.8794309,
+      "lon": 108.3189976,
+      "tags": {
+        "name": "Blue Clouds Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4256495990,
+      "lat": 15.902157,
+      "lon": 108.3417847,
+      "tags": {
+        "addr:postcode": "560000",
+        "addr:street": "Tra Que Vegetable Village, Hai Bà Trung, Cam Ha, tp. Hoi An, Quang Nam, 560000",
+        "name": "The Moon River Hotel",
+        "phone": "+845103863779",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4259796090,
+      "lat": 15.8883328,
+      "lon": 108.3608879,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Muca Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4267355490,
+      "lat": 15.8831372,
+      "lon": 108.327357,
+      "tags": {
+        "addr:housenumber": "187",
+        "addr:street": "Lý Thường Kiệt",
+        "internet_access": "wlan",
+        "name": "EMM Hotel Hoi An",
+        "operator": "TMG",
+        "phone": "+845106269999",
+        "tourism": "hotel",
+        "website": "https://www.emmhotels.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4271220139,
+      "lat": 15.8834523,
+      "lon": 108.3262961,
+      "tags": {
+        "addr:housenumber": "22",
+        "addr:street": "Trần Cao Vân",
+        "email": "info@hoianviethouse.com",
+        "name": "Viet House Homestay",
+        "phone": "+84914744077",
+        "tourism": "hotel",
+        "website": "http://hoianviethouse.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4272604690,
+      "lat": 15.8805767,
+      "lon": 108.3265494,
+      "tags": {
+        "addr:housenumber": "627",
+        "addr:street": "Hai Bà Trưng",
+        "internet_access": "wlan",
+        "name": "Hoi Pho",
+        "phone": "+84906454707",
+        "tourism": "hotel",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4274764489,
+      "lat": 15.8841631,
+      "lon": 108.3248706,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "BACH DANG HOI AN HOTEL",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4279124889,
+      "lat": 15.8757308,
+      "lon": 108.321928,
+      "tags": {
+        "name": "Nova Villa Hoian",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4292085690,
+      "lat": 15.8836,
+      "lon": 108.3275049,
+      "tags": {
+        "addr:street": "Lý Thường Kiệt",
+        "name": "Almanity Hoi An",
+        "name:en": "Almanity Hoi An Bookstore",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4298174590,
+      "lat": 15.9092016,
+      "lon": 108.3440754,
+      "tags": {
+        "name": "Seasnail Homestay",
+        "phone": "0769 123 789",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4300126591,
+      "lat": 15.8751516,
+      "lon": 108.3194002,
+      "tags": {
+        "addr:housenumber": "180",
+        "addr:street": "Đường Nguyễn Phúc Tần",
+        "check_date": "2023-01-01",
+        "internet_access": "wlan",
+        "name": "B'Lan Riverside Villa",
+        "tourism": "hotel",
+        "website": "https://www.facebook.com/blanriversidevilla/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4308428089,
+      "lat": 15.9123297,
+      "lon": 108.3374432,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Vu's Bungalows",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4327027393,
+      "lat": 15.8817635,
+      "lon": 108.3280701,
+      "tags": {
+        "addr:housenumber": "86",
+        "addr:street": "Trần Cao Vân",
+        "internet_access": "wlan",
+        "name": "Típi Hostel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4349312893,
+      "lat": 15.889084,
+      "lon": 108.3300474,
+      "tags": {
+        "addr:city": "Hoi An",
+        "name": "Sunshine Hotel",
+        "tourism": "hotel",
+        "website": "https://sunshinehotelhoian.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4355467392,
+      "lat": 15.878257,
+      "lon": 108.3408011,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:street": "Nguyễn Duy Hiệu",
+        "email": "jessicahousevn@gmail.com",
+        "name": "Jessica's House (Mina Le villa)",
+        "opening_hours": "Mo-Su 06:00-22:00",
+        "phone": "+84935852130",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4360794990,
+      "lat": 15.8759544,
+      "lon": 108.3242272,
+      "tags": {
+        "addr:housenumber": "4",
+        "addr:street": "Nguyễn Phúc Chu",
+        "check_date": "2023-01-01",
+        "email": "hoiangoldenriver@gmail.com",
+        "internet_access": "wlan",
+        "name": "Golden River Hotel",
+        "opening_hours": "24/7",
+        "phone": "+845103939396",
+        "source": "survey",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4364922693,
+      "lat": 15.9262426,
+      "lon": 108.32322,
+      "tags": {
+        "name": "Simbas hotel",
+        "name:vi": "simbas hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4401153403,
+      "lat": 15.8725482,
+      "lon": 108.3324588,
+      "tags": {
+        "addr:street": "Cầu Cấm Nam",
+        "internet_access": "wlan",
+        "name": "Van Loi Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4401378390,
+      "lat": 15.892496,
+      "lon": 108.3617952,
+      "tags": {
+        "name": "Indochina Hotel",
+        "name:de": "Indochina Hotel",
+        "name:vi": "Indochina Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4490163593,
+      "lat": 15.8826779,
+      "lon": 108.3272256,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "hoamy II Hotel",
+        "name:vi": "hoamy II Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4510545591,
+      "lat": 15.8841677,
+      "lon": 108.3444897,
+      "tags": {
+        "addr:housenumber": "119A",
+        "addr:street": "Trần Nhật Duật",
+        "email": "info@phucthaovilla.com",
+        "internet_access": "wlan",
+        "name": "Phuc Thao Villa",
+        "name:de": "Phuc Thao Villa",
+        "phone": "845103938868",
+        "tourism": "hotel",
+        "website": "https://www.phucthaovilla.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4597097805,
+      "lat": 15.8745882,
+      "lon": 108.3323835,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Banana Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4614042005,
+      "lat": 15.880295,
+      "lon": 108.32429,
+      "tags": {
+        "name": "TNT Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4621678589,
+      "lat": 15.8816429,
+      "lon": 108.3366261,
+      "tags": {
+        "name": "Big Brother Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4718378791,
+      "lat": 15.8805156,
+      "lon": 108.2982121,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Riverside Pottery Village Hoi An",
+        "name:de": "Riverside Pottery Village Hoi An",
+        "name:en": "Riverside Pottery Village Hoi An",
+        "name:vi": "Riverside Pottery Village Hoi An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4750792723,
+      "lat": 15.8839475,
+      "lon": 108.3262684,
+      "tags": {
+        "addr:housenumber": "209",
+        "addr:street": "Lý Thường Kiệt",
+        "internet_access": "wlan",
+        "name": "Uptown Hotel",
+        "name:vi": "Uptown Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4783118621,
+      "lat": 15.8710383,
+      "lon": 108.3493234,
+      "tags": {
+        "addr:housenumber": "122",
+        "addr:street": "Nguyen Khoa",
+        "internet_access": "wlan",
+        "name": "Coconut Garden",
+        "name:en": "Coconut Garden Homestay",
+        "name:nl": "Coconut Garden Homestay",
+        "name:vi": "Coconut Garden Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4789214821,
+      "lat": 15.8812628,
+      "lon": 108.3464312,
+      "tags": {
+        "addr:housenumber": "186",
+        "addr:street": "Trần Nhật Duật",
+        "internet_access": "wlan",
+        "name": "Trendy life villa",
+        "name:vi": "Trendy life villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5023232355,
+      "lat": 15.9001998,
+      "lon": 108.3562109,
+      "tags": {
+        "air_conditioning": "yes",
+        "name": "homestay Lan Van",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5023232364,
+      "lat": 15.9072833,
+      "lon": 108.3473282,
+      "tags": {
+        "air_conditioning": "yes",
+        "name": "Sea Snails Homestay",
+        "phone": "0769 123 789",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5023232365,
+      "lat": 15.9076515,
+      "lon": 108.3473017,
+      "tags": {
+        "name": "An Bang Vera Villas",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5023232366,
+      "lat": 15.9069174,
+      "lon": 108.3482889,
+      "tags": {
+        "air_conditioning": "yes",
+        "name": "Blue An Bang Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5023232367,
+      "lat": 15.9072326,
+      "lon": 108.3487973,
+      "tags": {
+        "air_conditioning": "yes",
+        "name": "Tan Thanh Garden 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5128007196,
+      "lat": 15.8758174,
+      "lon": 108.3222674,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "9",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Thoại Ngọc Hầu",
+        "addr:subdistrict": "Cẩm Phô",
+        "check_date": "2023-01-01",
+        "name": "Lantana Hoi An Boutique Hotel",
+        "tourism": "hotel",
+        "website": "https://lantanahoian.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5237669217,
+      "lat": 15.888753,
+      "lon": 108.3285711,
+      "tags": {
+        "name": "Green Hill Hotel",
+        "tourism": "hotel",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5313282922,
+      "lat": 15.8753573,
+      "lon": 108.3460042,
+      "tags": {
+        "addr:housenumber": "40",
+        "addr:street": "Huyên Trân Công Chúa",
+        "email": "khamyriversideresort@gmail.com",
+        "internet_access": "wlan",
+        "name": "Khamy Café",
+        "phone": "02353864 449",
+        "tourism": "hotel",
+        "website": "http://khamyriversideresort.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5347001512,
+      "lat": 15.8756437,
+      "lon": 108.3450023,
+      "tags": {
+        "addr:street": "Huyen Tran Cong Chua",
+        "name": "Triple Riverside Villas",
+        "phone": "+845103922555",
+        "tourism": "hotel",
+        "website": "http://sunboathotel.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5400170221,
+      "lat": 15.8797503,
+      "lon": 108.319306,
+      "tags": {
+        "name": "Little Hoian Central Boutique Hotel & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5420570779,
+      "lat": 15.879722,
+      "lon": 108.325204,
+      "tags": {
+        "addr:housenumber": "131/12",
+        "addr:street": "Trần Hưng Đạo",
+        "internet_access": "wlan",
+        "name": "Nu Ni Homestay",
+        "opening_hours": "24/7",
+        "phone": "+845103927979",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5434435751,
+      "lat": 15.9077945,
+      "lon": 108.3487873,
+      "tags": {
+        "addr:city": "Cam An, Hoi An, Quang Nam",
+        "addr:street": "17 Nguyen Phan Vinh",
+        "air_conditioning": "yes",
+        "name": "Santa Villa Hoi An",
+        "name:en": "Santa Villa",
+        "tourism": "hotel",
+        "website": "https://santavillahoian.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444621501,
+      "lat": 15.8799987,
+      "lon": 108.3261811,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:district": "Hội An",
+        "addr:housenumber": "80",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Trần Hưng Đạo",
+        "addr:subdistrict": "Phường Cẩm phô",
+        "internet_access": "yes",
+        "name": "Khách sạn Công Đoàn Hội An",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444639628,
+      "lat": 15.8799891,
+      "lon": 108.3262799,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:district": "Hội An",
+        "addr:housenumber": "78",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Trần Hưng Đạo",
+        "addr:subdistrict": "Phường Cẩm phô",
+        "internet_access": "wlan",
+        "name": "Thanh Vân 1",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444670918,
+      "lat": 15.8800065,
+      "lon": 108.3252434,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:district": "Hội An",
+        "addr:housenumber": "129",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Trần Hưng Đạo",
+        "addr:subdistrict": "Phường Cẩm phô",
+        "name": "Hoi An Sala",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444684504,
+      "lat": 15.8799317,
+      "lon": 108.3251631,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:district": "Hội An",
+        "addr:housenumber": "131/12",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Trần Hưng Đạo",
+        "addr:subdistrict": "Phường Cẩm phô",
+        "amenity": "cafe",
+        "name": "Café Tin;",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5444685015,
+      "lat": 15.8807525,
+      "lon": 108.3245259,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:district": "Hội An",
+        "addr:housenumber": "86",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Trần Hưng Đạo",
+        "addr:subdistrict": "Phường Cẩm phô",
+        "name": "Allegro Hoi An Luxury Hotel & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5447310430,
+      "lat": 15.8802989,
+      "lon": 108.3428569,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:housenumber": "377",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Cửa Đại",
+        "addr:subdistrict": "cẩm Châu",
+        "check_date": "2023-11-06",
+        "contact:email": "info@ancienthouseresort.com",
+        "contact:fax": "+84 235 3923477",
+        "contact:phone": "+84 235 3923377",
+        "contact:website": "https://www.ancienthouseresort.com/",
+        "internet_access": "wlan",
+        "name": "Hoi An Ancient House Resort & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5468383324,
+      "lat": 15.8799518,
+      "lon": 108.3254989,
+      "tags": {
+        "alt_name": "Raon Hotel, Ancient Town Hotel",
+        "name": "ON - Ancient Town",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5544530026,
+      "lat": 15.8750672,
+      "lon": 108.3237076,
+      "tags": {
+        "name": "Phuc An",
+        "name:vi": "Phuc An Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5594172424,
+      "lat": 15.8811378,
+      "lon": 108.3258674,
+      "tags": {
+        "name": "Hoa Binh Hostel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5594172524,
+      "lat": 15.8806856,
+      "lon": 108.325839,
+      "tags": {
+        "name": "Hoa Binh Hostel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5656304557,
+      "lat": 15.8893173,
+      "lon": 108.3288337,
+      "tags": {
+        "addr:housenumber": "226",
+        "addr:street": "Lý Thái Tổ",
+        "internet_access": "wlan",
+        "name": "Emerald Waters Hotel & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5668675327,
+      "lat": 15.8828631,
+      "lon": 108.3242966,
+      "tags": {
+        "addr:housenumber": "16",
+        "addr:street": "Bà Triệu",
+        "name": "Thiện Thanh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5668706621,
+      "lat": 15.8822811,
+      "lon": 108.3244217,
+      "tags": {
+        "addr:housenumber": "30",
+        "addr:street": "Bà Triệu",
+        "name": "Hoa cà",
+        "name:en": "Lilac",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5672801722,
+      "lat": 15.8797452,
+      "lon": 108.3236264,
+      "tags": {
+        "addr:street": "45 Le Quy Don St. Hoi An City",
+        "description": "2 stars",
+        "internet_access": "wlan",
+        "name": "Hoang Trinh",
+        "opening_hours": "24/7",
+        "tourism": "hotel",
+        "website": "http://hoianhoangtrinhhotel.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5680792523,
+      "lat": 15.9050134,
+      "lon": 108.3121611,
+      "tags": {
+        "addr:street": "Nguyễn Chí Thanh",
+        "internet_access": "wlan",
+        "name": "Biệt Thự Hương Xưa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5694371274,
+      "lat": 15.8772087,
+      "lon": 108.3169024,
+      "tags": {
+        "addr:housenumber": "90",
+        "addr:street": "Nguyen Du",
+        "name": "Corner Riverside Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5759171234,
+      "lat": 15.8798063,
+      "lon": 108.3187422,
+      "tags": {
+        "name": "Huy Hoang Garden Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5759182347,
+      "lat": 15.8798106,
+      "lon": 108.318913,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "101",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Hùng Vương",
+        "addr:subdistrict": "Cẩm Phô",
+        "name": "Smart Garden Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5777933951,
+      "lat": 15.8745316,
+      "lon": 108.3332791,
+      "tags": {
+        "addr:housenumber": "1",
+        "addr:street": "Nguyễn Tri Phương",
+        "name": "Pho Hoi Riverside Resort",
+        "rooms": "72",
+        "tourism": "hotel",
+        "website": "http://www.phohoiresort.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5800843761,
+      "lat": 15.8785208,
+      "lon": 108.3225385,
+      "tags": {
+        "addr:housenumber": "1/2",
+        "addr:street": "Hung Vuon",
+        "name": "Longan Homestay",
+        "phone": "+84905334964",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5805974253,
+      "lat": 15.8752461,
+      "lon": 108.3268048,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "D Central Homestay",
+        "name:vi": "D Central Homestay - nice & brand newly decorated!",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5893731785,
+      "lat": 15.8828657,
+      "lon": 108.3269773,
+      "tags": {
+        "addr:housenumber": "44",
+        "addr:street": "Trần Cao Vân",
+        "email": "hoamyhotel2003@yahoo.com",
+        "internet_access": "wlan",
+        "name": "Hoa My II",
+        "phone": "0905518569",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6024491885,
+      "lat": 15.8827523,
+      "lon": 108.3461086,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "The Earth Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6084612826,
+      "lat": 15.9155594,
+      "lon": 108.3357696,
+      "tags": {
+        "email": "localanbangbeachhomestay@gmail.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Local Beach Homestay",
+        "operator": "Mrs Huyen",
+        "phone": "+84 90 352 20 30",
+        "tourism": "hotel",
+        "website": "http://www localbeachhomestay.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6150394086,
+      "lat": 15.8849728,
+      "lon": 108.328769,
+      "tags": {
+        "name": "pham gia villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6155326585,
+      "lat": 15.8792544,
+      "lon": 108.3207721,
+      "tags": {
+        "name": "Khong Cam Garden Villas",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6231515285,
+      "lat": 15.8759177,
+      "lon": 108.3561839,
+      "tags": {
+        "addr:street": "Trần Nhân Tông",
+        "email": "reservation@nghegardenresort.com",
+        "internet_access": "wlan",
+        "name": "Nghé Garden Resort",
+        "name:en": "Nghe Garden Resort",
+        "phone": "+84 96 838 40 19",
+        "tourism": "hotel",
+        "website": "http://nghegardenresort.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6324736885,
+      "lat": 15.8893333,
+      "lon": 108.3735175,
+      "tags": {
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Sun Paradise Villa",
+        "name:de": "Sun Paradise Villa",
+        "name:en": "Sun Paradise Villa",
+        "name:vi": "Sun Paradise Villa",
+        "tourism": "hotel",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6332267186,
+      "lat": 15.8771598,
+      "lon": 108.3448725,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Green Grapefruit Villa",
+        "tourism": "hotel",
+        "website": "https://greengrapefruitvilla.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6342603185,
+      "lat": 15.8716493,
+      "lon": 108.345441,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "77",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Nguyễn Khoa",
+        "addr:subdistrict": "Cẩm Nam",
+        "air_conditioning": "yes",
+        "brand": "the best homestay in Hoi An",
+        "email": "nangvensong05082018@gmail.com",
+        "guest_house": "homestay",
+        "internet_access": "yes",
+        "internet_access:fee": "yes",
+        "name": "Sunny Riverside Homestay",
+        "rooms": "8",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6348020481,
+      "lat": 15.8789196,
+      "lon": 108.3466505,
+      "tags": {
+        "name": "Bougain Villeas Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6348023357,
+      "lat": 15.8785795,
+      "lon": 108.3465387,
+      "tags": {
+        "name": "Jasmine Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6354803662,
+      "lat": 15.8859564,
+      "lon": 108.3656606,
+      "tags": {
+        "name": "Lime Villa Hoi An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6489545487,
+      "lat": 15.8825963,
+      "lon": 108.3327609,
+      "tags": {
+        "addr:street": "Lo 56 Ly Nam De",
+        "email": "greentownhotel@gmail.com",
+        "name": "Green Town Hotel",
+        "phone": "0928373777",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6602472711,
+      "lat": 15.876968,
+      "lon": 108.3205765,
+      "tags": {
+        "name": "Heritage Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6669332386,
+      "lat": 15.8941068,
+      "lon": 108.3092754,
+      "tags": {
+        "name": "Alana Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6696115989,
+      "lat": 15.8989566,
+      "lon": 108.318726,
+      "tags": {
+        "addr:street": "Nguyễn Chí Thanh",
+        "internet_access": "wlan",
+        "name": "Villa Loan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6707482486,
+      "lat": 15.8816919,
+      "lon": 108.3366166,
+      "tags": {
+        "addr:housenumber": "16",
+        "addr:street": "Lý Thái Tổ",
+        "email": "irisvillahoian@gmail.com",
+        "internet_access": "wlan",
+        "name": "Iris Villa Hoi An",
+        "opening_hours": "24/7",
+        "phone": "02353916768",
+        "tourism": "hotel",
+        "website": "https://irisvillahoian.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6873081190,
+      "lat": 15.8772948,
+      "lon": 108.2992938,
+      "tags": {
+        "name": "Terracotta Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6911021685,
+      "lat": 15.8745519,
+      "lon": 108.3261206,
+      "tags": {
+        "addr:housenumber": "80",
+        "addr:street": "Ngô Quyền",
+        "internet_access": "wlan",
+        "name": "Hoa Thu Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7090128155,
+      "lat": 15.9142742,
+      "lon": 108.3376913,
+      "tags": {
+        "name": "Peach House Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7104425730,
+      "lat": 15.8753154,
+      "lon": 108.3195538,
+      "tags": {
+        "addr:housenumber": "47",
+        "addr:street": "Thoại Ngọc Hầu",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Ann Retreat Resport & Spa",
+        "tourism": "hotel",
+        "website": "https://www.annretreatresort.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7242792185,
+      "lat": 15.8811628,
+      "lon": 108.3274707,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Vinh Khang;Vinh khang homestay",
+        "operator": "nouveau homestay, bien situé. La chambre 201 pour 400000vnd, 2 lits, terrasse etc. Probablement après ouverture la chambre sera plus chère. Les gens sont adorables.",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7866791124,
+      "lat": 15.8808257,
+      "lon": 108.3272575,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "44/8",
+        "addr:postcode": "560000",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Trần Cao Vân",
+        "addr:subdistrict": "Phường Cẩm phô",
+        "air_conditioning": "yes",
+        "email": "hoianheartlodge@gmail.com",
+        "image": "https://scontent.fdad3-2.fna.fbcdn.net/v/t1.0-9/71014848_101951784540750_4760719931899641856_n.png?_nc_cat=105&_nc_sid=09cbfe&_nc_ohc=NNQ4UBH7ercAX8anjTM&_nc_ht=scontent.fdad3-2.fna&oh=239910359000de0fbbbd84d78a12d275&oe=5F73E171",
+        "internet_access": "yes",
+        "name": "Hoi An Heart Lodge",
+        "phone": "+84708300781",
+        "tourism": "hotel",
+        "website": "hoianheartlodge.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8808558377,
+      "lat": 15.874653,
+      "lon": 108.3272941,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:housenumber": "38",
+        "addr:street": "Ngô Quyền",
+        "addr:subdistrict": "minh an",
+        "name": "Han Huyen Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9921307425,
+      "lat": 15.8724195,
+      "lon": 108.3355199,
+      "tags": {
+        "addr:housenumber": "119",
+        "addr:street": "Nguyễn Tri Phưong",
+        "air_conditioning": "yes",
+        "check_date": "2025-12-16",
+        "check_date:internet_access": "2025-12-16",
+        "internet_access": "wlan",
+        "name": "Tomorrow Villa",
+        "payment:credit_cards": "yes",
+        "phone": "02353678777",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10239904209,
+      "lat": 15.8743901,
+      "lon": 108.3250009,
+      "tags": {
+        "addr:housenumber": "109",
+        "addr:street": "Ngô Quyền",
+        "check_date": "2025-11-16",
+        "name": "Vin Hung Old Town Hotel",
+        "tourism": "hotel",
+        "website": "http://www.vinhhungoldtownhotel.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10285678609,
+      "lat": 15.8721958,
+      "lon": 108.3312111,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Bonsai Villa Hoi An",
+        "phone": "+84 90 5029047",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10296539486,
+      "lat": 15.8741933,
+      "lon": 108.3245703,
+      "tags": {
+        "addr:housenumber": "111",
+        "addr:street": "Ngô Quyền",
+        "check_date": "2022-12-31",
+        "name": "Vin Hung Riverside Resort & Spa",
+        "tourism": "hotel",
+        "website": "https://www.vinhhungresort.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10303845751,
+      "lat": 15.8752745,
+      "lon": 108.3382954,
+      "tags": {
+        "addr:housenumber": "200",
+        "addr:street": "Nguyễn Tri Phương",
+        "name": "Hoi An Memories Resort & Spa",
+        "tourism": "hotel",
+        "website": "https://hoianmemoriesresort.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10493405409,
+      "lat": 15.8727164,
+      "lon": 108.3322053,
+      "tags": {
+        "addr:housenumber": "4",
+        "addr:street": "Xuyên Trung",
+        "name": "Hoi An Sunny Pool Villa",
+        "phone": "090 598 01 77",
+        "tourism": "hotel",
+        "website": "http://\n090 598 01 77\nhttps://maps.app.goo.gl/e72H9fQkpgFEqYue6"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10543373610,
+      "lat": 15.8723003,
+      "lon": 108.3358956,
+      "tags": {
+        "addr:housenumber": "125",
+        "addr:street": "Nguyễn Tri Phương",
+        "name": "The Muse house",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10555706909,
+      "lat": 15.8812298,
+      "lon": 108.3265091,
+      "tags": {
+        "name": "Vang Anh Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10582208018,
+      "lat": 15.8719982,
+      "lon": 108.3299675,
+      "tags": {
+        "name": "Hoi An Odyssey Hotel & Spa",
+        "tourism": "hotel",
+        "website": "https://hoianodysseyhotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10600852658,
+      "lat": 15.872175,
+      "lon": 108.3361221,
+      "tags": {
+        "check_date": "2026-05-31",
+        "name": "Calm House Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10736249304,
+      "lat": 15.8736227,
+      "lon": 108.3324617,
+      "tags": {
+        "name": "Pebble Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10765062545,
+      "lat": 15.8732343,
+      "lon": 108.332121,
+      "tags": {
+        "name": "Mavina Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10928715468,
+      "lat": 15.88239,
+      "lon": 108.3337869,
+      "tags": {
+        "addr:housenumber": "9",
+        "addr:street": "Lý Nam Đế, Sơn Phong, Hội An, Quảng Nam 560000",
+        "name": "Quang Vinh Apartment and Hotel Hoi An",
+        "tourism": "hotel",
+        "website": "https://www.booking.com/Share-TYqW1G"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11029670903,
+      "lat": 15.8776174,
+      "lon": 108.3218313,
+      "tags": {
+        "addr:housenumber": "38/27",
+        "addr:street": "Đào Duy Từ",
+        "name": "MaiChi Villa",
+        "phone": "+84 90 115 41 11",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11492007470,
+      "lat": 15.875685,
+      "lon": 108.3452584,
+      "tags": {
+        "addr:housenumber": "52",
+        "addr:street": "Huyen Tran Cong Chua",
+        "air_conditioning": "yes",
+        "bar": "yes",
+        "check_date": "2025-05-05",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Lantana Riverside Hotel Hoi An",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "phone": "+84235397668",
+        "reservation": "yes",
+        "stars": "4",
+        "tourism": "hotel",
+        "website": "http://www.lantanariverside.com",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11493429569,
+      "lat": 15.8826062,
+      "lon": 108.3359994,
+      "tags": {
+        "addr:housenumber": "33A",
+        "addr:street": "Lý Thái Tổ",
+        "name": "Golden Bell Backpacker hotel",
+        "name:en": "Golden Bell Backpacker hotel",
+        "name:fr": "Golden Bell Backpacker hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11513126568,
+      "lat": 15.8953056,
+      "lon": 108.321342,
+      "tags": {
+        "check_date": "2024-01-13",
+        "level": "0",
+        "name": "Hero`s House",
+        "name:en": "Hero`s House",
+        "payment:cards": "no",
+        "payment:cash": "yes",
+        "payment:credit_cards": "no",
+        "payment:debit_cards": "no",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11573207693,
+      "lat": 15.9070881,
+      "lon": 108.341251,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:housenumber": "Lô C1-30",
+        "addr:province": "Quang Nam",
+        "addr:street": "Đường Khúc Thừa Dụ",
+        "addr:subdistrict": "Cam An",
+        "brand": "Class6",
+        "name": "Molila Villa Hoi An by Class6",
+        "phone": "+84 902 945 077",
+        "tourism": "hotel",
+        "website": "https://class6.io"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11581297969,
+      "lat": 15.8872755,
+      "lon": 108.3321277,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Hải Đảo villa Hội An",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11878332263,
+      "lat": 15.8755258,
+      "lon": 108.3627973,
+      "tags": {
+        "name": "Village Lodge",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12032257558,
+      "lat": 15.8795076,
+      "lon": 108.3519135,
+      "tags": {
+        "name": "Gia Phước",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12032275178,
+      "lat": 15.8807717,
+      "lon": 108.3520139,
+      "tags": {
+        "name": "Thịnh Hưng Palmy Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12114272501,
+      "lat": 15.9057931,
+      "lon": 108.3456414,
+      "tags": {
+        "check_date": "2026-04-21",
+        "name": "An Vu Villa Hoi An",
+        "phone": "+84 775 650 218",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167139300,
+      "lat": 15.8748427,
+      "lon": 108.3591881,
+      "tags": {
+        "name": "Chieu Ha Village - Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12535655201,
+      "lat": 15.8759301,
+      "lon": 108.3576064,
+      "tags": {
+        "name": "Serene Nature Hotel & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12613132801,
+      "lat": 15.8810465,
+      "lon": 108.3872633,
+      "tags": {
+        "name": "Cua Dai Beach Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12635894202,
+      "lat": 15.8838708,
+      "lon": 108.3267207,
+      "tags": {
+        "name": "Wafaifo Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12658011801,
+      "lat": 15.8827562,
+      "lon": 108.3464593,
+      "tags": {
+        "addr:housenumber": "311",
+        "addr:street": "Cửa Đại",
+        "name": "Hoi An Garden Palace",
+        "phone": "84235625555",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12847100401,
+      "lat": 15.8750071,
+      "lon": 108.3246998,
+      "tags": {
+        "name": "Bong House Homestay 2 Hoi An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12964065855,
+      "lat": 15.8806777,
+      "lon": 108.3505964,
+      "tags": {
+        "addr:housenumber": "83/19",
+        "addr:street": "Nguyễn Duy Hiệu",
+        "air_conditioning": "yes",
+        "bar": "yes",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Karma Song Hoai",
+        "operator": "Karma Group",
+        "swimming_pool": "outdoor",
+        "tourism": "hotel",
+        "website": "https://karmagroup.com/find-destination/karma-retreats/karma-song-hoai/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13033754404,
+      "lat": 15.9099377,
+      "lon": 108.3449207,
+      "tags": {
+        "name": "Sol Beach Resort & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13091480897,
+      "lat": 15.8862069,
+      "lon": 108.3529999,
+      "tags": {
+        "name": "Sử retreat Hoi An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13148825301,
+      "lat": 15.9137121,
+      "lon": 108.3389429,
+      "tags": {
+        "addr:housenumber": "128",
+        "addr:postcode": "560000",
+        "addr:street": "Đường Nguyễn Phan Vinh",
+        "name": "AIRA Boutique Hoi An Hotels & Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13190762101,
+      "lat": 15.8807161,
+      "lon": 108.3260087,
+      "tags": {
+        "addr:housenumber": "98",
+        "addr:street": "Bà Triệu",
+        "air_conditioning": "yes",
+        "check_date": "2025-10-04",
+        "email": "thanhbinhcentralhotel@gmail.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Than Binh Central hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13352502126,
+      "lat": 15.8830939,
+      "lon": 108.3268355,
+      "tags": {
+        "name": "Mai Boutique Villa Hoi An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13382748164,
+      "lat": 15.8723843,
+      "lon": 108.3356146,
+      "tags": {
+        "name": "Legend Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13442835134,
+      "lat": 15.8852053,
+      "lon": 108.3590864,
+      "tags": {
+        "check_date": "2025-12-29",
+        "name": "moodhoian",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13442835135,
+      "lat": 15.884693,
+      "lon": 108.3587962,
+      "tags": {
+        "check_date": "2025-12-29",
+        "name": "Betel Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13482194116,
+      "lat": 15.87601,
+      "lon": 108.359642,
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:country": "VN",
+        "addr:province": "Da Nang",
+        "addr:subdistrict": "Thanh Nhut",
+        "email": "bhoian.official@gmail.com",
+        "internet_access": "yes",
+        "internet_access:fee": "yes",
+        "name": "B'Hoian",
+        "rooms": "18",
+        "tourism": "hotel",
+        "website": "https://bhoian.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13537125069,
+      "lat": 15.8807574,
+      "lon": 108.3408802,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "488",
+        "addr:street": "Của Đại",
+        "email": "info@senvillagehoian.com",
+        "name": "Sen Village Hoi An",
+        "phone": "+84 235 3923 923",
+        "tourism": "hotel",
+        "website": "https://www.senvillagehoian.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13537125076,
+      "lat": 15.8777505,
+      "lon": 108.3347814,
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "301",
+        "addr:street": "Nguyễn Duy Hiệu",
+        "name": "Hoi An Central Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13622701901,
+      "lat": 15.8811547,
+      "lon": 108.3262243,
+      "tags": {
+        "addr:housenumber": "107",
+        "addr:postcode": "53000",
+        "addr:street": "Bà Triệu",
+        "email": "harmonyoldtownhostelpoolbar@gmail.com",
+        "internet_access": "wlan",
+        "name": "Harmony Old Town Hostel & Pool Bar",
+        "phone": "+84 963436236",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13673551501,
+      "lat": 15.8768674,
+      "lon": 108.365393,
+      "tags": {
+        "addr:street": "Đường Thanh Nhứt",
+        "email": "mailto:email@example.com",
+        "internet_access": "wlan",
+        "name": "Zen Retreat Hoi An",
+        "name:en": "Zen Retreat Hoi An",
+        "phone": "+84984647373",
+        "tourism": "hotel",
+        "website": "https://www.zenretreat.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13737560084,
+      "lat": 15.8778557,
+      "lon": 108.2988691,
+      "tags": {
+        "name": "Meo's Homestay",
+        "opening_hours": "24/7",
+        "phone": "+84931606895",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13800350899,
+      "lat": 15.891549,
+      "lon": 108.3245201,
+      "tags": {
+        "name": "Fullhouse villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14200820599,
+      "lat": 15.8771069,
+      "lon": 108.3219408,
+      "tags": {
+        "name": "Mulberry Collection Silk Eco",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14247048153,
+      "lat": 15.8770586,
+      "lon": 108.3371715,
+      "tags": {
+        "check_date": "2026-09-30",
+        "name": "Little Riverside hotel",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "tourism": "hotel",
+        "website": "https://lhaghotels.com/hotels/littleriverside/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14256799730,
+      "lat": 15.8770586,
+      "lon": 108.3371715,
+      "tags": {
+        "check_date": "2026-09-30",
+        "name": "Little Riverside hotel",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "tourism": "hotel",
+        "website": "https://lhaghotels.com/hotels/littleriverside/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 162072617,
+      "center": {
+        "lat": 15.9294484,
+        "lon": 108.3175338
+      },
+      "nodes": [
+        1740174433,
+        1740174434,
+        1740174428,
+        1740174356,
+        1740174328,
+        1740174303,
+        1740174305,
+        1740174304,
+        1740174345,
+        1740174352,
+        1740174320,
+        1740174335,
+        7510002229,
+        1740174366,
+        1740174389,
+        1740174341,
+        1740174350,
+        1740174403,
+        1740174411,
+        1740174408,
+        1740174414,
+        1740174420,
+        1740174422,
+        1740174399,
+        1740174401,
+        1740174406,
+        1740174423,
+        1740174427,
+        1740174419,
+        1740174417,
+        1740174421,
+        1740174430,
+        1740174432,
+        1740174426,
+        1740174424,
+        1740174425,
+        1740174429,
+        1740174431,
+        1740174433
+      ],
+      "tags": {
+        "branch": "Hoi An (The Nam Hai)",
+        "brand": "Four Seasons",
+        "brand:wikidata": "Q1424786",
+        "check_date": "2022-12-31",
+        "name": "Four Seasons Resort",
+        "stars": "5",
+        "tourism": "hotel",
+        "website": "https://www.fourseasons.com/hoian/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 209492821,
+      "center": {
+        "lat": 15.8804114,
+        "lon": 108.3386203
+      },
+      "nodes": [
+        2197022688,
+        2197022674,
+        2197022742,
+        2197022664,
+        2197022688
+      ],
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "538",
+        "addr:street": "Cửa Đại",
+        "building": "yes",
+        "name": "Glory Hotel",
+        "source": "survey",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 211930759,
+      "center": {
+        "lat": 15.882358,
+        "lon": 108.3247928
+      },
+      "nodes": [
+        2218571836,
+        2218571845,
+        2218571839,
+        2218571833,
+        2218571836
+      ],
+      "tags": {
+        "building": "yes",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Nam Ngai Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 211930761,
+      "center": {
+        "lat": 15.8824482,
+        "lon": 108.3247391
+      },
+      "nodes": [
+        2218571848,
+        2218571858,
+        2218571851,
+        2218571842,
+        2218571848
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Lucky House Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 212595629,
+      "center": {
+        "lat": 15.8823935,
+        "lon": 108.3242733
+      },
+      "nodes": [
+        2224347957,
+        2224347966,
+        2224347951,
+        5670341148,
+        2224347957
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Long Life Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 213293498,
+      "center": {
+        "lat": 15.8768929,
+        "lon": 108.3226265
+      },
+      "nodes": [
+        2230217176,
+        5976971494,
+        5976971493,
+        2230217168,
+        2230217170,
+        2230217180,
+        2230217176
+      ],
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "1",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Đào Duy Từ",
+        "addr:subdistrict": "Cẩm Phô",
+        "building": "yes",
+        "check_date": "2023-01-01",
+        "email": "sales@hoianivyhotel.com",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Ivy Hotel",
+        "phone": "+84 0235 3 864390",
+        "tourism": "hotel",
+        "website": "http://www.hoianivyhotel.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 447388980,
+      "center": {
+        "lat": 15.872032,
+        "lon": 108.3308014
+      },
+      "nodes": [
+        4445354389,
+        4445354390,
+        4445354391,
+        4445354890,
+        4445354489,
+        4445354389
+      ],
+      "tags": {
+        "building": "yes",
+        "internet_access": "wlan",
+        "name": "Bonsai Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 513708544,
+      "center": {
+        "lat": 15.9235756,
+        "lon": 108.3242582
+      },
+      "nodes": [
+        5020861230,
+        5020861231,
+        5020861232,
+        5020861233,
+        5020861234,
+        5020861230
+      ],
+      "tags": {
+        "addr:city": "Quảng Nam",
+        "addr:housenumber": "W8FF+XGG",
+        "addr:place": "Ha My Beach",
+        "addr:province": "Vietnam",
+        "addr:street": "Biển Hà My",
+        "addr:subdistrict": "Phuong Dien Duong",
+        "air_conditioning": "yes",
+        "bar": "yes",
+        "brand": "RM Hotels & Resorts",
+        "building": "yes",
+        "description": "RMH Le Belhamy Beach Resort, set on Ha My Beach in Hoi An, Vietnam. Experience the charm of private villas and authentic local cuisine.",
+        "email": "online@rmhlebelhamy.com",
+        "image": "https://www.rmhlebelhamy.com/dam/jcr:518a03da-6cbb-49ad-98a9-069bcfa629b2/pool-rmh-le-belhamy-beach-resort.webp",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "RMH Le Belhamy Beach Resort",
+        "opening_hours": "24/7",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:mastercard": "yes",
+        "payment:visa": "yes",
+        "phone": "+84 235 3810 555",
+        "rooms": "131",
+        "stars": "4",
+        "tourism": "hotel",
+        "website": "https://www.rmhlebelhamy.com/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 514050011,
+      "center": {
+        "lat": 15.8995375,
+        "lon": 108.3574381
+      },
+      "nodes": [
+        5023218662,
+        5023218663,
+        5023218664,
+        5699331638,
+        5699331637,
+        5699331641,
+        5699331642,
+        5699331646,
+        5699331645,
+        5023218665,
+        5699342228,
+        5023218666,
+        5023218667,
+        5699350481,
+        5699350480,
+        5023218662
+      ],
+      "tags": {
+        "name": "Silk Sense Hoi An River Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 514050022,
+      "center": {
+        "lat": 15.9021821,
+        "lon": 108.3569089
+      },
+      "nodes": [
+        5023218704,
+        11884749596,
+        11884749608,
+        5023218705,
+        5023218706,
+        5023218707,
+        5023218708,
+        5023218704
+      ],
+      "tags": {
+        "name": "Agribank Hoi An Beach Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 514050037,
+      "center": {
+        "lat": 15.9008167,
+        "lon": 108.3592077
+      },
+      "nodes": [
+        2190630063,
+        2190630054,
+        5699344042,
+        5699344041,
+        5023218774,
+        5023218775,
+        5023218776,
+        2465407342,
+        2190630063
+      ],
+      "tags": {
+        "check_date": "2025-10-04",
+        "name": "Palm Garden Resort",
+        "stars": "5",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 514065077,
+      "center": {
+        "lat": 15.893935,
+        "lon": 108.3686116
+      },
+      "nodes": [
+        5023296031,
+        12718427822,
+        12718427821,
+        5023296032,
+        5023296033,
+        6697914870,
+        6697914869,
+        6697914868,
+        5023296034,
+        5023296035,
+        5023296036,
+        5023296037,
+        5023296038,
+        5023296039,
+        5023296040,
+        5023296041,
+        5023296042,
+        5023296043,
+        2170728721,
+        5023296044,
+        5023296031
+      ],
+      "tags": {
+        "name": "KOI Resort & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 514065082,
+      "center": {
+        "lat": 15.8955205,
+        "lon": 108.3699433
+      },
+      "nodes": [
+        5023296065,
+        5023296066,
+        5699508848,
+        5699508849,
+        5023296067,
+        5023296068,
+        5023296069,
+        5023296070,
+        5023296065
+      ],
+      "tags": {
+        "name": "Victoria Hoi An Beach Resort and Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 514065117,
+      "center": {
+        "lat": 15.8926831,
+        "lon": 108.374515
+      },
+      "nodes": [
+        5023298103,
+        5023298104,
+        5023298114,
+        5023298115,
+        5023298116,
+        5023298103
+      ],
+      "tags": {
+        "name": "Golden Sands Resort and Spa Hoi An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 514065118,
+      "center": {
+        "lat": 15.8899618,
+        "lon": 108.3788152
+      },
+      "nodes": [
+        5023298117,
+        5023298118,
+        5023298119,
+        5023298120,
+        5023298321,
+        5023298322,
+        5699499675,
+        5023298117
+      ],
+      "tags": {
+        "name": "Sunrise Premium Resort Hoi An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 531448688,
+      "center": {
+        "lat": 15.9309098,
+        "lon": 108.3010984
+      },
+      "nodes": [
+        5158937677,
+        5158937676,
+        5158937675,
+        5158937674,
+        5158937673,
+        5158937672,
+        5158937671,
+        5158937670,
+        5158937669,
+        5158937668,
+        5158937667,
+        5158937666,
+        5158937665,
+        5158937677
+      ],
+      "tags": {
+        "landuse": "commercial",
+        "name": "Casuarina Hoi An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 551951748,
+      "center": {
+        "lat": 15.8743404,
+        "lon": 108.3223079
+      },
+      "nodes": [
+        5329730038,
+        5343087269,
+        5343087270,
+        5343087271,
+        5343087262,
+        5811496346,
+        5811496345,
+        5811496344,
+        5811496343,
+        5343087261,
+        5343087260,
+        5329730039,
+        5343087257,
+        5343087258,
+        5343087259,
+        5811496347,
+        5811496348,
+        5811496349,
+        5811496350,
+        5343087263,
+        5343087264,
+        5343087265,
+        5343087266,
+        5329730040,
+        5343087267,
+        5343087268,
+        5329730038
+      ],
+      "tags": {
+        "addr:housenumber": "127",
+        "addr:street": "Nguyễn Phúc Tần",
+        "building": "commercial",
+        "building:levels": "4",
+        "name": "Bel Marina Hoi An Resort",
+        "tourism": "hotel",
+        "website": "https://belmarinahoian.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 563637020,
+      "center": {
+        "lat": 15.8766759,
+        "lon": 108.3211848
+      },
+      "nodes": [
+        5431333673,
+        5431333670,
+        5693032833,
+        5431333671,
+        5431333672,
+        5431333673
+      ],
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "27",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Đào Duy Từ",
+        "email": "reservation@callavillahoian.com",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Calla Villa Hoi An",
+        "phone": "+84 235 391 6868",
+        "tourism": "hotel",
+        "website": "https://callavillahoian.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 563637023,
+      "center": {
+        "lat": 15.8766616,
+        "lon": 108.3225638
+      },
+      "nodes": [
+        5431333688,
+        5759191162,
+        5431333685,
+        5759191161,
+        5431333686,
+        5431333687,
+        5431333688
+      ],
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "4",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Nguyễn Du",
+        "addr:subdistrict": "Cẩm Phô",
+        "building": "yes",
+        "email": "info@riversuiteshoian.com",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "River Suites Hoi An",
+        "phone": "+84 235 3924 999",
+        "rooms": "21",
+        "tourism": "hotel",
+        "website": "https://riversuiteshoian.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 565185092,
+      "center": {
+        "lat": 15.8799944,
+        "lon": 108.3234165
+      },
+      "nodes": [
+        5444140936,
+        5444140937,
+        5819545086,
+        5819545087,
+        5819545088,
+        5819545089,
+        5821903538,
+        5444140938,
+        5444140939,
+        5444140936
+      ],
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:district": "Hội An",
+        "addr:housenumber": "39",
+        "addr:postcode": "51309",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Lê Quý Đôn",
+        "addr:subdistrict": "Cẩm Phô",
+        "air_conditioning": "yes",
+        "brand": "Yzistel",
+        "building": "yes",
+        "building:levels": "4",
+        "email": "info@yzistel.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Yzistel Hoi An",
+        "opening_hours": "24/7",
+        "payment:credit_cards": "yes",
+        "payment:mastercard": "yes",
+        "payment:paypal": "yes",
+        "payment:visa": "yes",
+        "payment:wechat": "yes",
+        "phone": "+84866222239",
+        "reservation": "yes",
+        "rooms": "18",
+        "smoking": "outside",
+        "stars": "4",
+        "tourism": "hotel",
+        "website": "https://yzistel.com/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 565311471,
+      "center": {
+        "lat": 15.8795826,
+        "lon": 108.3193174
+      },
+      "nodes": [
+        5444854947,
+        5444854948,
+        5444854949,
+        5444854950,
+        5444854951,
+        5444854952,
+        5444854953,
+        5677635481,
+        5677635480,
+        5677635478,
+        5677635476,
+        5677635475,
+        5677635477,
+        5677635479,
+        5677635482,
+        5444854947
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "KS LITTLE CENTRAL",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 565316673,
+      "center": {
+        "lat": 15.8770315,
+        "lon": 108.3214033
+      },
+      "nodes": [
+        5819518429,
+        5444881152,
+        5444881153,
+        5444881154,
+        5819518429
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Villa Calla",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 565453448,
+      "center": {
+        "lat": 15.8911673,
+        "lon": 108.345085
+      },
+      "nodes": [
+        6740127859,
+        5445722107,
+        5445722108,
+        5445722109,
+        5445722110,
+        6740127859
+      ],
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:district": "Cẩm Châu",
+        "addr:housenumber": "K109/7",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Lê Thánh Tông",
+        "addr:subdistrict": "An Mỹ",
+        "brand": "Savanna Hoi An Villas",
+        "building": "yes",
+        "image": "https://www.google.com.vn/travel/hotels/entity/CgoIjrnihLGshddMEAE/lightbox/CAoSLEFGMVFpcE1ERnJBZ0d2NDB0SGdqQ1U1V1dTalE4X2thNWViTWVGTkNIejc0?g2lb=2502548%2C4258168%2C4270442%2C4306835%2C4308227%2C4317915%2C4328159%2C4371335%2C4401769%2C4419364%2C4428793%2",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Savanna Hoi An Villas",
+        "rooms": "10",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 565578383,
+      "center": {
+        "lat": 15.8802122,
+        "lon": 108.3176246
+      },
+      "nodes": [
+        5446825111,
+        5446825114,
+        6340526470,
+        6340526471,
+        6340526466,
+        6340526467,
+        5446825115,
+        6340526469,
+        6340526468,
+        5446825118,
+        5677629635,
+        5677629633,
+        5677629632,
+        5677629634,
+        5446825111
+      ],
+      "tags": {
+        "addr:housenumber": "116",
+        "addr:street": "Hùng Vương",
+        "building": "yes",
+        "contact:facebook": "Hoiandelicacy",
+        "email": "info@hoiandelicacyhotel.com",
+        "internet_access": "wlan",
+        "name": "Delicacy Hotel & Spa",
+        "opening_hours": "24/7",
+        "phone": "+84 0936 215 187",
+        "tourism": "hotel",
+        "website": "https://hoiandelicacyhotel.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 594131473,
+      "center": {
+        "lat": 15.8770239,
+        "lon": 108.3170623
+      },
+      "nodes": [
+        5666132486,
+        5666132487,
+        5666132488,
+        5666132489,
+        5666132486
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Corner Riverside",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 595336092,
+      "center": {
+        "lat": 15.8859589,
+        "lon": 108.3607038
+      },
+      "nodes": [
+        5674306480,
+        5674306481,
+        5674306482,
+        5674306483,
+        5674306480
+      ],
+      "tags": {
+        "addr:subdistrict": "Vong Nhi Hamlet, Village City, Cẩm Thanh, TP. Hội An, Quảng Nam",
+        "building": "yes",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Lama Homestay",
+        "smoking": "outside",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 598913826,
+      "center": {
+        "lat": 15.8698172,
+        "lon": 108.3697935
+      },
+      "nodes": [
+        5699513371,
+        5699513372,
+        5699513373,
+        5699513374,
+        5699513375,
+        5699513376,
+        5699513377,
+        5699513378,
+        5699513379,
+        5699513380,
+        5699513381,
+        5699513382,
+        5699513383,
+        5699513394,
+        5699513384,
+        5699513385,
+        5699513386,
+        5699513387,
+        5699513391,
+        5699513388,
+        5699513371
+      ],
+      "tags": {
+        "name": "Coco River Resort & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 615166493,
+      "center": {
+        "lat": 15.8771354,
+        "lon": 108.3200908
+      },
+      "nodes": [
+        5817468974,
+        5817468973,
+        5817468972,
+        5817468971,
+        11183416024,
+        11183416025,
+        5817468974
+      ],
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:country": "VN",
+        "addr:housenumber": "64",
+        "addr:street": "Dao Duy Tu",
+        "building": "yes",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "La Charm Hoi An Hotel & Spa",
+        "smoking": "no",
+        "stars": "4",
+        "tourism": "hotel",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 653451654,
+      "center": {
+        "lat": 15.8792804,
+        "lon": 108.336309
+      },
+      "nodes": [
+        6124021009,
+        6124021008,
+        6124021007,
+        6124021006,
+        6124021009
+      ],
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:housenumber": "489",
+        "addr:street": "Cửa Đại",
+        "air_conditioning": "yes",
+        "building": "yes",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Vaia Hoi An Boutique Hotel",
+        "payment:cards": "yes",
+        "payment:cash": "yes",
+        "smoking": "no",
+        "tourism": "hotel",
+        "website": "https://www.booking.com/hotel/vn/vaia-boutique-hoi-an.html"
+      }
+    },
+    {
+      "type": "way",
+      "id": 674904839,
+      "center": {
+        "lat": 15.8830778,
+        "lon": 108.3269174
+      },
+      "nodes": [
+        6320544844,
+        6320544845,
+        6320544846,
+        6320544847,
+        6320544848,
+        6320544849,
+        6320544844
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Mai Boutique Villa Hoi An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 729167005,
+      "center": {
+        "lat": 15.8826667,
+        "lon": 108.3310446
+      },
+      "nodes": [
+        6831502221,
+        6831502219,
+        6831502220,
+        6831502191,
+        6831502192,
+        6831502221
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "My House Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1090142456,
+      "center": {
+        "lat": 15.8764595,
+        "lon": 108.3216802
+      },
+      "nodes": [
+        9985424501,
+        9985424503,
+        9985424511,
+        9985424510,
+        9985424493,
+        9985424494,
+        9985424495,
+        9985424500,
+        9985424516,
+        9985424512,
+        9985424514,
+        9985424515,
+        9985424513,
+        9985424502,
+        9985424501
+      ],
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "12",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Nguyen Du Street",
+        "addr:subdistrict": "Cẩm Phô",
+        "check_date": "2023-01-01",
+        "email": "info@lalunahoian.com",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Laluna Hoi An Riverside Hotel & Spa",
+        "phone": "+84 235 3666 678",
+        "rooms": "50",
+        "tourism": "hotel",
+        "website": "https://lalunahoian.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1090142460,
+      "center": {
+        "lat": 15.8766457,
+        "lon": 108.3214261
+      },
+      "nodes": [
+        9985471917,
+        9985471918,
+        9985471919,
+        9985471920,
+        9985471917
+      ],
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "23",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Đào Duy Từ",
+        "building": "yes",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Square Villa Hoi An",
+        "phone": "+84 90 515 95 76",
+        "tourism": "hotel",
+        "website": "https://www.facebook.com/Square-Villa-581427442374997/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1090142465,
+      "center": {
+        "lat": 15.8766571,
+        "lon": 108.3221361
+      },
+      "nodes": [
+        5431333693,
+        5431333694,
+        5819619095,
+        5819619094,
+        5431333660,
+        5431333661,
+        9985471937,
+        9985424486,
+        5431333692,
+        5431333693
+      ],
+      "tags": {
+        "addr:city": "Hội An",
+        "addr:housenumber": "5",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Nguyễn Du",
+        "addr:subdistrict": "Cẩm Phô",
+        "email": "thanhbinhriversidehoian@gmail.com",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Thanh Binh Riverside Hotel",
+        "phone": "+0510 3 922 923",
+        "rooms": "85",
+        "tourism": "hotel",
+        "website": "https://thanhbinhriversidehotel.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1168890764,
+      "center": {
+        "lat": 15.880508,
+        "lon": 108.3305172
+      },
+      "nodes": [
+        5965538655,
+        10870033330,
+        10870033329,
+        10870033314,
+        10870033311,
+        5965538655
+      ],
+      "tags": {
+        "addr:housenumber": "10",
+        "addr:street": "Trần Hưng Đạo",
+        "landuse": "commercial",
+        "name": "Hoi An Historic Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181294295,
+      "center": {
+        "lat": 15.8901878,
+        "lon": 108.3766339
+      },
+      "nodes": [
+        10970475185,
+        10970475182,
+        10970475183,
+        10970475184,
+        10970475185
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Oceanfront Hotel & Apartments",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1305379571,
+      "center": {
+        "lat": 15.8757507,
+        "lon": 108.3447779
+      },
+      "nodes": [
+        2900215293,
+        12090229981,
+        12090229982,
+        12090229983,
+        12090229984,
+        12090229985,
+        12090229986,
+        12090229987,
+        12090229988,
+        2900215502,
+        2900215293
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Roxana River Villa",
+        "phone": "+842353862679",
+        "tourism": "hotel",
+        "website": "https://roxanarivervilla.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1352093423,
+      "center": {
+        "lat": 15.887638,
+        "lon": 108.3353561
+      },
+      "nodes": [
+        12509518066,
+        12509518067,
+        12509518068,
+        12509518069,
+        12509518070,
+        12509518071,
+        12509518072,
+        12509518073,
+        12509518074,
+        12509518075,
+        12509518076,
+        12509518077,
+        12509518078,
+        12509518080,
+        12509518081,
+        12509518082,
+        12509518083,
+        12509518066
+      ],
+      "tags": {
+        "addr:city": "Hoi An",
+        "addr:housenumber": "128/9",
+        "addr:province": "Quảng Nam",
+        "addr:street": "Ly Thai To Street",
+        "addr:subdistrict": "Cam Chau Ward",
+        "air_conditioning": "yes",
+        "brand": "RÊU Collective",
+        "building": "yes",
+        "email": "hotel@reu.com.vn",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Rêu Boutique Hotel",
+        "phone": "+84 235 397 9999",
+        "tourism": "hotel",
+        "website": "https://www.reu.com.vn/hotels/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1543949471,
+      "center": {
+        "lat": 15.8864064,
+        "lon": 108.3688596
+      },
+      "nodes": [
+        14045195566,
+        14045195567,
+        14045195568,
+        14045195569,
+        14045195566
+      ],
+      "tags": {
+        "addr:city": "Hoi An Dong",
+        "addr:province": "Da Nang City",
+        "addr:street": "Đường Võ Chí Công",
+        "brand": "Tapestry Collection by Hilton",
+        "brand:wikidata": "Q109275422",
+        "building": "yes",
+        "building:levels": "5",
+        "contact:facebook": "https://www.facebook.com/nhaanresortandspahoian/",
+        "contact:instagram": "https://www.instagram.com/nhaanresortandspahoian/",
+        "email": "dadha_reservation@hilton.com",
+        "internet_access:fee": "no",
+        "name": "NHAAN Resort & Spa Hoi An, Tapestry Collection by Hilton",
+        "operator": "Hilton",
+        "phone": "+84 235 3525 888",
+        "rooms": "174",
+        "stars": "5",
+        "tourism": "hotel",
+        "website": "https://www.hilton.com/en/hotels/dadhaup-nhaan-resort-and-spa-hoi-an/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1553487069,
+      "center": {
+        "lat": 15.8856804,
+        "lon": 108.3497849
+      },
+      "nodes": [
+        14133717585,
+        14133717586,
+        14133717587,
+        14133717588,
+        14133717589,
+        14133717590,
+        14133717585
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "7",
+        "name": "Grand Sunrise Palace Hoi An",
+        "tourism": "hotel"
+      }
+    }
+  ]
+}

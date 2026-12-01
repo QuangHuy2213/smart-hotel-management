@@ -1,0 +1,821 @@
+.my-bookings-page {
+  min-height: 100vh;
+  padding: 48px 20px;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.my-bookings-container {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.my-bookings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.my-bookings-header a {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.my-bookings-header h1 {
+  margin: 14px 0 8px;
+  font-size: 34px;
+}
+
+.my-bookings-header p {
+  margin: 0;
+  color: #667085;
+}
+
+.my-bookings-header button {
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 11px 17px;
+  background: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.booking-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.booking-filter label {
+  font-weight: 700;
+}
+
+.booking-filter select {
+  min-width: 210px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+}
+
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.booking-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  overflow: hidden;
+  border: 1px solid #e4e7ec;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 8px 28px
+    rgba(15, 23, 42, 0.05);
+}
+
+.booking-image {
+  min-height: 260px;
+  background: #e8edf5;
+}
+
+.booking-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.booking-image-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  color: #667085;
+}
+
+.booking-information {
+  padding: 24px;
+}
+
+.booking-title-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.booking-code {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.booking-title-row h2 {
+  margin: 6px 0;
+  font-size: 22px;
+}
+
+.booking-title-row p {
+  margin: 0;
+  color: #667085;
+}
+
+.booking-status {
+  height: fit-content;
+  white-space: nowrap;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.booking-status-pending_payment {
+  background: #fff7ed;
+  color: #c2410c;
+}
+
+.booking-status-confirmed {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.booking-status-checked_in {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+.booking-status-checked_out {
+  background: #f2f4f7;
+  color: #344054;
+}
+
+.booking-status-cancelled,
+.booking-status-expired,
+.booking-status-no_show {
+  background: #fef2f2;
+  color: #b42318;
+}
+
+.booking-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.booking-details div,
+.booking-footer > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.booking-details span,
+.booking-footer span {
+  color: #667085;
+  font-size: 13px;
+}
+
+.booking-details strong {
+  font-size: 14px;
+}
+
+.booking-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-top: 24px;
+  border-top: 1px solid #eaecf0;
+  padding-top: 18px;
+}
+
+.booking-footer strong {
+  color: #dc2626;
+  font-size: 22px;
+}
+
+.booking-footer a {
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bookings-loading,
+.bookings-empty,
+.bookings-message {
+  border-radius: 12px;
+  padding: 30px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.bookings-error {
+  margin-bottom: 20px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b42318;
+}
+
+.bookings-empty h2 {
+  margin-top: 0;
+}
+
+.bookings-empty p {
+  color: #667085;
+}
+
+.bookings-empty a {
+  display: inline-block;
+  margin-top: 8px;
+  border-radius: 8px;
+  padding: 11px 17px;
+  background: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.bookings-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.bookings-pagination button {
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  padding: 10px 16px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.bookings-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (max-width: 800px) {
+  .booking-card {
+    grid-template-columns: 1fr;
+  }
+  .booking-image {
+    height: 220px;
+    min-height: auto;
+  }
+  .booking-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .my-bookings-page {
+    padding: 28px 14px;
+  }
+  .my-bookings-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .booking-filter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .booking-filter select {
+    width: 100%;
+  }
+  .booking-title-row {
+    flex-direction: column;
+  }
+  .booking-details {
+    grid-template-columns: 1fr;
+  }
+  .booking-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .booking-footer a {
+    text-align: center;
+  }
+}
+
+/* VOYNESTA — customer journeys */
+
+.voy-my-bookings {
+  background: #f4f7fe;
+  color: #173e52;
+  font-family: 'Be Vietnam Pro','Segoe UI',sans-serif;
+  padding: 32px 24px 55px;
+}
+
+.voy-my-bookings .my-bookings-container {
+  max-width: 1180px;
+}
+
+.voy-my-bookings .my-bookings-header {
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.voy-my-bookings .my-bookings-header h1 {
+  font-size: 30px;
+  letter-spacing: -.04em;
+  margin: 10px 0;
+}
+
+.voy-my-bookings .my-bookings-header p {
+  font-size: 12px;
+  color: #7594a8;
+  line-height: 1.8;
+}
+
+.voy-my-bookings .my-bookings-header>div>a {
+  font-size: 10px;
+  color: #7d9bae;
+  margin-bottom: 15px;
+  display: inline-block;
+}
+
+.voy-my-bookings .my-bookings-header>button {
+  background: #fff;
+  border: 1px solid #d9e8f3;
+  color: #007e74;
+  border-radius: 8px;
+  font-size: 11px;
+  padding: 10px 16px;
+}
+
+.voy-my-bookings .booking-filter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: white;
+  border: 1px solid #e3edf7;
+  border-radius: 9px;
+  margin: 13px 0;
+}
+
+.voy-my-bookings .booking-filter label {
+  margin: 0;
+  color: #7293a6;
+  font-size: 11px;
+}
+
+.voy-my-bookings .booking-filter select {
+  font-size: 11px;
+  min-width: 175px;
+  min-height: 36px;
+  border-color: #dde9f6;
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: #3e6d82;
+  background: #f1f7ff;
+}
+
+.voy-booking-tabs {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  white-space: nowrap;
+  margin: 20px 0 0;
+  border-bottom: 1px solid #e0eaf4;
+}
+
+.voy-booking-tabs button {
+  position: relative;
+  padding: 15px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #7a9aad;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.voy-booking-tabs button[aria-pressed=true] {
+  color: #007e74;
+  border-color: #007e74;
+  font-weight: 600;
+}
+
+.voy-my-bookings .gx-actions {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.voy-my-bookings .gx-actions a,
+.voy-my-bookings .my-bookings-container>.bchange-trigger {
+  border: 0;
+  background: #e8f3ff;
+  color: #508498;
+  font-size: 10px;
+  padding: 9px 12px;
+  border-radius: 6px;
+}
+
+.voy-my-bookings .booking-list {
+  display: grid;
+  gap: 25px;
+}
+
+.voy-my-bookings .voy-trip-card {
+  display: block;
+  padding: 0;
+  border: 1px solid #e1eaf5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 3px 12px #103d5503;
+}
+
+.voy-trip-card * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.voy-trip-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 25px 14px;
+}
+
+.voy-trip-card-top>div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.voy-trip-card-top .booking-code {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #e7f3ff;
+  color: #24576c;
+  font-size: 13px;
+  margin: 0;
+  font-weight: 600;
+}
+
+.voy-trip-card-top .booking-status {
+  font-size: 9px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: #e1f4ee;
+  color: #188c79;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.voy-trip-card-top .booking-status-pending_payment {
+  background: #fff0d7;
+  color: #ac823f;
+}
+
+.voy-trip-card-top :is(.booking-status-cancelled,.booking-status-expired,.booking-status-no_show) {
+  background: #fce9e6;
+  color: #ba7465;
+}
+
+.voy-payment-badge {
+  font-size: 9px;
+  color: #658c9c;
+  padding: 6px 9px;
+  border-radius: 99px;
+  background: #eef7fb;
+}
+
+.voy-trip-card-top>a {
+  text-decoration: none;
+  color: #5d8ca2;
+  font-size: 10px;
+  padding: 8px 10px;
+  background: #eff6ff;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.voy-trip-card-body {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 24px;
+  padding: 10px 25px 24px;
+}
+
+.voy-trip-card--active .voy-trip-card-body {
+  grid-template-columns: minmax(0,1fr) 290px;
+}
+
+.voy-trip-hotel {
+  position: relative;
+  isolation: isolate;
+  min-height: 215px;
+  border-radius: 12px;
+  background: #123e52;
+  overflow: hidden;
+  display: flex;
+  align-items: end;
+  padding: 25px;
+  color: white;
+}
+
+.voy-trip-hotel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,#0b2d3d05 20%,#062533e8);
+}
+
+.voy-trip-hotel>img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.voy-trip-hotel>div>span {
+  font-size: 9px;
+  color: #b5e5dc;
+  letter-spacing: .08em;
+}
+
+.voy-trip-hotel h2 {
+  font-size: 25px;
+  color: white;
+  letter-spacing: -.035em;
+  margin: 8px 0 9px;
+  line-height: 1.45;
+}
+
+.voy-trip-hotel h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.voy-trip-hotel p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.8;
+  color: #c9dfe5;
+}
+
+.voy-trip-dates {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+  padding: 17px 15px;
+  margin-top: 14px;
+  border-radius: 9px;
+  background: #edf5ff;
+}
+
+.voy-trip-dates>div {
+  display: grid;
+  gap: 7px;
+}
+
+.voy-trip-dates span {
+  font-size: 9px;
+  color: #7c9cb2;
+}
+
+.voy-trip-dates strong {
+  font-size: 11px;
+  color: #3d6a81;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+.voy-trip-rooms h3 {
+  font-size: 15px;
+  color: #315b71;
+  letter-spacing: -.015em;
+  margin: 21px 0 14px;
+}
+
+.voy-trip-room {
+  display: flex;
+  align-items: start;
+  gap: 13px;
+  padding: 16px 14px;
+  margin-top: 10px;
+  border: 1px solid #e4edf7;
+  border-radius: 9px;
+}
+
+.voy-room-index {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: #48857c;
+  background: #e4f3ef;
+  font-size: 10px;
+}
+
+.voy-trip-room strong {
+  font-size: 12px;
+  line-height: 1.7;
+  color: #3a647b;
+  font-weight: 500;
+}
+
+.voy-trip-room p {
+  font-size: 11px;
+  color: #7796aa;
+  margin: 5px 0;
+}
+
+.voy-trip-room p>b {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 6px;
+  background: #e6f5ec;
+  color: #4b8c79;
+  font-size: 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.voy-trip-room small {
+  font-size: 10px;
+  color: #8aa8ba;
+}
+
+.voy-trip-pass>button {
+  display: block;
+  border: 0;
+  background: transparent;
+  color: #6b96a7;
+  font: inherit;
+  font-size: 10px;
+  margin: 12px auto 0;
+  cursor: pointer;
+}
+
+.voy-trip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 20px 25px;
+  background: #eff6ff;
+  border-top: 1px solid #e2edf7;
+}
+
+.voy-trip-total {
+  min-width: 200px;
+  display: grid;
+  gap: 4px;
+}
+
+.voy-trip-total>span {
+  font-size: 10px;
+  color: #7596aa;
+}
+
+.voy-trip-total strong {
+  font-size: 26px;
+  color: #007e74;
+  letter-spacing: -.025em;
+  line-height: 1.4;
+}
+
+.voy-trip-total small {
+  font-size: 9px;
+  color: #91aabb;
+  line-height: 1.8;
+  max-width: 240px;
+}
+
+.voy-trip-actions {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.voy-trip-actions>a,
+.voy-trip-actions>button,
+.voy-trip-actions .brep-trigger {
+  padding: 9px 11px;
+  border: 1px solid #dce9f4;
+  border-radius: 6px;
+  background: #fff;
+  color: #4f839b;
+  text-decoration: none;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+  line-height: 1.6;
+}
+
+.voy-trip-actions .voy-trip-cancel {
+  color: #c47d6c;
+  border-color: #f0dcd5;
+}
+
+.voy-my-bookings .bookings-pagination {
+  font-size: 11px;
+  color: #829fb1;
+}
+
+.voy-my-bookings .bookings-pagination button {
+  background: white;
+  border-color: #dfeaf4;
+  color: #5e8fa2;
+  font-size: 11px;
+}
+
+.voy-my-bookings :is(button,a,select):focus-visible {
+  outline: 3px solid #84cdbf;
+  outline-offset: 3px;
+}
+
+@media (max-width:1000px) {
+  .voy-trip-card--active .voy-trip-card-body {
+    grid-template-columns: minmax(0,1fr) 250px;
+    gap: 18px;
+  }
+  .voy-trip-dates {
+    grid-template-columns: 1fr 1fr;
+  }
+  .voy-trip-footer {
+    align-items: start;
+    flex-direction: column;
+  }
+  .voy-trip-actions {
+    justify-content: start;
+  }
+  .voy-trip-total {
+    width: 100%;
+  }
+  .voy-trip-total small {
+    max-width: none;
+  }
+}
+
+@media (max-width:760px) {
+  .voy-my-bookings {
+    padding: 24px 16px 35px;
+  }
+  .voy-my-bookings .my-bookings-header {
+    align-items: start;
+    flex-direction: column;
+  }
+  .voy-my-bookings .my-bookings-header h1 {
+    font-size: 26px;
+  }
+  .voy-trip-card--active .voy-trip-card-body {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .voy-trip-card-top {
+    align-items: start;
+    flex-direction: column;
+    padding: 18px 18px 8px;
+  }
+  .voy-trip-card-body {
+    padding: 10px 18px 20px;
+  }
+  .voy-trip-hotel {
+    min-height: 200px;
+    padding: 20px;
+  }
+  .voy-trip-hotel h2 {
+    font-size: 23px;
+  }
+  .voy-trip-footer {
+    padding: 18px;
+  }
+  .voy-trip-pass .voy-booking-pass {
+    max-width: 390px;
+    margin: auto;
+  }
+  .voy-booking-tabs {
+    gap: 23px;
+  }
+  .voy-trip-room {
+    padding: 13px 12px;
+  }
+  .voy-trip-actions>a,
+  .voy-trip-actions>button {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,325 @@
+.sh-popup-stack {
+  position: fixed;
+  inset: 24px 24px auto auto;
+  z-index: 3000;
+  display: grid;
+  gap: 12px;
+  width: min(420px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.sh-popup-toast {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 30px;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #dbe6f5;
+  border-left: 4px solid #2563eb;
+  border-radius: 16px;
+  background: #fff;
+  color: #142b4d;
+  box-shadow: 0 16px 48px #12376a24;
+  pointer-events: auto;
+  animation: sh-popup-in .18s ease-out;
+}
+
+.sh-popup-toast strong {
+  font-size: 14px;
+}
+
+.sh-popup-toast p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.sh-popup-toast--success {
+  border-left-color: #059669;
+}
+
+.sh-popup-toast--error {
+  border-left-color: #dc2626;
+}
+
+.sh-popup-toast--warning {
+  border-left-color: #d97706;
+}
+
+.sh-popup-symbol {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 800;
+}
+
+.sh-popup-toast--success .sh-popup-symbol {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.sh-popup-toast--error .sh-popup-symbol {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.sh-popup-toast--warning .sh-popup-symbol {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.sh-popup-toast button {
+  border: 0;
+  background: transparent;
+  color: #2563eb;
+  cursor: pointer;
+}
+
+.sh-popup-toast div > button {
+  margin-top: 10px;
+  padding: 0;
+  font-weight: 700;
+}
+
+.sh-popup-close {
+  font-size: 24px;
+}
+
+.sh-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #102b4b80;
+  backdrop-filter: blur(4px);
+}
+
+.sh-popup-dialog {
+  width: min(680px, 100%);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  border: 1px solid #dce7f6;
+  border-radius: 22px;
+  background: #fff;
+  color: #172c4c;
+  box-shadow: 0 28px 90px #0d244e40;
+  animation: sh-popup-in .18s ease-out;
+}
+
+.sh-popup-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  border-bottom: 1px solid #e6edf7;
+  background: #f7faff;
+}
+
+.sh-popup-heading span {
+  color: #2563eb;
+  font-size: 10px;
+  letter-spacing: .13em;
+  font-weight: 800;
+}
+
+.sh-popup-heading h2 {
+  margin: 6px 0 0;
+  font-size: 22px;
+}
+
+.sh-popup-body {
+  padding: 24px;
+}
+
+.sh-popup-confirm-message {
+  margin: 0;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+.sh-popup-dialog button,
+.sh-popup-dialog input,
+.sh-popup-dialog select,
+.sh-popup-dialog textarea {
+  font: inherit;
+}
+
+.sh-popup-dialog button {
+  padding: 10px 16px;
+  border: 1px solid #d4e0ef;
+  border-radius: 10px;
+  background: #fff;
+  color: #29405e;
+  cursor: pointer;
+}
+
+.sh-popup-dialog .sh-popup-close {
+  border: 0;
+  background: transparent;
+  font-size: 26px;
+}
+
+.sh-popup-dialog .sh-button-primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.sh-popup-dialog .sh-button-danger {
+  border-color: #dc2626;
+  background: #dc2626;
+  color: #fff;
+}
+
+.sh-popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.sh-popup-dialog button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.sh-popup-dialog input,
+.sh-popup-dialog select,
+.sh-popup-dialog textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cbd9eb;
+  border-radius: 10px;
+  background: #fff;
+  color: #172c4c;
+}
+
+.sh-popup-dialog :focus-visible,
+.sh-popup-toast :focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+@keyframes sh-popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+@media (max-width: 600px) {
+  .sh-popup-stack {
+    inset: 16px 16px auto auto;
+  }
+
+  .sh-popup-backdrop {
+    padding: 12px;
+  }
+
+  .sh-popup-dialog {
+    max-height: calc(100dvh - 24px);
+  }
+
+  .sh-popup-heading,
+  .sh-popup-body {
+    padding: 18px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-popup-toast,
+  .sh-popup-dialog {
+    animation: none;
+  }
+
+}
+
+@media print {
+  .sh-popup-stack,
+  .sh-popup-backdrop {
+    display: none !important;
+  }
+
+}
+
+.sh-popup-dialog .admin-rooms-primary {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+/* VOYNESTA — consistent interface, October 2026 */
+.sh-popup-backdrop {
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sh-popup-dialog {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.sh-popup-heading {
+  flex: 0 0 auto;
+  padding: 20px 24px;
+  background: #fff;
+  border-bottom: 1px solid #dce6ed;
+}
+
+.sh-popup-heading h2 {
+  color: #143343;
+  font-size: 23px;
+  line-height: 1.35;
+}
+
+.sh-popup-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 600px) {
+  .sh-popup-backdrop {
+    padding: 8px;
+  }
+
+  .sh-popup-dialog {
+    max-height: calc(100dvh - 16px);
+  }
+
+  .sh-popup-heading {
+    padding: 16px;
+  }
+
+  .sh-popup-heading h2 {
+    font-size: 20px;
+  }
+
+  .sh-popup-body {
+    padding: 16px;
+  }
+
+}

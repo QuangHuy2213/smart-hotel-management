@@ -1,0 +1,256 @@
+{
+  "processed": {
+    "node/13504233437": {
+      "hotel_name": "CHOWA HOME by DNM Hospitality",
+      "candidates": [],
+      "status": "success"
+    },
+    "way/39598474": {
+      "hotel_name": "Khách sạn Rex Sài Gòn",
+      "candidates": [],
+      "status": "success"
+    },
+    "node/10562292708": {
+      "hotel_name": "LEHA Saigon Hotel",
+      "candidates": [],
+      "status": "success"
+    },
+    "node/4214941891": {
+      "hotel_name": "Khách Sạn Sunrise Central",
+      "candidates": [
+        {
+          "image_file": "File:Sunrise over Central Square.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Sunrise_over_Central_Square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Sunrise_over_Central_Square.jpg/960px-Sunrise_over_Central_Square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Sunrise_over_Central_Square.jpg",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "author": "Eric Kilby",
+          "author_html": "<a href=\"//www.flickr.com/people/8749778@N06\" class=\"extiw\" title=\"flickruser:8749778@N06\">Eric Kilby</a>",
+          "credit_html": "<a href=\"//commons.wikimedia.org/wiki/Flickr\" class=\"mw-redirect\" title=\"Flickr\">Flickr</a>: <a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/8749778@N06/4205195216\">Sunrise over Central Square</a>",
+          "description": "Sunrise over Central Square in Cambridge, Massachusetts",
+          "match_score": 0.93,
+          "review_status": "CAN_XAC_MINH_ANH"
+        },
+        {
+          "image_file": "File:Sunrise on the Cordillera Central (6988109972).jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Sunrise_on_the_Cordillera_Central_%286988109972%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Sunrise_on_the_Cordillera_Central_%286988109972%29.jpg/960px-Sunrise_on_the_Cordillera_Central_%286988109972%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Sunrise_on_the_Cordillera_Central_(6988109972).jpg",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "author": "sergejf",
+          "author_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/7942389@N04\">sergejf</a>",
+          "credit_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/sergejf/6988109972/\">Sunrise on the Cordillera Central</a>",
+          "description": "Sunrise on the Cordillera Central",
+          "match_score": 0.93,
+          "review_status": "CAN_XAC_MINH_ANH"
+        },
+        {
+          "image_file": "File:Beaming fiery colors in this sunrise. Central California. 22940777129.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Beaming_fiery_colors_in_this_sunrise._Central_California._22940777129.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Beaming_fiery_colors_in_this_sunrise._Central_California._22940777129.jpg/960px-Beaming_fiery_colors_in_this_sunrise._Central_California._22940777129.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Beaming_fiery_colors_in_this_sunrise._Central_California._22940777129.jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "author": "tdlucas5000",
+          "author_html": "tdlucas5000",
+          "credit_html": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.flickr.com/photos/tdlucas5000/22940777129/\">https://www.flickr.com/photos/tdlucas5000/22940777129/</a>",
+          "description": "Beaming fiery colors in this sunrise. Central California.",
+          "match_score": 0.93,
+          "review_status": "CAN_XAC_MINH_ANH"
+        }
+      ],
+      "status": "success"
+    },
+    "way/741084351": {
+      "hotel_name": "Hilton Saigon",
+      "candidates": [
+        {
+          "image_file": "File:Hilton Saigon Hotel, phường bến nghé, quận 1, tphcm.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Hilton_Saigon_Hotel%2C_ph%C6%B0%E1%BB%9Dng_b%E1%BA%BFn_ngh%C3%A9%2C_qu%E1%BA%ADn_1%2C_tphcm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Hilton_Saigon_Hotel%2C_ph%C6%B0%E1%BB%9Dng_b%E1%BA%BFn_ngh%C3%A9%2C_qu%E1%BA%ADn_1%2C_tphcm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Hilton_Saigon_Hotel,_ph%C6%B0%E1%BB%9Dng_b%E1%BA%BFn_ngh%C3%A9,_qu%E1%BA%ADn_1,_tphcm.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Xuanphuocle",
+          "author_html": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Xuanphuocle&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Xuanphuocle (page does not exist)\">Xuanphuocle</a>",
+          "credit_html": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+          "description": "Hilton Saigon Hotel",
+          "match_score": 1,
+          "review_status": "CAN_XAC_MINH_ANH"
+        },
+        {
+          "image_file": "File:Hilton Saigon Hotel, bến thành, quận 1, thành phố hồ chí minh.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Hilton_Saigon_Hotel%2C_b%E1%BA%BFn_th%C3%A0nh%2C_qu%E1%BA%ADn_1%2C_th%C3%A0nh_ph%E1%BB%91_h%E1%BB%93_ch%C3%AD_minh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Hilton_Saigon_Hotel%2C_b%E1%BA%BFn_th%C3%A0nh%2C_qu%E1%BA%ADn_1%2C_th%C3%A0nh_ph%E1%BB%91_h%E1%BB%93_ch%C3%AD_minh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Hilton_Saigon_Hotel,_b%E1%BA%BFn_th%C3%A0nh,_qu%E1%BA%ADn_1,_th%C3%A0nh_ph%E1%BB%91_h%E1%BB%93_ch%C3%AD_minh.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Xuanphuocle",
+          "author_html": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Xuanphuocle&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Xuanphuocle (page does not exist)\">Xuanphuocle</a>",
+          "credit_html": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+          "description": "Khách sạn Hilton Saigon",
+          "match_score": 1,
+          "review_status": "CAN_XAC_MINH_ANH"
+        },
+        {
+          "image_file": "File:Hanoi Hilton (38834683154).jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Hanoi_Hilton_%2838834683154%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Hanoi_Hilton_%2838834683154%29.jpg/960px-Hanoi_Hilton_%2838834683154%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Hanoi_Hilton_(38834683154).jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "author": "dronepicr",
+          "author_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/132646954@N02\">dronepicr</a>",
+          "credit_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/132646954@N02/38834683154/\">Hanoi Hilton</a>",
+          "description": "Hanoi Hilton Vietnam Saigon",
+          "match_score": 0.54,
+          "review_status": "CAN_XAC_MINH_ANH"
+        }
+      ],
+      "status": "success"
+    },
+    "way/493567433": {
+      "hotel_name": "Hotel L'Odeon",
+      "candidates": [
+        {
+          "image_file": "File:Place de l'Odéon, Paris March 2012.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Place_de_l%27Od%C3%A9on%2C_Paris_March_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Place_de_l%27Od%C3%A9on%2C_Paris_March_2012.jpg/960px-Place_de_l%27Od%C3%A9on%2C_Paris_March_2012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Place_de_l%27Od%C3%A9on,_Paris_March_2012.jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "author": "Maya-Anaïs Yataghène from Paris, France",
+          "author_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/54238729@N07\">Maya-Anaïs Yataghène</a> from Paris, France",
+          "credit_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/mayanais/9808803585/\">Place de l'Odéon</a>",
+          "description": "Rue Racine as seen from the Place de l'Odéon, Paris, France.",
+          "match_score": 0.93,
+          "review_status": "CAN_XAC_MINH_ANH"
+        },
+        {
+          "image_file": "File:Lotissement du terrain de l'ancien hôtel de Condé ensuite des lettres paientes du 16 août 1779 pour la construction de la Comédie-Française (aujourd'hui Odéon, par l'architecte Chalgrin) - btv1b8443904v.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Lotissement_du_terrain_de_l%27ancien_h%C3%B4tel_de_Cond%C3%A9_ensuite_des_lettres_paientes_du_16_ao%C3%BBt_1779_pour_la_construction_de_la_Com%C3%A9die-Fran%C3%A7aise_%28aujourd%27hui_Od%C3%A9on%2C_par_l%27architecte_Chalgrin%29_-_btv1b8443904v.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Lotissement_du_terrain_de_l%27ancien_h%C3%B4tel_de_Cond%C3%A9_ensuite_des_lettres_paientes_du_16_ao%C3%BBt_1779_pour_la_construction_de_la_Com%C3%A9die-Fran%C3%A7aise_%28aujourd%27hui_Od%C3%A9on%2C_par_l%27architecte_Chalgrin%29_-_btv1b8443904v.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Lotissement_du_terrain_de_l%27ancien_h%C3%B4tel_de_Cond%C3%A9_ensuite_des_lettres_paientes_du_16_ao%C3%BBt_1779_pour_la_construction_de_la_Com%C3%A9die-Fran%C3%A7aise_(aujourd%27hui_Od%C3%A9on,_par_l%27architecte_Chalgrin)_-_btv1b8443904v.jpg",
+          "license": "Public domain",
+          "license_url": "",
+          "author": "Chalgrin, Jean-François-Thérèse (1739-1811). Auteur du texte",
+          "author_html": "<div class=\"fn value\">\nChalgrin, Jean-François-Thérèse (1739-1811). Auteur du texte</div>",
+          "credit_html": "Bibliothèque nationale de France",
+          "description": "Sujet : Théâtres Paris Paris -- Théâtre de l'Odéon Couverture : France – Île-de-France – Paris Langue : français Éditeur : [s.n.]",
+          "match_score": 0.93,
+          "review_status": "CAN_XAC_MINH_ANH"
+        },
+        {
+          "image_file": "File:Carrefour de l'Odéon, 6ème arrondissement, Paris, PH827.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Carrefour_de_l%27Od%C3%A9on%2C_6%C3%A8me_arrondissement%2C_Paris%2C_PH827.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Carrefour_de_l%27Od%C3%A9on%2C_6%C3%A8me_arrondissement%2C_Paris%2C_PH827.jpg/960px-Carrefour_de_l%27Od%C3%A9on%2C_6%C3%A8me_arrondissement%2C_Paris%2C_PH827.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Carrefour_de_l%27Od%C3%A9on,_6%C3%A8me_arrondissement,_Paris,_PH827.jpg",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "author": "Marville, Charles (Charles-François Bossu, dit) (17–07–1813 - 01–06–1879), photographe",
+          "author_html": "Marville, Charles (Charles-François Bossu, dit) (17–07–1813 - 01–06–1879), photographe",
+          "credit_html": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/carrefour-de-l-odeon-6eme-arrondissement-paris-0#infos-principales\">https://www.parismuseescollections.paris.fr/fr/musee-carnavalet/oeuvres/carrefour-de-l-odeon-6eme-arrondissement-paris-0#infos-principales</a>",
+          "description": "Auteur(s): Marville, Charles (Charles-François Bossu, dit) (17–07–1813 - 01–06–1879), photographe Marville, Charles (Charles-François Bossu, dit) (17–07–1813 - 01–06–1879), tireur de photographies Autre titre: Carrefour de l'Odéon (Titre inscrit (lettre)) Date de production: Entre 1865 et 1868 Datation en siècle: 2e moitié du 19e siècle Type(s) d'objet(s): Photographie Dénomination(s): Photographie Matériaux et techniques: Tirage sur papier album",
+          "match_score": 0.93,
+          "review_status": "CAN_XAC_MINH_ANH"
+        }
+      ],
+      "status": "success"
+    },
+    "way/440707744": {
+      "hotel_name": "Saigon Hanoi Hotel",
+      "candidates": [
+        {
+          "image_file": "File:Hanoi Hilton Vietnam (39543728281).jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Hanoi_Hilton_Vietnam_%2839543728281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Hanoi_Hilton_Vietnam_%2839543728281%29.jpg/960px-Hanoi_Hilton_Vietnam_%2839543728281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Hanoi_Hilton_Vietnam_(39543728281).jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "author": "dronepicr",
+          "author_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/132646954@N02\">dronepicr</a>",
+          "credit_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/photos/132646954@N02/39543728281/\">Hanoi Hilton Vietnam</a>",
+          "description": "Hanoi Hilton Vietnam Vietnam Saigon",
+          "match_score": 0.54,
+          "review_status": "CAN_XAC_MINH_ANH"
+        }
+      ],
+      "status": "success"
+    },
+    "way/264548275": {
+      "hotel_name": "Victory Hotel",
+      "candidates": [
+        {
+          "image_file": "File:Khach san Victory, vo van tan q3, tpHcm- dyt - panoramio.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Khach_san_Victory%2C_vo_van_tan_q3%2C_tpHcm-_dyt_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Khach_san_Victory%2C_vo_van_tan_q3%2C_tpHcm-_dyt_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Khach_san_Victory,_vo_van_tan_q3,_tpHcm-_dyt_-_panoramio.jpg",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "author": "trungydang",
+          "author_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161024133448/http://www.panoramio.com/user/5317517?with_photo_id=85400707\">trungydang</a>",
+          "credit_html": "<a rel=\"nofollow\" class=\"external free\" href=\"https://web.archive.org/web/20161024133523/http://www.panoramio.com/photo/85400707\">https://web.archive.org/web/20161024133523/http://www.panoramio.com/photo/85400707</a>",
+          "description": "khach san Victory, vo van tan q3, tpHcm- dyt",
+          "match_score": 0.6,
+          "review_status": "CAN_XAC_MINH_ANH"
+        }
+      ],
+      "status": "success"
+    },
+    "node/14089176592": {
+      "hotel_name": "Babylon Garden Serviced Apartment",
+      "candidates": [],
+      "status": "success"
+    },
+    "node/8363996572": {
+      "hotel_name": "Khách Sạn Hải Vân",
+      "candidates": [
+        {
+          "image_file": "File:Lăng Cô, Hải Vân Pass, 2020-01 CN-01.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/L%C4%83ng_C%C3%B4%2C_H%E1%BA%A3i_V%C3%A2n_Pass%2C_2020-01_CN-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/L%C4%83ng_C%C3%B4%2C_H%E1%BA%A3i_V%C3%A2n_Pass%2C_2020-01_CN-01.jpg/960px-L%C4%83ng_C%C3%B4%2C_H%E1%BA%A3i_V%C3%A2n_Pass%2C_2020-01_CN-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_page": "https://commons.wikimedia.org/wiki/File:L%C4%83ng_C%C3%B4,_H%E1%BA%A3i_V%C3%A2n_Pass,_2020-01_CN-01.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "author": "Steffen Schmitz",
+          "author_html": "<a href=\"//commons.wikimedia.org/wiki/User:Carschten\" title=\"User:Carschten\">Steffen Schmitz</a>",
+          "credit_html": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+          "description": "Lăng Cô ( Phú Lộc District , Thừa Thiên-Huế Province , Vietnam ) – Hải Vân Pass , also known as “Ocean Cloud Pass” – former National Route 1A",
+          "match_score": 0.93,
+          "review_status": "CAN_XAC_MINH_ANH"
+        },
+        {
+          "image_file": "File:Fortress on top of the Hai Van Pass - Hải Vân Quan (2024) - img 03.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Fortress_on_top_of_the_Hai_Van_Pass_-_H%E1%BA%A3i_V%C3%A2n_Quan_%282024%29_-_img_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Fortress_on_top_of_the_Hai_Van_Pass_-_H%E1%BA%A3i_V%C3%A2n_Quan_%282024%29_-_img_03.jpg/960px-Fortress_on_top_of_the_Hai_Van_Pass_-_H%E1%BA%A3i_V%C3%A2n_Quan_%282024%29_-_img_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Fortress_on_top_of_the_Hai_Van_Pass_-_H%E1%BA%A3i_V%C3%A2n_Quan_(2024)_-_img_03.jpg",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "author": "Chainwit.",
+          "author_html": "<a href=\"//commons.wikimedia.org/wiki/User:Chainwit.\" title=\"User:Chainwit.\">Chainwit.</a>",
+          "credit_html": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+          "description": "Fortress on top of the Hai Van Pass - Hải Vân Quan",
+          "match_score": 0.93,
+          "review_status": "CAN_XAC_MINH_ANH"
+        },
+        {
+          "image_file": "File:Fortress on top of the Hai Van Pass - Hải Vân Quan (2024) - img 06.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/b/be/Fortress_on_top_of_the_Hai_Van_Pass_-_H%E1%BA%A3i_V%C3%A2n_Quan_%282024%29_-_img_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "thumbnail_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Fortress_on_top_of_the_Hai_Van_Pass_-_H%E1%BA%A3i_V%C3%A2n_Quan_%282024%29_-_img_06.jpg/960px-Fortress_on_top_of_the_Hai_Van_Pass_-_H%E1%BA%A3i_V%C3%A2n_Quan_%282024%29_-_img_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+          "file_page": "https://commons.wikimedia.org/wiki/File:Fortress_on_top_of_the_Hai_Van_Pass_-_H%E1%BA%A3i_V%C3%A2n_Quan_(2024)_-_img_06.jpg",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "author": "Chainwit.",
+          "author_html": "<a href=\"//commons.wikimedia.org/wiki/User:Chainwit.\" title=\"User:Chainwit.\">Chainwit.</a>",
+          "credit_html": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+          "description": "Fortress on top of the Hai Van Pass - Hải Vân Quan",
+          "match_score": 0.93,
+          "review_status": "CAN_XAC_MINH_ANH"
+        }
+      ],
+      "status": "success"
+    }
+  }
+}

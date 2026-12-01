@@ -1,0 +1,1252 @@
+
+/* =========================================================
+   VOYNESTA
+   BOOKING DETAILS POPUP
+   ========================================================= */
+
+
+/* =========================================================
+   01. POPUP CONTAINER
+   ========================================================= */
+
+body .sh-popup-dialog:has(
+  > .sh-popup-body > .voy-booking-detail-popup
+) {
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(1240px, calc(100vw - 40px));
+
+  max-width: calc(100vw - 40px);
+
+  max-height: calc(100dvh - 40px);
+
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+
+  background: #ffffff;
+
+  border: 1px solid #d9e7eb;
+  border-radius: 18px;
+
+  box-shadow:
+    0 24px 80px rgba(21, 57, 76, 0.2);
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   02. POPUP HEADER
+   ========================================================= */
+
+body .sh-popup-dialog:has(.voy-booking-detail-popup)
+> .sh-popup-heading {
+  box-sizing: border-box;
+
+  flex: 0 0 auto;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 14px;
+
+  padding: 14px 22px;
+
+  background: linear-gradient(
+    110deg,
+    #ffffff 45%,
+    #e8f6f4 100%
+  );
+
+  border-bottom: 1px solid #dce8ed;
+}
+
+
+body .sh-popup-dialog:has(.voy-booking-detail-popup)
+> .sh-popup-heading > div {
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+body .sh-popup-dialog:has(.voy-booking-detail-popup)
+> .sh-popup-heading span {
+  color: #07847b;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  letter-spacing: 0.055em;
+}
+
+
+body .sh-popup-dialog:has(.voy-booking-detail-popup)
+> .sh-popup-heading h2 {
+  margin: 4px 0 0;
+
+  color: #143c50;
+
+  font-size: clamp(
+    18px,
+    2vw,
+    23px
+  );
+
+  font-weight: 750;
+
+  line-height: 1.4;
+
+  white-space: normal;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* Nút đóng */
+
+body .sh-popup-dialog:has(.voy-booking-detail-popup)
+> .sh-popup-heading .sh-popup-close {
+  display: grid;
+
+  place-items: center;
+
+  flex: 0 0 38px;
+
+  width: 38px;
+  height: 38px;
+
+  min-width: 38px;
+
+  padding: 0;
+
+  background: #edf4f5;
+
+  color: #426474;
+
+  border: 1px solid transparent;
+
+  border-radius: 10px;
+
+  font-size: 23px;
+  font-weight: 500;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+
+body .sh-popup-dialog:has(.voy-booking-detail-popup)
+> .sh-popup-heading
+.sh-popup-close:hover:not(:disabled) {
+  background: #feecec;
+
+  color: #dc2626;
+
+  border-color: #f5cccc;
+}
+
+
+/* =========================================================
+   03. POPUP BODY
+   ========================================================= */
+
+body .sh-popup-dialog:has(
+  > .sh-popup-body > .voy-booking-detail-popup
+)
+> .sh-popup-body {
+  box-sizing: border-box;
+
+  flex: 1 1 auto;
+
+  width: 100%;
+  max-width: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  height: auto;
+
+  padding: 20px 22px;
+
+  background: #f3f7fa;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  scrollbar-gutter: stable;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #b8cbd4
+    transparent;
+}
+
+
+/* Bỏ khung hiển thị cũ */
+
+body .sh-popup-body
+> .voy-booking-detail-popup {
+  box-sizing: border-box;
+
+  display: block;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  min-width: 0;
+
+  height: auto;
+
+  max-height: none;
+
+  margin: 0;
+
+  padding: 0;
+
+  background: transparent;
+
+  border: none;
+
+  border-radius: 0;
+
+  box-shadow: none;
+
+  overflow: visible;
+}
+
+
+/* =========================================================
+   04. BOOKING INFORMATION
+   ========================================================= */
+
+.voy-booking-detail-popup
+.admin-booking-detail-grid {
+  box-sizing: border-box;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+
+  width: 100%;
+
+  min-width: 0;
+
+  margin: 0;
+
+  padding: 14px;
+
+  background: #ffffff;
+
+  border: 1px solid #dce8ef;
+
+  border-radius: 13px;
+
+  box-shadow:
+    0 4px 15px
+    rgba(23, 63, 81, 0.025);
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-detail-grid > div {
+  box-sizing: border-box;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  min-width: 0;
+
+  padding: 13px 15px;
+
+  background: #f1f6fa;
+
+  border: 1px solid #e5edf3;
+
+  border-radius: 9px;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-detail-grid span {
+  display: block;
+
+  min-width: 0;
+
+  color: #617c8b;
+
+  font-size: 13px;
+
+  font-weight: 500;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-detail-grid strong {
+  display: block;
+
+  min-width: 0;
+
+  color: #24566c;
+
+  font-size: 15px;
+
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  white-space: normal;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   05. BOOKING ACTIONS
+   ========================================================= */
+
+.voy-booking-detail-popup
+.admin-booking-actions {
+  box-sizing: border-box;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  min-width: 0;
+
+  margin: 16px 0;
+
+  padding: 14px 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #dce7ee;
+
+  border-radius: 12px;
+}
+
+
+body .sh-popup-dialog
+.voy-booking-detail-popup
+.admin-booking-actions :is(a, button) {
+  box-sizing: border-box;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 6px;
+
+  min-width: 0;
+
+  max-width: 100%;
+
+  min-height: 42px;
+
+  padding: 10px 16px;
+
+  background: #e6f5f1;
+
+  color: #076e68;
+
+  border: 1px solid #cce5df;
+
+  border-radius: 9px;
+
+  font-size: 14px;
+
+  font-weight: 650;
+
+  line-height: 1.5;
+
+  text-align: center;
+
+  text-decoration: none;
+
+  white-space: normal;
+
+  overflow-wrap: anywhere;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+
+body .sh-popup-dialog
+.voy-booking-detail-popup
+.admin-booking-actions
+:is(a, button):hover:not(:disabled) {
+  background: #d5eee7;
+
+  color: #005c55;
+
+  border-color: #a5d5ca;
+}
+
+
+body .sh-popup-dialog
+.voy-booking-detail-popup
+.admin-booking-actions button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-actions > p {
+  width: 100%;
+
+  margin: 0;
+
+  color: #607887;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   06. PRODUCT USAGE
+   ========================================================= */
+
+.voy-booking-detail-popup
+.admin-booking-products {
+  box-sizing: border-box;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  min-width: 0;
+
+  margin: 16px 0;
+
+  padding: 20px;
+
+  background: #ffffff;
+
+  border: 1px solid #dce8ef;
+
+  border-radius: 13px;
+
+  box-shadow:
+    0 4px 15px
+    rgba(23, 63, 81, 0.025);
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-heading {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-heading > div {
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-heading h3 {
+  margin: 0 0 5px;
+
+  color: #173f51;
+
+  font-size: 19px;
+
+  font-weight: 750;
+
+  line-height: 1.4;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-heading p {
+  margin: 0;
+
+  color: #587282;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+}
+
+
+/* Nút tải lại */
+
+body .sh-popup-dialog
+.voy-booking-detail-popup
+.admin-booking-products-heading button {
+  min-height: 38px;
+
+  padding: 9px 14px;
+
+  background: #ffffff;
+
+  color: #2563eb;
+
+  border: 1px solid #c9dcff;
+
+  border-radius: 9px;
+
+  font-size: 13px;
+
+  font-weight: 650;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   07. PRODUCT FORM
+   ========================================================= */
+
+.voy-booking-detail-popup
+.admin-booking-products-form {
+  box-sizing: border-box;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(85px, 120px)
+    auto;
+
+  align-items: end;
+
+  gap: 12px;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  min-width: 0;
+
+  margin-bottom: 18px;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-form label {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 7px;
+
+  width: 100%;
+
+  min-width: 0;
+
+  max-width: 100%;
+
+  color: #476675;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+}
+
+
+body .sh-popup-dialog
+.voy-booking-detail-popup
+.admin-booking-products-form
+:is(input, select) {
+  box-sizing: border-box;
+
+  display: block;
+
+  width: 100%;
+
+  min-width: 0;
+
+  max-width: 100%;
+
+  min-height: 44px;
+
+  padding: 10px 12px;
+
+  background: #ffffff;
+
+  color: #254653;
+
+  border: 1px solid #cedfe7;
+
+  border-radius: 9px;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+
+body .sh-popup-dialog
+.voy-booking-detail-popup
+.admin-booking-products-form
+:is(input, select):focus {
+  outline: none;
+
+  border-color: #07847b;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(7, 132, 123, 0.12);
+}
+
+
+body .sh-popup-dialog
+.voy-booking-detail-popup
+.admin-booking-products-form select {
+  text-overflow: ellipsis;
+}
+
+
+/* Ghi nhận sản phẩm */
+
+body .sh-popup-dialog
+.voy-booking-detail-popup
+.admin-booking-products-form
+button[type='submit'] {
+  box-sizing: border-box;
+
+  min-width: 0;
+
+  min-height: 44px;
+
+  max-width: 100%;
+
+  padding: 10px 18px;
+
+  background: #07847b;
+
+  color: #ffffff;
+
+  border: 1px solid #07847b;
+
+  border-radius: 9px;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  white-space: normal;
+
+  cursor: pointer;
+}
+
+
+body .sh-popup-dialog
+.voy-booking-detail-popup
+.admin-booking-products-form
+button[type='submit']:hover:not(:disabled) {
+  background: #006f68;
+
+  border-color: #006f68;
+}
+
+
+/* =========================================================
+   08. PRODUCT TABLE
+   ========================================================= */
+
+.voy-booking-detail-popup
+.admin-booking-table-scroll {
+  box-sizing: border-box;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  min-width: 0;
+
+  background: #ffffff;
+
+  border: 1px solid #e0e9ef;
+
+  border-radius: 10px;
+
+  overflow-x: auto;
+
+  scrollbar-width: thin;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  text-align: left;
+
+  background: #ffffff;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-table th {
+  padding: 13px 12px;
+
+  background: #edf5f7;
+
+  color: #365d70;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  line-height: 1.5;
+
+  white-space: nowrap;
+
+  border-bottom: 1px solid #dce8ee;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-table td {
+  padding: 13px 12px;
+
+  color: #36586b;
+
+  font-size: 13px;
+
+  line-height: 1.6;
+
+  border-bottom: 1px solid #edf2f5;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-table
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-table
+tbody tr:hover {
+  background: #f8fbfc;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-table
+.admin-booking-products-voided td {
+  color: #94a3b8;
+}
+
+
+/* =========================================================
+   09. PRODUCT TOTAL
+   ========================================================= */
+
+.voy-booking-detail-popup
+.admin-booking-products-total {
+  box-sizing: border-box;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  width: 100%;
+
+  min-width: 0;
+
+  margin-top: 14px;
+
+  padding: 14px 16px;
+
+  background: #edf6ff;
+
+  color: #255d9b;
+
+  border: 1px solid #d5e7fa;
+
+  border-radius: 10px;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-total span {
+  min-width: 0;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-products-total strong {
+  min-width: 0;
+
+  color: #215b9b;
+
+  font-size: 17px;
+
+  font-weight: 750;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   10. BOOKING HINT
+   ========================================================= */
+
+.voy-booking-detail-popup
+.admin-booking-hint {
+  margin: 12px 0;
+
+  padding: 0;
+
+  color: #587282;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   11. LOADING AND ERROR
+   ========================================================= */
+
+.voy-booking-detail-popup
+.admin-booking-loading {
+  box-sizing: border-box;
+
+  width: 100%;
+
+  margin: 0;
+
+  padding: 36px 16px;
+
+  background: #ffffff;
+
+  color: #617c8b;
+
+  border: 1px solid #dce8ef;
+
+  border-radius: 12px;
+
+  font-size: 14px;
+
+  text-align: center;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-error {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  padding: 16px;
+
+  background: #fff1f2;
+
+  color: #b91c1c;
+
+  border: 1px solid #fecdd3;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+.voy-booking-detail-popup
+.admin-booking-error span {
+  flex: 1;
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+
+body .sh-popup-dialog
+.voy-booking-detail-popup
+.admin-booking-error button {
+  padding: 9px 14px;
+
+  background: #ffffff;
+
+  color: #b91c1c;
+
+  border: 1px solid #fecaca;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   12. DISABLED CONTROLS
+   ========================================================= */
+
+.voy-booking-detail-popup
+:is(button, input, select):disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   13. SCROLLBAR
+   ========================================================= */
+
+body .sh-popup-dialog:has(.voy-booking-detail-popup)
+> .sh-popup-body::-webkit-scrollbar {
+  width: 7px;
+}
+
+
+body .sh-popup-dialog:has(.voy-booking-detail-popup)
+> .sh-popup-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+body .sh-popup-dialog:has(.voy-booking-detail-popup)
+> .sh-popup-body::-webkit-scrollbar-thumb {
+  background: #b8cbd4;
+
+  border-radius: 10px;
+}
+
+
+body .sh-popup-dialog:has(.voy-booking-detail-popup)
+> .sh-popup-body::-webkit-scrollbar-thumb:hover {
+  background: #8daab7;
+}
+
+
+/* =========================================================
+   14. RESPONSIVE TABLET
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+  body .sh-popup-dialog:has(
+    > .sh-popup-body > .voy-booking-detail-popup
+  ) {
+    width: calc(100vw - 32px);
+
+    max-width: calc(100vw - 32px);
+
+    max-height: calc(100dvh - 32px);
+  }
+
+  body .sh-popup-dialog:has(.voy-booking-detail-popup)
+  > .sh-popup-body {
+    padding: 16px;
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-detail-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-products {
+    padding: 16px;
+  }
+
+}
+
+
+/* =========================================================
+   15. RESPONSIVE MOBILE
+   ========================================================= */
+
+@media (max-width: 650px) {
+
+  body .sh-popup-dialog:has(
+    > .sh-popup-body > .voy-booking-detail-popup
+  ) {
+    width: calc(100vw - 16px);
+
+    max-width: calc(100vw - 16px);
+
+    max-height: calc(100dvh - 16px);
+
+    border-radius: 13px;
+  }
+
+  body .sh-popup-dialog:has(.voy-booking-detail-popup)
+  > .sh-popup-heading {
+    padding: 12px 15px;
+  }
+
+  body .sh-popup-dialog:has(.voy-booking-detail-popup)
+  > .sh-popup-heading h2 {
+    font-size: 18px;
+  }
+
+  body .sh-popup-dialog:has(.voy-booking-detail-popup)
+  > .sh-popup-heading .sh-popup-close {
+    width: 34px;
+    height: 34px;
+
+    min-width: 34px;
+
+    flex-basis: 34px;
+  }
+
+  body .sh-popup-dialog:has(.voy-booking-detail-popup)
+  > .sh-popup-body {
+    padding: 12px;
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-detail-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 8px;
+
+    padding: 10px;
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-detail-grid > div {
+    padding: 11px;
+
+    gap: 5px;
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-detail-grid span {
+    font-size: 12px;
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-detail-grid strong {
+    font-size: 14px;
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-actions {
+    gap: 8px;
+
+    margin: 12px 0;
+
+    padding: 12px;
+  }
+
+  body .sh-popup-dialog
+  .voy-booking-detail-popup
+  .admin-booking-actions :is(a, button) {
+    flex: 1 1 auto;
+
+    padding: 9px 12px;
+
+    font-size: 13px;
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-products {
+    margin: 12px 0;
+
+    padding: 14px;
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-products-heading h3 {
+    font-size: 17px;
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-products-form {
+    grid-template-columns:
+      minmax(0, 1fr)
+      90px;
+
+    gap: 10px;
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-products-form
+  button[type='submit'] {
+    grid-column: 1 / -1;
+
+    width: 100%;
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-products-total {
+    padding: 12px;
+  }
+
+}
+
+
+/* =========================================================
+   16. RESPONSIVE SMALL SCREEN
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+  .voy-booking-detail-popup
+  .admin-booking-detail-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-products-form {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .voy-booking-detail-popup
+  .admin-booking-products-total {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+}
+
+
+/* =========================================================
+   17. SHORT VIEWPORT
+   ========================================================= */
+
+@media (max-height: 700px) {
+
+  body .sh-popup-dialog:has(.voy-booking-detail-popup)
+  > .sh-popup-heading {
+    padding: 10px 16px;
+  }
+
+  body .sh-popup-dialog:has(.voy-booking-detail-popup)
+  > .sh-popup-heading h2 {
+    font-size: 19px;
+  }
+
+  body .sh-popup-dialog:has(.voy-booking-detail-popup)
+  > .sh-popup-body {
+    padding: 14px;
+  }
+
+}
+
+
+/* =========================================================
+   18. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  body .sh-popup-dialog:has(.voy-booking-detail-popup),
+  .voy-booking-detail-popup :is(
+    button,
+    input,
+    select,
+    a
+  ) {
+    animation: none;
+
+    transition: none;
+  }
+
+}

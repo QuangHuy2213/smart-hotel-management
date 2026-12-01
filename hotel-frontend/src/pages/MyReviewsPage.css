@@ -1,0 +1,594 @@
+.my-reviews-page {
+  min-height: calc(100vh - 76px);
+  padding: 50px 24px 80px;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.my-reviews-container {
+  width: min(100%, 980px);
+  margin: 0 auto;
+}
+
+.my-reviews-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.my-reviews-back {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.my-reviews-eyebrow {
+  margin: 0 0 8px;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.my-reviews-heading h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.my-reviews-heading p:last-child {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.my-reviews-total {
+  display: flex;
+  min-width: 110px;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid #dbeafe;
+  border-radius: 13px;
+  background: #eff6ff;
+}
+
+.my-reviews-total span {
+  color: #475569;
+  font-size: 12px;
+}
+
+.my-reviews-total strong {
+  color: #1d4ed8;
+  font-size: 27px;
+}
+
+.my-reviews-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: #ffffff;
+}
+
+.my-reviews-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.my-reviews-toolbar select {
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f172a;
+  font: inherit;
+}
+
+.my-reviews-toolbar button {
+  margin-left: auto;
+  padding: 10px 15px;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.my-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.my-review-card {
+  padding: 26px;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+.my-review-card__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.my-review-card__hotel {
+  color: #0f172a;
+  font-size: 19px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.my-review-card__hotel:hover {
+  color: #2563eb;
+}
+
+.my-review-card__heading p {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.my-review-card__status {
+  flex-shrink: 0;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.my-review-card__status--published {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.my-review-card__status--hidden {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.my-review-card__status--pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.my-review-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 19px;
+}
+
+.my-reviews__stars {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 20px;
+}
+
+.my-reviews__star-active {
+  color: #f59e0b;
+}
+
+.my-reviews__star-inactive {
+  color: #cbd5e1;
+}
+
+.my-review-card__rating time {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.my-review-card h3 {
+  margin: 17px 0 8px;
+  font-size: 18px;
+}
+
+.my-review-card__content {
+  margin: 12px 0 20px;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.my-review-card__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 19px;
+}
+
+.my-review-card__buttons button {
+  padding: 10px 17px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.my-review-card__edit,
+.my-review-card__save {
+  border-color: #2563eb !important;
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.my-review-card__delete {
+  border-color: #fecaca !important;
+  color: #dc2626 !important;
+}
+
+.my-review-card__delete:hover {
+  background: #fef2f2;
+}
+
+.my-review-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.my-review-card__form label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.my-review-card__form input,
+.my-review-card__form select,
+.my-review-card__form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  color: #0f172a;
+  font: inherit;
+}
+
+.my-review-card__form textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.my-review-card__form small {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.my-reviews-state,
+.my-reviews-empty {
+  padding: 55px 24px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #64748b;
+  text-align: center;
+}
+
+.my-reviews-empty > span {
+  color: #f59e0b;
+  font-size: 60px;
+}
+
+.my-reviews-empty h2 {
+  color: #0f172a;
+}
+
+.my-reviews-empty p {
+  line-height: 1.7;
+}
+
+.my-reviews-empty a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 12px 19px;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.my-reviews-error,
+.my-reviews-notice {
+  margin-bottom: 18px;
+  padding: 15px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.my-reviews-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.my-reviews-error button {
+  padding: 7px 12px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #b91c1c;
+  cursor: pointer;
+}
+
+.my-reviews-notice {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.my-reviews-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 33px;
+  font-size: 13px;
+}
+
+.my-reviews-pagination button {
+  padding: 10px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  cursor: pointer;
+}
+
+.my-reviews-page button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.my-reviews-page button:focus-visible,
+.my-reviews-page a:focus-visible,
+.my-reviews-page input:focus-visible,
+.my-reviews-page select:focus-visible,
+.my-reviews-page textarea:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .my-reviews-page {
+    padding: 32px 16px 60px;
+  }
+
+  .my-reviews-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .my-reviews-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .my-reviews-toolbar label {
+    justify-content: space-between;
+  }
+
+  .my-reviews-toolbar button {
+    margin-left: 0;
+  }
+
+  .my-review-card {
+    padding: 20px 16px;
+  }
+
+  .my-review-card__heading {
+    flex-direction: column;
+  }
+
+  .my-reviews-pagination {
+    gap: 9px;
+  }
+
+}
+
+/* VOYNESTA — consistent interface, October 2026 */
+.my-reviews-page {
+  color: #163b4c;
+  background: #f2f6fb;
+}
+
+.my-reviews-heading {
+  padding: 26px;
+  margin-bottom: 25px;
+  border: 1px solid #d9e5ec;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.my-reviews-heading h1 {
+  color: #15394a;
+  font-size: 31px;
+}
+
+.my-reviews-toolbar {
+  padding: 21px;
+  border: 1px solid #d4e2ea;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.my-review-card {
+  padding: 26px;
+  border: 1px solid #d4e4eb;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 7px 24px #153b4b05;
+}
+
+.my-review-card__hotel {
+  color: #0e615f;
+  font-weight: 750;
+  font-size: 19px;
+}
+
+.my-review-card__content {
+  color: #334c5d;
+  line-height: 1.85;
+}
+
+.my-review-card__form :is(input,select,textarea) {
+  color: #183b4b;
+  background: #f0f6fc;
+  border: 1px solid #cbdce5;
+  border-radius: 9px;
+  padding: 12px;
+}
+
+.my-review-card__rating {
+  color: #324d5e;
+}
+
+.my-reviews__stars {
+  font-size: 22px;
+}
+/* VOYNESTA — My reviews */
+
+body .voy-reviews-page .my-reviews-toolbar {
+  gap: 14px;
+  margin-bottom: 19px;
+  padding: 17px 20px;
+  border: 1px solid #dce8ec;
+  border-radius: 15px;
+  background: white;
+}
+
+body .voy-reviews-page .my-reviews-toolbar label {
+  color: #496575;
+  font-weight: 750;
+}
+
+body .voy-reviews-page .my-reviews-toolbar select {
+  border-radius: 10px;
+  border-color: #d3e1e6;
+  min-height: 39px;
+  background: #f9fbfc;
+  color: #193f4e;
+}
+
+body .voy-reviews-page .my-reviews-toolbar button {
+  border: 1px solid #cee4e2;
+  background: #eff8f7;
+  border-radius: 10px;
+  color: #006e68;
+  font-weight: 750;
+}
+
+body .voy-reviews-page .my-reviews-list {
+  gap: 16px;
+}
+
+body .voy-reviews-page .my-review-card {
+  padding: 23px;
+  border: 1px solid #d9e8ed;
+  border-radius: 17px;
+  box-shadow: 0 7px 26px #153e4b09;
+  background: white;
+}
+
+body .voy-reviews-page .my-review-card__hotel {
+  color: #134a54;
+}
+
+body .voy-reviews-page .my-review-card__content {
+  color: #435d6d;
+}
+
+body .voy-reviews-page .my-review-card__rating {
+  color: #3b6470;
+}
+
+body .voy-reviews-page .my-review-card__edit,
+body .voy-reviews-page .my-review-card__save {
+  border: 1px solid #007f7c;
+  background: #007f7c;
+  border-radius: 10px;
+  color: white;
+}
+
+body .voy-reviews-page .my-review-card__delete {
+  border: 1px solid #f6cbd0;
+  background: #fff6f5;
+  color: #aa3040;
+  border-radius: 10px;
+}
+
+body .voy-reviews-page .my-review-card__form :is(input, select, textarea) {
+  color: #1b414e;
+  border: 1px solid #cfe1e6;
+  border-radius: 10px;
+  background: #fafcfd;
+}
+
+body .voy-reviews-page .my-reviews-empty {
+  border: 1px solid #d9e8ed;
+  border-radius: 17px;
+  background: white;
+}
+
+body .voy-reviews-page .my-reviews-empty a {
+  background: #007f7c;
+  border-radius: 10px;
+}
+
+body .voy-reviews-page .my-reviews-pagination button {
+  border: 1px solid #cfdfe4;
+  border-radius: 10px;
+  color: #245567;
+}
+
+@media (max-width: 570px) {
+  body .voy-reviews-page .my-reviews-toolbar {
+    align-items: stretch;
+  }
+
+  body .voy-reviews-page .my-reviews-toolbar label {
+    justify-content: space-between;
+  }
+
+  body .voy-reviews-page .my-reviews-toolbar button {
+    width: 100%;
+    margin: 0;
+  }
+}

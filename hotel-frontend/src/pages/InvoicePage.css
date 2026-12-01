@@ -1,0 +1,218 @@
+.invoice-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  color: #172b4d;
+}
+.invoice-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.invoice-actions a {
+  margin-right: auto;
+  color: #1b61bc;
+  text-decoration: none;
+}
+.invoice-actions button {
+  padding: 11px 16px;
+  background: #fff;
+  border: 1px solid #d7e4f6;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.invoice-actions .sh-button-primary {
+  background: #1464e8;
+  color: #fff;
+}
+.invoice-sheet {
+  background: #fff;
+  padding: 36px;
+  border: 1px solid #dae5f3;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px #21385b0c;
+}
+.invoice-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 25px;
+  border-bottom: 3px solid #1464e8;
+}
+.invoice-brand {
+  color: #1464e8;
+  font-size: 12px;
+  letter-spacing: .15em;
+  font-weight: 800;
+}
+.invoice-heading h2 {
+  margin: 10px 0;
+  font-size: 21px;
+}
+.invoice-heading p {
+  font-size: 12px;
+  color: #64748b;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+.invoice-code {
+  text-align: right;
+}
+.invoice-code h1 {
+  font-size: 20px;
+  color: #1464e8;
+  margin: 0 0 16px;
+}
+.invoice-info {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 30px;
+  margin: 24px 0;
+}
+.invoice-info h3,.invoice-payments h3 {
+  color: #2e517d;
+  font-size: 14px;
+}
+.invoice-info p,.invoice-payments p {
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+.invoice-table th {
+  background: #e9f2ff;
+  color: #245caa;
+}
+.invoice-table th,.invoice-table td {
+  border: 1px solid #dce6f3;
+  padding: 12px 9px;
+  text-align: left;
+}
+.invoice-table th:nth-last-child(-n+3),.invoice-table td:nth-last-child(-n+3) {
+  text-align: right;
+}
+.invoice-totals {
+  max-width: 380px;
+  margin: 24px 0 24px auto;
+  font-size: 12px;
+}
+.invoice-totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 9px 0;
+  border-bottom: 1px solid #edf1f7;
+}
+.invoice-totals div:nth-child(5),.invoice-totals div:nth-child(9) {
+  color: #175dbd;
+  font-size: 14px;
+  font-weight: 800;
+}
+.invoice-payments {
+  padding-top: 10px;
+  border-top: 1px dashed #cad8eb;
+}
+.invoice-signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  font-size: 13px;
+  margin: 30px 0 80px;
+}
+.invoice-signatures p {
+  font-size: 11px;
+  color: #94a3b8;
+}
+.invoice-note {
+  color: #7a8ba3;
+  font-size: 10px;
+  padding-top: 16px;
+  border-top: 1px solid #e2eaf4;
+}
+@media(max-width: 650px) {
+  .invoice-sheet {
+    padding: 18px;
+  }
+  .invoice-heading {
+    flex-direction: column;
+  }
+  .invoice-code {
+    text-align: left;
+  }
+  .invoice-info {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .invoice-actions {
+    flex-wrap: wrap;
+  }
+  .invoice-table th,.invoice-table td {
+    padding: 6px;
+    font-size: 10px;
+  }
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  body {
+    background: #fff !important;
+  }
+  .site-header,.invoice-actions,.sh-toast-viewport,.sh-popup-stack,.sh-popup-overlay,.sh-popup-backdrop,
+  .realtime-toast-container,.toast-container,.admin-sidebar {
+    display: none !important;
+  }
+  .invoice-page {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    max-width: none;
+  }
+  .invoice-sheet {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .invoice-heading {
+    flex-direction: row;
+  }
+  .invoice-code {
+    text-align: right;
+  }
+  .invoice-info {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .invoice-table th,.invoice-table td {
+    font-size: 11px;
+    padding: 8px;
+  }
+  .invoice-table thead {
+    display: table-header-group;
+  }
+  .invoice-table tr {
+    break-inside: avoid;
+  }
+  .invoice-totals,.invoice-signatures {
+    break-inside: avoid;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+.booking-invoice-link {
+  display: inline-block;
+  margin: 8px 0;
+  color: #1d63be;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}

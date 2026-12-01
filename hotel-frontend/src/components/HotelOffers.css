@@ -1,0 +1,218 @@
+.hotel-offers-section {
+  margin: 28px 0;
+  padding: 26px;
+  border: 1px solid #c9ddfc;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #eff6ff, #fff 80%);
+  color: #172b4d;
+}
+.hotel-offers-heading,
+.hotel-offers-intro,
+.hotel-offers-ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.hotel-offers-heading p {
+  margin: 0 0 8px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.hotel-offers-heading h2 {
+  margin: 0;
+  color: #173561;
+  font-size: 24px;
+}
+.hotel-offers-heading > span {
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hotel-offers-intro {
+  margin: 18px 0;
+  align-items: flex-start;
+}
+.hotel-offers-intro p {
+  max-width: 690px;
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.hotel-offers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.hotel-offers-ticket {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #d3e1f6;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 20px #164eaa08;
+}
+.hotel-offers-symbol {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: #e5efff;
+  color: #2563eb;
+  font-size: 22px;
+  font-weight: 800;
+}
+.hotel-offers-tag {
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 11px;
+}
+.hotel-offers-tag--empty {
+  background: #f1f5f9;
+  color: #64748b;
+}
+.hotel-offers-ticket h3 {
+  margin: 18px 0 8px;
+  color: #1d4ed8;
+  font-size: 25px;
+}
+.hotel-offers-title {
+  margin: 0 0 14px;
+  color: #465a77;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.hotel-offers-ticket code {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 9px 14px;
+  border: 1px dashed #93b9f4;
+  border-radius: 8px;
+  background: #f8fbff;
+  color: #1e40af;
+  font-size: 15px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.hotel-offers-ticket ul {
+  margin: 16px 0 18px;
+  padding-left: 18px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.9;
+}
+.hotel-offers-ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hotel-offers-ticket button,
+.hotel-offers-refresh,
+.hotel-offers-pagination button {
+  padding: 10px 13px;
+  border: 1px solid #c6d8f1;
+  border-radius: 9px;
+  background: #fff;
+  color: #1e40af;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hotel-offers-refresh {
+  flex-shrink: 0;
+}
+.hotel-offers-ticket button.hotel-offers-apply {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+.hotel-offers-ticket button:hover:not(:disabled),
+.hotel-offers-refresh:hover:not(:disabled),
+.hotel-offers-pagination button:hover:not(:disabled) {
+  box-shadow: 0 0 0 3px #dbeafe;
+}
+.hotel-offers-choose {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #bad3f7;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.hotel-offers-choose:disabled,
+.hotel-offers-ticket button:disabled,
+.hotel-offers-refresh:disabled,
+.hotel-offers-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.hotel-offers-section :focus-visible,
+.hotel-offers-popup :focus-visible,
+.hotel-offers-choose:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+.hotel-offers-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+  font-size: 13px;
+}
+.hotel-offers-empty {
+  padding: 24px;
+  border: 1px dashed #c6d8f1;
+  border-radius: 10px;
+  background: #fff;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: center;
+}
+.hotel-offers-popup {
+  padding: 0 24px 24px;
+}
+.hotel-offers-popup .hotel-offers-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 650px) {
+  .hotel-offers-section {
+    padding: 18px;
+  }
+  .hotel-offers-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hotel-offers-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hotel-offers-heading h2 {
+    font-size: 22px;
+  }
+  .hotel-offers-intro {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .hotel-offers-popup {
+    padding: 0 18px 20px;
+  }
+}

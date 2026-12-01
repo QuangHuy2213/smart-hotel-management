@@ -1,0 +1,57 @@
+.settlement-ready {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: #eef5ff;
+  border-radius: 12px;
+}
+
+.settlement-detail {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: white;
+  border: 1px solid #d9e0eb;
+  border-radius: 14px;
+}
+
+.settlement-detail p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.settlement-detail a {
+  color: #2856c6;
+}
+
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-settlements ===== */
+.pms-hotel-partner .pms-settlements .finance-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 15px}
+.pms-hotel-partner .pms-settlements .finance-cards>*{min-width:0;padding:17px;border:1px solid #dce8ed;background:#fff;border-radius:12px;box-shadow:0 4px 17px #173b4b08}
+.pms-hotel-partner .pms-settlements .finance-filters{display:flex;flex-wrap:wrap;align-items:end;gap:11px;padding:14px;background:#fff;border:1px solid #dce8ed;border-radius:12px}
+.pms-hotel-partner .pms-settlements .settlement-ready{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:15px;border:1px solid #c8e8e0;background:#edf9f5;border-radius:12px}
+.pms-hotel-partner .pms-settlements .finance-table-wrap{max-width:100%;overflow:auto;background:#fff;border:1px solid #dce8ed;border-radius:12px}
+.pms-hotel-partner .pms-settlements .finance-table{min-width:870px;width:100%}
+.pms-hotel-partner .pms-settlements .settlement-detail{background:#fff;border:1px solid #dce8ed;border-radius:13px;padding:19px;margin-top:15px}
+.pms-hotel-partner .pms-settlements .finance-primary{background:#007e77;color:#fff;border-color:#007e77}
+@media(max-width:900px){.pms-hotel-partner .pms-settlements .finance-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Đối soát: số tiền nổi bật, diễn giải nhẹ nhàng. */
+.pms-hotel-partner .pms-settlements .settlement-detail {
+  color: #294b59;
+  border-color: #deeaeb;
+  border-radius: 16px;
+  padding: 22px;
+  line-height: 1.65;
+}
+.pms-hotel-partner .pms-settlements .settlement-detail :is(strong,b) {
+  font-weight: 700;
+}
+.pms-hotel-partner .pms-settlements .settlement-ready {
+  background: #edf8f5;
+  border: 1px solid #d3e9e4;
+  border-radius: 12px;
+  color: #315a61;
+}

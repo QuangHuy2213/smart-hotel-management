@@ -1,0 +1,7233 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-11T13:50:07Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 2741677470,
+      "lat": 16.0670711,
+      "lon": 108.2241611,
+      "tags": {
+        "name": "Tan Vinh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2985700733,
+      "lat": 16.0669848,
+      "lon": 108.220137,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Hải Châu",
+        "addr:housenumber": "68",
+        "addr:street": "Đường Phan Châu Trinh",
+        "addr:subdistrict": "Hải Châu 1",
+        "brand": "Khách sạn Sanouva",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Sanouva Danang Hotel",
+        "phone": "+84236 382 3468",
+        "tourism": "hotel",
+        "website": "https://www.sanouvadanang.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987457465,
+      "lat": 16.0624934,
+      "lon": 108.2304346,
+      "tags": {
+        "check_date": "2025-11-07",
+        "name": "Danang Riverside",
+        "restaurant": "yes",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987491833,
+      "lat": 16.0648804,
+      "lon": 108.233028,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "Muong Thanh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987520434,
+      "lat": 16.064497,
+      "lon": 108.223824,
+      "tags": {
+        "check_date": "2023-01-07",
+        "name": "Rainbow",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987524737,
+      "lat": 16.067392,
+      "lon": 108.2248021,
+      "tags": {
+        "addr:housenumber": "132-134-136",
+        "addr:street": "Đường Bạch Đằng",
+        "check_date": "2024-09-13",
+        "name": "Sun River",
+        "tourism": "hotel",
+        "website": "http://www.sunriverhoteldanang.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987525036,
+      "lat": 16.0664261,
+      "lon": 108.2246379,
+      "tags": {
+        "addr:housenumber": "170",
+        "addr:street": "Bạch Đằng",
+        "check_date": "2023-01-07",
+        "name": "Avora Hotel",
+        "tourism": "hotel",
+        "website": "https://avorahotel.vn"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987527733,
+      "lat": 16.0668209,
+      "lon": 108.2247629,
+      "tags": {
+        "addr:housenumber": "160",
+        "addr:street": "Đường Bạch Đằng",
+        "check_date": "2025-11-12",
+        "name": "Happy Day",
+        "tourism": "hotel",
+        "website": "http://www.happydayhotel.com.vn"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987527737,
+      "lat": 16.0672593,
+      "lon": 108.2243807,
+      "tags": {
+        "name": "One Star",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987527833,
+      "lat": 16.0666727,
+      "lon": 108.2247119,
+      "tags": {
+        "addr:housenumber": "162",
+        "addr:street": "Đường Bạch Đằng",
+        "check_date": "2024-09-13",
+        "name": "Brilliant Hotel",
+        "tourism": "hotel",
+        "website": "https://brillianthotel.vn"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987531833,
+      "lat": 16.067647,
+      "lon": 108.224662,
+      "tags": {
+        "name": "Newmoon",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987532233,
+      "lat": 16.0672484,
+      "lon": 108.2248261,
+      "tags": {
+        "check_date": "2023-01-07",
+        "name": "Paradise",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987533633,
+      "lat": 16.0672663,
+      "lon": 108.2241581,
+      "tags": {
+        "name": "Hoang Linh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2987533933,
+      "lat": 16.0672628,
+      "lon": 108.2242698,
+      "tags": {
+        "name": "Minh Anh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3564682826,
+      "lat": 16.0673207,
+      "lon": 108.2201195,
+      "tags": {
+        "name": "Thanh Thanh Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3628308493,
+      "lat": 16.0696685,
+      "lon": 108.2229641,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:housenumber": "11",
+        "addr:street": "Yên Bái",
+        "contact:email": "fulmarhotel@gmail.com",
+        "fax": "+84 511 3810809",
+        "internet_access": "wlan",
+        "name": "Fulmar Hotel",
+        "phone": "+84 511 3810808",
+        "tourism": "hotel",
+        "website": "https://www.fulmarhotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3630417210,
+      "lat": 16.070395,
+      "lon": 108.223643,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:housenumber": "8",
+        "addr:street": "Phan Đình Phùng",
+        "name": "Hoa Việt Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3673190359,
+      "lat": 16.068082,
+      "lon": 108.2437616,
+      "tags": {
+        "name": "Hà Bổng Hotel",
+        "operator": "Hà Bổng Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3842864143,
+      "lat": 16.0606999,
+      "lon": 108.2137377,
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:district": "Hai Chau",
+        "addr:housenumber": "163",
+        "addr:street": "Nguyễn Hoàng",
+        "addr:subdistrict": "Nam Duong",
+        "level": "5",
+        "name": "Oc Tien Sa Hotel",
+        "phone": "+84905123084",
+        "smoking": "outside",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4196924289,
+      "lat": 16.0663852,
+      "lon": 108.2087596,
+      "tags": {
+        "name": "Little Home Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4199987426,
+      "lat": 16.0712651,
+      "lon": 108.2098782,
+      "tags": {
+        "addr:housenumber": "200",
+        "addr:street": "Hải Phòng",
+        "name": "Faifo Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4249901095,
+      "lat": 16.040909,
+      "lon": 108.2107662,
+      "tags": {
+        "addr:street": "Nguyễn Hữu Thọ",
+        "name": "Hoàng Phương Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4254944689,
+      "lat": 16.0736131,
+      "lon": 108.2416073,
+      "tags": {
+        "name": "Mayfair hotel& Apartment Da Nang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4326820491,
+      "lat": 16.0623771,
+      "lon": 108.1918861,
+      "tags": {
+        "addr:housenumber": "194",
+        "addr:street": "Đường Hà Huy Tập",
+        "internet_access": "wlan",
+        "name": "Dai Long hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4401174794,
+      "lat": 16.0709263,
+      "lon": 108.2352601,
+      "tags": {
+        "addr:street": "Phạm Văn Đồng",
+        "name": "Bien Vang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4582707890,
+      "lat": 16.0593521,
+      "lon": 108.2084405,
+      "tags": {
+        "amenity": "cafe",
+        "name": "CaPhe Giai Khat 78",
+        "name:en": "SAMDI HOTEL",
+        "name:ja": "サムディホテル",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4611974790,
+      "lat": 16.0607119,
+      "lon": 108.2184792,
+      "tags": {
+        "addr:housenumber": "103",
+        "addr:street": "Đường Nguyễn Văn Linh",
+        "name": "Flóra Hotel",
+        "name:vi": "Flóra Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4612193833,
+      "lat": 16.0409715,
+      "lon": 108.2483633,
+      "tags": {
+        "addr:housenumber": "115",
+        "addr:street": "Hồ Xuân Hương",
+        "check_date": "2025-05-23",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Sea Phoenix Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4652657809,
+      "lat": 16.0755387,
+      "lon": 108.178744,
+      "tags": {
+        "addr:housenumber": "1449",
+        "addr:postcode": "000059",
+        "addr:street": "Nguyễn Tất Thành",
+        "check_date": "2025-07-27",
+        "email": "honghaan@gmail.com",
+        "internet_access": "wlan",
+        "name": "Khách sạn Hải An",
+        "name:en": "Hải An hotel",
+        "opening_hours": "24/7",
+        "tourism": "hotel",
+        "website": "https://fb.com/haianhotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4659470491,
+      "lat": 16.0824068,
+      "lon": 108.2204617,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Hung binh hotel",
+        "name:vi": "Hung binh hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4707610291,
+      "lat": 16.0536953,
+      "lon": 108.2096156,
+      "tags": {
+        "name": "quan quan hotel",
+        "name:vi": "quan quan hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4759000238,
+      "lat": 16.0954944,
+      "lon": 108.2520272,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:country": "VN",
+        "addr:district": "Sơn Trà",
+        "addr:housenumber": "A2.3",
+        "addr:street": "Hoàng Sa",
+        "check_date": "2024-09-12",
+        "contact:email": "info@danoasis.com",
+        "contact:facebook": "https://www.facebook.com/danoasishotel",
+        "contact:fax": "+84 2363 945579",
+        "contact:phone": "+84 2363 925688",
+        "contact:website": "http://www.danoasis.com/",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Dan Oasis Hotel",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4855468621,
+      "lat": 16.0608379,
+      "lon": 108.2136384,
+      "tags": {
+        "addr:street": "Nguyễn Hoàng",
+        "internet_access": "wlan",
+        "name": "Nơi ở",
+        "name:vi": "Nơi ở",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4900673921,
+      "lat": 16.0553158,
+      "lon": 108.2453862,
+      "tags": {
+        "addr:housenumber": "54",
+        "addr:street": "Đường An Thượng 26",
+        "check_date": "2025-05-16",
+        "internet_access": "wlan",
+        "name": "San San Hotel",
+        "name:vi": "khách san",
+        "outdoor_seating": "no",
+        "self_service": "no",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5397904121,
+      "lat": 16.0628057,
+      "lon": 108.2185885,
+      "tags": {
+        "name": "Zion Hostel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5412275622,
+      "lat": 16.0701554,
+      "lon": 108.2137712,
+      "tags": {
+        "addr:housenumber": "181-183",
+        "addr:street": "Lê Duẩn",
+        "email": "sales@irishotel.vn",
+        "internet_access": "wlan",
+        "name": "Iris Hotel",
+        "phone": "+845113818515",
+        "tourism": "hotel",
+        "website": "http://www.irishotel.vn"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5413973113,
+      "lat": 16.0516704,
+      "lon": 108.211934,
+      "tags": {
+        "addr:housenumber": "275",
+        "addr:street": "Đường Nguyễn Tri Phương",
+        "name": "Red Palace Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5413973628,
+      "lat": 16.0514417,
+      "lon": 108.2114422,
+      "tags": {
+        "addr:housenumber": "456A",
+        "addr:street": "Đường Nguyễn Tri Phương",
+        "name": "King Garden Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5422390221,
+      "lat": 16.0487689,
+      "lon": 108.2484197,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Zenta Hotel",
+        "name:en": "Zenta Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5424056421,
+      "lat": 16.0439303,
+      "lon": 108.2469894,
+      "tags": {
+        "name": "Kara Beachside hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5425375721,
+      "lat": 16.0737604,
+      "lon": 108.2409435,
+      "tags": {
+        "name": "Sunflower Hotel 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5450558021,
+      "lat": 16.0428944,
+      "lon": 108.2100876,
+      "tags": {
+        "addr:housenumber": "194",
+        "addr:street": "Nguyễn Hữu Thọ",
+        "email": "hotel4seasons@yahoo.com",
+        "internet_access": "wlan",
+        "name": "Khách sạn Bốn Mùa",
+        "name:en": "4Seasons Hotel",
+        "opening_hours": "24/7",
+        "operator": "Công ty TNHH MTV Khang Thịnh Nguyễn",
+        "phone": "02363799777",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5509501527,
+      "lat": 16.0491115,
+      "lon": 108.2477313,
+      "tags": {
+        "check_date": "2025-05-17",
+        "internet_access": "wlan",
+        "name": "Palazzo Boutique",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5583697622,
+      "lat": 16.0628484,
+      "lon": 108.2306558,
+      "tags": {
+        "addr:housenumber": "108",
+        "addr:street": "Cao Bá Quát",
+        "internet_access": "wlan",
+        "name": "Cents Hotel",
+        "name:de": "Cents Da Nang Hotel",
+        "name:en": "Cents Da Nang Hotel",
+        "phone": "+84913560045",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5596043121,
+      "lat": 16.0656033,
+      "lon": 108.2445514,
+      "tags": {
+        "name": "Little Raon Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5602509021,
+      "lat": 16.057376,
+      "lon": 108.2430631,
+      "tags": {
+        "addr:housenumber": "27",
+        "addr:street": "K209 Nguyễn Văn Thoại",
+        "check_date": "2024-09-11",
+        "email": "info@tamhousevillahotel.com",
+        "facebook": "https://www.facebook.com/tamhousevillahotel/",
+        "internet_access": "wlan",
+        "name": "Tâm House Villa Hotel",
+        "name:en": "Tam House Villa Hotel",
+        "opening_hours": "24/7",
+        "operator": "Tâm House Villa",
+        "phone": "0936577477",
+        "tourism": "hotel",
+        "website": "http://www.tamhousevillahotel.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5762588562,
+      "lat": 16.068851,
+      "lon": 108.2441758,
+      "tags": {
+        "addr:housenumber": "09",
+        "addr:street": "Dương Đình Nghệ",
+        "check_date": "2025-03-13",
+        "name": "Orchide’es",
+        "operator": "Chị Kim",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5780635953,
+      "lat": 16.067533,
+      "lon": 108.2443277,
+      "tags": {
+        "addr:housenumber": "20",
+        "addr:street": "Hà Bổng",
+        "name": "travidat",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5780795147,
+      "lat": 16.067078,
+      "lon": 108.2438459,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Sơn Trà",
+        "addr:housenumber": "k30/3",
+        "addr:postcode": "550000",
+        "addr:street": "Hà Bổng",
+        "addr:subdistrict": "Phước Mỹ",
+        "name": "Dreamy House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5950397485,
+      "lat": 16.061807,
+      "lon": 108.2378752,
+      "tags": {
+        "addr:housenumber": "157-159",
+        "addr:street": "Đường Võ Văn Kiệt",
+        "check_date": "2025-05-23",
+        "name": "Sepon Blue Hotel",
+        "tourism": "hotel",
+        "website": "http://seponblue.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6313525388,
+      "lat": 16.0777588,
+      "lon": 108.2444152,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Sơn Trà",
+        "addr:housenumber": "29",
+        "addr:postcode": "55000",
+        "addr:street": "Đỗ Thế Chấp",
+        "addr:subdistrict": "Phước Mỹ",
+        "name": "bella boutique Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6332534540,
+      "lat": 16.0488744,
+      "lon": 108.2483821,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Elena",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6332534542,
+      "lat": 16.0491799,
+      "lon": 108.248285,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Ruby Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6332534544,
+      "lat": 16.0496369,
+      "lon": 108.2481244,
+      "tags": {
+        "name": "Sunrise Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6332534548,
+      "lat": 16.0486026,
+      "lon": 108.2481857,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Angel Hotels",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6355823385,
+      "lat": 16.0881891,
+      "lon": 108.2444228,
+      "tags": {
+        "addr:housenumber": "116",
+        "addr:street": "Đường Nguyễn Huy Chương",
+        "internet_access": "wlan",
+        "name": "Son Tra Green Hotel",
+        "phone": "+8498223567",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6514131805,
+      "lat": 16.0309898,
+      "lon": 108.2250188,
+      "tags": {
+        "addr:street": "Đường Trương Chí Cương",
+        "name": "Solar Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6518732280,
+      "lat": 16.0825866,
+      "lon": 108.2214313,
+      "tags": {
+        "addr:housenumber": "20",
+        "addr:street": "Đường Đống Đa",
+        "name": "New Orient Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6530479393,
+      "lat": 16.0335638,
+      "lon": 108.2206857,
+      "tags": {
+        "addr:street": "Đường Trịnh Công Sơn",
+        "name": "New Life Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6544417146,
+      "lat": 16.0712142,
+      "lon": 108.2360048,
+      "tags": {
+        "addr:city": "Danang",
+        "addr:district": "Quận Sơn Trà",
+        "addr:housenumber": "17",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Phạm Văn Đồng",
+        "addr:subdistrict": "Phường An Hải Bắc",
+        "name": "Thanh Nhung",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6544417147,
+      "lat": 16.0713438,
+      "lon": 108.2363631,
+      "tags": {
+        "addr:city": "Danang",
+        "addr:district": "Quận Sơn Trà",
+        "addr:housenumber": "23",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Đinh Thị Hòa",
+        "addr:subdistrict": "Phường An Hải Bắc",
+        "name": "Lenid",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6544417152,
+      "lat": 16.0729945,
+      "lon": 108.2372723,
+      "tags": {
+        "addr:city": "Danang",
+        "addr:district": "Quận Sơn Trà",
+        "addr:housenumber": "27",
+        "addr:postcode": "550000",
+        "addr:street": "Đường An Đồn 4",
+        "addr:subdistrict": "Phường An Hải Bắc",
+        "name": "Tabii",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6544417154,
+      "lat": 16.070692,
+      "lon": 108.2357923,
+      "tags": {
+        "addr:city": "Danang",
+        "addr:housenumber": "136",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Phạm Văn Đồng",
+        "name": "Luxtery",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6544450819,
+      "lat": 16.0718093,
+      "lon": 108.238651,
+      "tags": {
+        "addr:city": "Danang",
+        "addr:housenumber": "7",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Lê Văn Quý",
+        "check_date": "2025-02-26",
+        "name": "Herriott",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6544492198,
+      "lat": 16.0692957,
+      "lon": 108.2415842,
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:district": "Sơn Trà",
+        "addr:housenumber": "14",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Nguyễn Cao Luyện",
+        "addr:subdistrict": "Phường An Hải Bắc",
+        "name": "Mari Gold",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6544495730,
+      "lat": 16.0687168,
+      "lon": 108.2423129,
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:district": "Sơn Trà",
+        "addr:housenumber": "63",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Dương Đình Nghệ",
+        "addr:subdistrict": "Phường An Hải Bắc",
+        "name": "Rosetta",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6643623494,
+      "lat": 16.0661345,
+      "lon": 108.2310854,
+      "tags": {
+        "check_date": "2025-01-09",
+        "name": "D&C Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6698271427,
+      "lat": 16.0730869,
+      "lon": 108.2012776,
+      "tags": {
+        "name": "Waikiki Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6712140863,
+      "lat": 16.0733588,
+      "lon": 108.2429392,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Sơn Trà",
+        "addr:housenumber": "128",
+        "addr:postcode": "550000",
+        "addr:street": "Hồ Nghinh",
+        "addr:subdistrict": "Phước Mỹ",
+        "air_conditioning": "yes",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Hilary Hotel",
+        "phone": "+84 236 3928 268",
+        "stars": "1",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6976178456,
+      "lat": 16.0420845,
+      "lon": 108.248275,
+      "tags": {
+        "air_conditioning": "yes",
+        "check_date": "2025-05-23",
+        "name": "Dreams Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7079687848,
+      "lat": 16.0697171,
+      "lon": 108.2241967,
+      "tags": {
+        "name": "FC Hotel & Coffee",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7095169374,
+      "lat": 16.0886808,
+      "lon": 108.2195747,
+      "tags": {
+        "name": "Night Sky Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7095169381,
+      "lat": 16.0876027,
+      "lon": 108.2201148,
+      "tags": {
+        "name": "Thái Bình",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7095281754,
+      "lat": 16.065957,
+      "lon": 108.2226034,
+      "tags": {
+        "name": "Đại Á",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7103226690,
+      "lat": 16.0692472,
+      "lon": 108.2238806,
+      "tags": {
+        "name": "Ocean Flower",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7103226711,
+      "lat": 16.0706895,
+      "lon": 108.2238849,
+      "tags": {
+        "addr:housenumber": "58",
+        "addr:street": "Trần Phú",
+        "check_date": "2023-01-07",
+        "name": "Tulip Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7105401510,
+      "lat": 16.0687296,
+      "lon": 108.2240722,
+      "tags": {
+        "name": "Evelyn Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7116041302,
+      "lat": 16.0643682,
+      "lon": 108.2206297,
+      "tags": {
+        "addr:housenumber": "202",
+        "name": "Fivitel Boutique da nang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7712584625,
+      "lat": 16.0952888,
+      "lon": 108.251941,
+      "tags": {
+        "check_date": "2023-01-08",
+        "name": "The Code",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9243903065,
+      "lat": 15.9896594,
+      "lon": 108.2723335,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "02",
+        "addr:postcode": "550000",
+        "addr:province": "Đà Nẵng",
+        "addr:street": "Đường Trường Sa",
+        "addr:subdistrict": "Hoà Hải",
+        "air_conditioning": "yes",
+        "check_date": "2022-12-31",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Aria Đà Nẵng",
+        "phone": "+84902860111",
+        "rooms": "1140",
+        "tourism": "hotel",
+        "website": "https://www.facebook.com/CanhobietthucaocapAriaDaNang"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9921305987,
+      "lat": 16.0721459,
+      "lon": 108.1939154,
+      "tags": {
+        "name": "Huy Hoang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9921321628,
+      "lat": 16.07733,
+      "lon": 108.1737329,
+      "tags": {
+        "name": "The Eden",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10294581427,
+      "lat": 16.0617324,
+      "lon": 108.2452005,
+      "tags": {
+        "addr:housenumber": "42",
+        "addr:street": "Đường Lâm Hoành",
+        "check_date": "2022-12-30",
+        "name": "Chi House Hotel & Apartment",
+        "tourism": "hotel",
+        "website": "https://chihousedanang.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10294581428,
+      "lat": 16.0615001,
+      "lon": 108.2453032,
+      "tags": {
+        "addr:housenumber": "428",
+        "addr:street": "Đường Lâm Hoành",
+        "check_date": "2022-12-30",
+        "name": "Hai Yen Hotel",
+        "tourism": "hotel",
+        "website": "https://m.facebook.com/khachsandanangkhachsangiare/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10314394611,
+      "lat": 16.0626468,
+      "lon": 108.2460673,
+      "tags": {
+        "addr:housenumber": "252B",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "check_date": "2023-01-08",
+        "name": "DTC Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10314394709,
+      "lat": 16.0738839,
+      "lon": 108.2446681,
+      "tags": {
+        "check_date": "2025-05-24",
+        "name": "Radisson",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10600854557,
+      "lat": 16.0669994,
+      "lon": 108.2430093,
+      "tags": {
+        "name": "The Memory - Danang",
+        "tourism": "hotel",
+        "website": "https://thememorydanang.com/en"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11433787697,
+      "lat": 16.0746079,
+      "lon": 108.2427787,
+      "tags": {
+        "addr:housenumber": "104",
+        "addr:street": "Ho Nginh",
+        "check_date": "2023-12-20",
+        "name": "Ponte Boutique Da Nang",
+        "tourism": "hotel",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11530773064,
+      "lat": 16.0683117,
+      "lon": 108.243309,
+      "tags": {
+        "addr:housenumber": "171",
+        "addr:street": "Hồ Nghinh",
+        "name": "Khách Sạn Sea Castle Hotel\nSea Castle Hotel",
+        "phone": "0236 3941 955",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11680377169,
+      "lat": 16.0497984,
+      "lon": 108.2477859,
+      "tags": {
+        "addr:street": "89 Tran Bach Dang",
+        "check_date": "2025-05-17",
+        "name": "Señorita boutique hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11878409048,
+      "lat": 16.0789591,
+      "lon": 108.2446667,
+      "tags": {
+        "name": "Haka Boutique Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11888500069,
+      "lat": 16.0688138,
+      "lon": 108.2435395,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Lucia beach hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11888983269,
+      "lat": 16.0686659,
+      "lon": 108.2388273,
+      "tags": {
+        "addr:housenumber": "109D",
+        "addr:street": "Đường Dương Đình Nghệ",
+        "internet_access": "wlan",
+        "name": "Alyssa hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11934076219,
+      "lat": 16.1055133,
+      "lon": 108.2594805,
+      "tags": {
+        "name": "Dr. Dan Hotel & Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11934095151,
+      "lat": 16.104614,
+      "lon": 108.2572551,
+      "tags": {
+        "name": "New Day",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12030866669,
+      "lat": 16.0777438,
+      "lon": 108.2451365,
+      "tags": {
+        "addr:housenumber": "120",
+        "addr:postcode": "550000",
+        "check_date": "2025-05-24",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Altara Suites",
+        "phone": "+842362687979",
+        "tourism": "hotel",
+        "website": "http://altarasuites.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12098065601,
+      "lat": 16.0763967,
+      "lon": 108.2418113,
+      "tags": {
+        "addr:housenumber": "24-26",
+        "addr:street": "Đường Phước Trường 15",
+        "contact:facebook": "TashiHotelDanang",
+        "internet_access": "wlan",
+        "name": "Tashi Park View Hotel & Apartment",
+        "phone": "+84 901999223",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12101736706,
+      "lat": 16.0735258,
+      "lon": 108.242881,
+      "tags": {
+        "addr:housenumber": "122",
+        "addr:street": "Đường Hồ Nghinh",
+        "internet_access": "wlan",
+        "name": "Hong Chau",
+        "phone": "+84 94 1462155;+84 35 3139215",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12109686301,
+      "lat": 16.0668574,
+      "lon": 108.2430295,
+      "tags": {
+        "addr:housenumber": "204-206",
+        "addr:street": "Đường Hồ Nghinh",
+        "contact:facebook": "100054384346651",
+        "email": "smm.crystalhoteldanang@gmail.com",
+        "internet_access": "wlan",
+        "name": "Pha Lê Hotel",
+        "name:en": "Crystal Hotel",
+        "phone": "+84 2363747559",
+        "tourism": "hotel",
+        "website": "http://www.crystalhoteldanang.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12114300901,
+      "lat": 16.0677368,
+      "lon": 108.2436651,
+      "tags": {
+        "addr:housenumber": "09",
+        "addr:postcode": "309596",
+        "addr:street": "Kiệt 35 Dương Đình Nghệ",
+        "email": "zukadanang@gmail.com",
+        "internet_access": "wlan",
+        "name": "Zuka Hotel & Apartments",
+        "phone": "+84 932756996",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12119724802,
+      "lat": 16.0741685,
+      "lon": 108.2395703,
+      "tags": {
+        "addr:housenumber": "22",
+        "addr:street": "Chính Hữu",
+        "internet_access": "wlan",
+        "name": "Diamond Beach",
+        "phone": "+84 905567008;+84 788888209",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12121684001,
+      "lat": 16.0720378,
+      "lon": 108.2428117,
+      "tags": {
+        "addr:housenumber": "168",
+        "addr:street": "Đường Hồ Nghinh",
+        "email": "alibabadanang@gmail.com",
+        "internet_access": "wlan",
+        "name": "Alibaba",
+        "phone": "+84 2363945888",
+        "tourism": "hotel",
+        "website": "http://www.alibabadanang.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12129062601,
+      "lat": 16.0735167,
+      "lon": 108.2414618,
+      "tags": {
+        "addr:housenumber": "42",
+        "addr:street": "Đường Loseby",
+        "email": "fo.danangstarhotel@gmail.com",
+        "internet_access": "wlan",
+        "name": "Star near me Hotel",
+        "outdoor_seating": "no",
+        "phone": "+84 2363984777",
+        "self_service": "no",
+        "tourism": "hotel",
+        "website": "https://danangstarhotel.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12133395101,
+      "lat": 16.0499198,
+      "lon": 108.2471017,
+      "tags": {
+        "addr:housenumber": "121",
+        "addr:street": "Đường Hoàng Kế Viêm",
+        "check_date": "2024-09-10",
+        "internet_access": "wlan",
+        "name": "Grand Sea View Hotel",
+        "outdoor_seating": "no",
+        "phone": "+84 236 3959105",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12140323602,
+      "lat": 16.0742174,
+      "lon": 108.2446524,
+      "tags": {
+        "check_date": "2025-05-24",
+        "internet_access": "wlan",
+        "name": "voco - Ma Belle Danang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12145093701,
+      "lat": 16.0543834,
+      "lon": 108.2458171,
+      "tags": {
+        "addr:housenumber": "20",
+        "addr:street": "Đường Đỗ Bí",
+        "check_date": "2025-05-16",
+        "internet_access": "wlan",
+        "name": "Cherry Hotel & Apartments",
+        "outdoor_seating": "no",
+        "phone": "+84 795520588;+84 849646669",
+        "self_service": "no",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12147633201,
+      "lat": 16.05511,
+      "lon": 108.2445499,
+      "tags": {
+        "addr:housenumber": "12-14",
+        "addr:street": "Đường An Thượng 26",
+        "check_date": "2025-05-16",
+        "email": "hodidanang@gmail.com",
+        "internet_access": "wlan",
+        "name": "Hodi Hotel",
+        "outdoor_seating": "no",
+        "phone": "+84 905472702",
+        "self_service": "no",
+        "tourism": "hotel",
+        "website": "https://www.hodihotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12163654196,
+      "lat": 16.052917,
+      "lon": 108.2440574,
+      "tags": {
+        "addr:housenumber": "10",
+        "addr:street": "Đường An Thượng 36",
+        "check_date": "2025-05-16",
+        "name": "Adela",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12163654197,
+      "lat": 16.0523364,
+      "lon": 108.2442488,
+      "tags": {
+        "check_date": "2025-05-21",
+        "name": "Sydney Da Nang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12164803912,
+      "lat": 16.0509565,
+      "lon": 108.2466457,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "Baan Taley Da Nang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12164803913,
+      "lat": 16.0510524,
+      "lon": 108.2463307,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Raon",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167609723,
+      "lat": 16.0607363,
+      "lon": 108.2186955,
+      "tags": {
+        "check_date": "2024-09-10",
+        "name": "Malisa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167609726,
+      "lat": 16.0603892,
+      "lon": 108.2158377,
+      "tags": {
+        "check_date": "2024-09-10",
+        "name": "Mercury",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167609734,
+      "lat": 16.0601454,
+      "lon": 108.2139664,
+      "tags": {
+        "check_date": "2024-09-10",
+        "name": "Do Hai",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167716638,
+      "lat": 16.0611062,
+      "lon": 108.2347998,
+      "tags": {
+        "check_date": "2024-09-10",
+        "name": "Madame Trang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167716642,
+      "lat": 16.0621964,
+      "lon": 108.2373438,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "Khanh Vinh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167716643,
+      "lat": 16.0617163,
+      "lon": 108.2373542,
+      "tags": {
+        "check_date": "2024-09-10",
+        "name": "Calix",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167716644,
+      "lat": 16.0617252,
+      "lon": 108.237526,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "San Marino",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167716645,
+      "lat": 16.0622524,
+      "lon": 108.2376054,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "Rivera Boutique",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167716646,
+      "lat": 16.0623808,
+      "lon": 108.2383449,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "Mi An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167891403,
+      "lat": 16.0627565,
+      "lon": 108.242083,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Golden Sun",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167891417,
+      "lat": 16.0621868,
+      "lon": 108.2454565,
+      "tags": {
+        "check_date": "2024-09-10",
+        "name": "Arrive Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167891418,
+      "lat": 16.0619012,
+      "lon": 108.2452014,
+      "tags": {
+        "check_date": "2025-05-24",
+        "name": "An House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12167891419,
+      "lat": 16.0615602,
+      "lon": 108.2452591,
+      "tags": {
+        "check_date": "2024-09-10",
+        "name": "K House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12168408886,
+      "lat": 16.0495831,
+      "lon": 108.2467755,
+      "tags": {
+        "check_date": "2024-09-10",
+        "name": "Ecogreen Boutique",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12168408888,
+      "lat": 16.0530106,
+      "lon": 108.2450894,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Samantha Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12168408895,
+      "lat": 16.0488443,
+      "lon": 108.2467801,
+      "tags": {
+        "check_date": "2025-05-25",
+        "name": "Sun Flower Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12168408897,
+      "lat": 16.0490512,
+      "lon": 108.2467206,
+      "tags": {
+        "check_date": "2025-05-25",
+        "name": "Calla Lily",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12168408898,
+      "lat": 16.0493539,
+      "lon": 108.2468532,
+      "tags": {
+        "check_date": "2024-09-10",
+        "name": "Pink Garden",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169174292,
+      "lat": 16.0556054,
+      "lon": 108.2435891,
+      "tags": {
+        "check_date": "2024-09-11",
+        "name": "Charming",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169743813,
+      "lat": 16.0351466,
+      "lon": 108.2514666,
+      "tags": {
+        "check_date": "2024-09-11",
+        "name": "Adaline",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169743815,
+      "lat": 16.0546988,
+      "lon": 108.2442688,
+      "tags": {
+        "check_date": "2024-09-11",
+        "name": "Ritzy Boutique",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169743821,
+      "lat": 16.0533644,
+      "lon": 108.2446517,
+      "tags": {
+        "check_date": "2025-05-21",
+        "name": "Platinum",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169743824,
+      "lat": 16.0494535,
+      "lon": 108.2468195,
+      "tags": {
+        "check_date": "2024-09-11",
+        "name": "Coala",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169743826,
+      "lat": 16.0556203,
+      "lon": 108.2436414,
+      "tags": {
+        "check_date": "2024-09-11",
+        "name": "Classic",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169743835,
+      "lat": 16.0549862,
+      "lon": 108.244181,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Sofia Suite",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169743836,
+      "lat": 16.0542202,
+      "lon": 108.2444428,
+      "tags": {
+        "check_date": "2024-09-11",
+        "name": "Thuc Thanh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169743838,
+      "lat": 16.0498528,
+      "lon": 108.2458381,
+      "tags": {
+        "name": "LIVIE",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169743844,
+      "lat": 16.0513804,
+      "lon": 108.2454781,
+      "tags": {
+        "check_date": "2024-09-11",
+        "name": "Gold Time",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169835013,
+      "lat": 16.0655723,
+      "lon": 108.2392644,
+      "tags": {
+        "brand": "Hotel Avenida",
+        "check_date": "2024-09-11",
+        "name": "Saluton",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169835018,
+      "lat": 16.0582833,
+      "lon": 108.2447647,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Bac Nam",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169835021,
+      "lat": 16.0598468,
+      "lon": 108.2444625,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Yellow Apricot",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169835028,
+      "lat": 16.0628702,
+      "lon": 108.2433333,
+      "tags": {
+        "check_date": "2025-05-06",
+        "name": "Sun Flower",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169835029,
+      "lat": 16.0628378,
+      "lon": 108.2423845,
+      "tags": {
+        "check_date": "2024-09-11",
+        "name": "White Sand",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169835040,
+      "lat": 16.0651359,
+      "lon": 108.2416436,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Hana",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12169835057,
+      "lat": 16.0640016,
+      "lon": 108.2404203,
+      "tags": {
+        "check_date": "2024-09-11",
+        "name": "Lantana",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12171117110,
+      "lat": 16.0788653,
+      "lon": 108.2457954,
+      "tags": {
+        "check_date": "2025-05-24",
+        "name": "Mangata",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12171117112,
+      "lat": 16.0859972,
+      "lon": 108.2481615,
+      "tags": {
+        "check_date": "2024-09-12",
+        "name": "Sands",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12171117113,
+      "lat": 16.0938315,
+      "lon": 108.2514354,
+      "tags": {
+        "check_date": "2024-09-12",
+        "name": "Grand Gold",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12171202636,
+      "lat": 16.0994475,
+      "lon": 108.2545649,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Sơn Trà",
+        "addr:housenumber": "41",
+        "addr:province": "Đà Nẵng",
+        "addr:street": "Đường Hoàng Sa",
+        "addr:subdistrict": "Thọ Quang",
+        "brand": "Sontra Sea",
+        "check_date": "2024-09-12",
+        "email": "hotel.sontrasea@gmail.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Sontra Sea Hotel",
+        "opening_hours": "24/7",
+        "phone": "+84936790798",
+        "rooms": "15",
+        "tourism": "hotel",
+        "website": "https://sontraseahotel.com/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12171219560,
+      "lat": 16.0631699,
+      "lon": 108.2389372,
+      "tags": {
+        "check_date": "2024-09-12",
+        "name": "Temo House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12171219562,
+      "lat": 16.0618918,
+      "lon": 108.2383488,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "Andy",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12173072807,
+      "lat": 16.0505457,
+      "lon": 108.2453403,
+      "tags": {
+        "check_date": "2025-05-15",
+        "name": "Sunny Beach",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12173072809,
+      "lat": 16.0516896,
+      "lon": 108.2455943,
+      "tags": {
+        "check_date": "2024-09-12",
+        "name": "Flower Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12173072810,
+      "lat": 16.0514313,
+      "lon": 108.2456554,
+      "tags": {
+        "check_date": "2024-09-12",
+        "name": "Blue-S",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12173072813,
+      "lat": 16.0518234,
+      "lon": 108.2460698,
+      "tags": {
+        "check_date": "2024-09-12",
+        "name": "May Beach",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12173072815,
+      "lat": 16.0516645,
+      "lon": 108.2464677,
+      "tags": {
+        "check_date": "2025-05-14",
+        "name": "The Sail",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12173072816,
+      "lat": 16.0517038,
+      "lon": 108.2466046,
+      "tags": {
+        "check_date": "2025-05-14",
+        "name": "Santa Luxury",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12173072818,
+      "lat": 16.0520862,
+      "lon": 108.246746,
+      "tags": {
+        "check_date": "2025-05-15",
+        "name": "Cicilia",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12173072820,
+      "lat": 16.0522539,
+      "lon": 108.2467055,
+      "tags": {
+        "check_date": "2024-09-12",
+        "name": "Golden Lotus Luxury",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12173072821,
+      "lat": 16.0526876,
+      "lon": 108.2465521,
+      "tags": {
+        "check_date": "2024-09-12",
+        "name": "Monalisa Luxury",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12174005660,
+      "lat": 16.0635419,
+      "lon": 108.2400529,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "Thanh Tam",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12174005661,
+      "lat": 16.0635395,
+      "lon": 108.2396845,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "Nice House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12174005662,
+      "lat": 16.0636538,
+      "lon": 108.2399726,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "Fun House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12174005663,
+      "lat": 16.0637383,
+      "lon": 108.2399671,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "King House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12174018930,
+      "lat": 16.0635601,
+      "lon": 108.2399744,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "My Son",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12174890736,
+      "lat": 16.0607908,
+      "lon": 108.239489,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:housenumber": "16",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Đặng Vũ Hỷ",
+        "addr:subdistrict": "Phường An Hải",
+        "check_date": "2024-09-13",
+        "name": "Le Cap Hotel & Apartment",
+        "name:en": "Le Cap Hotel & Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12174890748,
+      "lat": 16.0634944,
+      "lon": 108.2404459,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "Oasis",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12174890749,
+      "lat": 16.063583,
+      "lon": 108.2396831,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "Lis Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12175071919,
+      "lat": 16.0564911,
+      "lon": 108.2319668,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "Euro Star",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12175071920,
+      "lat": 16.0565373,
+      "lon": 108.2313682,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "Xenia",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12175071922,
+      "lat": 16.0677078,
+      "lon": 108.2293505,
+      "tags": {
+        "addr:housenumber": "351",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Trần Hưng Đạo",
+        "check_date": "2024-09-13",
+        "name": "Wink Danang Riverside",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12175071923,
+      "lat": 16.0679019,
+      "lon": 108.2293022,
+      "tags": {
+        "check_date": "2026-03-25",
+        "name": "Legacy Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12175071928,
+      "lat": 16.0671563,
+      "lon": 108.2248192,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "H.Linh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12175071930,
+      "lat": 16.0661538,
+      "lon": 108.2244655,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "Haian",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12175071931,
+      "lat": 16.0653765,
+      "lon": 108.2241439,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "Pariat",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12175129739,
+      "lat": 16.0576787,
+      "lon": 108.2222689,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "Phu An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12175129741,
+      "lat": 16.0520127,
+      "lon": 108.2328752,
+      "tags": {
+        "check_date": "2024-09-13",
+        "name": "Fivitel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12179612701,
+      "lat": 16.0489445,
+      "lon": 108.2463031,
+      "tags": {
+        "addr:housenumber": "12",
+        "addr:street": "Đường An Thượng 4",
+        "email": "lukinnhotel@gmail.com",
+        "internet_access": "wlan",
+        "name": "Luk Inn & Hostel",
+        "outdoor_seating": "no",
+        "phone": "+842363912122",
+        "self_service": "no",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12185882401,
+      "lat": 16.057696,
+      "lon": 108.2169606,
+      "tags": {
+        "addr:housenumber": "322-324",
+        "addr:street": "Đường Hoàng Diệu",
+        "email": "quaccuonghotel.dng@gmail.com",
+        "internet_access": "wlan",
+        "name": "Quốc Cường Center Hotel",
+        "outdoor_seating": "no",
+        "phone": "+84 1900232343;+84 2363654950",
+        "self_service": "no",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12346327601,
+      "lat": 16.065119,
+      "lon": 108.2199896,
+      "tags": {
+        "addr:housenumber": "136-140",
+        "addr:street": "Đường Phan Châu Trinh",
+        "name": "Moonlight Hotel Suites & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12346362901,
+      "lat": 16.0640178,
+      "lon": 108.2198533,
+      "tags": {
+        "addr:housenumber": "136-140",
+        "addr:street": "Đường Phan Châu Trinh",
+        "name": "Moonlight Hotel Suites & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12346373401,
+      "lat": 16.0650385,
+      "lon": 108.2223568,
+      "tags": {
+        "addr:housenumber": "62",
+        "addr:street": "Đường Thái Phiên",
+        "name": "Dong Duong Hotel & Suites - Afternoon Tea Inclusive",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12377587602,
+      "lat": 16.0404222,
+      "lon": 108.245577,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "VernalHome Boutique DaNang",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12382574001,
+      "lat": 16.0509684,
+      "lon": 108.2471195,
+      "tags": {
+        "name": "Golden lotus",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12402494401,
+      "lat": 16.0822855,
+      "lon": 108.2455556,
+      "tags": {
+        "name": "Gom House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12410940702,
+      "lat": 16.0626108,
+      "lon": 108.2418096,
+      "tags": {
+        "addr:housenumber": "105",
+        "addr:street": "Đường Võ Văn Kiệt",
+        "email": "info@centurydanang.com",
+        "internet_access": "wlan",
+        "name": "Century Hotel",
+        "phone": "+84 2363939007",
+        "tourism": "hotel",
+        "website": "https://centurydanang.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12420714002,
+      "lat": 16.0717158,
+      "lon": 108.2348659,
+      "tags": {
+        "addr:housenumber": "13",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Phạm Văn Đồng",
+        "internet_access": "wlan",
+        "name": "Roliva Hotel & Apartment",
+        "phone": "+84 236 3996 111",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12420727301,
+      "lat": 16.0483143,
+      "lon": 108.2421121,
+      "tags": {
+        "addr:housenumber": "38",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Hoàng Kế Viêm",
+        "check_date": "2025-05-15",
+        "internet_access": "wlan",
+        "name": "TA Boutique Hotel",
+        "phone": "+84 795 795 795",
+        "tourism": "hotel",
+        "website": "https://taboutiquehotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12486036201,
+      "lat": 16.0674514,
+      "lon": 108.2444363,
+      "tags": {
+        "addr:housenumber": "45",
+        "addr:postcode": "550000",
+        "addr:street": "Hà Bông",
+        "name": "Chill Palace Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12588096502,
+      "lat": 16.0743494,
+      "lon": 108.2044562,
+      "tags": {
+        "name": "Hotel Rosa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12600753809,
+      "lat": 16.0706016,
+      "lon": 108.2238868,
+      "tags": {
+        "addr:housenumber": "60",
+        "addr:street": "Trần Phú",
+        "air_conditioning": "yes",
+        "internet_access": "wlan",
+        "name": "Chin Stays",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12613011201,
+      "lat": 16.0651724,
+      "lon": 108.2192072,
+      "tags": {
+        "name": "Thanh Hoang Chau hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12621757841,
+      "lat": 16.0721125,
+      "lon": 108.2382472,
+      "tags": {
+        "name": "The Home hotel & apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12655225401,
+      "lat": 16.0766799,
+      "lon": 108.2174776,
+      "tags": {
+        "name": "Centre Point Hotel and Residence",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12658178350,
+      "lat": 16.0685105,
+      "lon": 108.2440869,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Sơn Trà",
+        "addr:housenumber": "2",
+        "addr:province": "Đà Nẵng",
+        "addr:street": "Đường Hà Bổng",
+        "addr:subdistrict": "Phước Mỹ",
+        "air_conditioning": "yes",
+        "check_date": "2025-03-13",
+        "email": "info.kamalahotel@gmail.com",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Khách Sận Kamala Hotel & Department",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "phone": "+84 236 3943 379",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12672844901,
+      "lat": 16.0393731,
+      "lon": 108.2470593,
+      "tags": {
+        "name": "Sun Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12811004201,
+      "lat": 16.0509803,
+      "lon": 108.2457063,
+      "tags": {
+        "name": "Doji Stars",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12814061552,
+      "lat": 16.0627779,
+      "lon": 108.2433478,
+      "tags": {
+        "check_date": "2025-05-06",
+        "name": "Seaside",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12815918301,
+      "lat": 16.0547776,
+      "lon": 108.244621,
+      "tags": {
+        "name": "Bao chau hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12815921301,
+      "lat": 16.0547382,
+      "lon": 108.244481,
+      "tags": {
+        "name": "Sky star",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12816183324,
+      "lat": 16.0980621,
+      "lon": 108.2243797,
+      "tags": {
+        "addr:housenumber": "01",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Lê Văn Duyệt",
+        "name": "Wyndham Danang Golden Bay Hotel",
+        "tourism": "hotel",
+        "website": "https://dananggoldenbay.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12817099303,
+      "lat": 16.0488836,
+      "lon": 108.2463256,
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Ngu Hanh Son",
+        "addr:housenumber": "14",
+        "addr:postcode": "550000",
+        "addr:province": "Danang",
+        "addr:street": "Đường An Thượng 4",
+        "addr:subdistrict": "My An",
+        "air_conditioning": "yes",
+        "branch": "Nghe Home An Thượng 4",
+        "email": "nghehomestaydanang@gmail.com",
+        "image": "https://nghehomestaydanang.com/nghe_home_homestay_02.html",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Nghe Home - Homestay Da Nang",
+        "opening_hours": "24/7",
+        "phone": "+84 96 250 32 97",
+        "reservation": "yes",
+        "rooms": "12",
+        "tourism": "hotel",
+        "website": "https://nghehomestaydanang.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12828171059,
+      "lat": 16.0493492,
+      "lon": 108.2473793,
+      "tags": {
+        "check_date": "2025-05-11",
+        "name": "Palazzo 3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12828171062,
+      "lat": 16.0492358,
+      "lon": 108.2474049,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Ton Motel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12830376530,
+      "lat": 16.0501518,
+      "lon": 108.2468625,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Taian Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12830376531,
+      "lat": 16.0503144,
+      "lon": 108.2468573,
+      "tags": {
+        "check_date": "2025-05-11",
+        "name": "Taiyo Hotel & Appartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12830575022,
+      "lat": 16.0572936,
+      "lon": 108.2462048,
+      "tags": {
+        "check_date": "2025-05-12",
+        "name": "My Khe 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12830575024,
+      "lat": 16.0603836,
+      "lon": 108.2458465,
+      "tags": {
+        "check_date": "2025-05-12",
+        "name": "My Khe",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12830575033,
+      "lat": 16.0548038,
+      "lon": 108.2457339,
+      "tags": {
+        "check_date": "2025-05-12",
+        "name": "Coral Cove",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12830575034,
+      "lat": 16.0543887,
+      "lon": 108.2461266,
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:district": "Ngu Hanh Son",
+        "addr:housenumber": "134 -136",
+        "addr:province": "Hoi An",
+        "addr:street": "Đường Trần Bạch Đằng",
+        "addr:subdistrict": "My An",
+        "air_conditioning": "yes",
+        "bar": "yes",
+        "check_date": "2025-10-01",
+        "contact:facebook": "https://www.facebook.com/AlaniHotelDanang",
+        "email": "Info@alanidananghotel.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "mobile": "+84 942945139",
+        "name": "Alani Da Nang Hotel",
+        "opening_hours": "24/7",
+        "phone": "+84 236 3887 227",
+        "tourism": "hotel",
+        "website": "https://alanidananghotel.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12836635400,
+      "lat": 16.0511358,
+      "lon": 108.2463029,
+      "tags": {
+        "check_date": "2025-05-14",
+        "name": "Dominica",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12837179230,
+      "lat": 16.0529181,
+      "lon": 108.2464931,
+      "tags": {
+        "check_date": "2025-05-14",
+        "name": "Menora Premium",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12837179233,
+      "lat": 16.0583443,
+      "lon": 108.2451026,
+      "tags": {
+        "brand": "Hotel Indigo",
+        "brand:wikidata": "Q5911596",
+        "check_date": "2025-05-16",
+        "name": "Villa LeNa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12837179239,
+      "lat": 16.052816,
+      "lon": 108.2460726,
+      "tags": {
+        "check_date": "2025-05-14",
+        "name": "Capecia Hotel&Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12837179240,
+      "lat": 16.052763,
+      "lon": 108.2458868,
+      "tags": {
+        "check_date": "2025-05-14",
+        "name": "Monalisa Hotel&Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12837179241,
+      "lat": 16.0525491,
+      "lon": 108.2458263,
+      "tags": {
+        "check_date": "2025-05-14",
+        "name": "Sana Da Nang Beach Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12839466634,
+      "lat": 16.0512665,
+      "lon": 108.2460516,
+      "tags": {
+        "check_date": "2025-05-15",
+        "name": "Yến Vy Hotel & Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12839774216,
+      "lat": 16.0518511,
+      "lon": 108.2461684,
+      "tags": {
+        "check_date": "2025-05-15",
+        "name": "Bao Ahn",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12839895644,
+      "lat": 16.0481924,
+      "lon": 108.2416003,
+      "tags": {
+        "brand": "Hotel Indigo",
+        "brand:wikidata": "Q5911596",
+        "check_date": "2025-05-18",
+        "name": "Dongson",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12839924377,
+      "lat": 16.0511199,
+      "lon": 108.2468165,
+      "tags": {
+        "check_date": "2025-05-15",
+        "name": "Le Maison De Anh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12839924378,
+      "lat": 16.0508817,
+      "lon": 108.2469142,
+      "tags": {
+        "check_date": "2025-05-15",
+        "name": "Golden Lotus",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12841078463,
+      "lat": 16.0620888,
+      "lon": 108.2435965,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Dao Ngoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12841099498,
+      "lat": 16.0554417,
+      "lon": 108.2451384,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Celina",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12841099499,
+      "lat": 16.0525055,
+      "lon": 108.2449396,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Phoenix Hotel&Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12841142105,
+      "lat": 16.0552752,
+      "lon": 108.2451879,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Sea Near Me",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12841142106,
+      "lat": 16.055506,
+      "lon": 108.24532,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Sen Boutique",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12841142107,
+      "lat": 16.0553731,
+      "lon": 108.2455614,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Trang Ngan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12841142112,
+      "lat": 16.0555465,
+      "lon": 108.2454864,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Ronal",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12841766771,
+      "lat": 16.0544622,
+      "lon": 108.2453791,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Oseven",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12842150960,
+      "lat": 16.0505176,
+      "lon": 108.2460331,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Essenza",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12842150961,
+      "lat": 16.0507668,
+      "lon": 108.2457811,
+      "tags": {
+        "check_date": "2025-05-16",
+        "name": "Hi Coffe&Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843891478,
+      "lat": 16.0488177,
+      "lon": 108.248403,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "The Light",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843891479,
+      "lat": 16.0492822,
+      "lon": 108.2479491,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Royal Charm",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843891483,
+      "lat": 16.0496633,
+      "lon": 108.2478286,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Sofiana",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843891484,
+      "lat": 16.0494674,
+      "lon": 108.2478905,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Silana",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843891486,
+      "lat": 16.0493692,
+      "lon": 108.2476482,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Palazzo Luxury",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843891490,
+      "lat": 16.0485125,
+      "lon": 108.2479136,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Harbor",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843905567,
+      "lat": 16.04859,
+      "lon": 108.2473343,
+      "tags": {
+        "check_date": "2025-05-17",
+        "name": "Draco",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12846565764,
+      "lat": 16.0492677,
+      "lon": 108.243691,
+      "tags": {
+        "check_date": "2025-05-18",
+        "name": "Sen Boutique Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12846565767,
+      "lat": 16.0485358,
+      "lon": 108.2422151,
+      "tags": {
+        "check_date": "2025-05-18",
+        "name": "Moon",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12846671001,
+      "lat": 16.0490867,
+      "lon": 108.2457665,
+      "tags": {
+        "check_date": "2025-05-18",
+        "name": "Sincero",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12847100501,
+      "lat": 16.0565733,
+      "lon": 108.2081824,
+      "tags": {
+        "name": "Khoi Nguon",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12848643538,
+      "lat": 16.0503647,
+      "lon": 108.2460874,
+      "tags": {
+        "check_date": "2025-05-19",
+        "name": "Danang Beach 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12848643548,
+      "lat": 16.0487051,
+      "lon": 108.2428054,
+      "tags": {
+        "check_date": "2025-05-19",
+        "name": "Quang Nhat",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12850675081,
+      "lat": 16.0469086,
+      "lon": 108.242183,
+      "tags": {
+        "check_date": "2025-05-20",
+        "name": "TV’s hotel & appartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12850675087,
+      "lat": 16.0484722,
+      "lon": 108.2438895,
+      "tags": {
+        "check_date": "2025-05-20",
+        "name": "My An Suites",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12850675091,
+      "lat": 16.0487665,
+      "lon": 108.2449317,
+      "tags": {
+        "check_date": "2025-05-20",
+        "name": "Alabasta",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12853200237,
+      "lat": 16.0521524,
+      "lon": 108.2463283,
+      "tags": {
+        "check_date": "2025-05-20",
+        "name": "Hummer",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12853200241,
+      "lat": 16.0520699,
+      "lon": 108.2453125,
+      "tags": {
+        "check_date": "2025-05-21",
+        "name": "Sea Light",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12853200244,
+      "lat": 16.0521537,
+      "lon": 108.2455486,
+      "tags": {
+        "check_date": "2025-05-21",
+        "name": "Sweden Hotel&Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12853200246,
+      "lat": 16.0519591,
+      "lon": 108.2455553,
+      "tags": {
+        "check_date": "2025-05-21",
+        "name": "Mama Hotel&Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12853200249,
+      "lat": 16.0522349,
+      "lon": 108.2458597,
+      "tags": {
+        "check_date": "2025-05-21",
+        "name": "Cantona",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12853200252,
+      "lat": 16.0521457,
+      "lon": 108.2461048,
+      "tags": {
+        "check_date": "2025-05-21",
+        "name": "Jolia",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12853205989,
+      "lat": 16.0532529,
+      "lon": 108.2446875,
+      "tags": {
+        "addr:street": "Đường Lê Quang Đạo",
+        "check_date": "2025-05-21",
+        "name": "Pura Vida",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12853339259,
+      "lat": 16.0520112,
+      "lon": 108.2442468,
+      "tags": {
+        "addr:housenumber": "71-73",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Phan Tôn",
+        "check_date": "2025-05-21",
+        "name": "Lagom Boutique Hotel",
+        "self_service": "no",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12853339260,
+      "lat": 16.0520009,
+      "lon": 108.244169,
+      "tags": {
+        "check_date": "2025-05-21",
+        "name": "Misa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12853339261,
+      "lat": 16.0523566,
+      "lon": 108.2444882,
+      "tags": {
+        "check_date": "2025-05-21",
+        "name": "Kiwi",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12856976257,
+      "lat": 16.0623165,
+      "lon": 108.2378917,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "Regal",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12857894306,
+      "lat": 16.0452359,
+      "lon": 108.2409417,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "Zones",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12857894315,
+      "lat": 16.0392199,
+      "lon": 108.2446274,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "Gold Coast",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12857894317,
+      "lat": 16.0404767,
+      "lon": 108.2473089,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "Le Indochina",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12857894330,
+      "lat": 16.0608098,
+      "lon": 108.2452974,
+      "tags": {
+        "addr:housenumber": "52",
+        "addr:street": "Đường Lâm Hoành",
+        "check_date": "2026-07-26",
+        "name": "Salmalia",
+        "name:en": "Salmalia Boutique Hotel & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12857894333,
+      "lat": 16.039633,
+      "lon": 108.2466084,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "Titan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12857894336,
+      "lat": 16.0431603,
+      "lon": 108.2478601,
+      "tags": {
+        "check_date": "2025-05-23",
+        "name": "L’Amore",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12860787922,
+      "lat": 16.0752707,
+      "lon": 108.2448099,
+      "tags": {
+        "check_date": "2025-05-24",
+        "name": "Seven Sea",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12860787931,
+      "lat": 16.0674704,
+      "lon": 108.2449031,
+      "tags": {
+        "check_date": "2025-05-24",
+        "name": "Mandila Beach",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12860787932,
+      "lat": 16.0680286,
+      "lon": 108.2448857,
+      "tags": {
+        "check_date": "2025-05-24",
+        "name": "Chicland",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12860787933,
+      "lat": 16.0719772,
+      "lon": 108.2447943,
+      "tags": {
+        "check_date": "2025-05-24",
+        "name": "Nalod",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12860787940,
+      "lat": 16.0757388,
+      "lon": 108.2445959,
+      "tags": {
+        "check_date": "2025-05-24",
+        "name": "Awaken",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12860787941,
+      "lat": 16.0750062,
+      "lon": 108.2447684,
+      "tags": {
+        "check_date": "2025-05-24",
+        "name": "Seavitel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12866278355,
+      "lat": 16.0518677,
+      "lon": 108.2433656,
+      "tags": {
+        "check_date": "2025-05-27",
+        "name": "Dubai Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12888751601,
+      "lat": 16.0490527,
+      "lon": 108.2390398,
+      "tags": {
+        "name": "The Now Boutique Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12920427943,
+      "lat": 16.0516072,
+      "lon": 108.2059173,
+      "tags": {
+        "name": "Nhà Khách Quân Chủng Phòng Không- Không Quân",
+        "name:en": "Air Defense - Air Force Guest House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13020264601,
+      "lat": 16.0780343,
+      "lon": 108.1725076,
+      "tags": {
+        "addr:housenumber": "1691",
+        "addr:street": "Đường Nguyễn Tất Thành",
+        "email": "sales2.avenishotel@gmail.com",
+        "internet_access": "wlan",
+        "name": "Avenis",
+        "opening_hours": "24/7",
+        "phone": "+84 236 3956 888",
+        "tourism": "hotel",
+        "website": "http://www.avenishotel.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13190097501,
+      "lat": 16.0777916,
+      "lon": 108.2289308,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Ibiza hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13196845301,
+      "lat": 16.0470752,
+      "lon": 108.222153,
+      "tags": {
+        "name": "Louis luxury apartments",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13202329414,
+      "lat": 16.1054366,
+      "lon": 108.2601685,
+      "tags": {
+        "addr:housenumber": "1",
+        "addr:street": "Đường Ngô Cao Lãng",
+        "brand": "Hometown Prime Villa",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Hometown Bamboo Prime Villa",
+        "rooms": "6",
+        "tourism": "hotel",
+        "website": "https://hometownvillas.com/en/directory/villa/hometown-bamboo-prime-villa-da-nang/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13286322243,
+      "lat": 16.0661578,
+      "lon": 108.2297041,
+      "tags": {
+        "addr:housenumber": "393",
+        "addr:street": "Đường Trần Hưng Đạo",
+        "check_date": "2025-11-07",
+        "name": "Mai River House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13290069642,
+      "lat": 16.0627649,
+      "lon": 108.2316066,
+      "tags": {
+        "check_date": "2025-11-09",
+        "contact:facebook": "@100088167894370/",
+        "name": "Maison Vy Anh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13290085560,
+      "lat": 16.0627597,
+      "lon": 108.2316834,
+      "tags": {
+        "check_date": "2025-11-09",
+        "name": "Hà Phan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13290137086,
+      "lat": 16.0712338,
+      "lon": 108.2249566,
+      "tags": {
+        "check_date": "2025-11-09",
+        "name": "Bamboo Green Riverside",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13290137087,
+      "lat": 16.0713377,
+      "lon": 108.2249323,
+      "tags": {
+        "check_date": "2025-11-09",
+        "name": "Han Riverine",
+        "restaurant": "yes",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13417728201,
+      "lat": 16.0741491,
+      "lon": 108.2405558,
+      "tags": {
+        "addr:housenumber": "92",
+        "addr:street": "Đường Trần Thanh Mại",
+        "internet_access": "wlan",
+        "name": "An Bình Tài",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13420653309,
+      "lat": 16.0706121,
+      "lon": 108.2421085,
+      "tags": {
+        "name": "Mai Boutique Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13426046382,
+      "lat": 16.0824598,
+      "lon": 108.1632774,
+      "tags": {
+        "name": "Xuan Phù",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13426851201,
+      "lat": 16.0378297,
+      "lon": 108.2502389,
+      "tags": {
+        "addr:housenumber": "510",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "contact:instagram": "vhotel.luxuryboutique",
+        "email": "info@v-hotel.vn",
+        "internet_access": "wlan",
+        "name": "V-Hotel Da NANG BEACH",
+        "phone": "(+84) 236 3 666 660",
+        "tourism": "hotel",
+        "website": "https://v-hotel.com.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13478351601,
+      "lat": 16.065758,
+      "lon": 108.2444386,
+      "tags": {
+        "addr:housenumber": "76",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Hà Bổng",
+        "internet_access": "wlan",
+        "name": "Greenery Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13511441601,
+      "lat": 16.0370478,
+      "lon": 108.2397901,
+      "tags": {
+        "addr:housenumber": "02",
+        "addr:street": "Đường An Tư Công Chúa",
+        "internet_access": "wlan",
+        "name": "Arita Rivera Hotel",
+        "name:en": "RHM Luxury Hotel And Suite",
+        "self_service": "no",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13545986805,
+      "lat": 16.0725557,
+      "lon": 108.2011233,
+      "tags": {
+        "check_date": "2026-02-12",
+        "name": "Ocean Star",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13617032701,
+      "lat": 16.0700131,
+      "lon": 108.2427675,
+      "tags": {
+        "addr:housenumber": "14",
+        "addr:street": "Đường Phạm Văn Đồng",
+        "internet_access": "wlan",
+        "name": "Dam Tien Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13626316301,
+      "lat": 16.078329,
+      "lon": 108.2182818,
+      "tags": {
+        "name": "DaNa Home Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13632892460,
+      "lat": 16.0759788,
+      "lon": 108.2418354,
+      "tags": {
+        "addr:housenumber": "38",
+        "addr:street": "Đường Phước Trường 15",
+        "check_date": "2026-03-10",
+        "name": "Park view",
+        "name:en": "Park view",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13786813301,
+      "lat": 16.073321,
+      "lon": 108.2429187,
+      "tags": {
+        "addr:housenumber": "134",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Hồ Nghinh",
+        "name": "Hotel Huong",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13898071201,
+      "lat": 16.0407053,
+      "lon": 108.2463941,
+      "tags": {
+        "name": "Sun River Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14064309339,
+      "lat": 16.0735486,
+      "lon": 108.2424357,
+      "tags": {
+        "addr:housenumber": "80",
+        "addr:street": "Đường Loseby",
+        "name": "Dương Đàn",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14064309345,
+      "lat": 16.0560731,
+      "lon": 108.2431836,
+      "tags": {
+        "addr:housenumber": "K195/6",
+        "addr:street": "K195 Nguyễn Văn Thoại",
+        "name": "Journey Living Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14068778547,
+      "lat": 16.0611554,
+      "lon": 108.2460138,
+      "tags": {
+        "check_date": "2026-07-28",
+        "name": "Nesta Celia Danang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14081722802,
+      "lat": 16.059175,
+      "lon": 108.172033,
+      "tags": {
+        "addr:housenumber": "30",
+        "addr:street": "Đường Nam Trân",
+        "name": "Phuong Anh 7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14150144372,
+      "lat": 16.0769382,
+      "lon": 108.2401462,
+      "tags": {
+        "name": "The Locals Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 118614290,
+      "center": {
+        "lat": 16.0409022,
+        "lon": 108.2506327
+      },
+      "nodes": [
+        1759733757,
+        1333730420,
+        1333730644,
+        1334149267,
+        1759733757
+      ],
+      "tags": {
+        "branch": "Danang",
+        "brand": "Pullman",
+        "brand:wikidata": "Q3410757",
+        "check_date": "2023-01-07",
+        "name": "Pullman Beach Resort",
+        "tourism": "hotel",
+        "website": "https://www.pullman-danang.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 118666391,
+      "center": {
+        "lat": 16.0557323,
+        "lon": 108.2464593
+      },
+      "nodes": [
+        1334101678,
+        1334101403,
+        1334101468,
+        1334101718,
+        1334101415,
+        1334101661,
+        1334101731,
+        1334101566,
+        1334101596,
+        1334101440,
+        1334101509,
+        1334101756,
+        1334101525,
+        1334101774,
+        1334101434,
+        1334101682,
+        1334101678
+      ],
+      "tags": {
+        "building": "hotel",
+        "check_date": "2023-01-08",
+        "name": "Doan 27 Da Nang",
+        "name:vi": "Doan 27 Da Nang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 164333073,
+      "center": {
+        "lat": 16.0273564,
+        "lon": 108.2568824
+      },
+      "nodes": [
+        1759733689,
+        1759733691,
+        1759733687,
+        1759733683,
+        1759733689
+      ],
+      "tags": {
+        "addr:city": "Danang",
+        "addr:district": "Ngu Hanh Son District",
+        "addr:housenumber": "8",
+        "addr:street": "Vo Nguyen Giap Street",
+        "addr:subdistrict": "Khue My Ward",
+        "brand": "Crowne Plaza",
+        "brand:wikidata": "Q2746220",
+        "check_date": "2022-12-31",
+        "name": "Crowne Plaza Danang",
+        "tourism": "hotel",
+        "website": "https://www.ihg.com/crowneplaza/hotels/us/en/danang/dadch/hoteldetail"
+      }
+    },
+    {
+      "type": "way",
+      "id": 164333079,
+      "center": {
+        "lat": 16.0311818,
+        "lon": 108.2552016
+      },
+      "nodes": [
+        1759733695,
+        1759733707,
+        1759733705,
+        1759733694,
+        1759733695
+      ],
+      "tags": {
+        "check_date": "2022-12-31",
+        "name": "Tia Wellness Resort",
+        "tourism": "hotel",
+        "website": "https://tiawellnessresort.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 164333086,
+      "center": {
+        "lat": 16.0126126,
+        "lon": 108.2637436
+      },
+      "nodes": [
+        1759733669,
+        1759733671,
+        1759733667,
+        5020834247,
+        1759733656,
+        1759733669
+      ],
+      "tags": {
+        "addr:city": "Danang",
+        "addr:housenumber": "5",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Trường Sa",
+        "addr:subdistrict": "Ngũ Hành Sơn",
+        "air_conditioning": "yes",
+        "bar": "yes",
+        "branch": "Danang",
+        "brand": "Hyatt Regency",
+        "brand:wikidata": "Q115794868",
+        "check_date": "2026-10-12",
+        "contact:facebook": "https://www.facebook.com/HyattRegencyDanang",
+        "contact:instagram": "https://www.instagram.com/hyattregencydanang/",
+        "description": "Situated on a tranquil stretch of white sandy Non Nuoc beach, Hyatt Regency Danang Resort and Spa spans 49 acres is an ideal base to explore the exotic charms of Central Vietnam no matter the occasion, from meetings and events to memorable family vacation",
+        "email": "danang.regency@hyatt.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Hyatt Regency Danang Resort and Spa",
+        "name:en": "Hyatt Regency Danang Resort and Spa",
+        "opening_hours": "24/7",
+        "phone": "+84 236 398 1234",
+        "reservation": "recommended",
+        "rooms": "376",
+        "smoking": "separated",
+        "tourism": "hotel",
+        "website": "https://www.hyatt.com/en-US/hotel/vietnam/hyatt-regency-danang-resort-and-spa/danhr",
+        "wikidata": "Q111402875"
+      }
+    },
+    {
+      "type": "way",
+      "id": 164333087,
+      "center": {
+        "lat": 16.0297701,
+        "lon": 108.2558011
+      },
+      "nodes": [
+        1759733693,
+        1759733697,
+        1759733692,
+        1759733690,
+        1759733693
+      ],
+      "tags": {
+        "addr:housenumber": "111",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "check_date": "2023-01-06",
+        "name": "Olalani Resort & Condotel",
+        "tourism": "hotel",
+        "website": "https://olalani.net"
+      }
+    },
+    {
+      "type": "way",
+      "id": 164333100,
+      "center": {
+        "lat": 16.007772,
+        "lon": 108.2660623
+      },
+      "nodes": [
+        1759733652,
+        1759733655,
+        5020834236,
+        12730193855,
+        1759733654,
+        1759733653,
+        5020834243,
+        5020834244,
+        1759733652
+      ],
+      "tags": {
+        "addr:housenumber": "7",
+        "addr:street": "Đường Trường Sa",
+        "brand": "Marriott",
+        "brand:wikidata": "Q3918608",
+        "check_date": "2022-12-31",
+        "name": "Danang Marriott Resort & Spa",
+        "tourism": "hotel",
+        "website": "https://www.marriott.com/en-us/hotels/dadmr-danang-marriott-resort-and-spa/overview/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 295178280,
+      "center": {
+        "lat": 16.0773703,
+        "lon": 108.2235639
+      },
+      "nodes": [
+        2988891923,
+        2988891898,
+        2988891932,
+        2988891913,
+        2988891929,
+        10081099296,
+        2988891903,
+        2988891930,
+        2988891921,
+        2988891912,
+        2988891923
+      ],
+      "tags": {
+        "brand": "Novotel",
+        "brand:wikidata": "Q420545",
+        "building": "yes",
+        "check_date": "2023-01-07",
+        "name": "Novotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 302770813,
+      "center": {
+        "lat": 16.0634704,
+        "lon": 108.2236971
+      },
+      "nodes": [
+        3070488186,
+        3070488195,
+        3070488196,
+        3070488187,
+        3070488188,
+        3070488189,
+        3070488190,
+        3070488191,
+        3070488192,
+        3070488193,
+        3070488194,
+        3070488186
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Hải Châu",
+        "addr:housenumber": "238",
+        "addr:street": "Bạch Đằng",
+        "addr:subdistrict": "Phước Ninh",
+        "building": "yes",
+        "building:levels": "20",
+        "internet_access": "yes",
+        "name": "Khách sạn Green Plaza",
+        "name:en": "Green Plaza Hotel",
+        "stars": "4",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 305994966,
+      "center": {
+        "lat": 16.0482332,
+        "lon": 108.2268177
+      },
+      "nodes": [
+        3107382723,
+        3107382705,
+        3107382698,
+        3107382696,
+        3107382678,
+        3107382680,
+        3107382675,
+        3107382688,
+        3107382697,
+        3107382700,
+        3107382702,
+        3107382708,
+        3107382706,
+        3107382723
+      ],
+      "tags": {
+        "brand": "Mercure",
+        "brand:wikidata": "Q1709809",
+        "building": "yes",
+        "name": "Grand Mercure Danang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 316236720,
+      "center": {
+        "lat": 16.0713171,
+        "lon": 108.2215014
+      },
+      "nodes": [
+        3223482461,
+        3223482462,
+        3223479956,
+        3223479955,
+        3223482461
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Hải Châu",
+        "addr:housenumber": "15",
+        "addr:postcode": "220000",
+        "addr:province": "Da Nang City",
+        "addr:street": "Đường Lê Duẩn",
+        "addr:subdistrict": "Hải Châu 1",
+        "brand": "Hilton",
+        "brand:wikidata": "Q598884",
+        "building": "hotel",
+        "email": "daddy_tru@hilton.com",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Tru by Hilton Da Nang City Centre",
+        "operator": "Hilton",
+        "phone": "+84 236 3622 999",
+        "rooms": "104",
+        "source": "Bing,2013-4",
+        "tourism": "hotel",
+        "website": "https://www.hilton.com/en/hotels/daddyru-tru-da-nang-city-centre/",
+        "wikidata": "Q24907770",
+        "wikipedia": "en:Tru by Hilton"
+      }
+    },
+    {
+      "type": "way",
+      "id": 485212452,
+      "center": {
+        "lat": 16.0397373,
+        "lon": 108.2513983
+      },
+      "nodes": [
+        1334149267,
+        4779885768,
+        4779885767,
+        4779885766,
+        1333730591,
+        1333730182,
+        1333730076,
+        1333730318,
+        1333730563,
+        1333730153,
+        1333730740,
+        1334149266,
+        1334149267
+      ],
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:country": "VN",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "105",
+        "addr:street": "Võ Nguyên Giáp",
+        "check_date": "2022-12-31",
+        "contact:facebook": "https://facebook.com/furamaresort",
+        "contact:fax": "+84 236 3847666",
+        "contact:phone": "+84 236 3847888",
+        "contact:twitter": "https://twitter.com/furamaresort",
+        "contact:youtube": "https://www.youtube.com/user/furamaresortvietnam",
+        "name": "Furama Resort",
+        "stars": "5",
+        "tourism": "hotel",
+        "website": "https://furamavietnam.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 486214075,
+      "center": {
+        "lat": 16.0368971,
+        "lon": 108.2523434
+      },
+      "nodes": [
+        4788910093,
+        4788910092,
+        4788910091,
+        4788910090,
+        4788910089,
+        4788910088,
+        4788910087,
+        4788910086,
+        4788910085,
+        4788910084,
+        1759733715,
+        4788910083,
+        4792311179,
+        1759733735,
+        4770171690,
+        4770171691,
+        1759733729,
+        8324872042,
+        4788910093
+      ],
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "107",
+        "addr:street": "Võ Nguyên Giáp",
+        "check_date": "2023-01-07",
+        "contact:phone": "+84 236 3847 333",
+        "name": "Furama Villas",
+        "stars": "5",
+        "tourism": "hotel",
+        "website": "https://furamavillasdanang.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 503548472,
+      "center": {
+        "lat": 16.0565659,
+        "lon": 108.2457965
+      },
+      "nodes": [
+        4938326463,
+        4938326462,
+        4938326461,
+        12165826963,
+        12165826966,
+        4938326460,
+        4938326463
+      ],
+      "tags": {
+        "building": "hotel",
+        "check_date": "2025-05-23",
+        "name": "Gió Biển 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 513706270,
+      "center": {
+        "lat": 16.0007837,
+        "lon": 108.2693892
+      },
+      "nodes": [
+        5020834221,
+        11166078885,
+        5020834222,
+        5020834224,
+        5020834225,
+        5020834226,
+        5020834227,
+        11166078889,
+        11166078888,
+        11166078887,
+        11171059085,
+        11166915868,
+        11166078886,
+        1759733651,
+        5020834120,
+        1759733650,
+        7760689661,
+        5020834221
+      ],
+      "tags": {
+        "brand": "Meliá",
+        "brand:wikidata": "Q1815030",
+        "check_date": "2022-12-31",
+        "name": "Meliá Danang Beach Resort",
+        "tourism": "hotel",
+        "website": "https://www.melia.com/en/hotels/vietnam/da-nang/melia-danang-beach-resort"
+      }
+    },
+    {
+      "type": "way",
+      "id": 513706286,
+      "center": {
+        "lat": 15.9946289,
+        "lon": 108.2708655
+      },
+      "nodes": [
+        5020834257,
+        5020834258,
+        5020834259,
+        5020834260,
+        5020834261,
+        5020834262,
+        5020834263,
+        5020834257
+      ],
+      "tags": {
+        "addr:housenumber": "23",
+        "addr:street": "Đường Trường Sa",
+        "brand": "Marriott",
+        "brand:wikidata": "Q3918608",
+        "check_date": "2025-06-22",
+        "name": "Danang Marriott Resort & Spa, Non Nuoc Beach Villas",
+        "tourism": "hotel",
+        "website": "https://vinpearl.com/en/hotels/vinpearl-resort-spa-da-nang"
+      }
+    },
+    {
+      "type": "way",
+      "id": 513706294,
+      "center": {
+        "lat": 15.9889626,
+        "lon": 108.274252
+      },
+      "nodes": [
+        5020834277,
+        5020834278,
+        5020834279,
+        5020834280,
+        5020834277
+      ],
+      "tags": {
+        "name": "Pulchra Resort Da Nang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 525890735,
+      "center": {
+        "lat": 16.0760366,
+        "lon": 108.1768081
+      },
+      "nodes": [
+        5115158928,
+        5115158929,
+        5115158930,
+        5115158931,
+        5115158928
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:housenumber": "1999",
+        "addr:street": "Nguyễn Tất Thành",
+        "addr:subdistrict": "Thanh Khê",
+        "building": "yes",
+        "building:levels": "6",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Khách Sạn Phú Lộc Phát",
+        "name:de": "Hotel Phu Loc Phat",
+        "phone": "+84 236 3768 168",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 549188946,
+      "center": {
+        "lat": 15.9811663,
+        "lon": 108.2785281
+      },
+      "nodes": [
+        5020834304,
+        5020834305,
+        7662517718,
+        5305094080,
+        5305094081,
+        7662500204,
+        7662500205,
+        7662500206,
+        7662500207,
+        5305094082,
+        5305094083,
+        5305094084,
+        5305094085,
+        5305094086,
+        5305094087,
+        7662500208,
+        7662500209,
+        7662500210,
+        5305094088,
+        5020834304
+      ],
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:housenumber": "35",
+        "addr:street": "Đường Trường Sa",
+        "brand": "Sheraton",
+        "brand:wikidata": "Q634831",
+        "check_date": "2022-12-31",
+        "name": "Sheraton Grand Danang Resort & Spa",
+        "rooms": "258",
+        "tourism": "hotel",
+        "website": "https://www.marriott.com/en-us/hotels/dadsi-sheraton-grand-danang-resort/overview/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 554812127,
+      "center": {
+        "lat": 16.0858173,
+        "lon": 108.217884
+      },
+      "nodes": [
+        5354111169,
+        5354111170,
+        5354111171,
+        5354111172,
+        5354111169
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Stay Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 572217540,
+      "center": {
+        "lat": 16.0687133,
+        "lon": 108.2446224
+      },
+      "nodes": [
+        5497808415,
+        5497808416,
+        13513492690,
+        5497808417,
+        5497808418,
+        5497808419,
+        5497808415
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Sơn Trà",
+        "addr:housenumber": "200",
+        "addr:street": "Võ Nguyên Giáp",
+        "addr:subdistrict": "Phước Mỹ",
+        "building": "yes",
+        "building:levels": "23",
+        "check_date": "2025-05-24",
+        "height": "75",
+        "internet_access": "yes",
+        "name": "A La Carte Danang Beach",
+        "tourism": "hotel",
+        "website": "https://www.alacartedanangbeach.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 578294620,
+      "center": {
+        "lat": 16.0674697,
+        "lon": 108.2448548
+      },
+      "nodes": [
+        5541654965,
+        5541654966,
+        5541654967,
+        5541654968,
+        5541654965
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Sơn Trà",
+        "addr:housenumber": "216",
+        "addr:postcode": "550000",
+        "addr:province": "Đà Nẵng",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "addr:subdistrict": "Phước Mỹ",
+        "building": "hotel",
+        "building:levels": "21",
+        "check_date": "2023-01-07",
+        "height": "65",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "level": "21",
+        "name": "Belle Maison Parosand Hotel",
+        "operator": "H&K Hospitality",
+        "smoking": "isolated",
+        "stars": "4",
+        "tourism": "hotel",
+        "website": "https://bellemaisonparosand.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 630836302,
+      "center": {
+        "lat": 16.048967,
+        "lon": 108.2486727
+      },
+      "nodes": [
+        5956128267,
+        5956128268,
+        5956128269,
+        5956128270,
+        5956128267
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "304",
+        "addr:postcode": "50507",
+        "addr:province": "Danang",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "addr:subdistrict": "Mỹ An",
+        "air_conditioning": "yes",
+        "brand": "Yarra",
+        "building": "hotel",
+        "building:levels": "20",
+        "check_date": "2023-01-08",
+        "email": "info@yarraoceansuitesdanang.com",
+        "height": "41",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Yarra Ocean Suites Danang",
+        "phone": "+84 236 6269 888",
+        "rooms": "106",
+        "tourism": "hotel",
+        "website": "https://yarraoceansuitesdanang.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 630840063,
+      "center": {
+        "lat": 16.061754,
+        "lon": 108.2458241
+      },
+      "nodes": [
+        6509423220,
+        6509423214,
+        6509423213,
+        6509423215,
+        5956160618,
+        6509423216,
+        6509423217,
+        5956160617,
+        6509423221,
+        10293483875,
+        6509423218,
+        6509423219,
+        6509423220
+      ],
+      "tags": {
+        "addr:housenumber": "252",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "building:levels": "7",
+        "check_date": "2025-06-14",
+        "height": "21",
+        "name": "Grand Tourane Hotel",
+        "tourism": "hotel",
+        "website": "https://grandtouranehotel.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 655921406,
+      "center": {
+        "lat": 16.0725924,
+        "lon": 108.2244044
+      },
+      "nodes": [
+        6144914901,
+        6144914906,
+        7050237343,
+        6144914902,
+        6144914907,
+        7050237341,
+        6144914903,
+        10079038600,
+        10079038599,
+        7050237342,
+        6144914905,
+        6144914904,
+        6144914901
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Hai Chau",
+        "addr:housenumber": "50",
+        "addr:postcode": "50000",
+        "addr:street": "Bạch Đằng",
+        "brand": "Hilton",
+        "brand:wikidata": "Q598884",
+        "building": "yes",
+        "building:levels": "26",
+        "check_date": "2023-01-07",
+        "contact:facebook": "https://www.facebook.com/HiltonDaNang",
+        "contact:instagram": "https://www.instagram.com/hiltondanang",
+        "email": "daddv_hotel@hilton.com",
+        "fax": "+84-236-387 4001",
+        "height": "94",
+        "internet_access": "wlan",
+        "name": "Hilton Da Nang",
+        "operator": "Hilton",
+        "payment:american_express": "yes",
+        "payment:cash": "yes",
+        "payment:diners_club": "yes",
+        "payment:maestro": "yes",
+        "payment:mastercard": "yes",
+        "payment:visa": "yes",
+        "phone": "+84-236-387 4000",
+        "rooms": "220",
+        "smoking": "isolated",
+        "tourism": "hotel",
+        "website": "https://www.hilton.com/en/hotels/daddvhi-hilton-da-nang/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693058157,
+      "center": {
+        "lat": 16.053408,
+        "lon": 108.2474346
+      },
+      "nodes": [
+        6506710494,
+        6506710493,
+        6506710492,
+        6506710491,
+        6506710494
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "274",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "addr:subdistrict": "Mỹ An",
+        "building": "hotel",
+        "check_date": "2022-12-29",
+        "name": "Serene Hotel",
+        "tourism": "hotel",
+        "website": "https://www.serenehoteldanang.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693058158,
+      "center": {
+        "lat": 16.0526466,
+        "lon": 108.2476882
+      },
+      "nodes": [
+        6506710498,
+        6506710495,
+        12839283796,
+        6506710496,
+        6506710497,
+        6506710498
+      ],
+      "tags": {
+        "addr:housenumber": "282",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2026-07-22",
+        "name": "Rosamia Hotel",
+        "phone": "+84 236 3954 999",
+        "tourism": "hotel",
+        "website": "https://rosamiahotel.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693058159,
+      "center": {
+        "lat": 16.053048,
+        "lon": 108.247534
+      },
+      "nodes": [
+        6506710502,
+        6506710501,
+        6506710500,
+        6506710499,
+        6506710502
+      ],
+      "tags": {
+        "addr:housenumber": "278",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2022-12-29",
+        "name": "Haian Beach Hotel & Spa",
+        "phone": "+84 236 2228 666",
+        "tourism": "hotel",
+        "website": "https://www.haianbeachhotelspa.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693059133,
+      "center": {
+        "lat": 16.053717,
+        "lon": 108.2473363
+      },
+      "nodes": [
+        6506733660,
+        6506733658,
+        6506733659,
+        6506733657,
+        6506733660
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "270",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "addr:subdistrict": "Mỹ An",
+        "building": "hotel",
+        "check_date": "2022-12-29",
+        "height": "171",
+        "name": "Mường Thanh Đà Nẵng",
+        "tourism": "hotel",
+        "website": "https://luxurydanang.muongthanh.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693117415,
+      "center": {
+        "lat": 16.06817,
+        "lon": 108.2434121
+      },
+      "nodes": [
+        6507345596,
+        6507345595,
+        6507345594,
+        6507345593,
+        6507345596
+      ],
+      "tags": {
+        "addr:housenumber": "169",
+        "addr:street": "Đường Hồ Nghinh",
+        "building": "hotel",
+        "name": "The Legend Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693341949,
+      "center": {
+        "lat": 16.0632964,
+        "lon": 108.2442152
+      },
+      "nodes": [
+        6509071070,
+        6509071067,
+        6509071068,
+        6509071069,
+        6509071070
+      ],
+      "tags": {
+        "addr:housenumber": "32",
+        "addr:street": "Đường Võ Văn Kiệt",
+        "building": "hotel",
+        "name": "Pavilion Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693369267,
+      "center": {
+        "lat": 16.0579424,
+        "lon": 108.2461126
+      },
+      "nodes": [
+        6509407370,
+        6509407367,
+        6509407366,
+        6509407364,
+        6509407365,
+        6509407368,
+        6509407357,
+        6509407355,
+        6509407354,
+        6509407356,
+        6509407369,
+        6509407358,
+        6509407359,
+        6509407360,
+        6509407361,
+        6509407362,
+        6509407363,
+        6509407370
+      ],
+      "tags": {
+        "addr:housenumber": "258",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "building:levels": "10",
+        "check_date": "2022-12-29",
+        "name": "DLG Hotel",
+        "tourism": "hotel",
+        "website": "https://dlghoteldanang.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693392824,
+      "center": {
+        "lat": 16.0779034,
+        "lon": 108.2452038
+      },
+      "nodes": [
+        6509620463,
+        6509620462,
+        6509620461,
+        6509620460,
+        6509620459,
+        6125276060,
+        6509620458,
+        6509620457,
+        6509620456,
+        6509620455,
+        6509620463
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:housenumber": "118-120",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "brand": "Four Points by Sheraton",
+        "brand:short": "Four Points",
+        "brand:wikidata": "Q1439966",
+        "building": "yes",
+        "building:levels": "33",
+        "check_date": "2025-05-24",
+        "contact:facebook": "https://www.facebook.com/fourpointsdanang",
+        "email": "Danang.Reservations@fourpoints.com",
+        "height": "110",
+        "image": "https://cache.marriott.com/is/image/marriotts7prod/dadfp-pool-sundeck-6362:Classic-Hor?wid=1336&fit=constrain",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Four Points by Sheraton Danang",
+        "phone": "+842363997979",
+        "rooms": "390",
+        "short_name": "Four Points",
+        "smoking": "no",
+        "stars": "5",
+        "tourism": "hotel",
+        "website": "https://www.marriott.com/en-us/hotels/dadfp-four-points-by-sheraton-danang/overview/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693394241,
+      "center": {
+        "lat": 16.0660958,
+        "lon": 108.2448861
+      },
+      "nodes": [
+        6509645778,
+        6509645777,
+        6509645776,
+        6509645775,
+        6509645778
+      ],
+      "tags": {
+        "addr:housenumber": "238",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2023-01-08",
+        "name": "Monarque Hotel",
+        "tourism": "hotel",
+        "website": "https://www.facebook.com/monarquehoteldanang/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693394242,
+      "center": {
+        "lat": 16.0659673,
+        "lon": 108.2448876
+      },
+      "nodes": [
+        6509645782,
+        6509645781,
+        6509645780,
+        6509645779,
+        6509645782
+      ],
+      "tags": {
+        "addr:housenumber": "240",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2023-01-08",
+        "name": "Sea Front",
+        "tourism": "hotel",
+        "website": "https://seafronthotel.vn/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693394243,
+      "center": {
+        "lat": 16.0658295,
+        "lon": 108.2448931
+      },
+      "nodes": [
+        6509649386,
+        6509649385,
+        6509645784,
+        6509645783,
+        6509649386
+      ],
+      "tags": {
+        "addr:housenumber": "242",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2025-05-23",
+        "name": "Lunar",
+        "tourism": "hotel",
+        "website": "https://www.goldensea3hotel.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693394244,
+      "center": {
+        "lat": 16.0656966,
+        "lon": 108.2449038
+      },
+      "nodes": [
+        6509649390,
+        6509649389,
+        6509649388,
+        6509649387,
+        6509649390
+      ],
+      "tags": {
+        "addr:housenumber": "242",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2025-05-25",
+        "name": "Phuc Long",
+        "tourism": "hotel",
+        "website": "http://lehoangbeachhotel.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693395848,
+      "center": {
+        "lat": 16.0747439,
+        "lon": 108.2446355
+      },
+      "nodes": [
+        6509663017,
+        6509663014,
+        6509663015,
+        6509663016,
+        6509663017
+      ],
+      "tags": {
+        "addr:housenumber": "160",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2025-05-24",
+        "name": "Sekong Hotel",
+        "tourism": "hotel",
+        "website": "https://www.sekonghoteldanang.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693395849,
+      "center": {
+        "lat": 16.0684265,
+        "lon": 108.2447418
+      },
+      "nodes": [
+        6509663025,
+        6509663024,
+        6509663023,
+        6509663022,
+        6509663025
+      ],
+      "tags": {
+        "addr:housenumber": "204",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "building:levels": "18",
+        "check_date": "2025-05-24",
+        "height": "55",
+        "name": "Paracel Hotel",
+        "tourism": "hotel",
+        "website": "https://paracelhotel.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693561549,
+      "center": {
+        "lat": 16.062999,
+        "lon": 108.2315627
+      },
+      "nodes": [
+        6511537775,
+        6511537772,
+        6511537773,
+        6511537774,
+        6511537775
+      ],
+      "tags": {
+        "addr:street": "Đường Mai Hắc Đế",
+        "building": "hotel",
+        "name": "Dang's Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693632344,
+      "center": {
+        "lat": 16.0543992,
+        "lon": 108.2340148
+      },
+      "nodes": [
+        6512184782,
+        6512184779,
+        6512184780,
+        6512184781,
+        6512184782
+      ],
+      "tags": {
+        "addr:street": "Đường Trần Quang Diệu",
+        "building": "hotel",
+        "name": "Sunshine Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693812580,
+      "center": {
+        "lat": 16.055243,
+        "lon": 108.2418994
+      },
+      "nodes": [
+        6514063651,
+        6514063648,
+        12169298847,
+        6514063647,
+        6514063646,
+        6514063649,
+        6514063650,
+        6514063651
+      ],
+      "tags": {
+        "addr:street": "Đường Nguyễn Văn Thoại",
+        "building": "hotel",
+        "check_date": "2024-09-10",
+        "name": "Fivitel King",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693812581,
+      "center": {
+        "lat": 16.0560194,
+        "lon": 108.2446106
+      },
+      "nodes": [
+        6514063655,
+        6514063652,
+        13992709910,
+        13992568812,
+        6514063653,
+        6514063654,
+        6514063655
+      ],
+      "tags": {
+        "addr:housenumber": "305",
+        "addr:street": "Đường Nguyễn Văn Thoại",
+        "air_conditioning": "yes",
+        "alt_name": "Song Cong Hotel",
+        "bar": "yes",
+        "building": "hotel",
+        "building:levels": "15",
+        "check_date": "2026-07-05",
+        "contact:facebook": "https://www.facebook.com/socohoteldanang/",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "SOCO Hotel",
+        "stars": "4",
+        "tourism": "hotel",
+        "website": "https://socohoteldanang.business.site/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693813887,
+      "center": {
+        "lat": 16.0551407,
+        "lon": 108.241702
+      },
+      "nodes": [
+        6514100404,
+        6514100403,
+        6514100402,
+        6514100401,
+        6514100404
+      ],
+      "tags": {
+        "addr:street": "Đường Nguyễn Văn Thoại",
+        "building": "hotel",
+        "name": "Huỳnh Gia Hưng Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693816095,
+      "center": {
+        "lat": 16.0557895,
+        "lon": 108.2453896
+      },
+      "nodes": [
+        6514115789,
+        6514115788,
+        10970844413,
+        6514115787,
+        6514115786,
+        6514115789
+      ],
+      "tags": {
+        "addr:street": "Đường Nguyễn Văn Thoại",
+        "building": "hotel",
+        "check_date": "2024-09-10",
+        "name": "Mercy Emerald",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693816096,
+      "center": {
+        "lat": 16.0557547,
+        "lon": 108.2452706
+      },
+      "nodes": [
+        6514115786,
+        6514115787,
+        6514115791,
+        6514115790,
+        6514115786
+      ],
+      "tags": {
+        "addr:street": "Đường Nguyễn Văn Thoại",
+        "building": "hotel",
+        "check_date": "2024-09-10",
+        "name": "Richico Apartments & Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693818948,
+      "center": {
+        "lat": 16.0440706,
+        "lon": 108.2226201
+      },
+      "nodes": [
+        6514134773,
+        2988974933,
+        6514134768,
+        6514134767,
+        6514134766,
+        6514134770,
+        6514134769,
+        6514134771,
+        6514134772,
+        6514134773
+      ],
+      "tags": {
+        "addr:street": "Đường 2 Tháng 9",
+        "building": "hotel",
+        "name": "Minh Toan Galaxy Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693819568,
+      "center": {
+        "lat": 16.0385512,
+        "lon": 108.2233794
+      },
+      "nodes": [
+        6514116235,
+        6514116234,
+        6514116233,
+        6514116232,
+        6514116235
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:housenumber": "380",
+        "addr:street": "Đường 2 Tháng 9",
+        "building": "hotel",
+        "building:levels": "6",
+        "internet_access": "wlan",
+        "name": "Brown Bean Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693819569,
+      "center": {
+        "lat": 16.0390132,
+        "lon": 108.223326
+      },
+      "nodes": [
+        6514116239,
+        6514116238,
+        6514116237,
+        6514116236,
+        6514116239
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:street": "Đường 2 Tháng 9",
+        "building": "hotel",
+        "name": "Fortune Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693822334,
+      "center": {
+        "lat": 16.0545911,
+        "lon": 108.2448629
+      },
+      "nodes": [
+        6514156838,
+        6514156835,
+        6514156836,
+        6514156837,
+        6514156838
+      ],
+      "tags": {
+        "addr:street": "Đường Phan Liêm",
+        "building": "hotel",
+        "name": "Terra boutique hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693832643,
+      "center": {
+        "lat": 16.0486758,
+        "lon": 108.242447
+      },
+      "nodes": [
+        6514243596,
+        6514243593,
+        6514243594,
+        6514243595,
+        6514243596
+      ],
+      "tags": {
+        "addr:street": "Đường Hoàng Kế Viêm",
+        "building": "hotel",
+        "check_date": "2025-05-15",
+        "name": "Hanami Hotel DaNang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 693837785,
+      "center": {
+        "lat": 16.0415754,
+        "lon": 108.2483774
+      },
+      "nodes": [
+        6514218175,
+        6514218171,
+        6514218170,
+        6514218172,
+        6514218173,
+        6514218174,
+        6514218175
+      ],
+      "tags": {
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2023-01-07",
+        "name": "Fansipan Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 694479609,
+      "center": {
+        "lat": 16.0659572,
+        "lon": 108.1991292
+      },
+      "nodes": [
+        6520986666,
+        6520986665,
+        6520986664,
+        6520986663,
+        6520986666
+      ],
+      "tags": {
+        "addr:housenumber": "130",
+        "addr:street": "Đường Điện Biên Phủ",
+        "building": "yes",
+        "name": "Thanh Long Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 694819059,
+      "center": {
+        "lat": 16.0670701,
+        "lon": 108.2239631
+      },
+      "nodes": [
+        6525494946,
+        6525494943,
+        6525494944,
+        6525494945,
+        6525494946
+      ],
+      "tags": {
+        "addr:housenumber": "155",
+        "addr:street": "Đường Trần Phú",
+        "building": "yes",
+        "name": "Satya Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 694820615,
+      "center": {
+        "lat": 16.0652434,
+        "lon": 108.2237897
+      },
+      "nodes": [
+        6525491979,
+        6525491978,
+        6525491977,
+        6525491976,
+        6525491979
+      ],
+      "tags": {
+        "addr:street": "Đường Trần Phú",
+        "building": "yes",
+        "name": "Luxury Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 695008824,
+      "center": {
+        "lat": 16.0325717,
+        "lon": 108.2257285
+      },
+      "nodes": [
+        6528451242,
+        6528451241,
+        6528451240,
+        6528451239,
+        6528451242
+      ],
+      "tags": {
+        "addr:housenumber": "34",
+        "addr:street": "Đường Nguyễn Lộ Trạch",
+        "building": "hotel",
+        "building:levels": "5",
+        "name": "Tuyên Sơn",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 699673423,
+      "center": {
+        "lat": 16.0427276,
+        "lon": 108.2479052
+      },
+      "nodes": [
+        12218104801,
+        6570339034,
+        6570339033,
+        6570339032,
+        6570339031,
+        12218104801
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:housenumber": "388",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2025-05-23",
+        "name": "Tehana Beach Hotel Da Nang",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 699689157,
+      "center": {
+        "lat": 16.043693,
+        "lon": 108.2475135
+      },
+      "nodes": [
+        6570480434,
+        6570480433,
+        6570480432,
+        6570480431,
+        6570480434
+      ],
+      "tags": {
+        "addr:housenumber": "364",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "yes",
+        "check_date": "2025-05-23",
+        "name": "Lavencos",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 699752876,
+      "center": {
+        "lat": 16.0509701,
+        "lon": 108.2481284
+      },
+      "nodes": [
+        6570928600,
+        6570928599,
+        6570928598,
+        6570928597,
+        6570928600
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "294",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "addr:subdistrict": "Mỹ An",
+        "building": "yes",
+        "check_date": "2025-05-18",
+        "name": "Eden Hotel",
+        "phone": "+84 236 37 55555",
+        "tourism": "hotel",
+        "website": "https://edendananghotel.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 699752877,
+      "center": {
+        "lat": 16.0515496,
+        "lon": 108.2479742
+      },
+      "nodes": [
+        6570928604,
+        6570928603,
+        6570928602,
+        14028549696,
+        6570928601,
+        6570928604
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "288",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "addr:subdistrict": "Mỹ An",
+        "building": "yes",
+        "check_date": "2025-05-18",
+        "name": "Balcona Hotel",
+        "phone": "+84 2366 29 92 92",
+        "tourism": "hotel",
+        "website": "https://balconahotel.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 754677605,
+      "center": {
+        "lat": 16.0721989,
+        "lon": 108.2244418
+      },
+      "nodes": [
+        7050237324,
+        7050237318,
+        7050237330,
+        7050237334,
+        7050237319,
+        7050237326,
+        7050237325,
+        7050237321,
+        7050237322,
+        7050237320,
+        7050237327,
+        7050237323,
+        7050237324
+      ],
+      "tags": {
+        "brand": "Courtyard",
+        "brand:wikidata": "Q1053170",
+        "building": "yes",
+        "building:levels": "45",
+        "height": "150",
+        "name": "Courtyard Danang Han River",
+        "official_name": "Courtyard by Marriott",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1046782306,
+      "center": {
+        "lat": 16.0606539,
+        "lon": 108.2225133
+      },
+      "nodes": [
+        9626004753,
+        9626004752,
+        9626004751,
+        11160705260,
+        9626004750,
+        9626004753
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Vanda",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1050159048,
+      "center": {
+        "lat": 16.0631466,
+        "lon": 108.2437009
+      },
+      "nodes": [
+        9650741531,
+        9650741536,
+        9650741535,
+        12167931814,
+        9650741531
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Dana Marina",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1050159049,
+      "center": {
+        "lat": 16.0631729,
+        "lon": 108.24379
+      },
+      "nodes": [
+        9650741536,
+        9650741540,
+        9650741543,
+        9650741539,
+        9650741535,
+        9650741536
+      ],
+      "tags": {
+        "building": "yes",
+        "check_date": "2024-09-10",
+        "name": "Adaline Hotel & Suites",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1050159050,
+      "center": {
+        "lat": 16.0632195,
+        "lon": 108.2439411
+      },
+      "nodes": [
+        9650741545,
+        9650741542,
+        13614351888,
+        13614351887,
+        9650741545
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:housenumber": "39A",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Võ Văn Kiệt",
+        "addr:subdistrict": "Phường An Hải",
+        "building": "yes",
+        "check_date": "2026-11-05",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Royal Ocean",
+        "phone": "+84935359992",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1050159051,
+      "center": {
+        "lat": 16.063352,
+        "lon": 108.2444128
+      },
+      "nodes": [
+        9650741549,
+        9650741546,
+        9650741547,
+        9650741548,
+        9650741549
+      ],
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:district": "Son Tra District",
+        "addr:housenumber": "27",
+        "addr:street": "Võ Văn Kiệt",
+        "building": "yes",
+        "name": "Kova Diamond",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1050159052,
+      "center": {
+        "lat": 16.063488,
+        "lon": 108.2449325
+      },
+      "nodes": [
+        9650741553,
+        9650741550,
+        12167931810,
+        12167931811,
+        9650741551,
+        9650741552,
+        9650741553
+      ],
+      "tags": {
+        "building": "yes",
+        "check_date": "2024-09-10",
+        "name": "Stella Maris Beach",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1050159053,
+      "center": {
+        "lat": 16.0633452,
+        "lon": 108.2449783
+      },
+      "nodes": [
+        9650741557,
+        9650741556,
+        9650741555,
+        9650741554,
+        9650741557
+      ],
+      "tags": {
+        "building": "yes",
+        "check_date": "2024-09-10",
+        "name": "Thanh Tuyet Son",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1050159054,
+      "center": {
+        "lat": 16.0629675,
+        "lon": 108.2450785
+      },
+      "nodes": [
+        9650741561,
+        9650741560,
+        9650741559,
+        9650741558,
+        9650741561
+      ],
+      "tags": {
+        "building": "yes",
+        "check_date": "2024-09-10",
+        "name": "J-Bay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1050159061,
+      "center": {
+        "lat": 16.0621113,
+        "lon": 108.2451665
+      },
+      "nodes": [
+        12167931803,
+        9650741590,
+        12167931809,
+        12167931808,
+        12167931803
+      ],
+      "tags": {
+        "brand": "Sala Hotel Group",
+        "building": "yes",
+        "check_date": "2022-12-29",
+        "name": "Sala Danang Beach Hotel",
+        "tourism": "hotel",
+        "website": "https://salahotelgroup.com/en/saladanangbeachhotel/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1050159503,
+      "center": {
+        "lat": 16.0628221,
+        "lon": 108.2438037
+      },
+      "nodes": [
+        9650745038,
+        9650745037,
+        9650745036,
+        9650745035,
+        9650745038
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Hạnh Phước Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1050249359,
+      "center": {
+        "lat": 16.0710353,
+        "lon": 108.2294586
+      },
+      "nodes": [
+        9651523468,
+        9651523467,
+        9651523466,
+        9651523465,
+        9651523463,
+        9651523464,
+        9651523468
+      ],
+      "tags": {
+        "brand": "Melia Vinpearl",
+        "building": "hotel",
+        "check_date": "2024-09-13",
+        "height": "162",
+        "name": "Meliá Vinpearl Danang Riverfront",
+        "tourism": "hotel",
+        "website": "https://www.melia.com/en/hotels/vietnam/da-nang/melia-vinpearl-danang-riverfront"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1127653586,
+      "center": {
+        "lat": 15.9795472,
+        "lon": 108.2791001
+      },
+      "nodes": [
+        10310025187,
+        10310025188,
+        10310025189,
+        10310025190,
+        10310025191,
+        10310025192,
+        10310025193,
+        5305094080,
+        5305094081,
+        7662500204,
+        7662500205,
+        7662500206,
+        7662500207,
+        5305094082,
+        5305094083,
+        5305094084,
+        5305094085,
+        5305094086,
+        5305094087,
+        7662500208,
+        7662500209,
+        7662500210,
+        5305094088,
+        10310025187
+      ],
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:street": "Đường Trường Sa",
+        "area": "yes",
+        "name": "The Ocean Estates",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181331919,
+      "center": {
+        "lat": 16.0533423,
+        "lon": 108.2461344
+      },
+      "nodes": [
+        10970840624,
+        10970840623,
+        10970840622,
+        10970840621,
+        10970840624
+      ],
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:housenumber": "69-71-73",
+        "addr:street": "Đường Đỗ Bí",
+        "building": "hotel",
+        "check_date": "2025-05-16",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Menora Grand Hotel",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181331950,
+      "center": {
+        "lat": 16.0494999,
+        "lon": 108.2470182
+      },
+      "nodes": [
+        10970840743,
+        12839364479,
+        12839364478,
+        12843981525,
+        10970840747,
+        10970840734,
+        10970840735,
+        10970840737,
+        10970840743
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Avatar",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181331955,
+      "center": {
+        "lat": 16.051152,
+        "lon": 108.2480701
+      },
+      "nodes": [
+        10970840768,
+        10970840767,
+        10970840766,
+        10970840765,
+        10970840768
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "292",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "addr:subdistrict": "Mỹ An",
+        "building": "yes",
+        "name": "TMS Hotel Da Nang Beach",
+        "phone": "+842363755999",
+        "tourism": "hotel",
+        "website": "https://tmshotel.vn/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181331956,
+      "center": {
+        "lat": 16.0515374,
+        "lon": 108.2467947
+      },
+      "nodes": [
+        10970840772,
+        10970840769,
+        10970840770,
+        10970840771,
+        10970840772
+      ],
+      "tags": {
+        "building": "hotel",
+        "check_date": "2025-05-14",
+        "name": "Đảo Ngọc Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181331957,
+      "center": {
+        "lat": 16.0515739,
+        "lon": 108.2469282
+      },
+      "nodes": [
+        10970840769,
+        10970840773,
+        10970840774,
+        10970840770,
+        10970840769
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Nhật Minh Hotel & Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181331958,
+      "center": {
+        "lat": 16.0514998,
+        "lon": 108.2466576
+      },
+      "nodes": [
+        10970840780,
+        10970840772,
+        10970840771,
+        10970840779,
+        10970840780
+      ],
+      "tags": {
+        "building": "hotel",
+        "check_date": "2025-05-14",
+        "name": "Amunra Ocean Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181331971,
+      "center": {
+        "lat": 16.0520663,
+        "lon": 108.2444586
+      },
+      "nodes": [
+        10970840835,
+        10970840832,
+        10970840833,
+        10970840834,
+        10970840835
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Aria Grand",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181331985,
+      "center": {
+        "lat": 16.0530618,
+        "lon": 108.246249
+      },
+      "nodes": [
+        10970840891,
+        10970840890,
+        10970840889,
+        10970840888,
+        10970840891
+      ],
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:housenumber": "85",
+        "addr:street": "Đường Đỗ Bí",
+        "alt_name": "Delicate Hotel",
+        "building": "hotel",
+        "building:levels": "8",
+        "check_date": "2026-08-24",
+        "check_in": "14:00",
+        "internet_access": "wlan",
+        "internet_access:ssid": "DELICATE APARTAMENT T6_5G",
+        "name": "Delicate Apartment and Hotel Danang",
+        "phone": "+84 987 422 609",
+        "source": "survey",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181331991,
+      "center": {
+        "lat": 16.0506778,
+        "lon": 108.2475893
+      },
+      "nodes": [
+        10970840915,
+        10970840914,
+        10970840913,
+        10970840912,
+        10970840915
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Tamarind Hotel Da Nang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181331993,
+      "center": {
+        "lat": 16.0509049,
+        "lon": 108.2455049
+      },
+      "nodes": [
+        10970840923,
+        12169298831,
+        12169298832,
+        10970840922,
+        10970840921,
+        10970840920,
+        12169298830,
+        12169298833,
+        10970840923
+      ],
+      "tags": {
+        "building": "yes",
+        "check_date": "2025-05-16",
+        "internet_access": "wlan",
+        "name": "Sea Queen",
+        "name:ko": "퀀즈 핑거 호텔 다낭: 여기가 진짜 위치. 부킹닷컴 위치는 잘못되었습니다.",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181332023,
+      "center": {
+        "lat": 16.048465,
+        "lon": 108.2471503
+      },
+      "nodes": [
+        10970841043,
+        10970841042,
+        10970841041,
+        10970841040,
+        10970841043
+      ],
+      "tags": {
+        "building": "yes",
+        "check_date": "2025-05-15",
+        "name": "Charming Beauty",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181332432,
+      "center": {
+        "lat": 16.054271,
+        "lon": 108.2446117
+      },
+      "nodes": [
+        10970841804,
+        12841436021,
+        10970841802,
+        10970841803,
+        12841436006,
+        10970841804
+      ],
+      "tags": {
+        "building": "hotel",
+        "check_date": "2024-09-10",
+        "name": "Grand Sunrise Boutique",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181332437,
+      "center": {
+        "lat": 16.0546248,
+        "lon": 108.2434272
+      },
+      "nodes": [
+        10970844325,
+        12165839004,
+        12165839003,
+        10970844322,
+        10970844323,
+        12169298864,
+        12169298858,
+        12169298859,
+        12169298860,
+        12169298861,
+        12169298862,
+        12169298863,
+        12169298857,
+        10970844324,
+        10970844325
+      ],
+      "tags": {
+        "addr:housenumber": "120",
+        "addr:street": "Nguyễn Văn Thoaij",
+        "building": "hotel",
+        "name": "Royal Lotus Hotel",
+        "phone": "+845116261999",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181332440,
+      "center": {
+        "lat": 16.0555767,
+        "lon": 108.2446616
+      },
+      "nodes": [
+        10970844337,
+        10970844334,
+        10970844335,
+        10970844336,
+        10970844337
+      ],
+      "tags": {
+        "building": "hotel",
+        "check_date": "2024-09-10",
+        "name": "Khách sạn HaNoi Blue",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181332443,
+      "center": {
+        "lat": 16.0544811,
+        "lon": 108.2445561
+      },
+      "nodes": [
+        10970844349,
+        10970844346,
+        12841436020,
+        10970841801,
+        12841436022,
+        12841436011,
+        12841436014,
+        12841436015,
+        12841436018,
+        10970844349
+      ],
+      "tags": {
+        "addr:housenumber": "04-06",
+        "addr:street": "Đường Phan Liêm",
+        "building": "hotel",
+        "internet_access": "wlan",
+        "name": "Golden star hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181332448,
+      "center": {
+        "lat": 16.0536005,
+        "lon": 108.2460693
+      },
+      "nodes": [
+        10970844369,
+        10970844368,
+        10970844367,
+        10970844366,
+        10970844369
+      ],
+      "tags": {
+        "building": "hotel",
+        "building:levels": "7",
+        "check_date": "2025-05-16",
+        "name": "Davue",
+        "roof:levels": "0",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181332457,
+      "center": {
+        "lat": 16.0549336,
+        "lon": 108.2449047
+      },
+      "nodes": [
+        10970844405,
+        10970844402,
+        10970844403,
+        10970844404,
+        10970844405
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Grand Ocean",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1181332461,
+      "center": {
+        "lat": 16.0551388,
+        "lon": 108.2457846
+      },
+      "nodes": [
+        10970844421,
+        10970844420,
+        10970844419,
+        10970844418,
+        10970844421
+      ],
+      "tags": {
+        "addr:housenumber": "96",
+        "addr:street": "Đường Trần Bạch Đằng",
+        "amenity": "cafe",
+        "building": "hotel",
+        "name": "PAMA Boutique Hotel & Bistro",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1204147770,
+      "center": {
+        "lat": 16.0615571,
+        "lon": 108.2218356
+      },
+      "nodes": [
+        11160705252,
+        11160705253,
+        11160705254,
+        11160705255,
+        11160705256,
+        11160705257,
+        11160705258,
+        11160705259,
+        11160705252
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "10",
+        "check_date": "2026-07-30",
+        "name": "Cozy Danang Boutique Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1214627986,
+      "center": {
+        "lat": 16.0713229,
+        "lon": 108.2373922
+      },
+      "nodes": [
+        11253676373,
+        11253676374,
+        11253676375,
+        11253676376,
+        11253676373
+      ],
+      "tags": {
+        "addr:city": "Danang",
+        "building": "yes",
+        "name": "Everland Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1243635505,
+      "center": {
+        "lat": 16.0670601,
+        "lon": 108.244862
+      },
+      "nodes": [
+        11559090915,
+        11559090891,
+        11559090926,
+        11559090913,
+        11559090915
+      ],
+      "tags": {
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2025-05-24",
+        "name": "Minh Toan Safi Ocean",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1243635506,
+      "center": {
+        "lat": 16.0654829,
+        "lon": 108.2443476
+      },
+      "nodes": [
+        11559090911,
+        11559090919,
+        11559090902,
+        11559090932,
+        11559090911
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "10",
+        "name": "Dragon sea",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1243635507,
+      "center": {
+        "lat": 16.0665111,
+        "lon": 108.2448813
+      },
+      "nodes": [
+        11559090897,
+        11559090931,
+        11559090920,
+        11559090929,
+        11559090897
+      ],
+      "tags": {
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2025-05-24",
+        "name": "Diamond Sea",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1243635508,
+      "center": {
+        "lat": 16.0666474,
+        "lon": 108.2448797
+      },
+      "nodes": [
+        11559090908,
+        11559090899,
+        11559090892,
+        11559090916,
+        11559090908
+      ],
+      "tags": {
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2025-05-24",
+        "name": "Blue Sun",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1243635510,
+      "center": {
+        "lat": 16.0672057,
+        "lon": 108.2448582
+      },
+      "nodes": [
+        11559090904,
+        11559090895,
+        11559090900,
+        11559090905,
+        11559090904
+      ],
+      "tags": {
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2025-05-24",
+        "name": "Maximilan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1243635511,
+      "center": {
+        "lat": 16.0655487,
+        "lon": 108.2442808
+      },
+      "nodes": [
+        11559090911,
+        11559090896,
+        11559090930,
+        11559090901,
+        11559090919,
+        11559090911
+      ],
+      "tags": {
+        "alt_name": "Ann hotel",
+        "building": "yes",
+        "building:levels": "7",
+        "name": "The Shann",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1243635512,
+      "center": {
+        "lat": 16.0663748,
+        "lon": 108.2448829
+      },
+      "nodes": [
+        11559090928,
+        11559090894,
+        11559090921,
+        11559090918,
+        11559090928
+      ],
+      "tags": {
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2025-05-24",
+        "name": "Canvas",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1243635514,
+      "center": {
+        "lat": 16.0669223,
+        "lon": 108.2448654
+      },
+      "nodes": [
+        11559090934,
+        11559090909,
+        11559090893,
+        11559090933,
+        11559090934
+      ],
+      "tags": {
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "check_date": "2025-05-24",
+        "name": "Sen Tai Thu",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1243635515,
+      "center": {
+        "lat": 16.0662381,
+        "lon": 108.2448845
+      },
+      "nodes": [
+        11559090910,
+        11559090898,
+        11559090925,
+        11559090912,
+        11559090910
+      ],
+      "tags": {
+        "addr:housenumber": "236",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "building": "hotel",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Paris Deli Danang Beach Hotel",
+        "tourism": "hotel",
+        "website": "https://parisdelihotel.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1244041357,
+      "center": {
+        "lat": 16.0660264,
+        "lon": 108.2436735
+      },
+      "nodes": [
+        11563968692,
+        11563951157,
+        11563968687,
+        11563951166,
+        11563968692
+      ],
+      "tags": {
+        "building": "hotel",
+        "building:levels": "6",
+        "name": "Pergola design hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1247506170,
+      "center": {
+        "lat": 16.0669243,
+        "lon": 108.2240932
+      },
+      "nodes": [
+        11597327238,
+        11597327232,
+        11597327235,
+        11597327233,
+        11597327238
+      ],
+      "tags": {
+        "addr:housenumber": "157",
+        "addr:street": "Đường Trần Phú",
+        "building": "hotel",
+        "name": "Bamboo Green",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1247583064,
+      "center": {
+        "lat": 16.0709841,
+        "lon": 108.2367545
+      },
+      "nodes": [
+        11597875176,
+        11597875182,
+        11597875191,
+        11597875186,
+        11597875178,
+        11597875185,
+        11597875192,
+        11597875175,
+        11597875188,
+        11597875176
+      ],
+      "tags": {
+        "building": "hotel",
+        "building:levels": "15",
+        "name": "Adina Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1278495622,
+      "center": {
+        "lat": 16.0640518,
+        "lon": 108.2426191
+      },
+      "nodes": [
+        11868962521,
+        11868962522,
+        11868962523,
+        11868962524,
+        11868962525,
+        11868962526,
+        11868962521
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Phước Mỹ An",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1279557691,
+      "center": {
+        "lat": 16.0801641,
+        "lon": 108.2463633
+      },
+      "nodes": [
+        11878238246,
+        11878238247,
+        11878238248,
+        11878238249,
+        11878238246
+      ],
+      "tags": {
+        "addr:city": "Son Tra",
+        "addr:housenumber": "96",
+        "addr:postcode": "50000",
+        "addr:province": "Da Nang",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "addr:subdistrict": "Man Thai",
+        "brand": "Hilton Garden Inn",
+        "brand:wikidata": "Q1162859",
+        "brand:wikipedia": "en: Hilton Garden Inn",
+        "building": "yes",
+        "check_date": "2025-05-24",
+        "contact:facebook": "https://www.facebook.com/people/Hilton-Garden-Inn-DaNang/100088103439918/",
+        "contact:instagram": "https://www.instagram.com/hiltongardeninndanang/",
+        "email": "dadda_res@hilton.com",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Hilton Garden Inn Da Nang",
+        "phone": "+84 236 3780 000",
+        "rooms": "234",
+        "tourism": "hotel",
+        "website": "https://www.hilton.com/en/hotels/daddagi-hilton-garden-inn-da-nang/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1279557692,
+      "center": {
+        "lat": 16.0811488,
+        "lon": 108.2468735
+      },
+      "nodes": [
+        11878238250,
+        11878238251,
+        11878238252,
+        11878238253,
+        11878238250
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Grand Signature by M Village",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1279557693,
+      "center": {
+        "lat": 16.0808774,
+        "lon": 108.246766
+      },
+      "nodes": [
+        11878238254,
+        11878238255,
+        11878238256,
+        11878238257,
+        11878238254
+      ],
+      "tags": {
+        "brand": "Radisson RED",
+        "brand:wikidata": "Q28233721",
+        "building": "yes",
+        "check_date": "2025-05-24",
+        "name": "Radisson RED Danang",
+        "tourism": "hotel",
+        "website": "https://www.radissonhotels.com/en-us/hotels/radisson-red-danang"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1279557694,
+      "center": {
+        "lat": 16.080627,
+        "lon": 108.2466568
+      },
+      "nodes": [
+        11878238258,
+        11878238259,
+        11878238260,
+        11878238261,
+        11878238258
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Prince Hotel Da Nang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1279557695,
+      "center": {
+        "lat": 16.0816009,
+        "lon": 108.2470492
+      },
+      "nodes": [
+        11878238262,
+        11878238263,
+        11878238264,
+        11878238265,
+        11878238262
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Peninsula Hotel Danang",
+        "tourism": "hotel",
+        "website": "https://peninsulahotel.vn"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1305378712,
+      "center": {
+        "lat": 16.054924,
+        "lon": 108.2409394
+      },
+      "nodes": [
+        12090214285,
+        12090214286,
+        12090214287,
+        12090214288,
+        12090214285
+      ],
+      "tags": {
+        "building": "hotel",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Khách sạn Estrella",
+        "phone": "+842363872288",
+        "stars": "4",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314176490,
+      "center": {
+        "lat": 16.0517939,
+        "lon": 108.2479104
+      },
+      "nodes": [
+        12163619231,
+        12163619232,
+        12163619233,
+        12163619234,
+        12163619231
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "286",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "addr:subdistrict": "Mỹ An",
+        "building": "yes",
+        "name": "M Hotel Da Nang",
+        "phone": "+842363816868",
+        "tourism": "hotel",
+        "website": "https://mhotel.vn/property/m-suite-da-nang/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314327486,
+      "center": {
+        "lat": 16.054566,
+        "lon": 108.2420772
+      },
+      "nodes": [
+        12165161091,
+        12165161090,
+        12165161089,
+        12165839046,
+        7086192929,
+        1333762976,
+        12165161088,
+        7086192928,
+        12165161091
+      ],
+      "tags": {
+        "area": "yes",
+        "name": "Risemount Premier Resort",
+        "tourism": "hotel",
+        "website": "https://risemountresortdanang.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314405275,
+      "center": {
+        "lat": 16.0534682,
+        "lon": 108.2460938
+      },
+      "nodes": [
+        10970840624,
+        12165826950,
+        12165826949,
+        10970840623,
+        10970840624
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "63-65-67",
+        "addr:postcode": "550000",
+        "addr:province": "Danang",
+        "addr:street": "Đường Đỗ Bí",
+        "addr:subdistrict": "Mỹ An",
+        "check_date": "2025-05-16",
+        "email": "info@goldenlinehotel.com",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Goldenline Hotel Đà Nẵng",
+        "name:vi": "hotel.",
+        "opening_hours": "24/7",
+        "rooms": "56",
+        "tourism": "hotel",
+        "website": "http://goldenlinehotel.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314405277,
+      "center": {
+        "lat": 16.0557159,
+        "lon": 108.245588
+      },
+      "nodes": [
+        6514115788,
+        11199073351,
+        11199073352,
+        12165826956,
+        12165826955,
+        6514115788
+      ],
+      "tags": {
+        "air_conditioning": "yes",
+        "building": "hotel",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Sea Wind Hotel",
+        "phone": "+84902168899",
+        "tourism": "hotel",
+        "website": "https://khach-san-seawind.business.site/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314405293,
+      "center": {
+        "lat": 16.0541286,
+        "lon": 108.2469595
+      },
+      "nodes": [
+        12165838953,
+        12165838952,
+        12165838951,
+        12165838950,
+        12165838949,
+        12165838948,
+        12165838947,
+        12165838946,
+        12165838953
+      ],
+      "tags": {
+        "building": "hotel",
+        "check_date": "2025-05-20",
+        "name": "Nesta hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314407879,
+      "center": {
+        "lat": 16.0558165,
+        "lon": 108.2454825
+      },
+      "nodes": [
+        6514115789,
+        11199073354,
+        11199073351,
+        6514115788,
+        6514115789
+      ],
+      "tags": {
+        "addr:street": "Đường Nguyễn Văn Thoại",
+        "building": "hotel",
+        "check_date": "2024-09-10",
+        "name": "Toan Thang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314407881,
+      "center": {
+        "lat": 16.0556578,
+        "lon": 108.2449395
+      },
+      "nodes": [
+        12165826396,
+        12165826393,
+        12165826390,
+        12165826394,
+        12165826396
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Ruby Star",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314616042,
+      "center": {
+        "lat": 16.0633768,
+        "lon": 108.244501
+      },
+      "nodes": [
+        9650741547,
+        9650741548,
+        12167931813,
+        12167931812,
+        9650741547
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Delicate",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314684508,
+      "center": {
+        "lat": 16.0552293,
+        "lon": 108.2457543
+      },
+      "nodes": [
+        10970844415,
+        12168500078,
+        10970844420,
+        10970844421,
+        10970844415
+      ],
+      "tags": {
+        "addr:city": "Da Nang",
+        "addr:district": "Ngu Hanh Son",
+        "addr:province": "Hoi An",
+        "addr:street": "Tran Bach Dang",
+        "addr:subdistrict": "An Thuong",
+        "bar": "yes",
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/sunnyoceandanang",
+        "description": "Sunny Ocean Hotel features a rooftop pool with ocean views, a modern fitness center, on-site restaurant and bar, rooms with daily buffet breakfast and full amenities. Guests enjoy free Wi-Fi, airport transfers, 24-hour reception, tours, car rental...",
+        "email": "sales@sunnyoceandanang.com",
+        "image": "https://sunnyoceanhotel.com/uploads/photos/720x4801745549850_1727_88503a4b7af4286d6489c926c93752b7.jpg",
+        "mobile": "+84 937 835 444",
+        "name": "Sunny Ocean Hotel",
+        "phone": "+84 2363 583 999",
+        "tourism": "hotel",
+        "website": "https://sunnyoceanhotel.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314684509,
+      "center": {
+        "lat": 16.0547642,
+        "lon": 108.2454862
+      },
+      "nodes": [
+        12168500083,
+        12168500082,
+        12168500081,
+        12168500080,
+        12168500083
+      ],
+      "tags": {
+        "addr:housenumber": "48",
+        "addr:street": "Phan Liêm",
+        "building": "yes",
+        "check_date": "2024-09-10",
+        "name": "Haya",
+        "operator": "Chị An",
+        "phone": "0869133648",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314684510,
+      "center": {
+        "lat": 16.0549934,
+        "lon": 108.2450731
+      },
+      "nodes": [
+        12168500087,
+        12168500086,
+        12168500085,
+        12168500084,
+        12168500087
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Valencia",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1314768595,
+      "center": {
+        "lat": 16.0500739,
+        "lon": 108.2453881
+      },
+      "nodes": [
+        12169298840,
+        12169298839,
+        12169298838,
+        12169298837,
+        12169298836,
+        12169298835,
+        12169298834,
+        12169298840
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Ngũ Hành Sơn",
+        "addr:housenumber": "86",
+        "addr:postcode": "550000",
+        "addr:province": "Danang",
+        "addr:street": "Đường Lê Quang Đạo",
+        "addr:subdistrict": "Bắc Mỹ Phú",
+        "building": "hotel",
+        "check_date": "2025-05-18",
+        "internet_access:fee": "no",
+        "name": "Golden Lotus Grand",
+        "phone": "0236 3846 666",
+        "stars": "4",
+        "tourism": "hotel",
+        "website": "https://goldenlotusgrandhotel.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1331399604,
+      "center": {
+        "lat": 16.0707429,
+        "lon": 108.2172472
+      },
+      "nodes": [
+        12318822051,
+        12318822053,
+        12318822052,
+        12318822049,
+        12318822050,
+        12318822051
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:district": "Quận Hải Châu",
+        "addr:housenumber": "59",
+        "addr:street": "Đường Lê Duẩn",
+        "addr:subdistrict": "Phường Hải Châu 1",
+        "building": "yes",
+        "name": "Khách sạn G8 Luxury",
+        "phone": "+84 2363761999",
+        "tourism": "hotel",
+        "website": "https://g8luxury.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1386928393,
+      "center": {
+        "lat": 16.0654324,
+        "lon": 108.2435029
+      },
+      "nodes": [
+        12839364321,
+        12839364320,
+        12839364319,
+        12839364318,
+        12839364317,
+        12839364316,
+        12839364315,
+        12839364314,
+        12839364321
+      ],
+      "tags": {
+        "addr:housenumber": "295",
+        "addr:postcode": "550000",
+        "addr:street": "Đường Hồ Nghinh",
+        "building": "yes",
+        "internet_access": "wlan",
+        "name": "Ocean Heaven",
+        "tourism": "hotel",
+        "website": "https://oceanhavenhotel.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1387134634,
+      "center": {
+        "lat": 16.0713972,
+        "lon": 108.2358254
+      },
+      "nodes": [
+        12841227977,
+        12841227976,
+        12841227975,
+        12841227974,
+        12841227977
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Nagila",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1387134637,
+      "center": {
+        "lat": 16.071709,
+        "lon": 108.2350921
+      },
+      "nodes": [
+        12841227989,
+        12841227988,
+        12841227987,
+        12841227986,
+        12841227989
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Bantique",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1387134638,
+      "center": {
+        "lat": 16.0715257,
+        "lon": 108.2355244
+      },
+      "nodes": [
+        12841227993,
+        12841227992,
+        12841227991,
+        12841227990,
+        12841227993
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Hadana",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1387134640,
+      "center": {
+        "lat": 16.0719155,
+        "lon": 108.2346316
+      },
+      "nodes": [
+        12841227999,
+        12841227998,
+        12841227997,
+        12841227996,
+        12841227999
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Nature Hotel&SPA",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1436381412,
+      "center": {
+        "lat": 16.1054118,
+        "lon": 108.2601733
+      },
+      "nodes": [
+        13202329410,
+        13202329411,
+        13202329412,
+        13202329413,
+        13202329410
+      ],
+      "tags": {
+        "addr:city": "Đà nẵng",
+        "addr:housenumber": "1",
+        "addr:postcode": "50000",
+        "addr:province": "Đà Nẵng",
+        "addr:street": "Đường Ngô Cao Lãng",
+        "brand": "Hometown Villas",
+        "building": "commercial",
+        "building:levels": "1",
+        "height": "3",
+        "name": "Hometown Bamboo Prime Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1472741992,
+      "center": {
+        "lat": 16.0748404,
+        "lon": 108.2218384
+      },
+      "nodes": [
+        13512505200,
+        13512517812,
+        13512517803,
+        13512517808,
+        14137637554,
+        13512505200
+      ],
+      "tags": {
+        "brand": "Crowne Plaza",
+        "brand:wikidata": "Q2746220",
+        "building": "yes",
+        "building:levels": "31",
+        "name": "Crowne Plaza Danang City Centre by IHG",
+        "phone": "02367307999",
+        "stars": "5",
+        "tourism": "hotel",
+        "website": "https://www.ihg.com/crowneplaza/hotels/us/en/da-nang/dadcc/hoteldetail"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1473534994,
+      "center": {
+        "lat": 16.071283,
+        "lon": 108.244432
+      },
+      "nodes": [
+        13518844910,
+        13518844925,
+        13518833798,
+        13518833792,
+        13518844945,
+        14337971306,
+        13518844920,
+        13518844934,
+        13518844937,
+        14337971305,
+        13518844941,
+        13518844918,
+        13518844910
+      ],
+      "tags": {
+        "addr:city": "Đà Nẵng",
+        "addr:full": "02 Phạm Văn Đồng / 194 Võ Nguyên Giáp, Phường An Hải, Đà Nẵng",
+        "addr:housenumber": "194",
+        "addr:postcode": "550000",
+        "addr:province": "Thành Phố Đà Nẵng",
+        "addr:street": "Đường Võ Nguyên Giáp",
+        "addr:subdistrict": "Phường An Hải",
+        "alt_name": "The Maris Soleil;Tòa D Wyndham Soleil",
+        "brand": "Wyndham",
+        "brand:wikidata": "Q8040120",
+        "building": "hotel",
+        "building:levels": "50",
+        "building:levels:underground": "2",
+        "email": "info.wyndham@soleildanang.vn",
+        "internet_access": "yes",
+        "name": "Wyndham Soleil Danang",
+        "name:en": "Wyndham Soleil Danang",
+        "name:vi": "Khách sạn Wyndham Soleil Đà Nẵng",
+        "official_name": "Wyndham Hotels & Resorts",
+        "opening_hours": "24/7",
+        "operator": "Wyndham Hotels & Resorts",
+        "operator:wikidata": "Q8040120",
+        "phone": "+84 236 3658 386",
+        "ref": "D",
+        "rooms": "882",
+        "stars": "5",
+        "swimming_pool": "yes",
+        "tourism": "hotel",
+        "website": "https://www.wyndhamhotels.com/wyndham/danang-vietnam/wyndham-soleil-danang/overview"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1546877395,
+      "center": {
+        "lat": 16.0614674,
+        "lon": 108.236508
+      },
+      "nodes": [
+        14069757752,
+        12167716640,
+        14069757750,
+        14069757751,
+        14069757752
+      ],
+      "tags": {
+        "addr:housenumber": "183",
+        "addr:street": "Đường Võ Văn Kiệt",
+        "building": "hotel",
+        "building:levels": "16",
+        "name": "Gemma",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1556684594,
+      "center": {
+        "lat": 16.062999,
+        "lon": 108.2372528
+      },
+      "nodes": [
+        14158737893,
+        14158737894,
+        14158737895,
+        14158737896,
+        14158737893
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "The Nang Suites",
+        "tourism": "hotel"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+
+
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-cancellations ===== */
+.pms-hotel-partner .pms-cancellations .gx-toolbar{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:14px;background:#fff;border:1px solid #dce8ed;border-radius:12px;margin-bottom:14px}
+.pms-hotel-partner .pms-cancellations .gx-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.pms-hotel-partner .pms-cancellations .gx-card{margin:0;padding:17px;border-radius:13px;border:1px solid #dce8ed;background:#fff}
+.pms-hotel-partner .pms-cancellations .gx-card-heading{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.pms-hotel-partner .pms-cancellations .gx-money-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;background:#f1f8fa;border:1px solid #dce8ed;border-radius:9px}
+.pms-hotel-partner .pms-cancellations .gx-form{display:grid;gap:11px}
+@media(max-width:960px){.pms-hotel-partner .pms-cancellations .gx-list{grid-template-columns:1fr}}
+
+/* Hủy / hoàn tiền: trạng thái và form quyết định rõ ràng. */
+.pms-hotel-partner .pms-cancellations .gx-card h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.pms-hotel-partner .pms-cancellations :is(.gx-money-grid,.gx-info) {
+  border-radius: 12px;
+  line-height: 1.65;
+}
+body:has(.pms-hotel-partner) .sh-popup-dialog .gx-form-grid label {
+  font-size: 13px;
+  font-weight: 600;
+}

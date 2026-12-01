@@ -1,0 +1,1764 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================
+// USER ENUMS
+// ============================================================
+
+enum UserRole {
+  CUSTOMER
+  STAFF
+  ADMIN
+
+  @@map("user_role")
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  BANNED
+
+  @@map("user_status")
+}
+
+// ============================================================
+// PARTNER ENUMS
+// ============================================================
+
+enum PartnerStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+  INACTIVE
+
+  @@map("partner_status")
+}
+
+enum PartnerMemberRole {
+  OWNER
+  MANAGER
+  STAFF
+
+  @@map("partner_member_role")
+}
+
+enum HotelModuleCode {
+  PRODUCTS
+  VEHICLE_RENTAL
+  RESTAURANT
+  SPA
+  LAUNDRY
+  AIRPORT_TRANSFER
+  TOUR_ACTIVITY
+  EVENT_SERVICE
+  ROOM_SERVICE
+
+  @@map("hotel_module_code")
+}
+
+enum CommissionStatus {
+  PENDING
+  EARNED
+  SETTLED
+  REVERSED
+
+  @@map("commission_status")
+}
+
+// ============================================================
+// SETTLEMENT ENUMS
+// ============================================================
+
+enum SettlementDirection {
+  HOTEL_TO_PLATFORM
+  PLATFORM_TO_HOTEL
+
+  @@map("settlement_direction")
+}
+
+enum SettlementStatus {
+  PENDING
+  AWAITING_CONFIRMATION
+  PAID
+  DISPUTED
+
+  @@map("settlement_status")
+}
+
+enum SettlementPaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+
+  @@map("settlement_payment_status")
+}
+
+// ============================================================
+// HOTEL / BOOKING ENUMS
+// ============================================================
+
+enum HotelStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+
+  @@map("hotel_status")
+}
+
+enum RoomStatus {
+  AVAILABLE
+  OCCUPIED
+  CLEANING
+  MAINTENANCE
+  OUT_OF_SERVICE
+
+  @@map("room_status")
+}
+
+enum BedType {
+  SINGLE
+  DOUBLE
+  TWIN
+  QUEEN
+  KING
+  BUNK
+
+  @@map("bed_type")
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+  EXPIRED
+  NO_SHOW
+
+  @@map("booking_status")
+}
+
+enum BookingOrigin {
+  ONLINE
+  FRONT_DESK
+
+  @@map("booking_origin")
+}
+
+enum StayPricingUnit {
+  HOUR
+  NIGHT
+  DAY
+  MONTH
+
+  @@map("stay_pricing_unit")
+}
+
+// [MỚI] Phân biệt tiền phòng và tiền sản phẩm.
+enum BookingChargeKind {
+  EARLY_CHECK_IN
+  LATE_CHECK_OUT
+  EXTRA_ADULT
+  EXTRA_CHILD
+  EXTRA_BED
+  ROOM_UPGRADE
+  OTHER
+
+  @@map("booking_charge_kind")
+}
+
+enum PaymentPurpose {
+  ROOM_BOOKING
+  PRODUCT_USAGE
+  STAY_CHARGE
+
+  @@map("payment_purpose")
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  PARTIALLY_REFUNDED
+  REFUNDED
+
+  @@map("payment_status")
+}
+
+enum PaymentMethod {
+  VNPAY
+  CASH
+  CARD
+  BANK_TRANSFER
+
+  @@map("payment_method")
+}
+
+enum RefundStatus {
+  PENDING
+  SUCCESS
+  FAILED
+
+  @@map("refund_status")
+}
+
+enum ReviewStatus {
+  PENDING
+  PUBLISHED
+  HIDDEN
+
+  @@map("review_status")
+}
+
+enum SentimentLabel {
+  UNPROCESSED
+  POSITIVE
+  NEUTRAL
+  NEGATIVE
+
+  @@map("sentiment_label")
+}
+
+enum InteractionType {
+  VIEW
+  CLICK
+  SEARCH
+  FAVORITE
+  UNFAVORITE
+  BOOKING
+  REVIEW
+
+  @@map("interaction_type")
+}
+
+enum RecommendationMethod {
+  CONTENT_BASED
+  COLLABORATIVE
+  HYBRID
+  POPULARITY
+
+  @@map("recommendation_method")
+}
+
+enum NotificationType {
+  BOOKING
+  PAYMENT
+  ROOM
+  REVIEW
+  RECOMMENDATION
+  SYSTEM
+
+  @@map("notification_type")
+}
+
+enum ConversationStatus {
+  ACTIVE
+  CLOSED
+
+  @@map("conversation_status")
+}
+
+enum MessageSender {
+  USER
+  BOT
+  STAFF
+
+  @@map("message_sender")
+}
+
+enum ModelType {
+  RECOMMENDATION
+  SENTIMENT
+
+  @@map("model_type")
+}
+
+enum ModelRunStatus {
+  TRAINING
+  COMPLETED
+  FAILED
+
+  @@map("model_run_status")
+}
+
+enum OutboxStatus {
+  PENDING
+  PUBLISHED
+  FAILED
+
+  @@map("outbox_status")
+}
+
+// ============================================================
+// USER
+// ============================================================
+
+model User {
+  teamInvitationsReceived TeamInvitation[] @relation("TeamRecipient")
+  teamInvitationsSent     TeamInvitation[] @relation("TeamInviter")
+  reviewReplies           Review[]         @relation("ReviewResponder")
+  privateVouchers         HotelVoucher[]   @relation("PrivateVoucherRecipient")
+
+  emailVerifiedAt        DateTime?           @map("email_verified_at") @db.Timestamptz(6)
+  recommendationsEnabled Boolean             @default(true) @map("recommendations_enabled")
+  accountActions         AccountAction[]
+  loyaltyEntries         LoyaltyLedger[]
+  loyaltyRedemptions     LoyaltyRedemption[]
+
+  emailNotifications    Boolean                @default(true) @map("email_notifications")
+  bookingChanges        BookingChangeRequest[] @relation("BookingChangeCustomer")
+  decidedBookingChanges BookingChangeRequest[] @relation("BookingChangeDecider")
+  createdVouchers       HotelVoucher[]         @relation("VoucherCreator")
+  id                    String                 @id @default(uuid()) @db.Uuid
+  email                 String                 @unique @db.VarChar(255)
+  phone                 String?                @unique @db.VarChar(20)
+  tokenVersion          Int                    @default(0) @map("token_version")
+  savedTravellers       SavedTraveller[]
+  passwordHash          String                 @map("password_hash") @db.VarChar(255)
+  fullName              String                 @map("full_name") @db.VarChar(120)
+  avatarUrl             String?                @map("avatar_url") @db.Text
+  dateOfBirth           DateTime?              @map("date_of_birth") @db.Date
+  role                  UserRole               @default(CUSTOMER)
+  status                UserStatus             @default(ACTIVE)
+  lastLoginAt           DateTime?              @map("last_login_at") @db.Timestamptz(6)
+  createdAt             DateTime               @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime               @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  hotelAssignments   HotelStaff[]
+  partnerMemberships PartnerMember[]
+  approvedPartners   Partner[]       @relation("PartnerApprovedBy")
+
+  bookings           Booking[]          @relation("BookingCustomer")
+  createdBookings    Booking[]          @relation("BookingCreator")
+  receivedPayments   Payment[]          @relation("PaymentReceiver")
+  reviews            Review[]
+  favorites          Favorite[]
+  interactions       UserInteraction[]
+  recommendations    Recommendation[]
+  notifications      Notification[]
+  conversations      ChatConversation[]
+  chatMessages       ChatMessage[]      @relation("StaffMessages")
+  auditLogs          AuditLog[]
+  settlements        HotelSettlement[]
+  createdRoomTasks   RoomTask[]         @relation("RoomTaskCreator")
+  assignedRoomTasks  RoomTask[]         @relation("RoomTaskAssignee")
+  completedRoomTasks RoomTask[]         @relation("RoomTaskCompleter")
+
+  // [MỚI] Người ghi nhận và người hủy sản phẩm sử dụng.
+  productUsages       BookingProductUsage[] @relation("ProductUsageCreator")
+  voidedProductUsages BookingProductUsage[] @relation("ProductUsageVoider")
+  stayCharges         BookingCharge[]       @relation("StayChargeCreator")
+  voidedStayCharges   BookingCharge[]       @relation("StayChargeVoider")
+
+  @@index([role, status])
+  @@map("users")
+}
+
+// ============================================================
+// PARTNER
+// ============================================================
+
+model Partner {
+  invitations TeamInvitation[]
+
+  id                  String        @id @default(uuid()) @db.Uuid
+  code                String        @unique @db.VarChar(30)
+  name                String        @db.VarChar(180)
+  legalName           String?       @map("legal_name") @db.VarChar(255)
+  taxCode             String?       @unique @map("tax_code") @db.VarChar(30)
+  email               String        @db.VarChar(255)
+  phone               String        @db.VarChar(20)
+  address             String?       @db.VarChar(255)
+  representativeName  String?       @map("representative_name") @db.VarChar(120)
+  representativePhone String?       @map("representative_phone") @db.VarChar(20)
+  businessLicenseUrl  String?       @map("business_license_url") @db.Text
+  logoUrl             String?       @map("logo_url") @db.Text
+  websiteUrl          String?       @map("website_url") @db.Text
+  status              PartnerStatus @default(PENDING)
+  commissionRate      Decimal       @default(10) @map("commission_rate") @db.Decimal(5, 2)
+  approvedById        String?       @map("approved_by_id") @db.Uuid
+  approvedAt          DateTime?     @map("approved_at") @db.Timestamptz(6)
+  rejectionReason     String?       @map("rejection_reason") @db.Text
+  createdAt           DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  approvedBy User? @relation("PartnerApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  members     PartnerMember[]
+  hotels      Hotel[]
+  commissions PlatformCommission[]
+  settlements HotelSettlement[]
+
+  @@index([status, createdAt])
+  @@index([approvedById])
+  @@map("partners")
+}
+
+// ============================================================
+// PARTNER MEMBERS
+// ============================================================
+
+model PartnerMember {
+  id        String            @id @default(uuid()) @db.Uuid
+  partnerId String            @map("partner_id") @db.Uuid
+  userId    String            @map("user_id") @db.Uuid
+  role      PartnerMemberRole @default(STAFF)
+  isActive  Boolean           @default(true) @map("is_active")
+  createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  partner Partner @relation(fields: [partnerId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([partnerId, userId])
+  @@index([userId, isActive])
+  @@index([partnerId, role, isActive])
+  @@map("partner_members")
+}
+
+// ============================================================
+// HOTEL STAFF
+// ============================================================
+
+model HotelStaff {
+  id        String   @id @default(uuid()) @db.Uuid
+  hotelId   String   @map("hotel_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  position  String?  @db.VarChar(100)
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([hotelId, userId])
+  @@index([userId, isActive])
+  @@index([hotelId, isActive])
+  @@map("hotel_staff")
+}
+
+// ============================================================
+// LOCATION
+// ============================================================
+
+model Province {
+  code String @id @db.VarChar(20)
+  name String @db.VarChar(120)
+
+  centerName      String?  @map("center_name") @db.VarChar(180)
+  centerLatitude  Decimal? @map("center_latitude") @db.Decimal(10, 7)
+  centerLongitude Decimal? @map("center_longitude") @db.Decimal(10, 7)
+  centerRevision  Int      @default(0) @map("center_revision")
+
+  districts District[]
+  hotels    Hotel[]
+
+  @@map("provinces")
+}
+
+model District {
+  code         String @id @db.VarChar(20)
+  provinceCode String @map("province_code") @db.VarChar(20)
+  name         String @db.VarChar(120)
+
+  province Province @relation(fields: [provinceCode], references: [code], onDelete: Restrict)
+
+  hotels Hotel[]
+
+  @@unique([code, provinceCode])
+  @@index([provinceCode, name])
+  @@map("districts")
+}
+
+// ============================================================
+// HOTEL
+// ============================================================
+
+model Hotel {
+  auditEntries       AuditLog[]
+  loyaltyRedemptions LoyaltyRedemption[]
+
+  loyaltyEnabled            Boolean @default(false) @map("loyalty_enabled")
+  loyaltyMaxDiscountPercent Int     @default(10) @map("loyalty_max_discount_percent")
+
+  vouchers     HotelVoucher[]
+  id           String         @id @default(uuid()) @db.Uuid
+  partnerId    String?        @map("partner_id") @db.Uuid
+  provinceCode String         @map("province_code") @db.VarChar(20)
+  districtCode String         @map("district_code") @db.VarChar(20)
+
+  name        String  @db.VarChar(180)
+  slug        String  @unique @db.VarChar(200)
+  description String? @db.Text
+
+  starRating Int @default(0) @map("star_rating") @db.SmallInt
+
+  addressLine String @map("address_line") @db.VarChar(255)
+
+  latitude      Decimal? @db.Decimal(10, 7)
+  longitude     Decimal? @db.Decimal(10, 7)
+  googlePlaceId String?  @unique @map("google_place_id") @db.VarChar(255)
+
+  phone String? @db.VarChar(20)
+  email String? @db.VarChar(255)
+
+  checkInTime  DateTime @map("check_in_time") @db.Time(0)
+  checkOutTime DateTime @map("check_out_time") @db.Time(0)
+
+  cancellationPolicy        Json        @default("{}") @map("cancellation_policy") @db.JsonB
+  cancellationPolicyVersion Int         @default(0) @map("cancellation_policy_version")
+  status                    HotelStatus @default(DRAFT)
+  chargePolicy              Json        @default("{}") @map("charge_policy") @db.JsonB
+
+  averageRating Decimal @default(0) @map("average_rating") @db.Decimal(3, 2)
+  reviewCount   Int     @default(0) @map("review_count")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  partner  Partner? @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  province Province @relation(fields: [provinceCode], references: [code], onDelete: Restrict)
+  district District @relation(fields: [districtCode, provinceCode], references: [code, provinceCode], onDelete: Restrict)
+
+  staff         HotelStaff[]
+  modules       HotelModule[]
+  products      HotelProduct[]
+  images        HotelImage[]
+  amenities     HotelAmenity[]
+  roomTypes     RoomType[]
+  bookings      Booking[]
+  favorites     Favorite[]
+  interactions  UserInteraction[]
+  reviews       Review[]
+  conversations ChatConversation[]
+  commissions   PlatformCommission[]
+  settlements   HotelSettlement[]
+
+  @@index([partnerId, status])
+  @@index([provinceCode, districtCode, status])
+  @@index([averageRating])
+  @@index([latitude, longitude])
+  @@map("hotels")
+}
+
+// ============================================================
+// HOTEL MODULES
+// ============================================================
+
+model HotelModule {
+  hotelId     String          @map("hotel_id") @db.Uuid
+  code        HotelModuleCode
+  isEnabled   Boolean         @default(true) @map("is_enabled")
+  settings    Json?           @db.JsonB
+  activatedAt DateTime        @default(now()) @map("activated_at") @db.Timestamptz(6)
+  updatedAt   DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@id([hotelId, code])
+  @@index([code, isEnabled])
+  @@map("hotel_modules")
+}
+
+// ============================================================
+// HOTEL PRODUCTS / MINIBAR
+// ============================================================
+
+model HotelProduct {
+  id           String   @id @default(uuid()) @db.Uuid
+  hotelId      String   @map("hotel_id") @db.Uuid
+  name         String   @db.VarChar(150)
+  unit         String   @default("cái") @db.VarChar(30)
+  price        Decimal  @db.Decimal(15, 2)
+  stock        Int      @default(0)
+  category     String?  @db.VarChar(80)
+  barcode      String?  @db.VarChar(80)
+  costPrice    Decimal  @default(0) @map("cost_price") @db.Decimal(15, 2)
+  minimumStock Int      @default(0) @map("minimum_stock")
+  description  String?  @db.Text
+  imageUrl     String?  @map("image_url") @db.Text
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Restrict)
+
+  // [MỚI] Lịch sử sản phẩm được dùng trong booking.
+  usages          BookingProductUsage[]
+  serviceRequests BookingServiceRequest[]
+
+  // [MỚI] Khóa tham chiếu bảo đảm sản phẩm cùng khách sạn.
+  @@unique([id, hotelId])
+  @@index([hotelId, isActive])
+  @@map("hotel_products")
+}
+
+// ============================================================
+// HOTEL IMAGES / AMENITIES
+// ============================================================
+
+model HotelImage {
+  id        String   @id @default(uuid()) @db.Uuid
+  hotelId   String   @map("hotel_id") @db.Uuid
+  url       String   @db.Text
+  altText   String?  @map("alt_text") @db.VarChar(255)
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@index([hotelId, sortOrder])
+  @@map("hotel_images")
+}
+
+model Amenity {
+  id       String  @id @default(uuid()) @db.Uuid
+  code     String  @unique @db.VarChar(80)
+  name     String  @db.VarChar(120)
+  icon     String? @db.VarChar(100)
+  category String? @db.VarChar(80)
+
+  hotels    HotelAmenity[]
+  roomTypes RoomTypeAmenity[]
+
+  @@map("amenities")
+}
+
+model HotelAmenity {
+  hotelId   String @map("hotel_id") @db.Uuid
+  amenityId String @map("amenity_id") @db.Uuid
+
+  hotel   Hotel   @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+  amenity Amenity @relation(fields: [amenityId], references: [id], onDelete: Cascade)
+
+  @@id([hotelId, amenityId])
+  @@map("hotel_amenities")
+}
+
+// ============================================================
+// ROOM TYPES
+// ============================================================
+
+model RoomType {
+  calendarVersion Int                 @default(0) @map("calendar_version")
+  nightRates      RoomTypeNightRate[]
+  id              String              @id @default(uuid()) @db.Uuid
+  hotelId         String              @map("hotel_id") @db.Uuid
+  name            String              @db.VarChar(150)
+  slug            String              @db.VarChar(180)
+  description     String?             @db.Text
+  basePrice       Decimal             @map("base_price") @db.Decimal(15, 2)
+  hourlyPrice     Decimal?            @map("hourly_price") @db.Decimal(15, 2)
+  dailyPrice      Decimal?            @map("daily_price") @db.Decimal(15, 2)
+  monthlyPrice    Decimal?            @map("monthly_price") @db.Decimal(15, 2)
+  maxAdults       Int                 @map("max_adults") @db.SmallInt
+  maxChildren     Int                 @default(0) @map("max_children") @db.SmallInt
+  bedType         BedType             @map("bed_type")
+  bedCount        Int                 @default(1) @map("bed_count") @db.SmallInt
+  areaSqm         Decimal?            @map("area_sqm") @db.Decimal(8, 2)
+  isActive        Boolean             @default(true) @map("is_active")
+  createdAt       DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  rooms           Room[]
+  images          RoomTypeImage[]
+  amenities       RoomTypeAmenity[]
+  interactions    UserInteraction[]
+  recommendations Recommendation[]
+  reviews         Review[]
+
+  @@unique([hotelId, slug])
+  @@unique([id, hotelId])
+  @@index([hotelId, isActive, basePrice])
+  @@map("room_types")
+}
+
+model RoomTypeImage {
+  id         String   @id @default(uuid()) @db.Uuid
+  roomTypeId String   @map("room_type_id") @db.Uuid
+  url        String   @db.Text
+  altText    String?  @map("alt_text") @db.VarChar(255)
+  sortOrder  Int      @default(0) @map("sort_order")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  roomType RoomType @relation(fields: [roomTypeId], references: [id], onDelete: Cascade)
+
+  @@index([roomTypeId, sortOrder])
+  @@map("room_type_images")
+}
+
+model RoomTypeAmenity {
+  roomTypeId String @map("room_type_id") @db.Uuid
+  amenityId  String @map("amenity_id") @db.Uuid
+
+  roomType RoomType @relation(fields: [roomTypeId], references: [id], onDelete: Cascade)
+  amenity  Amenity  @relation(fields: [amenityId], references: [id], onDelete: Cascade)
+
+  @@id([roomTypeId, amenityId])
+  @@map("room_type_amenities")
+}
+
+// ============================================================
+// PHYSICAL ROOMS
+// ============================================================
+
+model Room {
+  id            String     @id @default(uuid()) @db.Uuid
+  hotelId       String     @map("hotel_id") @db.Uuid
+  roomTypeId    String     @map("room_type_id") @db.Uuid
+  roomNumber    String     @map("room_number") @db.VarChar(30)
+  floor         Int?       @db.SmallInt
+  displayName   String?    @map("display_name") @db.VarChar(100)
+  zone          String?    @db.VarChar(80)
+  notes         String?    @db.Text
+  inServiceDate DateTime?  @map("in_service_date") @db.Date
+  imageUrls     String[]   @default([]) @map("image_urls")
+  status        RoomStatus @default(AVAILABLE)
+  isActive      Boolean    @default(true) @map("is_active")
+  createdAt     DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  roomType RoomType @relation(fields: [roomTypeId, hotelId], references: [id, hotelId], onDelete: Restrict)
+
+  bookingDetails  BookingDetail[]
+  operationsTasks RoomTask[]
+
+  @@unique([hotelId, roomNumber])
+  @@unique([id, roomTypeId])
+  @@unique([id, hotelId])
+  @@unique([id, hotelId, roomTypeId])
+  @@index([roomTypeId, status, isActive])
+  @@map("rooms")
+}
+
+enum RoomTaskKind {
+  CLEANING
+  MAINTENANCE
+
+  @@map("room_task_kind")
+}
+
+enum RoomTaskStatus {
+  OPEN
+  IN_PROGRESS
+  REVIEW
+  COMPLETED
+  CANCELLED
+
+  @@map("room_task_status")
+}
+
+enum RoomTaskPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+
+  @@map("room_task_priority")
+}
+
+model RoomTask {
+  id            String           @id @default(uuid()) @db.Uuid
+  hotelId       String           @map("hotel_id") @db.Uuid
+  roomId        String           @map("room_id") @db.Uuid
+  kind          RoomTaskKind
+  status        RoomTaskStatus   @default(OPEN)
+  priority      RoomTaskPriority @default(NORMAL)
+  title         String           @db.VarChar(180)
+  description   String           @default("") @db.VarChar(2000)
+  blocksRoom    Boolean          @default(true) @map("blocks_room")
+  checklist     Json             @default("[]") @db.JsonB
+  sourceKey     String?          @unique @map("source_key") @db.VarChar(150)
+  createdById   String           @map("created_by_id") @db.Uuid
+  assigneeId    String?          @map("assignee_id") @db.Uuid
+  completedById String?          @map("completed_by_id") @db.Uuid
+  dueAt         DateTime?        @map("due_at") @db.Timestamptz(6)
+  startedAt     DateTime?        @map("started_at") @db.Timestamptz(6)
+  submittedAt   DateTime?        @map("submitted_at") @db.Timestamptz(6)
+  completedAt   DateTime?        @map("completed_at") @db.Timestamptz(6)
+  revision      Int              @default(0)
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+  room          Room             @relation(fields: [roomId, hotelId], references: [id, hotelId], onDelete: Restrict)
+  createdBy     User             @relation("RoomTaskCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  assignee      User?            @relation("RoomTaskAssignee", fields: [assigneeId], references: [id], onDelete: Restrict)
+  completedBy   User?            @relation("RoomTaskCompleter", fields: [completedById], references: [id], onDelete: Restrict)
+
+  @@index([hotelId, status, dueAt])
+  @@index([assigneeId, status])
+  @@index([roomId, kind, status])
+  @@map("room_tasks")
+}
+
+// ============================================================
+// BOOKING
+// ============================================================
+
+model Booking {
+  loyaltyEntries LoyaltyLedger[]
+
+  emailDeliveries            EmailDelivery[]
+  cancellationPolicySnapshot Json?                   @map("cancellation_policy_snapshot") @db.JsonB
+  cancellationRequests       BookingCancellation[]
+  serviceRequests            BookingServiceRequest[]
+  supportConversations       ChatConversation[]
+  changeRequests             BookingChangeRequest[]
+  voucherId                  String?                 @map("voucher_id") @db.Uuid
+  voucherSnapshot            Json?                   @map("voucher_snapshot") @db.JsonB
+  voucher                    HotelVoucher?           @relation(fields: [voucherId, hotelId], references: [id, hotelId], onDelete: Restrict)
+  id                         String                  @id @default(uuid()) @db.Uuid
+  code                       String                  @unique @db.VarChar(30)
+  userId                     String?                 @map("user_id") @db.Uuid
+  createdById                String?                 @map("created_by_id") @db.Uuid
+  origin                     BookingOrigin           @default(ONLINE)
+  frontDeskRequestId         String?                 @unique @map("front_desk_request_id") @db.Uuid
+  frontDeskRequestHash       String?                 @map("front_desk_request_hash") @db.VarChar(64)
+  sourceChannel              String?                 @map("source_channel") @db.VarChar(60)
+  hotelId                    String                  @map("hotel_id") @db.Uuid
+  billingName                String?                 @map("billing_name") @db.VarChar(180)
+  billingTaxCode             String?                 @map("billing_tax_code") @db.VarChar(30)
+  billingAddress             String?                 @map("billing_address") @db.VarChar(255)
+  discountAmount             Decimal                 @default(0) @map("discount_amount") @db.Decimal(15, 2)
+  taxAmount                  Decimal                 @default(0) @map("tax_amount") @db.Decimal(15, 2)
+  totalAmount                Decimal                 @map("total_amount") @db.Decimal(15, 2)
+  currency                   String                  @default("VND") @db.Char(3)
+  status                     BookingStatus           @default(PENDING_PAYMENT)
+  holdToken                  String?                 @unique @map("hold_token") @db.VarChar(100)
+  holdExpiresAt              DateTime?               @map("hold_expires_at") @db.Timestamptz(6)
+  confirmedAt                DateTime?               @map("confirmed_at") @db.Timestamptz(6)
+  checkedInAt                DateTime?               @map("checked_in_at") @db.Timestamptz(6)
+  checkedOutAt               DateTime?               @map("checked_out_at") @db.Timestamptz(6)
+  cancelledAt                DateTime?               @map("cancelled_at") @db.Timestamptz(6)
+  cancellationReason         String?                 @map("cancellation_reason") @db.Text
+  createdAt                  DateTime                @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime                @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user      User? @relation("BookingCustomer", fields: [userId], references: [id], onDelete: Restrict)
+  createdBy User? @relation("BookingCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  hotel     Hotel @relation(fields: [hotelId], references: [id], onDelete: Restrict)
+
+  details     BookingDetail[]
+  payments    Payment[]
+  review      Review?
+  commissions PlatformCommission[]
+
+  // [MỚI] Các lần ghi nhận sản phẩm khách sử dụng.
+  productUsages BookingProductUsage[]
+  charges       BookingCharge[]
+
+  @@unique([id, hotelId])
+  @@unique([id, userId, hotelId])
+  @@index([userId, createdAt])
+  @@index([hotelId, status, createdAt])
+  @@index([status, holdExpiresAt])
+  @@index([voucherId, userId, status, holdExpiresAt])
+  @@map("bookings")
+}
+
+// ============================================================
+// [MỚI] BOOKING PRODUCT USAGE / SẢN PHẨM KHÁCH SỬ DỤNG
+// ============================================================
+
+model BookingProductUsage {
+  id          String    @id @default(uuid()) @db.Uuid
+  bookingId   String    @map("booking_id") @db.Uuid
+  hotelId     String    @map("hotel_id") @db.Uuid
+  productId   String    @map("product_id") @db.Uuid
+  paymentId   String?   @map("payment_id") @db.Uuid
+  requestId   String    @map("request_id") @db.Uuid
+  productName String    @map("product_name") @db.VarChar(150)
+  unit        String    @db.VarChar(30)
+  unitPrice   Decimal   @map("unit_price") @db.Decimal(15, 2)
+  quantity    Int
+  amount      Decimal   @db.Decimal(15, 2)
+  createdById String    @map("created_by_id") @db.Uuid
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  voidedAt    DateTime? @map("voided_at") @db.Timestamptz(6)
+  voidedById  String?   @map("voided_by_id") @db.Uuid
+
+  booking   Booking      @relation(fields: [bookingId, hotelId], references: [id, hotelId], onDelete: Restrict)
+  product   HotelProduct @relation(fields: [productId, hotelId], references: [id, hotelId], onDelete: Restrict)
+  createdBy User         @relation("ProductUsageCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  voidedBy  User?        @relation("ProductUsageVoider", fields: [voidedById], references: [id], onDelete: Restrict)
+
+  payment Payment? @relation(fields: [paymentId, bookingId], references: [id, bookingId], onDelete: Restrict)
+
+  fulfilledServices BookingServiceRequest[]
+
+  @@unique([id, bookingId])
+  @@unique([bookingId, requestId])
+  @@index([paymentId])
+  @@index([bookingId, createdAt])
+  @@index([hotelId, productId])
+  @@map("booking_product_usages")
+}
+
+// Phụ thu không trừ tồn kho; lưu đơn giá đã chốt riêng với sản phẩm.
+model BookingCharge {
+  id          String            @id @default(uuid()) @db.Uuid
+  bookingId   String            @map("booking_id") @db.Uuid
+  hotelId     String            @map("hotel_id") @db.Uuid
+  detailId    String?           @map("detail_id") @db.Uuid
+  paymentId   String?           @map("payment_id") @db.Uuid
+  requestId   String            @map("request_id") @db.Uuid
+  requestHash String            @map("request_hash") @db.VarChar(64)
+  kind        BookingChargeKind
+  name        String            @db.VarChar(180)
+  roomNumber  String?           @map("room_number") @db.VarChar(20)
+  unit        String            @db.VarChar(30)
+  quantity    Int
+  unitPrice   Decimal           @map("unit_price") @db.Decimal(15, 2)
+  amount      Decimal           @db.Decimal(15, 2)
+  reason      String            @db.VarChar(500)
+  basis       Json?             @db.JsonB
+  createdById String            @map("created_by_id") @db.Uuid
+  createdAt   DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  voidedAt    DateTime?         @map("voided_at") @db.Timestamptz(6)
+  voidedById  String?           @map("voided_by_id") @db.Uuid
+  voidReason  String?           @map("void_reason") @db.VarChar(500)
+
+  booking   Booking        @relation(fields: [bookingId, hotelId], references: [id, hotelId], onDelete: Restrict)
+  detail    BookingDetail? @relation(fields: [detailId, bookingId], references: [id, bookingId], onDelete: Restrict)
+  payment   Payment?       @relation(fields: [paymentId, bookingId], references: [id, bookingId], onDelete: Restrict)
+  createdBy User           @relation("StayChargeCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  voidedBy  User?          @relation("StayChargeVoider", fields: [voidedById], references: [id], onDelete: Restrict)
+
+  @@unique([bookingId, requestId])
+  @@index([bookingId, voidedAt, createdAt])
+  @@index([paymentId])
+  @@index([detailId])
+  @@map("booking_charges")
+}
+
+model BookingDetail {
+  arrivalAt               DateTime?       @map("arrival_at") @db.Timestamptz(6)
+  departureAt             DateTime?       @map("departure_at") @db.Timestamptz(6)
+  pricingUnit             StayPricingUnit @default(NIGHT) @map("pricing_unit")
+  billedUnits             Int?            @map("billed_units")
+  checkIn                 DateTime        @map("check_in") @db.Date
+  checkOut                DateTime        @map("check_out") @db.Date
+  nights                  Int             @db.SmallInt
+  guestName               String          @map("guest_name") @db.VarChar(120)
+  guestEmail              String          @map("guest_email") @db.VarChar(255)
+  guestPhone              String          @map("guest_phone") @db.VarChar(20)
+  specialRequest          String?         @map("special_request") @db.Text
+  guestProfiles           Json            @default("[]") @map("guest_profiles") @db.JsonB
+  guestProfilesNeedReview Boolean         @default(false) @map("guest_profiles_need_review")
+  isPrimaryContact        Boolean         @default(false) @map("is_primary_contact")
+  nightlyPrices           Json?           @map("nightly_prices") @db.JsonB
+  id                      String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  bookingId               String          @map("booking_id") @db.Uuid
+  roomId                  String          @map("room_id") @db.Uuid
+  roomTypeId              String          @map("room_type_id") @db.Uuid
+  adults                  Int             @default(1) @db.SmallInt
+  children                Int             @default(0) @db.SmallInt
+  pricePerNight           Decimal         @map("price_per_night") @db.Decimal(15, 2)
+  effectiveUnitPrice      Decimal?        @map("effective_unit_price") @db.Decimal(15, 2)
+  subtotal                Decimal         @db.Decimal(15, 2)
+  createdAt               DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  room    Room    @relation(fields: [roomId, roomTypeId], references: [id, roomTypeId], onDelete: Restrict, onUpdate: Restrict)
+
+  charges BookingCharge[]
+
+  @@unique([id, bookingId])
+  @@unique([bookingId, roomId])
+  @@index([bookingId, isPrimaryContact])
+  @@index([roomId, checkIn, checkOut])
+  @@index([roomId, arrivalAt, departureAt])
+  @@index([bookingId])
+  @@index([roomId])
+  @@index([roomTypeId])
+  @@map("booking_details")
+}
+
+// ============================================================
+// PAYMENT
+// ============================================================
+
+model Payment {
+  id                    String         @id @default(uuid()) @db.Uuid
+  bookingId             String         @map("booking_id") @db.Uuid
+  idempotencyKey        String         @unique @map("idempotency_key") @db.VarChar(100)
+  purpose               PaymentPurpose @default(ROOM_BOOKING)
+  receiptGroupId        String?        @map("receipt_group_id") @db.Uuid
+  receivedById          String?        @map("received_by_id") @db.Uuid
+  memo                  String?        @db.VarChar(500)
+  expiresAt             DateTime?      @map("expires_at") @db.Timestamptz(6)
+  method                PaymentMethod
+  status                PaymentStatus  @default(PENDING)
+  amount                Decimal        @db.Decimal(15, 2)
+  currency              String         @default("VND") @db.Char(3)
+  providerTransactionId String?        @unique @map("provider_transaction_id") @db.VarChar(150)
+  providerResponse      Json?          @map("provider_response") @db.JsonB
+  paidAt                DateTime?      @map("paid_at") @db.Timestamptz(6)
+  failedAt              DateTime?      @map("failed_at") @db.Timestamptz(6)
+  createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  booking    Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  receivedBy User?   @relation("PaymentReceiver", fields: [receivedById], references: [id], onDelete: Restrict)
+
+  productUsages BookingProductUsage[]
+  charges       BookingCharge[]
+
+  refunds    Refund[]
+  commission PlatformCommission?
+
+  @@unique([id, bookingId])
+  @@index([bookingId, purpose, status])
+  @@index([bookingId, status])
+  @@index([status, createdAt])
+  @@index([bookingId, receiptGroupId])
+  @@map("payments")
+}
+
+model Refund {
+  cancellationId    String?              @map("cancellation_id") @db.Uuid
+  transferState     RefundTransferState? @map("transfer_state")
+  providerRequestId String?              @unique @map("provider_request_id") @db.VarChar(32)
+  transferReference String?              @unique @map("transfer_reference") @db.VarChar(150)
+  providerResponse  Json?                @map("provider_response") @db.JsonB
+  processedById     String?              @map("processed_by_id") @db.Uuid
+  revision          Int                  @default(0)
+  cancellation      BookingCancellation? @relation(fields: [cancellationId], references: [id], onDelete: Restrict)
+
+  id                    String       @id @default(uuid()) @db.Uuid
+  paymentId             String       @map("payment_id") @db.Uuid
+  amount                Decimal      @db.Decimal(15, 2)
+  reason                String?      @db.Text
+  status                RefundStatus @default(PENDING)
+  providerTransactionId String?      @unique @map("provider_transaction_id") @db.VarChar(150)
+  createdAt             DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  completedAt           DateTime?    @map("completed_at") @db.Timestamptz(6)
+
+  payment Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  @@unique([cancellationId, paymentId])
+  @@index([paymentId, status])
+  @@map("refunds")
+}
+
+// ============================================================
+// PLATFORM COMMISSION
+// ============================================================
+
+model PlatformCommission {
+  refundedGrossAmount      Decimal @default(0) @map("refunded_gross_amount") @db.Decimal(15, 2)
+  refundedCommissionAmount Decimal @default(0) @map("refunded_commission_amount") @db.Decimal(15, 2)
+  refundedPartnerNetAmount Decimal @default(0) @map("refunded_partner_net_amount") @db.Decimal(15, 2)
+
+  id               String           @id @default(uuid()) @db.Uuid
+  partnerId        String           @map("partner_id") @db.Uuid
+  hotelId          String           @map("hotel_id") @db.Uuid
+  bookingId        String           @map("booking_id") @db.Uuid
+  paymentId        String           @unique @map("payment_id") @db.Uuid
+  rate             Decimal          @default(10) @db.Decimal(5, 2)
+  grossAmount      Decimal          @map("gross_amount") @db.Decimal(15, 2)
+  commissionAmount Decimal          @map("commission_amount") @db.Decimal(15, 2)
+  partnerNetAmount Decimal          @map("partner_net_amount") @db.Decimal(15, 2)
+  currency         String           @default("VND") @db.Char(3)
+  status           CommissionStatus @default(PENDING)
+  earnedAt         DateTime?        @map("earned_at") @db.Timestamptz(6)
+  settledAt        DateTime?        @map("settled_at") @db.Timestamptz(6)
+  reversedAt       DateTime?        @map("reversed_at") @db.Timestamptz(6)
+  reversalReason   String?          @map("reversal_reason") @db.Text
+  createdAt        DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  settlementId String? @map("settlement_id") @db.Uuid
+
+  partner Partner @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  hotel   Hotel   @relation(fields: [hotelId], references: [id], onDelete: Restrict)
+  booking Booking @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  payment Payment @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+
+  settlement HotelSettlement? @relation(fields: [settlementId], references: [id], onDelete: Restrict)
+
+  @@index([partnerId, status, createdAt])
+  @@index([hotelId, status, createdAt])
+  @@index([bookingId])
+  @@index([status, createdAt])
+  @@index([settlementId])
+  @@map("platform_commissions")
+}
+
+// ============================================================
+// HOTEL SETTLEMENT
+// ============================================================
+
+model HotelSettlement {
+  id          String @id @default(uuid()) @db.Uuid
+  hotelId     String @map("hotel_id") @db.Uuid
+  partnerId   String @map("partner_id") @db.Uuid
+  createdById String @map("created_by_id") @db.Uuid
+
+  direction SettlementDirection
+  status    SettlementStatus    @default(PENDING)
+
+  amount   Decimal @db.Decimal(15, 2)
+  currency String  @default("VND") @db.Char(3)
+
+  periodFrom DateTime @map("period_from") @db.Date
+  periodTo   DateTime @map("period_to") @db.Date
+
+  bankName    String? @map("bank_name") @db.VarChar(100)
+  bankAccount String? @map("bank_account") @db.VarChar(40)
+  accountName String? @map("account_name") @db.VarChar(120)
+
+  transferReference String? @unique @map("transfer_reference") @db.VarChar(150)
+  proofUrl          String? @map("proof_url") @db.Text
+
+  transferredAt DateTime? @map("transferred_at") @db.Timestamptz(6)
+  paidAt        DateTime? @map("paid_at") @db.Timestamptz(6)
+  confirmedById String?   @map("confirmed_by_id") @db.Uuid
+  disputeReason String?   @map("dispute_reason") @db.Text
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  hotel     Hotel   @relation(fields: [hotelId], references: [id], onDelete: Restrict)
+  partner   Partner @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  createdBy User    @relation(fields: [createdById], references: [id], onDelete: Restrict)
+
+  commissions PlatformCommission[]
+  payments    SettlementPayment[]
+
+  @@index([hotelId, status, createdAt])
+  @@index([partnerId, direction, status])
+  @@map("hotel_settlements")
+}
+
+model SettlementPayment {
+  id           String @id @default(uuid()) @db.Uuid
+  settlementId String @map("settlement_id") @db.Uuid
+
+  reference    String @unique @db.VarChar(40)
+  merchantCode String @map("merchant_code") @db.VarChar(30)
+
+  amount   Decimal @db.Decimal(15, 2)
+  currency String  @default("VND") @db.Char(3)
+
+  status SettlementPaymentStatus @default(PENDING)
+
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+
+  providerTransactionId String?   @unique @map("provider_transaction_id") @db.VarChar(150)
+  providerResponse      Json?     @map("provider_response") @db.JsonB
+  paidAt                DateTime? @map("paid_at") @db.Timestamptz(6)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  settlement HotelSettlement @relation(fields: [settlementId], references: [id], onDelete: Restrict)
+
+  @@index([settlementId, status])
+  @@map("settlement_payments")
+}
+
+// ============================================================
+// REVIEW
+// ============================================================
+
+model Review {
+  responder User? @relation("ReviewResponder", fields: [replyById], references: [id], onDelete: SetNull)
+
+  replyContent  String?   @map("reply_content") @db.VarChar(3000)
+  replyById     String?   @map("reply_by_id") @db.Uuid
+  repliedAt     DateTime? @map("replied_at") @db.Timestamptz(6)
+  replyRevision Int       @default(0) @map("reply_revision")
+
+  id                    String         @id @default(uuid()) @db.Uuid
+  bookingId             String         @unique @map("booking_id") @db.Uuid
+  userId                String         @map("user_id") @db.Uuid
+  hotelId               String         @map("hotel_id") @db.Uuid
+  roomTypeId            String?        @map("room_type_id") @db.Uuid
+  rating                Int            @db.SmallInt
+  title                 String?        @db.VarChar(160)
+  content               String         @db.Text
+  status                ReviewStatus   @default(PENDING)
+  sentimentLabel        SentimentLabel @default(UNPROCESSED) @map("sentiment_label")
+  sentimentScore        Float?         @map("sentiment_score")
+  sentimentModelVersion String?        @map("sentiment_model_version") @db.VarChar(80)
+  sentimentProcessedAt  DateTime?      @map("sentiment_processed_at") @db.Timestamptz(6)
+  createdAt             DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  booking  Booking   @relation(fields: [bookingId, userId, hotelId], references: [id, userId, hotelId], onDelete: Restrict)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  hotel    Hotel     @relation(fields: [hotelId], references: [id], onDelete: Restrict)
+  roomType RoomType? @relation(fields: [roomTypeId, hotelId], references: [id, hotelId], onDelete: Restrict)
+
+  @@unique([bookingId, userId, hotelId])
+  @@index([hotelId, status, createdAt])
+  @@index([roomTypeId, rating])
+  @@index([sentimentLabel, sentimentProcessedAt])
+  @@map("reviews")
+}
+
+// ============================================================
+// FAVORITES
+// ============================================================
+
+model Favorite {
+  userId    String   @map("user_id") @db.Uuid
+  hotelId   String   @map("hotel_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hotel Hotel @relation(fields: [hotelId], references: [id], onDelete: Cascade)
+
+  @@id([userId, hotelId])
+  @@index([hotelId, createdAt])
+  @@map("favorites")
+}
+
+// ============================================================
+// USER INTERACTIONS
+// ============================================================
+
+model UserInteraction {
+  id         BigInt          @id @default(autoincrement())
+  userId     String?         @map("user_id") @db.Uuid
+  sessionId  String          @map("session_id") @db.VarChar(100)
+  hotelId    String?         @map("hotel_id") @db.Uuid
+  roomTypeId String?         @map("room_type_id") @db.Uuid
+  type       InteractionType
+  weight     Float           @default(1)
+  metadata   Json?           @db.JsonB
+  occurredAt DateTime        @default(now()) @map("occurred_at") @db.Timestamptz(6)
+
+  user     User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  hotel    Hotel?    @relation(fields: [hotelId], references: [id], onDelete: SetNull)
+  roomType RoomType? @relation(fields: [roomTypeId], references: [id], onDelete: SetNull)
+
+  @@index([userId, occurredAt])
+  @@index([roomTypeId, type, occurredAt])
+  @@index([hotelId, type, occurredAt])
+  @@index([sessionId, occurredAt])
+  @@map("user_interactions")
+}
+
+// ============================================================
+// RECOMMENDATION
+// ============================================================
+
+model Recommendation {
+  id           BigInt               @id @default(autoincrement())
+  userId       String               @map("user_id") @db.Uuid
+  roomTypeId   String               @map("room_type_id") @db.Uuid
+  method       RecommendationMethod
+  score        Float
+  rank         Int
+  reasons      Json?                @db.JsonB
+  modelVersion String               @map("model_version") @db.VarChar(80)
+  generatedAt  DateTime             @default(now()) @map("generated_at") @db.Timestamptz(6)
+  expiresAt    DateTime?            @map("expires_at") @db.Timestamptz(6)
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  roomType RoomType @relation(fields: [roomTypeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, roomTypeId, modelVersion])
+  @@unique([userId, modelVersion, rank])
+  @@index([userId, generatedAt, rank])
+  @@index([expiresAt])
+  @@map("recommendations")
+}
+
+model ModelRun {
+  id           String         @id @default(uuid()) @db.Uuid
+  type         ModelType
+  version      String         @db.VarChar(80)
+  status       ModelRunStatus @default(TRAINING)
+  algorithm    String         @db.VarChar(120)
+  parameters   Json?          @db.JsonB
+  metrics      Json?          @db.JsonB
+  artifactUri  String?        @map("artifact_uri") @db.Text
+  trainedFrom  DateTime?      @map("trained_from") @db.Timestamptz(6)
+  trainedTo    DateTime?      @map("trained_to") @db.Timestamptz(6)
+  startedAt    DateTime       @default(now()) @map("started_at") @db.Timestamptz(6)
+  completedAt  DateTime?      @map("completed_at") @db.Timestamptz(6)
+  errorMessage String?        @map("error_message") @db.Text
+
+  @@unique([type, version])
+  @@index([type, status, startedAt])
+  @@map("model_runs")
+}
+
+// ============================================================
+// NOTIFICATIONS
+// ============================================================
+
+model Notification {
+  id        String           @id @default(uuid()) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  type      NotificationType
+  title     String           @db.VarChar(180)
+  body      String           @db.Text
+  data      Json?            @db.JsonB
+  readAt    DateTime?        @map("read_at") @db.Timestamptz(6)
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt, createdAt])
+  @@map("notifications")
+}
+
+// ============================================================
+// CHAT
+// ============================================================
+
+enum SupportCategory {
+  GENERAL
+  ROOM_ISSUE
+  CLEANLINESS
+  SERVICE
+  PAYMENT
+  OTHER
+
+  @@map("support_category")
+}
+
+enum SupportPriority {
+  NORMAL
+  HIGH
+  URGENT
+
+  @@map("support_priority")
+}
+
+enum SupportState {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+
+  @@map("support_state")
+}
+
+model ChatConversation {
+  bookingId       String?          @map("booking_id") @db.Uuid
+  subject         String?          @db.VarChar(180)
+  supportCategory SupportCategory? @map("support_category")
+  supportPriority SupportPriority? @map("support_priority")
+  supportState    SupportState?    @map("support_state")
+  revision        Int              @default(0)
+  resolvedAt      DateTime?        @map("resolved_at") @db.Timestamptz(6)
+  booking         Booking?         @relation(fields: [bookingId, userId, hotelId], references: [id, userId, hotelId], onDelete: Restrict)
+
+  id        String             @id @default(uuid()) @db.Uuid
+  userId    String             @map("user_id") @db.Uuid
+  hotelId   String?            @map("hotel_id") @db.Uuid
+  status    ConversationStatus @default(ACTIVE)
+  context   Json?              @db.JsonB
+  createdAt DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+  closedAt  DateTime?          @map("closed_at") @db.Timestamptz(6)
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  hotel Hotel? @relation(fields: [hotelId], references: [id], onDelete: SetNull)
+
+  messages ChatMessage[]
+
+  @@index([userId, status, updatedAt])
+  @@index([hotelId, status, updatedAt])
+  @@index([hotelId, supportState, supportPriority, updatedAt])
+  @@index([bookingId, supportCategory, supportState])
+  @@map("chat_conversations")
+}
+
+model ChatMessage {
+  sequence       Int?
+  id             String        @id @default(uuid()) @db.Uuid
+  conversationId String        @map("conversation_id") @db.Uuid
+  staffUserId    String?       @map("staff_user_id") @db.Uuid
+  sender         MessageSender
+  content        String        @db.Text
+  metadata       Json?         @db.JsonB
+  createdAt      DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  conversation ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  staffUser    User?            @relation("StaffMessages", fields: [staffUserId], references: [id], onDelete: SetNull)
+
+  @@unique([conversationId, sequence])
+  @@index([conversationId, createdAt])
+  @@map("chat_messages")
+}
+
+// ============================================================
+// TRANSACTIONAL OUTBOX
+// ============================================================
+
+model OutboxEvent {
+  id            BigInt       @id @default(autoincrement())
+  eventId       String       @unique @default(uuid()) @map("event_id") @db.Uuid
+  aggregateType String       @map("aggregate_type") @db.VarChar(80)
+  aggregateId   String       @map("aggregate_id") @db.VarChar(100)
+  eventType     String       @map("event_type") @db.VarChar(120)
+  payload       Json         @db.JsonB
+  status        OutboxStatus @default(PENDING)
+  attempts      Int          @default(0)
+  availableAt   DateTime     @default(now()) @map("available_at") @db.Timestamptz(6)
+  processedAt   DateTime?    @map("processed_at") @db.Timestamptz(6)
+  lastError     String?      @map("last_error") @db.Text
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([status, availableAt])
+  @@index([aggregateType, aggregateId])
+  @@map("outbox_events")
+}
+
+// ============================================================
+// AUDIT LOG
+// ============================================================
+
+model AuditLog {
+  hotel Hotel? @relation(fields: [hotelId], references: [id], onDelete: SetNull)
+
+  hotelId String? @map("hotel_id") @db.Uuid
+
+  id         BigInt   @id @default(autoincrement())
+  actorId    String?  @map("actor_id") @db.Uuid
+  action     String   @db.VarChar(80)
+  entityType String   @map("entity_type") @db.VarChar(80)
+  entityId   String   @map("entity_id") @db.VarChar(100)
+  beforeData Json?    @map("before_data") @db.JsonB
+  afterData  Json?    @map("after_data") @db.JsonB
+  ipAddress  String?  @map("ip_address") @db.Inet
+  userAgent  String?  @map("user_agent") @db.Text
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([hotelId, createdAt])
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId, createdAt])
+  @@map("audit_logs")
+}
+
+enum VoucherDiscountType {
+  PERCENT
+  FIXED
+
+  @@map("voucher_discount_type")
+}
+
+model HotelVoucher {
+  reservedForUser User? @relation("PrivateVoucherRecipient", fields: [reservedForUserId], references: [id], onDelete: Restrict)
+
+  reservedForUserId String?            @map("reserved_for_user_id") @db.Uuid
+  loyaltyRedemption LoyaltyRedemption?
+
+  id                 String              @id @default(uuid()) @db.Uuid
+  hotelId            String              @map("hotel_id") @db.Uuid
+  code               String              @db.VarChar(24)
+  title              String              @db.VarChar(150)
+  discountType       VoucherDiscountType @map("discount_type")
+  discountValue      Decimal             @map("discount_value") @db.Decimal(15, 2)
+  minSubtotal        Decimal             @default(0) @map("min_subtotal") @db.Decimal(15, 2)
+  maxDiscount        Decimal?            @map("max_discount") @db.Decimal(15, 2)
+  minNights          Int                 @default(1) @map("min_nights") @db.SmallInt
+  startsAt           DateTime            @map("starts_at") @db.Timestamptz(6)
+  endsAt             DateTime            @map("ends_at") @db.Timestamptz(6)
+  usageLimit         Int                 @map("usage_limit")
+  perUserLimit       Int                 @default(1) @map("per_user_limit")
+  isActive           Boolean             @default(true) @map("is_active")
+  revision           Int                 @default(0)
+  reservationVersion Int                 @default(0) @map("reservation_version")
+  createdById        String              @map("created_by_id") @db.Uuid
+  createdAt          DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+  hotel              Hotel               @relation(fields: [hotelId], references: [id], onDelete: Restrict)
+  createdBy          User                @relation("VoucherCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  bookings           Booking[]
+
+  @@unique([hotelId, code])
+  @@unique([id, hotelId])
+  @@index([hotelId, isActive, startsAt, endsAt])
+  @@map("hotel_vouchers")
+}
+
+model RoomTypeNightRate {
+  roomTypeId String   @map("room_type_id") @db.Uuid
+  hotelId    String   @map("hotel_id") @db.Uuid
+  stayDate   DateTime @map("stay_date") @db.Date
+  price      Decimal  @db.Decimal(15, 2)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt  DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  roomType   RoomType @relation(fields: [roomTypeId, hotelId], references: [id, hotelId], onDelete: Cascade)
+
+  @@id([roomTypeId, stayDate])
+  @@index([hotelId, stayDate])
+  @@map("room_type_night_rates")
+}
+
+// Khách đề nghị đổi ngày; chỉ thay booking khi STAFF duyệt thành công.
+enum BookingChangeStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+  EXPIRED
+
+  @@map("booking_change_status")
+}
+
+model BookingChangeRequest {
+  id             String              @id @default(uuid()) @db.Uuid
+  bookingId      String              @map("booking_id") @db.Uuid
+  hotelId        String              @map("hotel_id") @db.Uuid
+  customerId     String              @map("customer_id") @db.Uuid
+  checkIn        DateTime            @map("check_in") @db.Date
+  checkOut       DateTime            @map("check_out") @db.Date
+  reason         String              @db.VarChar(500)
+  status         BookingChangeStatus @default(PENDING)
+  quote          Json                @db.JsonB
+  bookingHash    String              @map("booking_hash") @db.VarChar(64)
+  quoteHash      String              @map("quote_hash") @db.VarChar(64)
+  requestHash    String              @map("request_hash") @db.VarChar(64)
+  expiresAt      DateTime            @map("expires_at") @db.Timestamptz(6)
+  decidedById    String?             @map("decided_by_id") @db.Uuid
+  decisionReason String?             @map("decision_reason") @db.VarChar(500)
+  decidedAt      DateTime?           @map("decided_at") @db.Timestamptz(6)
+  revision       Int                 @default(0)
+  createdAt      DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  booking   Booking @relation(fields: [bookingId, customerId, hotelId], references: [id, userId, hotelId], onDelete: Restrict)
+  customer  User    @relation("BookingChangeCustomer", fields: [customerId], references: [id], onDelete: Restrict)
+  decidedBy User?   @relation("BookingChangeDecider", fields: [decidedById], references: [id], onDelete: Restrict)
+
+  @@index([hotelId, status, createdAt])
+  @@index([customerId, createdAt])
+  @@index([bookingId, createdAt])
+  @@map("booking_change_requests")
+}
+
+enum CancellationState {
+  REQUESTED
+  APPROVED
+  REJECTED
+  WITHDRAWN
+  COMPLETED
+
+  @@map("cancellation_state")
+}
+
+enum RefundTransferState {
+  READY
+  PROCESSING
+  PENDING_PROVIDER
+  UNKNOWN
+  COMPLETED
+  FAILED
+
+  @@map("refund_transfer_state")
+}
+
+model BookingCancellation {
+  id                   String            @id @default(uuid()) @db.Uuid
+  requestId            String            @unique @map("request_id") @db.Uuid
+  bookingId            String            @map("booking_id") @db.Uuid
+  hotelId              String            @map("hotel_id") @db.Uuid
+  requestedById        String            @map("requested_by_id") @db.Uuid
+  reason               String            @db.VarChar(1000)
+  state                CancellationState @default(REQUESTED)
+  quotedPaidAmount     Decimal           @map("quoted_paid_amount") @db.Decimal(15, 2)
+  quotedRefundAmount   Decimal           @map("quoted_refund_amount") @db.Decimal(15, 2)
+  approvedRefundAmount Decimal?          @map("approved_refund_amount") @db.Decimal(15, 2)
+  policySnapshot       Json              @map("policy_snapshot") @db.JsonB
+  revision             Int               @default(0)
+  decisionReason       String?           @map("decision_reason") @db.VarChar(1000)
+  decidedById          String?           @map("decided_by_id") @db.Uuid
+  decidedAt            DateTime?         @map("decided_at") @db.Timestamptz(6)
+  completedAt          DateTime?         @map("completed_at") @db.Timestamptz(6)
+  createdAt            DateTime          @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt            DateTime          @updatedAt @map("updated_at") @db.Timestamptz(6)
+  booking              Booking           @relation(fields: [bookingId, hotelId], references: [id, hotelId], onDelete: Restrict)
+  refunds              Refund[]
+
+  @@index([hotelId, state, createdAt])
+  @@index([bookingId, createdAt])
+  @@map("booking_cancellations")
+}
+
+enum ServiceRequestState {
+  REQUESTED
+  ACCEPTED
+  IN_PROGRESS
+  COMPLETED
+  REJECTED
+  CANCELLED
+
+  @@map("service_request_state")
+}
+
+model BookingServiceRequest {
+  usage          BookingProductUsage? @relation(fields: [usageId, bookingId], references: [id, bookingId], onDelete: Restrict)
+  stockReserved  Boolean              @default(false) @map("stock_reserved")
+  id             String               @id @default(uuid()) @db.Uuid
+  requestId      String               @unique @map("request_id") @db.Uuid
+  bookingId      String               @map("booking_id") @db.Uuid
+  hotelId        String               @map("hotel_id") @db.Uuid
+  productId      String               @map("product_id") @db.Uuid
+  productName    String               @map("product_name") @db.VarChar(150)
+  unit           String               @db.VarChar(30)
+  unitPrice      Decimal              @map("unit_price") @db.Decimal(15, 2)
+  quantity       Int
+  amount         Decimal              @db.Decimal(15, 2)
+  note           String?              @db.VarChar(1000)
+  state          ServiceRequestState  @default(REQUESTED)
+  decisionReason String?              @map("decision_reason") @db.VarChar(1000)
+  processedById  String?              @map("processed_by_id") @db.Uuid
+  usageId        String?              @unique @map("usage_id") @db.Uuid
+  revision       Int                  @default(0)
+  completedAt    DateTime?            @map("completed_at") @db.Timestamptz(6)
+  createdAt      DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
+  booking        Booking              @relation(fields: [bookingId, hotelId], references: [id, hotelId], onDelete: Restrict)
+  product        HotelProduct         @relation(fields: [productId, hotelId], references: [id, hotelId], onDelete: Restrict)
+
+  @@index([hotelId, state, createdAt])
+  @@index([bookingId, createdAt])
+  @@map("booking_service_requests")
+}
+
+model SavedTraveller {
+  id          String    @id @default(uuid()) @db.Uuid
+  userId      String    @map("user_id") @db.Uuid
+  fullName    String    @map("full_name") @db.VarChar(120)
+  dateOfBirth DateTime? @map("date_of_birth") @db.Date
+  gender      String?   @db.VarChar(20)
+  nationality String?   @db.VarChar(80)
+  phone       String?   @db.VarChar(20)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("saved_travellers")
+}
+
+model EmailDelivery {
+  subject           String?   @db.VarChar(255)
+  previewHtml       String?   @map("preview_html") @db.Text
+  lastRetryAt       DateTime? @map("last_retry_at") @db.Timestamptz(6)
+  booking           Booking   @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  id                String    @id @default(uuid()) @db.Uuid
+  deduplicationKey  String    @unique @map("deduplication_key") @db.VarChar(150)
+  bookingId         String    @map("booking_id") @db.Uuid
+  kind              String    @db.VarChar(50)
+  recipient         String    @db.VarChar(255)
+  status            String    @default("PENDING") @db.VarChar(20)
+  attempts          Int       @default(0)
+  availableAt       DateTime  @default(now()) @map("available_at") @db.Timestamptz(6)
+  lockedUntil       DateTime? @map("locked_until") @db.Timestamptz(6)
+  claimToken        String?   @map("claim_token") @db.Uuid
+  sentAt            DateTime? @map("sent_at") @db.Timestamptz(6)
+  lastError         String?   @map("last_error") @db.VarChar(500)
+  providerMessageId String?   @map("provider_message_id") @db.VarChar(255)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([status, availableAt])
+  @@index([bookingId, createdAt])
+  @@map("email_deliveries")
+}
+
+// Liên kết bảo mật và hàng đợi email tài khoản; API không trả token.
+model AccountAction {
+  id              String    @id @default(uuid()) @db.Uuid
+  userId          String    @map("user_id") @db.Uuid
+  purpose         String    @db.VarChar(30)
+  tokenHash       String    @unique @map("token_hash") @db.VarChar(64)
+  tokenCiphertext String?   @map("token_ciphertext") @db.Text
+  tokenVersion    Int       @map("token_version")
+  contextId       String?   @map("context_id") @db.Uuid
+  expiresAt       DateTime  @map("expires_at") @db.Timestamptz(6)
+  usedAt          DateTime? @map("used_at") @db.Timestamptz(6)
+  deliveryState   String    @default("PENDING") @map("delivery_state") @db.VarChar(20)
+  attempts        Int       @default(0)
+  availableAt     DateTime  @default(now()) @map("available_at") @db.Timestamptz(6)
+  lockedUntil     DateTime? @map("locked_until") @db.Timestamptz(6)
+  claimToken      String?   @map("claim_token") @db.Uuid
+  sentAt          DateTime? @map("sent_at") @db.Timestamptz(6)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose, createdAt])
+  @@index([deliveryState, availableAt])
+  @@map("account_actions")
+}
+
+model TeamInvitation {
+  partner   Partner @relation(fields: [partnerId], references: [id], onDelete: Restrict)
+  recipient User    @relation("TeamRecipient", fields: [recipientId], references: [id], onDelete: Restrict)
+  inviter   User    @relation("TeamInviter", fields: [invitedById], references: [id], onDelete: Restrict)
+
+  id          String    @id @default(uuid()) @db.Uuid
+  partnerId   String    @map("partner_id") @db.Uuid
+  recipientId String    @map("recipient_id") @db.Uuid
+  email       String    @db.VarChar(255)
+  invitedById String    @map("invited_by_id") @db.Uuid
+  hotelIds    String[]  @map("hotel_ids") @db.Uuid
+  position    String    @db.VarChar(100)
+  state       String    @default("PENDING") @db.VarChar(20)
+  revision    Int       @default(0)
+  expiresAt   DateTime  @map("expires_at") @db.Timestamptz(6)
+  decidedAt   DateTime? @map("decided_at") @db.Timestamptz(6)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([recipientId, state, expiresAt])
+  @@index([partnerId, state])
+  @@map("team_invitations")
+}
+
+model LoyaltyLedger {
+  booking    Booking?           @relation(fields: [bookingId], references: [id], onDelete: Restrict)
+  redemption LoyaltyRedemption? @relation(fields: [redemptionId], references: [id], onDelete: Restrict)
+
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @map("user_id") @db.Uuid
+  sourceKey    String   @unique @map("source_key") @db.VarChar(150)
+  bookingId    String?  @map("booking_id") @db.Uuid
+  redemptionId String?  @map("redemption_id") @db.Uuid
+  delta        Int
+  kind         String   @db.VarChar(20)
+  description  String   @db.VarChar(255)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, createdAt])
+  @@map("loyalty_ledger")
+}
+
+model LoyaltyRedemption {
+  hotel         Hotel           @relation(fields: [hotelId], references: [id], onDelete: Restrict)
+  ledgerEntries LoyaltyLedger[]
+
+  id          String       @id @default(uuid()) @db.Uuid
+  userId      String       @map("user_id") @db.Uuid
+  hotelId     String       @map("hotel_id") @db.Uuid
+  voucherId   String       @unique @map("voucher_id") @db.Uuid
+  requestId   String       @unique @map("request_id") @db.Uuid
+  points      Int
+  cancelledAt DateTime?    @map("cancelled_at") @db.Timestamptz(6)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  user        User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  voucher     HotelVoucher @relation(fields: [voucherId], references: [id], onDelete: Restrict)
+
+  @@index([userId, createdAt])
+  @@map("loyalty_redemptions")
+}

@@ -1,0 +1,3104 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-06T08:23:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 669359945,
+      "lat": 11.9438631,
+      "lon": 108.4304185,
+      "tags": {
+        "name": "Binh Yen",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1150926499,
+      "lat": 11.9406916,
+      "lon": 108.449614,
+      "tags": {
+        "name": "Du Lịch Công Đoàn",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1150926740,
+      "lat": 11.9356437,
+      "lon": 108.4328188,
+      "tags": {
+        "addr:housenumber": "1",
+        "description": "Room: 102; Price: 48-145USD/night",
+        "internet_access": "yes",
+        "name": "Sammy",
+        "phone": "+84633545454",
+        "stars": "4",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1150940339,
+      "lat": 11.9450832,
+      "lon": 108.4340356,
+      "tags": {
+        "name": "PX",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1150942973,
+      "lat": 11.9446225,
+      "lon": 108.4402837,
+      "tags": {
+        "addr:housenumber": "4A",
+        "description": "Room: 27; Price: 200.000-400.000 VND/rooom/night",
+        "name": "Trung Cang",
+        "phone": "+84633822663",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1150963992,
+      "lat": 11.9469993,
+      "lon": 108.4401599,
+      "tags": {
+        "addr:housenumber": "5A",
+        "description": "Room: 16; Price: 200.000-250.000 VND",
+        "name": "Khải Hoàng",
+        "name:en": "Khai Hoang",
+        "phone": "+84633522252",
+        "stars": "1",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152312124,
+      "lat": 11.9571563,
+      "lon": 108.4456868,
+      "tags": {
+        "addr:housenumber": "33",
+        "description": "Room: 6; Type: Villa, Price:300.000-450.000VND/night",
+        "name": "Như Anh",
+        "name:en": "Nhu Anh",
+        "phone": "+84633553402;+84988396042",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152312198,
+      "lat": 11.9457125,
+      "lon": 108.4425429,
+      "tags": {
+        "name": "Golf 1",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152312572,
+      "lat": 11.9449404,
+      "lon": 108.4399819,
+      "tags": {
+        "addr:housenumber": "4F",
+        "description": "Room: 20; Price: 200.0000-300.000VND",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Thúy Trân",
+        "name:en": "Thuy Tran",
+        "phone": "+633520161",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152312850,
+      "lat": 11.9415292,
+      "lon": 108.4316161,
+      "tags": {
+        "name": "Thắng Lợi",
+        "name:en": "Thang Loi",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152313022,
+      "lat": 11.9375179,
+      "lon": 108.4441963,
+      "tags": {
+        "addr:housenumber": "40",
+        "description": "Room: 37; Price: 250.000-450,000 VND/room/night",
+        "name": "Hàng Không",
+        "name:en": "Aviation",
+        "phone": "+84633831368",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152313446,
+      "lat": 11.9479823,
+      "lon": 108.437587,
+      "tags": {
+        "name": "Trầm Hương",
+        "name:en": "Tram Huong",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152313710,
+      "lat": 11.9440521,
+      "lon": 108.4558583,
+      "tags": {
+        "name": "Đường Sắt",
+        "name:en": "Railway",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152315580,
+      "lat": 11.9463029,
+      "lon": 108.4396725,
+      "tags": {
+        "addr:housenumber": "9A1",
+        "description": "Room: 29",
+        "name": "Thảo Liên",
+        "name:en": "Thao Lien",
+        "phone": "+84633832310",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152315678,
+      "lat": 11.9421727,
+      "lon": 108.4387255,
+      "tags": {
+        "addr:housenumber": "5",
+        "description": "Room: 19; Price: 48-198 USD/night",
+        "internet_access": "yes",
+        "name": "Empress",
+        "phone": "+84633833362",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152315808,
+      "lat": 11.9342423,
+      "lon": 108.4307348,
+      "tags": {
+        "addr:housenumber": "2B",
+        "description": "Room: 20; Price: 200.0000-650.000VND",
+        "name": "HP Village",
+        "phone": "+84633822607",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152316437,
+      "lat": 11.9415933,
+      "lon": 108.4602542,
+      "tags": {
+        "name": "VietsoPetro",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152316816,
+      "lat": 11.942107,
+      "lon": 108.4366693,
+      "tags": {
+        "name": "Hải Sơn",
+        "name:en": "Hai Son",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152316864,
+      "lat": 11.9463556,
+      "lon": 108.4591415,
+      "tags": {
+        "addr:housenumber": "3",
+        "description": "Price: 55-150 USD (tax, breakfast included)",
+        "internet_access": "wlan",
+        "name": "Resort Hoàng Anh Da Lat",
+        "name:en": "Resort Hoang Anh Da Lat",
+        "phone": "+84633810826;+84633810961",
+        "stars": "5",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152317023,
+      "lat": 11.9464154,
+      "lon": 108.4355908,
+      "tags": {
+        "name": "Á Đông",
+        "name:en": "Á Đông",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152317443,
+      "lat": 11.9485082,
+      "lon": 108.4640216,
+      "tags": {
+        "name": "La Sapinette Đà Lạt",
+        "name:en": "La Sapinette Da Lat",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152318142,
+      "lat": 11.9385561,
+      "lon": 108.4301782,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Moulin Rouge",
+        "name:ru": "Ресторан",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152319269,
+      "lat": 11.9332768,
+      "lon": 108.4560234,
+      "tags": {
+        "addr:housenumber": "20",
+        "name": "Minh Tâm",
+        "name:en": "Minh Tam",
+        "phone": "+84633822447",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152319292,
+      "lat": 11.9506984,
+      "lon": 108.463398,
+      "tags": {
+        "name": "La Vy",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152346188,
+      "lat": 11.9392953,
+      "lon": 108.4296304,
+      "tags": {
+        "addr:housenumber": "2",
+        "description": "Room: 160; Price: 70 - 250 USD/night",
+        "internet_access": "yes",
+        "name": "Saigon-Dalat",
+        "phone": "+84633556789",
+        "stars": "4",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152347338,
+      "lat": 11.9347068,
+      "lon": 108.4308965,
+      "tags": {
+        "name": "Biệt Thự Hằng Nga",
+        "name:en": "Hang Nga Palace",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152347479,
+      "lat": 11.9437523,
+      "lon": 108.4399969,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "42",
+        "addr:postcode": "670000",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Phan Bội Châu",
+        "addr:subdistrict": "Phường Xuân Hương",
+        "brand": "Mường Thanh",
+        "description": "Price: 89-143USD; Room: 71",
+        "email": "info@dalat.muongthanh.vn",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Muong Thanh Holiday Da Lat Hotel",
+        "name:vi": "Khách sạn Mường Thanh Holiday Đà Lạt",
+        "phone": "+84633578888",
+        "rooms": "71",
+        "stars": "4",
+        "tourism": "hotel",
+        "website": "https://holidaydalat.muongthanh.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152347776,
+      "lat": 11.9393823,
+      "lon": 108.4576892,
+      "tags": {
+        "addr:housenumber": "28",
+        "description": "Price: 200.000-300.000 VND;Room: 14",
+        "name": "Villa Hotel 28",
+        "phone": "+633822764",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152349342,
+      "lat": 11.9407375,
+      "lon": 108.4365489,
+      "tags": {
+        "addr:housenumber": "42",
+        "air_conditioning": "no",
+        "building:levels": "6",
+        "check_in": "14:00",
+        "check_out": "12:00",
+        "contact:facebook": "https://www.facebook.com/ttchospitality",
+        "description": "Room: 91; Price: 85 - 385 USD",
+        "food": "yes",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "internet_access:ssid": "TTC Hospitality - Guest",
+        "name": "TTC Hotel - Ngọc Lan",
+        "name:en": "TTC Hotel - Ngoc Lan",
+        "operator": "TTC Hospitality",
+        "phone": "+633838838",
+        "smoking": "no",
+        "stars": "4",
+        "tourism": "hotel",
+        "website": "https://www.ttchospitality.vn"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152350160,
+      "lat": 11.9459537,
+      "lon": 108.4331149,
+      "tags": {
+        "name": "Thảo My",
+        "name:en": "Thao My",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152351353,
+      "lat": 11.9458412,
+      "lon": 108.4392392,
+      "tags": {
+        "name": "Đại Lợi",
+        "name:en": "Dai Loi",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152351891,
+      "lat": 11.9367083,
+      "lon": 108.4390234,
+      "tags": {
+        "name": "Du Parc",
+        "tourism": "hotel",
+        "website": "http://www.dalathotelduparc.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1152351950,
+      "lat": 11.9460294,
+      "lon": 108.4337494,
+      "tags": {
+        "description": "Room: 23; Price: 200.000-350.000 VND",
+        "name": "Bích Châu",
+        "name:en": "Bich Chau",
+        "phone": "+84633816257",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1392258974,
+      "lat": 11.9453795,
+      "lon": 108.4349339,
+      "tags": {
+        "name": "Ái Nghĩa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1747822455,
+      "lat": 11.9419763,
+      "lon": 108.4337231,
+      "tags": {
+        "addr:housenumber": "80-82",
+        "addr:street": "Ba Tháng Hai",
+        "internet_access": "wlan",
+        "name": "Dalat Central Hostel",
+        "opening_hours": "24/7",
+        "phone": "084989878879",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1981034409,
+      "lat": 11.9459106,
+      "lon": 108.434674,
+      "tags": {
+        "addr:housenumber": "151",
+        "addr:street": "Phan Đình Phùng",
+        "name": "Dreams Hotel",
+        "tourism": "hotel",
+        "website": "http://www.dreamshoteldalat.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1984062657,
+      "lat": 11.93849,
+      "lon": 108.4388804,
+      "tags": {
+        "check_date": "2024-12-18",
+        "name": "Rum Vàng Hotel",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2645049641,
+      "lat": 11.9436231,
+      "lon": 108.4340892,
+      "tags": {
+        "name": "Minh Tan",
+        "name:en": "Minh Tan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2645057825,
+      "lat": 11.9430892,
+      "lon": 108.4344147,
+      "tags": {
+        "name": "Dorm",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3148320729,
+      "lat": 11.953097,
+      "lon": 108.434007,
+      "tags": {
+        "addr:housenumber": "+84 91 2526379",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Dalat Smile",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3322497479,
+      "lat": 11.9375547,
+      "lon": 108.4393834,
+      "tags": {
+        "addr:city": "Dalat",
+        "addr:housenumber": "1a",
+        "addr:street": "Ho Tung Mau",
+        "name": "Hotel Trang Anh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3694653927,
+      "lat": 11.9435041,
+      "lon": 108.4311996,
+      "tags": {
+        "addr:city": "Dalat",
+        "addr:country": "VN",
+        "addr:housenumber": "54",
+        "addr:street": "Hải Thượng",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Green Leaves Guest House",
+        "tourism": "hotel",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3759974845,
+      "lat": 11.9547402,
+      "lon": 108.43541,
+      "tags": {
+        "addr:city": "Da Lat",
+        "addr:district": "Phong 2",
+        "addr:housenumber": "7 Cô Loa",
+        "addr:postcode": "611017",
+        "addr:province": "Lam Dong",
+        "addr:street": "Cổ Loa",
+        "building": "hotel",
+        "name": "Etape Dalat",
+        "note": "Restaurant, Pizza, Pasta, Guesthouse",
+        "phone": "+00 84 933607200",
+        "tourism": "hotel",
+        "website": "http://www.etapedalat.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3890417680,
+      "lat": 11.9439467,
+      "lon": 108.4307717,
+      "tags": {
+        "name": "Tulip Xanh hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4004312843,
+      "lat": 11.9398451,
+      "lon": 108.435081,
+      "tags": {
+        "name": "Le Phuong",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4097274371,
+      "lat": 11.9412813,
+      "lon": 108.435745,
+      "tags": {
+        "name": "White Star Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4178545890,
+      "lat": 11.9284037,
+      "lon": 108.4451064,
+      "tags": {
+        "name": "Hong Mon Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4203565191,
+      "lat": 11.9478102,
+      "lon": 108.4357943,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Dalat Green City Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4207216893,
+      "lat": 11.9370543,
+      "lon": 108.4288885,
+      "tags": {
+        "name": "Dang Uyen",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4208077890,
+      "lat": 11.9385377,
+      "lon": 108.4319852,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Tinny tiger Hostel",
+        "name:en": "Tiny Tiger Hostel",
+        "name:vi": "Tiny Tiger Hostel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4211001394,
+      "lat": 11.9404981,
+      "lon": 108.4328504,
+      "tags": {
+        "name": "Katy guesthouse",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4212676677,
+      "lat": 11.92686,
+      "lon": 108.4470509,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "27B",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "3/4",
+        "addr:subdistrict": "3",
+        "name": "YOLO Camping House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4231269189,
+      "lat": 11.9424241,
+      "lon": 108.4322954,
+      "tags": {
+        "addr:housenumber": "64",
+        "addr:street": "Tô Ngọc Vân",
+        "name": "Thien kim guest house",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4258656291,
+      "lat": 11.947281,
+      "lon": 108.43559,
+      "tags": {
+        "addr:street": "Phan Đình Phùng",
+        "internet_access": "wlan",
+        "name": "My Dream 1",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4268048589,
+      "lat": 11.9253627,
+      "lon": 108.4370453,
+      "tags": {
+        "addr:housenumber": "75C",
+        "addr:postcode": "Phường 3",
+        "addr:street": "An Bình",
+        "internet_access": "wlan",
+        "name": "Green Valley Hotel",
+        "phone": "063 3532010",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4274889101,
+      "lat": 11.9355551,
+      "lon": 108.440846,
+      "tags": {
+        "addr:housenumber": "30",
+        "addr:street": "Hà Huy Tập",
+        "name": "Nam Quang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4281674591,
+      "lat": 11.9388023,
+      "lon": 108.4265919,
+      "tags": {
+        "addr:street": "Lo 6 Khu Quy Hoach, Tran Le,",
+        "name": "Hai Long Vuong Hotel",
+        "phone": "+84908099239",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4349446391,
+      "lat": 11.9374338,
+      "lon": 108.423859,
+      "tags": {
+        "name": "Hotel - Himalaya",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4418795589,
+      "lat": 11.9420968,
+      "lon": 108.4333487,
+      "tags": {
+        "addr:street": "Ba Tháng Hai",
+        "name": "Lá Xanh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4547351990,
+      "lat": 11.9400182,
+      "lon": 108.4358646,
+      "tags": {
+        "addr:street": "Nguyễn Chí Thanh",
+        "internet_access": "wlan",
+        "name": "Minh Trang 10$",
+        "name:en": "Minh Trang Hotel",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4590730118,
+      "lat": 11.9445643,
+      "lon": 108.4357837,
+      "tags": {
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Vinh Quang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4662168894,
+      "lat": 11.9381176,
+      "lon": 108.4398918,
+      "tags": {
+        "addr:housenumber": "8 A phường 03",
+        "addr:street": "Hồ Tùng Mậu",
+        "internet_access": "wlan",
+        "name": "Khách sạn Hoàng hậu",
+        "phone": "0909516191",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4685438890,
+      "lat": 11.9473205,
+      "lon": 108.4356597,
+      "tags": {
+        "name": "Trung Nghia Hotel",
+        "name:vi": "Trung Nghia Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4686774389,
+      "lat": 11.9528464,
+      "lon": 108.4402138,
+      "tags": {
+        "name": "Tuan hung",
+        "name:vi": "Tuan hung",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4689683793,
+      "lat": 11.9479045,
+      "lon": 108.4356354,
+      "tags": {
+        "addr:street": "Phan Đình Phùng",
+        "name": "Trung Nghia Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4723340712,
+      "lat": 11.9434609,
+      "lon": 108.4310845,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Lavender Tim",
+        "name:de": "Lavender Tim",
+        "name:en": "Lavender Tim",
+        "name:vi": "Lavender Tim",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4750109591,
+      "lat": 11.9417361,
+      "lon": 108.431496,
+      "tags": {
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Đức Hải",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4761690222,
+      "lat": 11.9348601,
+      "lon": 108.4409648,
+      "tags": {
+        "name": "Tuyêt Huong",
+        "name:vi": "Tuyêt Huong",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4786171421,
+      "lat": 11.9631383,
+      "lon": 108.4432096,
+      "tags": {
+        "name": "Trinh Gia",
+        "name:en": "Trinh Gia Hotel",
+        "name:vi": "Trinh Gia",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4935272628,
+      "lat": 11.9385976,
+      "lon": 108.4345716,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "6/3",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Bà Triệu",
+        "addr:subdistrict": "Phường 4",
+        "name": "NN Nhật Nam",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4965398822,
+      "lat": 11.9373899,
+      "lon": 108.4286786,
+      "tags": {
+        "addr:housenumber": "C13",
+        "addr:street": "Hoàng Văn Thụ",
+        "internet_access": "wlan",
+        "name": "Da Lat",
+        "name:nl": "Dalat",
+        "phone": "+842633825234",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4965412621,
+      "lat": 11.9374375,
+      "lon": 108.4286158,
+      "tags": {
+        "addr:housenumber": "C13",
+        "addr:street": "Hoàng Văn Thụ",
+        "internet_access": "wlan",
+        "name": "Backpackers Paradise hotel",
+        "name:nl": "Backpackers Paradise hotel",
+        "phone": "+842633825234",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5091233027,
+      "lat": 11.9423566,
+      "lon": 108.4342333,
+      "tags": {
+        "name": "Tulip III Hotel",
+        "name:vi": "Tulip III Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5105525693,
+      "lat": 11.9415384,
+      "lon": 108.4319576,
+      "tags": {
+        "name": "Thắng Lợi 1",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5226165223,
+      "lat": 11.9490528,
+      "lon": 108.4680922,
+      "tags": {
+        "addr:housenumber": "46/9",
+        "addr:street": "Hùng Vương",
+        "email": "moctrip1988@gmail.com",
+        "fixme": "was tagged as wilderness hut, Not fully sure what the correct tagging should be, I assumed a hotel",
+        "internet_access": "wlan",
+        "name": "Mộc 1988",
+        "name:en": "Việt nam",
+        "phone": "01652322141",
+        "tourism": "hotel",
+        "website": "https://fttravel.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5240466121,
+      "lat": 11.951729,
+      "lon": 108.4369523,
+      "tags": {
+        "name": "Vietnam House Hostel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5330355621,
+      "lat": 11.9428602,
+      "lon": 108.4331707,
+      "tags": {
+        "addr:housenumber": "45/5a",
+        "addr:postcode": "670000",
+        "addr:street": "Phan Đình Phùng",
+        "email": "dalatcozynook@gmail.com",
+        "internet_access": "wlan",
+        "name": "Cozy Nook Hostel 2",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5333005526,
+      "lat": 11.9450795,
+      "lon": 108.4356538,
+      "tags": {
+        "addr:housenumber": "18",
+        "addr:street": "Nguyễn Văn Trỗi",
+        "name": "Amour Dalat Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5397648721,
+      "lat": 11.9491214,
+      "lon": 108.4321417,
+      "tags": {
+        "name": "da lát",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5403433822,
+      "lat": 11.9409363,
+      "lon": 108.4311056,
+      "tags": {
+        "addr:housenumber": "3",
+        "addr:street": "Lê Quí Đôn",
+        "name": "Hana",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5447660821,
+      "lat": 11.9774298,
+      "lon": 108.4505526,
+      "tags": {
+        "addr:housenumber": "106A",
+        "addr:street": "Mai Anh Đào",
+        "email": "info@ladalathotel.com.vn",
+        "internet_access": "wlan",
+        "name": "Khách sạn Ladalat",
+        "name:en": "Ladalat Hotel",
+        "opening_hours": "24/7",
+        "operator": "Công ty TNHH Nhà Hàng - Khách sạn Lê Thành",
+        "phone": "02633565252",
+        "tourism": "hotel",
+        "website": "https://ladalathotel.com.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5462633521,
+      "lat": 11.9456874,
+      "lon": 108.4611463,
+      "tags": {
+        "name": "King palace",
+        "name:en": "King palace (lonely planet)",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5472414758,
+      "lat": 11.9469069,
+      "lon": 108.4278747,
+      "tags": {
+        "name": "Khách sạn Ngàn Thông",
+        "name:en": "Pines Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5496100721,
+      "lat": 11.938506,
+      "lon": 108.4386685,
+      "tags": {
+        "check_date": "2024-12-18",
+        "name": "Gold Dream Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5524451322,
+      "lat": 11.9371907,
+      "lon": 108.4375944,
+      "tags": {
+        "addr:street": "Lê Đại Hành",
+        "name": "KS Lê Đại Hành",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5524508123,
+      "lat": 11.941756,
+      "lon": 108.4367031,
+      "tags": {
+        "addr:street": "Lê Đại Hành",
+        "name": "Ks Lê Đại Hành 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5570970721,
+      "lat": 11.9407054,
+      "lon": 108.4359914,
+      "tags": {
+        "name": "khach san anasuong",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5599652325,
+      "lat": 11.9256275,
+      "lon": 108.4471828,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "29A",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "3/4",
+        "addr:subdistrict": "3",
+        "name": "Melody Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5691056522,
+      "lat": 11.94977,
+      "lon": 108.4558067,
+      "tags": {
+        "name": "Nhà nghỉ - Sang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5733874046,
+      "lat": 11.9465137,
+      "lon": 108.4394239,
+      "tags": {
+        "addr:city": "dalat",
+        "addr:housenumber": "94",
+        "addr:postcode": "67000",
+        "addr:province": "dalat",
+        "addr:street": "Lý Tự Trọng",
+        "addr:subdistrict": "Ward 2",
+        "brand": "Banyan",
+        "internet_access": "yes",
+        "internet_access:fee": "yes",
+        "name": "Banyan House",
+        "rooms": "14",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5758783021,
+      "lat": 11.9281047,
+      "lon": 108.4401812,
+      "tags": {
+        "name": "homestay vườn hồng",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5968363581,
+      "lat": 11.9320846,
+      "lon": 108.4158985,
+      "tags": {
+        "name": "Little Wooden Bungalow",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6228532186,
+      "lat": 11.9302688,
+      "lon": 108.4481338,
+      "tags": {
+        "name": "Hotel Lam Phan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6239844187,
+      "lat": 11.9422936,
+      "lon": 108.4342693,
+      "tags": {
+        "name": "Hải Quyên Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6278073886,
+      "lat": 11.9350878,
+      "lon": 108.4403824,
+      "tags": {
+        "addr:housenumber": "42/11",
+        "addr:postcode": "670000",
+        "addr:street": "Hà Huy Tập",
+        "email": "chuonghotel@gmail.com",
+        "internet_access": "wlan",
+        "name": "Khách sạn Chuông",
+        "name:en": "Chuong hotel",
+        "opening_hours": "24/7",
+        "operator": "Mr. Tam",
+        "phone": "0988223155",
+        "tourism": "hotel",
+        "website": "https://www.facebook.com/chuonghotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6324811885,
+      "lat": 11.9263312,
+      "lon": 108.4398455,
+      "tags": {
+        "addr:housenumber": "60",
+        "addr:street": "Đống Đa",
+        "internet_access": "wlan",
+        "name": "Tia Du Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6334838285,
+      "lat": 11.9507804,
+      "lon": 108.4538047,
+      "tags": {
+        "name": "Dalat Hills Hotel",
+        "name:en": "dalat hills hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6468378975,
+      "lat": 11.9389743,
+      "lon": 108.4257773,
+      "tags": {
+        "name": "ST Dong Tam",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6515680686,
+      "lat": 11.9769202,
+      "lon": 108.4516636,
+      "tags": {
+        "name": "라달랏호텔",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6631198326,
+      "lat": 11.9361052,
+      "lon": 108.4507471,
+      "tags": {
+        "addr:city": "Dalat",
+        "addr:housenumber": "13/1",
+        "addr:street": "Khởi Nghĩa Bắc Sơn",
+        "addr:subdistrict": "10",
+        "internet_access": "yes",
+        "name": "Tigon Dalat Hostel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7003719190,
+      "lat": 11.9483475,
+      "lon": 108.4617391,
+      "tags": {
+        "name": "nhà nghỉ công đoàn",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7003724799,
+      "lat": 11.9430859,
+      "lon": 108.4657777,
+      "tags": {
+        "name": "nhà nghỉ người có công",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7055879485,
+      "lat": 11.9541427,
+      "lon": 108.4312995,
+      "tags": {
+        "addr:housenumber": "12B1",
+        "addr:street": "La Sơn Phu Tử",
+        "internet_access": "wlan",
+        "name": "The Green House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7093068731,
+      "lat": 11.9306056,
+      "lon": 108.4641928,
+      "tags": {
+        "addr:street": "112 Hoàng Hoa Thám, P10, Dalat",
+        "name": "Villa De's Vins",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7153023600,
+      "lat": 11.9492421,
+      "lon": 108.4389458,
+      "tags": {
+        "name": "A.M. Memory",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7245028489,
+      "lat": 11.9330791,
+      "lon": 108.4415044,
+      "tags": {
+        "addr:housenumber": "24",
+        "addr:postcode": "670000",
+        "addr:street": "Lương Thế Vinh",
+        "email": "sale@casanovadalat.com",
+        "internet_access": "wlan",
+        "name": "Casanova Dalat Hotel & Coffee",
+        "phone": "842633686878",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7246547385,
+      "lat": 11.9319783,
+      "lon": 108.4422217,
+      "tags": {
+        "addr:housenumber": "52",
+        "addr:street": "Lương Thế Vinh",
+        "internet_access": "wlan",
+        "name": "S7 Cozy Boutique Hotel",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7389223186,
+      "lat": 11.9484263,
+      "lon": 108.4372087,
+      "tags": {
+        "addr:housenumber": "110",
+        "addr:street": "Nguyễn Văn Trỗi",
+        "name": "khách sạn 110",
+        "name:en": "hotel 110",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7941511094,
+      "lat": 11.9419168,
+      "lon": 108.4519891,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:country": "VN",
+        "addr:housenumber": "76",
+        "addr:postcode": "670000",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Yersin",
+        "addr:subdistrict": "10",
+        "brand": "Le Hoang Villa",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Le Hoang Villa",
+        "name:vi": "Biệt Thự Lê Hoàng",
+        "phone": "+84902868122",
+        "reservation": "yes",
+        "rooms": "8",
+        "tourism": "hotel",
+        "website": "http://www.bietthulehoang.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8390730126,
+      "lat": 11.9419037,
+      "lon": 108.4534242,
+      "tags": {
+        "name": "Nhà Nghỉ Du Lịch Nguyên Vũ",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8403476223,
+      "lat": 11.9491818,
+      "lon": 108.4396201,
+      "tags": {
+        "addr:city": "Đà lạt",
+        "addr:housenumber": "58",
+        "addr:postcode": "610000",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Nguyễn Thị Nghĩa",
+        "addr:subdistrict": "Phường 2",
+        "brand": "Xavia hotel dalat",
+        "internet_access": "yes",
+        "internet_access:fee": "customers",
+        "name": "Xavia hotel dalat",
+        "phone": "+84399127979",
+        "rooms": "21",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8581428517,
+      "lat": 11.9381622,
+      "lon": 108.4557578,
+      "tags": {
+        "addr:housenumber": "32",
+        "addr:street": "Lê Văn Tám",
+        "name": "Thanh Loan 2",
+        "name:en": "Thanh Loan 2 Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8777130293,
+      "lat": 11.9290346,
+      "lon": 108.4343346,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "164/39 - Hẻm 119",
+        "addr:postcode": "67000",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Nguyễn Trung Trực",
+        "addr:subdistrict": "Phường 4",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Homestay Nhà Bống",
+        "rooms": "7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9235395045,
+      "lat": 11.9402735,
+      "lon": 108.4269793,
+      "tags": {
+        "addr:city": "Da Lat",
+        "addr:housenumber": "F5",
+        "addr:postcode": "66115",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Mạc Đĩnh Chi",
+        "addr:subdistrict": "Phường 4",
+        "brand": "Service",
+        "image": "https://www.google.com/travel/hotels/entity/CgsI__jS7OektsCIARAB/photos?g2lb=4659203%2C4306835%2C4641139%2C4371335%2C4270442%2C4317915%2C4515404%2C2503771%2C4597339%2C4419364%2C4596364%2C4401769%2C4640247%2C2502548%2C4644487%2C2503781%2C4605862%2C4258168%",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Khách sạn Thanh Thanh Nhàn",
+        "rooms": "15",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9391972636,
+      "lat": 11.9299827,
+      "lon": 108.4617086,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "57/15/5",
+        "addr:postcode": "670000",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Khe Sanh",
+        "addr:subdistrict": "Ward 10",
+        "email": "hello@he.maison",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Hè Maison Home & Cafe",
+        "phone": "+84977416604",
+        "reservation": "yes",
+        "rooms": "12",
+        "tourism": "hotel",
+        "website": "https://he.maison/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9631035799,
+      "lat": 11.9375306,
+      "lon": 108.433635,
+      "tags": {
+        "name": "Dalat Paradise Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9864008602,
+      "lat": 11.9488368,
+      "lon": 108.440868,
+      "tags": {
+        "name": "Nature Boutique Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9958560375,
+      "lat": 11.9401819,
+      "lon": 108.4254482,
+      "tags": {
+        "addr:city": "Da Lat",
+        "addr:housenumber": "03",
+        "addr:postcode": "67000",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Ngõ Yên Bình",
+        "addr:subdistrict": "Phường 5",
+        "brand": "KHÁCH SẠN ĐẸP ĐÀ LẠT",
+        "ele": "1500",
+        "email": "quocthien@gmail.com",
+        "image": "https://www.facebook.com/khachsantrungtamdepdalat/?show_switched_toast=0&show_invite_to_follow=0&show_switched_tooltip=0&show_podcast_settings=0&show_community_transition=0&show_community_review_changes=0&show_follower_visibility_disclosure=0",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "DALAT STREAM HOTEL",
+        "phone": "+84989392999",
+        "ref:vatin": "5801478573",
+        "reservation": "yes",
+        "rooms": "11",
+        "tourism": "hotel",
+        "website": "https://www.facebook.com/khachsantrungtamdepdalat/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10729931605,
+      "lat": 11.9409284,
+      "lon": 108.435735,
+      "tags": {
+        "addr:housenumber": "8/1",
+        "addr:street": "Nam Kỳ Khởi Nghĩa",
+        "internet_access": "wlan",
+        "name": "Khải Duy",
+        "phone": "+84 0919 448 190",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10738513805,
+      "lat": 11.9341394,
+      "lon": 108.4330614,
+      "tags": {
+        "name": "Kadupul Homecation",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10846138905,
+      "lat": 11.9296473,
+      "lon": 108.4590738,
+      "tags": {
+        "addr:housenumber": "38 phường 10",
+        "addr:street": "Khe Sanh",
+        "name": "Zen Valley",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10846139305,
+      "lat": 11.9477041,
+      "lon": 108.4828438,
+      "tags": {
+        "addr:housenumber": "43/48/6",
+        "addr:postcode": "670000",
+        "addr:street": "Trịnh Hoài Đức",
+        "name": "The Wonderwall",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10925751839,
+      "lat": 11.9296248,
+      "lon": 108.4488009,
+      "tags": {
+        "addr:city": "Thành Phố Đà Lạt",
+        "addr:housenumber": "21a/2",
+        "addr:postcode": "66116",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Đặng Thái Thân",
+        "addr:subdistrict": "Phường 3",
+        "brand": "Nolly House",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Nolly House",
+        "phone": "0877545486",
+        "rooms": "4",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11173580737,
+      "lat": 11.968736,
+      "lon": 108.4417576,
+      "tags": {
+        "contact:facebook": "https://facebook.com/p/California-Hotel-100087078666591",
+        "internet_access": "wlan",
+        "name": "California Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11435291724,
+      "lat": 11.9584598,
+      "lon": 108.4406687,
+      "tags": {
+        "name": "Dalat Blanc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11465225471,
+      "lat": 11.9408455,
+      "lon": 108.426535,
+      "tags": {
+        "addr:housenumber": "5",
+        "addr:postcode": "63000",
+        "addr:street": "Mạc Đĩnh Chi",
+        "internet_access": "wlan",
+        "name": "John Cafe and Beer",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11840623709,
+      "lat": 11.9374061,
+      "lon": 108.4335914,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "32",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Bà Triệu",
+        "addr:subdistrict": "Phường 3",
+        "name": "Hải Đường Hotel",
+        "phone": "+84 978 284 898",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11899981529,
+      "lat": 11.9426813,
+      "lon": 108.456862,
+      "tags": {
+        "addr:city": "Thành phố Đà Lạt",
+        "addr:housenumber": "lô E 29 khu quy hoạch",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Phạm Hồng Thái",
+        "name": "GÓC HIÊN NHÀ - ĐÀ LẠT",
+        "phone": "+84 583 007 777",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11917141669,
+      "lat": 11.9296191,
+      "lon": 108.4431527,
+      "tags": {
+        "addr:housenumber": "126",
+        "addr:street": "Tô Hiến Thành",
+        "alt_name": "Thanh xuan Lahana",
+        "internet_access": "wlan",
+        "name": "Đà Lạt Lahana Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11920864498,
+      "lat": 11.9452398,
+      "lon": 108.433367,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "102",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Hai Bà Trưng",
+        "addr:subdistrict": "Phường 6",
+        "name": "My Hotel Đà Lạt",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11921008601,
+      "lat": 11.9408709,
+      "lon": 108.4360186,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "11",
+        "addr:province": "Lam Dong",
+        "addr:street": "Nam Kỳ Khởi Nghĩa",
+        "addr:subdistrict": "Phường 1",
+        "name": "Pontus Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11921242945,
+      "lat": 11.9485834,
+      "lon": 108.4829585,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "6A",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Trịnh Hoài Đức",
+        "addr:subdistrict": "Phường11",
+        "name": "Villa Biệt Thự Đỏ",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11921428977,
+      "lat": 11.9592752,
+      "lon": 108.4434242,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "9",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "võ trường toản",
+        "addr:subdistrict": "Phường 8",
+        "name": "Villa Hotel Thao Nguyen",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11925562369,
+      "lat": 11.9312842,
+      "lon": 108.4253918,
+      "tags": {
+        "addr:housenumber": "36",
+        "addr:street": "Ngô Thì Sĩ",
+        "internet_access": "wlan",
+        "name": "Rose Valley Hotel Da Lat Vietnam",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12022436269,
+      "lat": 11.9307059,
+      "lon": 108.4642924,
+      "tags": {
+        "addr:housenumber": "131",
+        "addr:postcode": "67000",
+        "addr:street": "Hoàng Hoa Thám",
+        "internet_access": "wlan",
+        "name": "D. House Đà Lạt Homestay",
+        "phone": "+84 392 006 743",
+        "tourism": "hotel",
+        "website": "http://dhousedalatvilla.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12098036601,
+      "lat": 11.9398949,
+      "lon": 108.4346185,
+      "tags": {
+        "addr:housenumber": "84F",
+        "addr:street": "Nguyễn Chí Thanh",
+        "contact:facebook": "langkoho",
+        "internet_access": "wlan",
+        "name": "Làng Kò Hơ",
+        "opening_hours": "24/7",
+        "phone": "0988 223 155",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12221203704,
+      "lat": 11.9411146,
+      "lon": 108.4354789,
+      "tags": {
+        "name": "Pinus",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12221203705,
+      "lat": 11.9411309,
+      "lon": 108.435662,
+      "tags": {
+        "name": "Arapang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12221203711,
+      "lat": 11.9411422,
+      "lon": 108.4360731,
+      "tags": {
+        "name": "Thanh Anh 3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12221203712,
+      "lat": 11.9412274,
+      "lon": 108.4360744,
+      "tags": {
+        "name": "Hotel Hoeng Viet 3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12221203713,
+      "lat": 11.9413552,
+      "lon": 108.4360821,
+      "tags": {
+        "name": "Linh Phuong",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12221203715,
+      "lat": 11.9415982,
+      "lon": 108.4360603,
+      "tags": {
+        "name": "Hotel Vinh Loc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12221203716,
+      "lat": 11.9413401,
+      "lon": 108.4359335,
+      "tags": {
+        "name": "Thanh Dat",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12221203717,
+      "lat": 11.9414191,
+      "lon": 108.4359271,
+      "tags": {
+        "name": "Ty Ty Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12221203718,
+      "lat": 11.9414855,
+      "lon": 108.4359207,
+      "tags": {
+        "name": "Vy Vy 1 Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12221203722,
+      "lat": 11.9416678,
+      "lon": 108.4360442,
+      "tags": {
+        "name": "Kim Hoa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12314175205,
+      "lat": 11.9409926,
+      "lon": 108.4360329,
+      "tags": {
+        "name": "Bao Ngoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12314445383,
+      "lat": 11.9403853,
+      "lon": 108.4354267,
+      "tags": {
+        "name": "Thanh Thanh 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12357250301,
+      "lat": 11.9366572,
+      "lon": 108.4330553,
+      "tags": {
+        "addr:street": "Bà Triệu",
+        "internet_access": "wlan",
+        "name": "Mộc Trà Hotel",
+        "name:en": "Moc Tra HOTEL",
+        "phone": "+84 94 422 12 79",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12375988501,
+      "lat": 11.9501968,
+      "lon": 108.4570863,
+      "tags": {
+        "addr:housenumber": "244/1",
+        "addr:street": "Yersin",
+        "internet_access": "wlan",
+        "name": "VMT Hotel & Villa",
+        "phone": "0792494555",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12555857254,
+      "lat": 11.9474572,
+      "lon": 108.4336787,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "187",
+        "addr:postcode": "670000",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Hai Bà Trưng",
+        "addr:subdistrict": "Phường 6",
+        "brand": "An Phu Hotel",
+        "email": "anphudalathotel@gmail.com",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "An Phu Hotel",
+        "opening_hours": "24/7",
+        "phone": "+84 026 33512666",
+        "reservation": "recommended",
+        "rooms": "45",
+        "tourism": "hotel",
+        "website": "https://facebook.com/anphuhoteldalat/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12976351501,
+      "lat": 11.9675327,
+      "lon": 108.428084,
+      "tags": {
+        "name": "Sun Valley",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13047747801,
+      "lat": 11.9536617,
+      "lon": 108.4339261,
+      "tags": {
+        "addr:housenumber": "91",
+        "addr:street": "Cổ Loa",
+        "name": "Da Lat View",
+        "phone": "+84792888468",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13048405301,
+      "lat": 11.9547063,
+      "lon": 108.4307364,
+      "tags": {
+        "name": "Happy Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13125055601,
+      "lat": 11.9656203,
+      "lon": 108.4333829,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "31",
+        "addr:postcode": "670000",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Xô Viết Nghệ Tĩnh",
+        "addr:subdistrict": "7",
+        "contact:facebook": "https://www.facebook.com/thenovemberstay",
+        "email": "nguyenhonganh1211@gmai.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Homestay Da Lat - The November Stay",
+        "name:vi": "Homestay Đà Lạt - The November Stay",
+        "opening_hours": "24/7",
+        "payment:cash": "yes",
+        "payment:visa": "yes",
+        "phone": "+84963699344",
+        "reservation": "yes",
+        "rooms": "6",
+        "stars": "3",
+        "tourism": "hotel",
+        "website": "https://www.booking.com/hotel/vn/homestay-da-lat-the-november-stay.vi.html?label=gen173nr-10CAso9AFCIWhvbWVzdGF5LWRhLWxhdC10aGUtbm92ZW1iZXItc3RheUgzWARo9AGIAQGYATO4AQfIAQzYAQPoAQH4AQGIAgGoAgG4Auis9sUGwAIB0gIkYTk2Yjk1MjUtNTllYi00ZmNkLTkzMDUtYzM4ODM2OGM1MWY"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13452791401,
+      "lat": 11.9372236,
+      "lon": 108.4344163,
+      "tags": {
+        "addr:housenumber": "33",
+        "addr:postcode": "670000",
+        "addr:street": "Đường Bà Triệu",
+        "internet_access": "wlan",
+        "name": "The Green House Da Lat",
+        "opening_hours": "24/7",
+        "tourism": "hotel",
+        "website": "https://greenhousedalat.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13463330601,
+      "lat": 11.941394,
+      "lon": 108.4309056,
+      "tags": {
+        "name": "Persimmon Home",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13476824101,
+      "lat": 11.9425589,
+      "lon": 108.4314527,
+      "tags": {
+        "addr:housenumber": "3",
+        "addr:street": "Hai Bà Trưng",
+        "internet_access": "wlan",
+        "name": "Interstellar Hotel",
+        "phone": "+842633512079",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13533569701,
+      "lat": 11.9320334,
+      "lon": 108.4372142,
+      "tags": {
+        "check_date": "2026-02-08",
+        "name": "LeNa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13593120401,
+      "lat": 11.9500257,
+      "lon": 108.440017,
+      "tags": {
+        "name": "Vespa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13765768506,
+      "lat": 11.9394255,
+      "lon": 108.4334207,
+      "tags": {
+        "addr:housenumber": "47",
+        "addr:street": "Nguyễn Văn Cừ",
+        "name": "Casa feliz hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13765768507,
+      "lat": 11.939506,
+      "lon": 108.4332157,
+      "tags": {
+        "addr:housenumber": "39",
+        "addr:street": "Nguyễn Văn Cừ",
+        "name": "Dalat fantasy",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13765768601,
+      "lat": 11.9385801,
+      "lon": 108.4395286,
+      "tags": {
+        "name": "Lumina dalat hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13765768802,
+      "lat": 11.9395419,
+      "lon": 108.4331532,
+      "tags": {
+        "addr:housenumber": "37",
+        "addr:street": "Nguyễn Văn Cừ",
+        "name": "Lapit",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13765768901,
+      "lat": 11.9385677,
+      "lon": 108.4379693,
+      "tags": {
+        "name": "Park hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13765774302,
+      "lat": 11.9473714,
+      "lon": 108.4293539,
+      "tags": {
+        "addr:housenumber": "1b",
+        "addr:street": "Mai Hắc Đế",
+        "name": "Bao quyen",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13788756801,
+      "lat": 11.9453209,
+      "lon": 108.4245377,
+      "tags": {
+        "addr:housenumber": "30",
+        "addr:street": "Hàn Thuyên",
+        "check_date": "2026-05-03",
+        "name": "Lee Hotel",
+        "phone": "0939327377;0779965201",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13799888704,
+      "lat": 11.94397,
+      "lon": 108.438126,
+      "tags": {
+        "addr:housenumber": "10",
+        "addr:street": "Phan Bội Châu",
+        "name": "Colline Dalat",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13799893301,
+      "lat": 11.9437261,
+      "lon": 108.4381968,
+      "tags": {
+        "addr:housenumber": "10",
+        "addr:street": "Phan Bội Châu",
+        "name": "Dalat Center Residence",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13811008201,
+      "lat": 11.9243425,
+      "lon": 108.4370584,
+      "tags": {
+        "addr:housenumber": "57",
+        "addr:street": "An Bình",
+        "check_date": "2026-05-09",
+        "check_date:opening_hours": "2026-05-09",
+        "internet_access": "wlan",
+        "name": "Dream Flower Dalat Hotel",
+        "opening_hours": "24/7",
+        "phone": "+842632212222",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13823071201,
+      "lat": 11.9492474,
+      "lon": 108.4284461,
+      "tags": {
+        "check_date": "2026-05-13",
+        "internet_access": "wlan",
+        "name": "Strawberry Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13826604202,
+      "lat": 11.9354854,
+      "lon": 108.4354973,
+      "tags": {
+        "check_date": "2026-05-14",
+        "name": "NIK",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13839488907,
+      "lat": 11.9355044,
+      "lon": 108.4408387,
+      "tags": {
+        "addr:housenumber": "32",
+        "addr:street": "Hà Huy Tập",
+        "check_date": "2026-05-24",
+        "email": "khachsanredsun@gmail.con",
+        "internet_access": "wlan",
+        "name": "Red Sun",
+        "phone": "+84 357353068",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13851692701,
+      "lat": 11.9434977,
+      "lon": 108.4316201,
+      "tags": {
+        "check_date": "2026-05-20",
+        "name": "Lan Anh Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13895254701,
+      "lat": 11.9406725,
+      "lon": 108.4547203,
+      "tags": {
+        "check_date": "2026-05-30",
+        "name": "Ban Mai Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13895378102,
+      "lat": 11.9476883,
+      "lon": 108.4385591,
+      "tags": {
+        "check_date": "2026-05-30",
+        "name": "Be U Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14078298501,
+      "lat": 11.9464474,
+      "lon": 108.4350515,
+      "tags": {
+        "name": "Sandals Mimosa Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14113791901,
+      "lat": 11.9493644,
+      "lon": 108.4720237,
+      "tags": {
+        "addr:housenumber": "66",
+        "addr:street": "Hùng Vương",
+        "name": "Khách sạn Amia Đà Lạt Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14269707929,
+      "lat": 11.953735,
+      "lon": 108.4639569,
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:district": "Đà Lạt",
+        "addr:housenumber": "5",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Hẻm 28/22 Lữ Gia",
+        "addr:subdistrict": "Phường Lâm Viên",
+        "brand": "LeCloud",
+        "internet_access:fee": "no",
+        "name": "LeCloud Đà lạt Hotel",
+        "phone": "+84 906 818 039",
+        "tourism": "hotel",
+        "website": "https://lecloudhotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14305625209,
+      "lat": 11.9255178,
+      "lon": 108.4404541,
+      "tags": {
+        "addr:housenumber": "62",
+        "addr:street": "Đống Đa",
+        "contact:facebook": "OsakaVillageDalat.11",
+        "name": "Osaka Village Dalat",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14305625214,
+      "lat": 11.9389767,
+      "lon": 108.4312249,
+      "tags": {
+        "name": "Khách sạn Trí Đức",
+        "phone": "+84 97 589 8607",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 308445218,
+      "center": {
+        "lat": 11.941854,
+        "lon": 108.4376362
+      },
+      "nodes": [
+        3137326157,
+        4097292263,
+        4097292267,
+        3137326158,
+        3137326159,
+        3137326160,
+        3137326157
+      ],
+      "tags": {
+        "addr:housenumber": "4",
+        "building": "yes",
+        "description": "Price: 860k-2800k VND",
+        "internet_access": "yes",
+        "name": "Golf 3",
+        "phone": "+84633826042;+84633826049",
+        "stars": "4",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 407699702,
+      "center": {
+        "lat": 11.9375243,
+        "lon": 108.4404101
+      },
+      "nodes": [
+        4097241292,
+        4097241295,
+        4097241296,
+        12103775268,
+        12103775267,
+        4097236088,
+        12103775269,
+        12103775270,
+        4097236082,
+        4097236072,
+        4097241312,
+        4097241304,
+        4097241289,
+        4097241290,
+        4097241310,
+        4097241300,
+        4097241292
+      ],
+      "tags": {
+        "building": "yes",
+        "building:architecture": "french_colonial",
+        "name": "Dalat Palace Hotel",
+        "note": "Formerly the Sofitel.",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 515288656,
+      "center": {
+        "lat": 11.9369262,
+        "lon": 108.4338328
+      },
+      "nodes": [
+        5032639031,
+        5032639030,
+        5032639029,
+        5032639028,
+        5032639031
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "3",
+        "name": "BIDV Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 521510828,
+      "center": {
+        "lat": 11.9421393,
+        "lon": 108.4344557
+      },
+      "nodes": [
+        5081295310,
+        5081295311,
+        5081295312,
+        5081295313,
+        5081295314,
+        5081295315,
+        5081295310
+      ],
+      "tags": {
+        "addr:city": "Da Lat",
+        "addr:housenumber": "22-24",
+        "addr:postcode": "02633",
+        "addr:province": "Lam Dong",
+        "addr:street": "Phan Như Thạch",
+        "building": "yes",
+        "name": "Saphir Dalat Hotel agoda",
+        "stars": "4",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 542725585,
+      "center": {
+        "lat": 11.9454299,
+        "lon": 108.4595471
+      },
+      "nodes": [
+        5246914458,
+        5246914457,
+        5246914456,
+        5246914455,
+        5246914458
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "2",
+        "name": "Mercure Dalat Resort",
+        "not:brand:wikidata": "Q1709809",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 672815761,
+      "center": {
+        "lat": 11.929046,
+        "lon": 108.4407518
+      },
+      "nodes": [
+        6300642597,
+        6300642598,
+        6300642599,
+        6300642600,
+        6300642597
+      ],
+      "tags": {
+        "addr:city": "Dalat",
+        "addr:housenumber": "44",
+        "addr:street": "Đống Đa",
+        "brand": "Residence Inn",
+        "brand:wikidata": "Q7315394",
+        "brand:wikipedia": "en:Residence Inn by Marriott",
+        "building": "yes",
+        "name": "A Villa In Dalat",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 777438307,
+      "center": {
+        "lat": 11.9468187,
+        "lon": 108.4591689
+      },
+      "nodes": [
+        7254844271,
+        7254844270,
+        7254844269,
+        7254844268,
+        7254844271
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "1",
+        "name": "Nice Dream Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 777439826,
+      "center": {
+        "lat": 11.9261145,
+        "lon": 108.4325571
+      },
+      "nodes": [
+        7254856848,
+        7254856845,
+        7254856846,
+        7254856847,
+        7254856848
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "1",
+        "name": "The Dalat Shelter Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 971572456,
+      "center": {
+        "lat": 11.9449065,
+        "lon": 108.4675383
+      },
+      "nodes": [
+        8992311863,
+        8992311864,
+        8992311865,
+        8992311866,
+        8992311863
+      ],
+      "tags": {
+        "addr:city": "Thành phố Đà Lạt",
+        "addr:housenumber": "Hẻm 1",
+        "addr:postcode": "670000",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Trần Quang Diệu",
+        "addr:subdistrict": "Phường 10",
+        "brand": "Khôi Nguyên Homestay Đà Lạt - K&N homestay",
+        "building": "hotel",
+        "email": "hophuong0511@gmail.com",
+        "internet_access": "yes",
+        "internet_access:fee": "yes",
+        "name": "Khôi Nguyên Homestay Đà Lạt - K&N homestay",
+        "phone": "+84972123396",
+        "rooms": "10",
+        "tourism": "hotel",
+        "website": "https://www.facebook.com/profile.php?id=100089032433345"
+      }
+    },
+    {
+      "type": "way",
+      "id": 971572472,
+      "center": {
+        "lat": 11.9417529,
+        "lon": 108.4529064
+      },
+      "nodes": [
+        8992311935,
+        8992311936,
+        8992311937,
+        8992311938,
+        8992311935
+      ],
+      "tags": {
+        "addr:city": "Đà Lạt",
+        "addr:housenumber": "26A",
+        "addr:postcode": "66117",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Nguyễn Trãi",
+        "addr:subdistrict": "Phường 10",
+        "brand": "Lan Quân Tử",
+        "building": "yes",
+        "email": "clivia.hotel2879@gmail.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Clivia Hotel",
+        "phone": "+84905662299",
+        "rooms": "15",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1238188694,
+      "center": {
+        "lat": 11.9347757,
+        "lon": 108.4400452
+      },
+      "nodes": [
+        11501627169,
+        11501627170,
+        11501411367,
+        11501411368,
+        11501627169
+      ],
+      "tags": {
+        "alt_name": "Tigold hostel",
+        "building": "hotel",
+        "name": "Dalat INN homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1238335794,
+      "center": {
+        "lat": 11.934016,
+        "lon": 108.4296712
+      },
+      "nodes": [
+        11503318372,
+        12115274239,
+        11503318381,
+        11503318380,
+        12115274240,
+        11503281567,
+        11503318369,
+        11503318377,
+        11503318378,
+        12115274241,
+        12115274242,
+        11503318383,
+        11503318384,
+        12115274238,
+        12115274243,
+        11503318372
+      ],
+      "tags": {
+        "addr:housenumber": "1",
+        "building": "yes",
+        "building:architecture": "french_colonial",
+        "building:levels": "4",
+        "description": "Room: 43; Price: 200.000-300.000 VND",
+        "internet_access": "yes",
+        "name": "Khu Biệt Thự Nguyễn Viết Xuân",
+        "name:en": "Nguyen Viet Xuan Palace",
+        "phone": "+84633823865",
+        "stars": "2",
+        "tourism": "hotel",
+        "year_of_construction": "1939"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1301446697,
+      "center": {
+        "lat": 11.9410284,
+        "lon": 108.4584351
+      },
+      "nodes": [
+        12054555302,
+        12054555303,
+        12553721079,
+        12054555310,
+        12553721081,
+        12054555304,
+        12553721084,
+        12054555309,
+        12553721086,
+        12054555305,
+        12054555306,
+        12553721085,
+        12054555308,
+        12553721083,
+        12054555307,
+        12553721082,
+        12054555311,
+        12553721080,
+        12054555302
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "10",
+        "name": "MerPerle Dalat",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1302812586,
+      "center": {
+        "lat": 11.9463761,
+        "lon": 108.4649816
+      },
+      "nodes": [
+        12065876816,
+        12065876817,
+        12065876818,
+        12065876819,
+        12065876816
+      ],
+      "tags": {
+        "building": "yes",
+        "building:architecture": "french_colonial",
+        "name": "Aliénor - Khu Vườn Hoàng Gia",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1303644472,
+      "center": {
+        "lat": 11.941143,
+        "lon": 108.4508627
+      },
+      "nodes": [
+        12073068571,
+        12073068572,
+        12073068573,
+        12073068574,
+        12073068571
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "5",
+        "name": "Khách sạn Charlie Mansion",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1303878622,
+      "center": {
+        "lat": 11.9474352,
+        "lon": 108.4406772
+      },
+      "nodes": [
+        12075131970,
+        12075131971,
+        12075131972,
+        12075131973,
+        12075131974,
+        12075131975,
+        12075131976,
+        12075131977,
+        12075131978,
+        12075131979,
+        12075131980,
+        12075131970
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "5",
+        "name": "Golf Valley Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1304080969,
+      "center": {
+        "lat": 11.9376729,
+        "lon": 108.4463213
+      },
+      "nodes": [
+        12076900897,
+        12076900898,
+        12076900899,
+        12076900900,
+        12076900901,
+        12076900902,
+        12076900903,
+        12076900904,
+        12076900897
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Golden Sun Hotel",
+        "old_name": "Golden Imperial Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1304217002,
+      "center": {
+        "lat": 11.9458188,
+        "lon": 108.4543467
+      },
+      "nodes": [
+        12078098421,
+        12078098422,
+        12078098423,
+        12078098424,
+        12078098421
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Mộc Lan Villa Biệt Thự Pháp",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1304439962,
+      "center": {
+        "lat": 11.9456798,
+        "lon": 108.4290078
+      },
+      "nodes": [
+        12080057135,
+        12080057136,
+        12080057137,
+        12080057138,
+        12080057135
+      ],
+      "tags": {
+        "building": "yes",
+        "building:architecture": "french_colonial",
+        "name": "ROY Villa - Coffee",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1304439981,
+      "center": {
+        "lat": 11.9422794,
+        "lon": 108.4315928
+      },
+      "nodes": [
+        12080057220,
+        12080057221,
+        12080057222,
+        12080057225,
+        12080057223,
+        12080057224,
+        12080057220
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "TTR Central Apart Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1307493492,
+      "center": {
+        "lat": 11.9453578,
+        "lon": 108.423058
+      },
+      "nodes": [
+        1152312502,
+        12536256067,
+        12108289552,
+        12536256066,
+        12108289553,
+        12108289554,
+        12108289555,
+        12536256064,
+        12536245245,
+        12536256065,
+        12536256062,
+        12536256063,
+        12108289556,
+        12108289557,
+        1150940355,
+        6545191535,
+        3137293215,
+        1150926471,
+        12108289558,
+        12536256080,
+        12108289559,
+        12108289560,
+        12108289561,
+        12108289562,
+        12536256079,
+        12108289563,
+        12108289564,
+        1152315091,
+        12536256078,
+        12108289565,
+        12536256077,
+        12108289566,
+        12108289567,
+        12536256076,
+        12108289568,
+        12536256075,
+        12108289569,
+        12536256074,
+        12108289570,
+        12108289571,
+        12108289572,
+        12108289573,
+        12536256073,
+        12108289574,
+        12108289584,
+        12108289575,
+        12108289576,
+        12108289577,
+        12536256072,
+        12108289578,
+        12536256071,
+        12108289579,
+        12536256070,
+        12108289580,
+        12536256069,
+        12108289581,
+        12536256068,
+        12108289582,
+        1152312502
+      ],
+      "tags": {
+        "name": "Ana Mandara",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1307526070,
+      "center": {
+        "lat": 11.9422824,
+        "lon": 108.4252849
+      },
+      "nodes": [
+        12108548008,
+        12108548009,
+        12108548010,
+        12108548011,
+        12108548008
+      ],
+      "tags": {
+        "building": "yes",
+        "building:architecture": "french_colonial",
+        "name": "Ngôi Làng Cổ",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1308553136,
+      "center": {
+        "lat": 11.9237394,
+        "lon": 108.4432663
+      },
+      "nodes": [
+        12118007349,
+        12118007350,
+        12118007351,
+        12118007352,
+        12118007349
+      ],
+      "tags": {
+        "addr:city": "Thành phố Đà Lạt",
+        "addr:housenumber": "14B",
+        "addr:postcode": "670000",
+        "addr:province": "Lâm Đồng",
+        "addr:street": "Đường Đống Đa Phường 3",
+        "building": "hotel",
+        "internet_access": "yes",
+        "name": "New Century Dalat Hotel",
+        "phone": "+84776458485",
+        "tourism": "hotel",
+        "website": "https://newcenturyhotel.vn"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1311924391,
+      "center": {
+        "lat": 11.9388899,
+        "lon": 108.4629555
+      },
+      "nodes": [
+        12143444631,
+        12143444632,
+        12143444633,
+        12143444634,
+        12143444635,
+        12143444636,
+        12143444631
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Khách sạn Nhật Vy",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1311924392,
+      "center": {
+        "lat": 11.9393669,
+        "lon": 108.4624527
+      },
+      "nodes": [
+        12143444637,
+        12143444638,
+        12143444639,
+        12143444640,
+        12143444637
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Dream Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1320611044,
+      "center": {
+        "lat": 11.941193,
+        "lon": 108.435283
+      },
+      "nodes": [
+        12220439597,
+        12220439598,
+        12220439599,
+        12220439600,
+        12221203701,
+        12220439597
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "La Pente",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 18721003,
+      "center": {
+        "lat": 11.9459506,
+        "lon": 108.4594149
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": 1360825589,
+          "role": "outer"
+        },
+        {
+          "type": "way",
+          "ref": 1360825588,
+          "role": "outer"
+        }
+      ],
+      "tags": {
+        "brand": "Mercure",
+        "brand:wikidata": "Q1709809",
+        "name": "Mercure hotel",
+        "tourism": "hotel",
+        "type": "multipolygon"
+      }
+    }
+  ]
+}

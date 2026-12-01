@@ -1,0 +1,25 @@
+
+
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-loyalty ===== */
+.pms-hotel-partner .pms-loyalty .biz-filters{display:flex;flex-wrap:wrap;align-items:end;gap:11px;background:#fff;border:1px solid #dce8ed;border-radius:12px;padding:14px}
+.pms-hotel-partner .pms-loyalty .biz-panel{max-width:100%;margin:0;border:1px solid #dce8ed;border-radius:13px;background:#fff;padding:21px}
+.pms-hotel-partner .pms-loyalty .biz-panel-body{max-width:920px}
+.pms-hotel-partner .pms-loyalty .biz-dialog-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:end}
+.pms-hotel-partner .pms-loyalty .biz-dialog-form>.biz-check,.pms-hotel-partner .pms-loyalty .biz-dialog-form>.biz-note,.pms-hotel-partner .pms-loyalty .biz-dialog-form>.biz-actions{grid-column:1/-1}
+.pms-hotel-partner .pms-loyalty .biz-check{padding:13px;background:#edf8f4;border:1px solid #c9e8dd;border-radius:10px}
+.pms-hotel-partner .pms-loyalty .biz-note{color:#58747e;line-height:1.7}
+@media(max-width:700px){.pms-hotel-partner .pms-loyalty .biz-dialog-form{grid-template-columns:1fr}}
+
+/* Đổi điểm: form chính sách và quy đổi điểm. */
+.pms-hotel-partner .pms-loyalty .biz-panel h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+.pms-hotel-partner .pms-loyalty .biz-dialog-form label {
+  color: #496775;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pms-hotel-partner .pms-loyalty .biz-panel-body {
+  line-height: 1.65;
+}

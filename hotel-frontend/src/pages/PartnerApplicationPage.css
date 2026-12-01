@@ -1,0 +1,275 @@
+.partner-application {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 24px;
+  display: grid;
+  gap: 20px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
+.partner-application label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.partner-application input,
+.partner-application select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.application-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.partner-application button {
+  padding: 10px 16px;
+  background: #155eef;
+  color: #fff;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.partner-application button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.partner-application-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.application-error,
+.application-notice {
+  padding: 16px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.application-error {
+  color: #991b1b;
+  background: #fef2f2;
+}
+
+.application-notice {
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+@media (max-width: 640px) {
+  .partner-application {
+    margin: 16px;
+    padding: 16px;
+  }
+
+  .application-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* VOYNESTA — consistent interface, October 2026 */
+.partner-application {
+  max-width: 1320px;
+  margin: auto;
+  padding: 26px;
+  color: #183b4c;
+}
+
+.partner-application > header {
+  padding: 30px;
+  border-radius: 18px;
+  background: linear-gradient(115deg, #123c4e, #0f5d62);
+  color: #fff;
+}
+
+.partner-application > header h1 {
+  margin: 10px 0;
+  color: #fff;
+  font-size: clamp(25px, 3vw, 34px);
+  line-height: 1.4;
+}
+
+.partner-application > header p {
+  color: #d4e9ec;
+  max-width: 740px;
+}
+
+.voy-application-eyebrow {
+  color: #9ce0d2;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .065em;
+}
+
+.partner-application > .partner-application-actions {
+  margin: 20px 0;
+}
+
+.partner-application .voy-application-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  align-items: start;
+  gap: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.voy-application-intro {
+  margin-bottom: 20px;
+}
+
+.voy-application-intro h2 {
+  margin: 0 0 7px;
+  color: #173a4a;
+  font-size: 23px;
+}
+
+.voy-application-section {
+  margin-bottom: 22px;
+  padding: 25px;
+  border: 1px solid #d9e6ed;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 24px #153b4c04;
+}
+
+.voy-application-section > header {
+  display: flex;
+  align-items: start;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.voy-application-section > header > b {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: #076f65;
+  background: #e0f3ec;
+}
+
+.voy-application-section h3 {
+  margin: 0 0 5px;
+  color: #163a4b;
+  font-size: 19px;
+}
+
+.voy-application-section p {
+  margin: 0;
+  color: #4d6271;
+}
+
+.voy-application-section label {
+  color: #263f52;
+  font-weight: 650;
+}
+
+.voy-application-section input {
+  min-height: 46px;
+  background: #f1f7fc;
+  border: 1px solid #ccdde6;
+  border-radius: 9px;
+  padding: 11px 13px;
+  color: #143343;
+}
+
+.voy-application-summary {
+  position: sticky;
+  top: 95px;
+  padding: 26px;
+  border: 1px solid #cddfe5;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 8px 26px #133d4b08;
+}
+
+.voy-application-summary .voy-application-eyebrow {
+  color: #007a72;
+}
+
+.voy-application-summary h2 {
+  margin: 11px 0;
+  color: #183c4c;
+  font-size: 23px;
+  line-height: 1.4;
+}
+
+.voy-application-summary ol {
+  padding-left: 21px;
+  color: #3b5365;
+}
+
+.voy-application-summary li {
+  margin: 13px 0;
+}
+
+.voy-application-commission {
+  display: grid;
+  gap: 7px;
+  margin: 20px 0;
+  padding: 20px;
+  border-radius: 11px;
+  background: #e8f4ef;
+}
+
+.voy-application-commission span {
+  color: #2e5b57;
+  font-weight: 650;
+}
+
+.voy-application-commission strong {
+  color: #086d61;
+  font-size: 34px;
+}
+
+.voy-application-summary > button {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 8px;
+  background: #007f79;
+  color: #fff;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+@media (max-width: 950px) {
+  .partner-application .voy-application-form {
+    grid-template-columns: 1fr;
+  }
+
+  .voy-application-summary {
+    position: static;
+  }
+
+}
+
+@media (max-width: 600px) {
+  .partner-application {
+    padding: 15px;
+  }
+
+  .partner-application > header,
+  .voy-application-section {
+    padding: 20px;
+  }
+
+}

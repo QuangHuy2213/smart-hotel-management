@@ -1,0 +1,2663 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-11T13:52:05Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 1166227096,
+      "lat": 10.2509972,
+      "lon": 103.9443771,
+      "tags": {
+        "ele": "13.71",
+        "name": "Chen Sea Resort",
+        "tourism": "hotel",
+        "website": "https://www.chensea-resort.com/",
+        "wpt_symbol": "Dot"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1606049784,
+      "lat": 10.2685721,
+      "lon": 103.9351489,
+      "tags": {
+        "name": "Freedomland",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1650587765,
+      "lat": 10.2142337,
+      "lon": 103.9593468,
+      "tags": {
+        "name": "Orient Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1650599453,
+      "lat": 10.2061301,
+      "lon": 103.9629121,
+      "tags": {
+        "name": "T90 Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1650599462,
+      "lat": 10.2101767,
+      "lon": 103.9610405,
+      "tags": {
+        "name": "Sao Mai Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1650607894,
+      "lat": 10.1946448,
+      "lon": 103.9670165,
+      "tags": {
+        "name": "South Wind Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1650607975,
+      "lat": 10.1940291,
+      "lon": 103.9652344,
+      "tags": {
+        "name": "Le Veranda Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1650622924,
+      "lat": 10.2066601,
+      "lon": 103.962561,
+      "tags": {
+        "name": "A74 Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1650671989,
+      "lat": 10.2938374,
+      "lon": 103.9044877,
+      "tags": {
+        "disused": "yes",
+        "name": "Chez Carole Resort",
+        "note": "temporarily closed",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1753228002,
+      "lat": 10.3078331,
+      "lon": 103.8646772,
+      "tags": {
+        "amenity": "restaurant",
+        "email": "bamboophuquoc@gmail.com",
+        "is_in:country": "Vietnam",
+        "is_in:island": "Phu Quoc",
+        "name": "Bamboo",
+        "phone": "+84 (0) 77281.0345",
+        "tourism": "hotel",
+        "website": "https://bamboophuquoc.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1753228022,
+      "lat": 10.18541,
+      "lon": 103.9661664,
+      "tags": {
+        "name": "Beach Club",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1787713262,
+      "lat": 10.1989893,
+      "lon": 103.9638189,
+      "tags": {
+        "check_date": "2026-01-07",
+        "name": "Hiep Thanh Resort",
+        "name:vi": "Resort Hiệp Thạnh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1954274163,
+      "lat": 10.1806345,
+      "lon": 103.9681185,
+      "tags": {
+        "name": "Cuu Long Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2093881902,
+      "lat": 10.1995792,
+      "lon": 103.9641202,
+      "tags": {
+        "name": "Tropicana Resort",
+        "tourism": "hotel",
+        "website": "www.tropicana.phuquoc.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2122324522,
+      "lat": 10.3058952,
+      "lon": 103.8615584,
+      "tags": {
+        "is_in:country": "Vietnam",
+        "is_in:island": "Phu Quoc",
+        "name": "Mai Phuong Beach Resort",
+        "tourism": "hotel",
+        "website": "http://maiphuongphuquoc.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3175002571,
+      "lat": 10.1929805,
+      "lon": 103.9674062,
+      "tags": {
+        "addr:city": "Duong Dong",
+        "addr:district": "Phu Quoc",
+        "addr:housenumber": "149",
+        "addr:province": "Kien Giang",
+        "addr:street": "Trần Hưng Đạo",
+        "name": "Coi Nguon Resort",
+        "phone": "0773980206",
+        "smoking": "yes",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3196581623,
+      "lat": 10.1829558,
+      "lon": 103.9677296,
+      "tags": {
+        "name": "Salinda Premium",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3205448187,
+      "lat": 10.1970829,
+      "lon": 103.9687837,
+      "tags": {
+        "name": "Sunset Hill Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3251395262,
+      "lat": 10.1894405,
+      "lon": 103.9685843,
+      "tags": {
+        "email": "reservations@lananhphuquoc.com.vn",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Lan Anh Garden Resort",
+        "phone": "+84 773 985 985",
+        "stars": "2",
+        "tourism": "hotel",
+        "website": "https://lananhphuquoc.com.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3319583923,
+      "lat": 10.2607071,
+      "lon": 103.9340597,
+      "tags": {
+        "fax": "+84 77 399 6685",
+        "name": "Blue Sea Resort",
+        "phone": "+84 77 399 6684",
+        "tourism": "hotel",
+        "website": "http://bluesearesort.net/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3319583925,
+      "lat": 10.2585086,
+      "lon": 103.9359637,
+      "tags": {
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Mango Bay Resort",
+        "phone": "+84 773 981 693",
+        "tourism": "hotel",
+        "website": "https://mangobayphuquoc.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3320087390,
+      "lat": 10.1943746,
+      "lon": 103.967753,
+      "tags": {
+        "addr:city": "Phu Quoc Island",
+        "addr:housenumber": "143",
+        "addr:street": "Tran Hung Dao Street",
+        "name": "Paradise Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3413817007,
+      "lat": 10.2204491,
+      "lon": 103.9655405,
+      "tags": {
+        "addr:city": "Dương Đông",
+        "addr:street": "Nguyễn Huệ",
+        "addr:subdistrict": "KP 5",
+        "name": "Kim Hông Ngoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3561662109,
+      "lat": 10.2084134,
+      "lon": 103.961314,
+      "tags": {
+        "addr:housenumber": "62",
+        "addr:street": "Trần Hưng Đạo",
+        "name": "Saigon - Phu Quoc Resort & Spa",
+        "tourism": "hotel",
+        "website": "https://sgphuquocresort.com.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4068098711,
+      "lat": 10.3738307,
+      "lon": 103.8580983,
+      "tags": {
+        "email": "giobienphuquoc@gmail.com",
+        "name": "Gio Bien Resort",
+        "phone": "+84 773 845507",
+        "tourism": "hotel",
+        "website": "https://www.giobienphuquoc.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4068098712,
+      "lat": 10.3741842,
+      "lon": 103.8587903,
+      "tags": {
+        "email": "info@goldcoastphuquoc.com",
+        "name": "Gold Coast Resort",
+        "phone": "+84 773 989 278",
+        "tourism": "hotel",
+        "website": "www.goldcoastphuquoc.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4068098714,
+      "lat": 10.3755614,
+      "lon": 103.8543272,
+      "tags": {
+        "email": "info@peppercornbeach.com",
+        "name": "Peppercorn Beach Resort",
+        "phone": "+84 (0) 77 3989 567",
+        "tourism": "hotel",
+        "website": "https://www.peppercornbeach.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4068135664,
+      "lat": 10.2007166,
+      "lon": 103.9716538,
+      "tags": {
+        "name": "Daisy Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4068135673,
+      "lat": 10.1858366,
+      "lon": 103.9689955,
+      "tags": {
+        "name": "Quoc Thang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4068135675,
+      "lat": 10.195935,
+      "lon": 103.9683956,
+      "tags": {
+        "name": "Rum Bungalows",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4068135678,
+      "lat": 10.186863,
+      "lon": 103.9688657,
+      "tags": {
+        "name": "Sun & Sea",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4068135679,
+      "lat": 10.1945283,
+      "lon": 103.9659891,
+      "tags": {
+        "name": "T&T",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4068135683,
+      "lat": 10.1988301,
+      "lon": 103.9686142,
+      "tags": {
+        "name": "Truong Thinh Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4089316786,
+      "lat": 10.1913418,
+      "lon": 103.9670551,
+      "tags": {
+        "addr:city": "Duong Dong",
+        "addr:district": "Phu Quoc",
+        "addr:housenumber": "155",
+        "addr:postcode": "920000",
+        "addr:province": "Kien Giang",
+        "addr:street": "Trần Hưng Đạo",
+        "addr:subdistrict": "DƯƠNG ĐÔNG",
+        "internet_access": "yes;wlan",
+        "internet_access:fee": "customers",
+        "leisure": "resort",
+        "name": "HẠNH NGỌC RESORT;Hanh Ngoc Bungalow",
+        "name:en": "Hanh Ngoc Bungalow",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4151477656,
+      "lat": 10.1950054,
+      "lon": 103.9640359,
+      "tags": {
+        "name": "Phu Quoc Kim Bungalows",
+        "tourism": "hotel",
+        "website": "http://phuquockimbungalows.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4180093400,
+      "lat": 10.1887859,
+      "lon": 103.9668526,
+      "tags": {
+        "addr:street": "Trần Hưng Đạo",
+        "internet_access": "wlan",
+        "name": "Long Beach Resort",
+        "phone": "+84 773 981818",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4206125489,
+      "lat": 10.2632766,
+      "lon": 103.9392854,
+      "tags": {
+        "name": "La Casa Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4206567289,
+      "lat": 10.2588748,
+      "lon": 103.9383906,
+      "tags": {
+        "name": "Vela Phu Quoc Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4223453789,
+      "lat": 10.1929933,
+      "lon": 103.9648874,
+      "tags": {
+        "addr:street": "118/12 Tran Hung Dao Street - 7 ward Duong Dong - Phu Quoc Island",
+        "email": "info@lienhiepthanhresort.com",
+        "internet_access": "wlan",
+        "name": "Lien Hiep Thanh Resort",
+        "phone": "+84 773 847 583",
+        "tourism": "hotel",
+        "website": "http://www.lienhiepthanhresort.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4258483591,
+      "lat": 10.2617517,
+      "lon": 103.9389106,
+      "tags": {
+        "name": "cottage village",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4381725890,
+      "lat": 10.2034832,
+      "lon": 103.9646836,
+      "tags": {
+        "addr:city": "Phu Quoc",
+        "addr:housenumber": "103",
+        "addr:postcode": "920000",
+        "addr:province": "Kien Giang",
+        "addr:street": "Trần Hưng Đạo",
+        "addr:subdistrict": "Duong Dong",
+        "description": "Canary Inn Phu Quoc is located on the main street of Duong Dong town and maximum 10 minutes walking to the downtown or to the beach. Besides, a groceries store for any personal items is cross the street and scooter renting located right next door.",
+        "email": "canaryinnphuquoc@gmail.com",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Quality Inn",
+        "name:en": "Canary Inn Phu Quoc",
+        "note": "Hotline: +84989616233",
+        "operator": "canaryinnphuquoc@gmail.com",
+        "smoking": "outside",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4428857293,
+      "lat": 10.1871224,
+      "lon": 103.9720184,
+      "tags": {
+        "atm": "no",
+        "description": "Hotel cabins",
+        "internet_access": "wlan",
+        "name": "The Simplest Phu Quoc village",
+        "opening_hours": "24/7",
+        "tourism": "hotel",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4451618789,
+      "lat": 10.1287774,
+      "lon": 103.9804778,
+      "tags": {
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "leisure": "beach_resort",
+        "name": "Novotel Phu Quoc Resort",
+        "operator": "Novotel",
+        "stars": "5",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4460863324,
+      "lat": 10.2681391,
+      "lon": 103.9283411,
+      "tags": {
+        "name": "Bo Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4516597191,
+      "lat": 10.203276,
+      "lon": 103.9625384,
+      "tags": {
+        "name": "Orange resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4623412289,
+      "lat": 10.198946,
+      "lon": 103.9685821,
+      "tags": {
+        "addr:housenumber": "127D",
+        "addr:street": "Trần Hưng Đạo",
+        "internet_access": "wlan",
+        "name": "Lucky PhuQuoc Hotel",
+        "name:ru": "Lucky PhuQuoc Hotel",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4625879491,
+      "lat": 10.1968336,
+      "lon": 103.9687595,
+      "tags": {
+        "name": "Q Hao",
+        "name:vi": "Q Hao",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4628950183,
+      "lat": 10.2236921,
+      "lon": 103.9581673,
+      "tags": {
+        "name": "Huu Le Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4661428020,
+      "lat": 10.2223052,
+      "lon": 103.9625468,
+      "tags": {
+        "addr:housenumber": "96",
+        "addr:postcode": "10000",
+        "addr:street": "Nguyễn Trung Trực",
+        "email": "contact@alanislodge.com",
+        "name": "Khách sạn Alanis Phú Quốc",
+        "name:en": "Alanis Lodge Phu quoc",
+        "phone": "0933551769",
+        "tourism": "hotel",
+        "website": "https://www.alanislodge.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4740974129,
+      "lat": 10.2615591,
+      "lon": 103.933272,
+      "tags": {
+        "addr:housenumber": "1",
+        "internet_access": "wlan",
+        "name": "Sea Sense Resort",
+        "name:en": "Sea Sense Resort",
+        "name:ru": "Sea Sense Resort",
+        "name:vi": "Sea Sense Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4804053422,
+      "lat": 10.2141132,
+      "lon": 103.9593163,
+      "tags": {
+        "addr:housenumber": "17",
+        "addr:street": "Trần Hưng Đạo",
+        "email": "nhanghithaovan@gmail.com",
+        "internet_access": "wlan",
+        "name": "Nha Nghi Thao van",
+        "opening_hours": "24/7",
+        "operator": "Thao Van",
+        "phone": "0773848861",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4810010494,
+      "lat": 10.2001763,
+      "lon": 103.968525,
+      "tags": {
+        "addr:city": "Dương Đông",
+        "addr:street": "Trần Hưng Đạo",
+        "addr:subdistrict": "Kiên Giang",
+        "email": "ngoannguyenpq@gmail.com",
+        "internet_access": "yes",
+        "internet_access:fee": "yes",
+        "name": "Trung Huynh Bungalow",
+        "phone": "+84966770883",
+        "rooms": "13",
+        "stars": "1",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4950697521,
+      "lat": 10.2565582,
+      "lon": 103.9440485,
+      "tags": {
+        "addr:housenumber": "tổ 7",
+        "addr:street": "đường Dinh Bà",
+        "name": "Golden Topaz Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4968899725,
+      "lat": 10.2586748,
+      "lon": 103.9392417,
+      "tags": {
+        "name": "Tropical Garden Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4968899726,
+      "lat": 10.2627564,
+      "lon": 103.9399999,
+      "tags": {
+        "name": "Tropical Garden Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5003536536,
+      "lat": 10.1790528,
+      "lon": 103.9838298,
+      "tags": {
+        "name": "Emis",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5128215052,
+      "lat": 10.2135886,
+      "lon": 103.9637669,
+      "tags": {
+        "name": "Hotel Phu Quoq",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5290673737,
+      "lat": 10.1868084,
+      "lon": 103.9716885,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Phu Quoc Valley Resort",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5317531081,
+      "lat": 10.1944607,
+      "lon": 103.9664642,
+      "tags": {
+        "name": "Terrace Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5342339923,
+      "lat": 10.2063333,
+      "lon": 103.9633622,
+      "tags": {
+        "name": "Bien Xanh Hotel",
+        "name:en": "Blue Ocean Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5424811051,
+      "lat": 10.2054648,
+      "lon": 103.9640814,
+      "tags": {
+        "addr:housenumber": "89",
+        "addr:street": "Tran Hung Dao",
+        "name": "Boulevard Hotel",
+        "phone": "+84 297 3978 989",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5433149321,
+      "lat": 10.188594,
+      "lon": 103.9719331,
+      "tags": {
+        "name": "Kim xuan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5735595321,
+      "lat": 10.1839085,
+      "lon": 103.9706751,
+      "tags": {
+        "name": "Nhat huy bungalow",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5735595322,
+      "lat": 10.1830707,
+      "lon": 103.9712141,
+      "tags": {
+        "name": "Nhat Huy Bungalow",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6030971185,
+      "lat": 10.2626666,
+      "lon": 103.9318115,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Sea Sense Resort reception",
+        "name:ru": "Sea Sense Resort лобби",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6070092826,
+      "lat": 10.3084486,
+      "lon": 103.8773574,
+      "tags": {
+        "brand": "Fusion Resorts",
+        "name": "Fusion Resort Phu Quoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6092535782,
+      "lat": 10.1949928,
+      "lon": 103.9638958,
+      "tags": {
+        "addr:housenumber": "Alley 118",
+        "addr:street": "Alley 118, Tran Hung Dao Street",
+        "email": "Phuongbinhhouse@gmail.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Phoung Binh House",
+        "phone": "(+84) 02973 994 101",
+        "stars": "3",
+        "tourism": "hotel",
+        "website": "http://phoungbinhhouse.com",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6140971685,
+      "lat": 10.2036154,
+      "lon": 103.9646812,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Lam Ha Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6211288785,
+      "lat": 10.2062483,
+      "lon": 103.9617242,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Thien Hai Son Resort",
+        "name:en": "Hawaii Resort Phu Quoc",
+        "tourism": "hotel",
+        "website": "http://phuquocthienhaison.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6352425335,
+      "lat": 10.2057599,
+      "lon": 103.9652943,
+      "tags": {
+        "addr:housenumber": "91/2D",
+        "name": "Mai Binh Phuong Bungalow",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6352425344,
+      "lat": 10.2057995,
+      "lon": 103.9643367,
+      "tags": {
+        "name": "Mai Phuong Binh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6353758237,
+      "lat": 10.2062799,
+      "lon": 103.9681453,
+      "tags": {
+        "name": "Bungalow Hong Bin",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6353758243,
+      "lat": 10.2055989,
+      "lon": 103.9666595,
+      "tags": {
+        "addr:housenumber": "101/5",
+        "addr:street": "Trần Hưng Đạo",
+        "name": "Axura Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6356595462,
+      "lat": 10.1820083,
+      "lon": 103.9676419,
+      "tags": {
+        "name": "Amarin resort&spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6358477328,
+      "lat": 10.1813226,
+      "lon": 103.9684993,
+      "tags": {
+        "name": "Dusit Princess",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6377712985,
+      "lat": 10.1913477,
+      "lon": 103.9713872,
+      "tags": {
+        "addr:street": "Quốc lộ 47",
+        "internet_access": "wlan",
+        "name": "Hien Mien Bungalow",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6390772785,
+      "lat": 10.2144471,
+      "lon": 103.9589219,
+      "tags": {
+        "name": "Light House Hotel",
+        "name:vi": "Light House Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6418157113,
+      "lat": 10.0334818,
+      "lon": 104.0281698,
+      "tags": {
+        "brand": "JW Marriott",
+        "brand:wikidata": "Q1067636",
+        "brand:wikipedia": "en:JW Marriott Hotels",
+        "name": "JW Marriott Phu Quoc Emerald Bay Resort & Spa",
+        "rooms": "234",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6477933185,
+      "lat": 10.2064837,
+      "lon": 103.9632533,
+      "tags": {
+        "addr:street": "Trần Hưng Đạo",
+        "name": "Levan Hotel",
+        "name:ru": "Отель Levan Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6483568743,
+      "lat": 10.0183546,
+      "lon": 104.0151512,
+      "tags": {
+        "addr:city": "An Thoi",
+        "addr:housenumber": "60-62",
+        "addr:street": "Nguyễn Văn Cừ",
+        "name": "Khách Sạn Phùng Hưng",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6991517685,
+      "lat": 10.1845303,
+      "lon": 103.9699297,
+      "tags": {
+        "addr:city": "Phú Quốc",
+        "addr:district": "Dương Tơ",
+        "addr:postcode": "922210",
+        "addr:province": "Kiên Giang",
+        "addr:street": "Trần Hưng Đạo",
+        "addr:subdistrict": "Cửa Lấp",
+        "brand": "An Nhien",
+        "ele": "5",
+        "email": "annhienretreat@gmail.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "An Nhien retreat",
+        "name:vi": "An Nhien Retreat",
+        "phone": "+84 906141739",
+        "rooms": "24",
+        "tourism": "hotel",
+        "website": "https://annhienretreat.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7026393651,
+      "lat": 10.1893155,
+      "lon": 103.9720372,
+      "tags": {
+        "name": "Sun & Wind Paradise Bungalow",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7043123585,
+      "lat": 10.3074579,
+      "lon": 103.8644812,
+      "tags": {
+        "name": "Bamboo Cottages",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7112331486,
+      "lat": 10.2044399,
+      "lon": 103.9635936,
+      "tags": {
+        "addr:housenumber": "88/1",
+        "addr:street": "Trần Hưng Đạo",
+        "internet_access": "wlan",
+        "name": "OYO 366 Amelia Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7149358485,
+      "lat": 10.2107616,
+      "lon": 103.9611146,
+      "tags": {
+        "description:ru": "относительно новый отель, но уже есть на букинге",
+        "internet_access": "wlan",
+        "name": "Stellar",
+        "tourism": "hotel",
+        "website": "https://stellarphuquoc.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7200746687,
+      "lat": 10.3856884,
+      "lon": 104.0674999,
+      "tags": {
+        "addr:street": "Xã Bãi Thom",
+        "email": "quochuy@eztrip.vn",
+        "internet_access": "wlan",
+        "name": "Bãi Thom Retreat",
+        "name:en": "Bai Thom Retreat",
+        "name:fr": "Bai Thom Retreat",
+        "phone": "0902416767",
+        "tourism": "hotel",
+        "website": "https://www.facebook.com/baithomretreat/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7202302485,
+      "lat": 10.261248,
+      "lon": 103.9387498,
+      "tags": {
+        "addr:street": "Đường tỉnh 45",
+        "internet_access": "wlan",
+        "name": "Phú Vy Bungalows",
+        "name:en": "Phu Vy Bungalows",
+        "operator": "Tuàn",
+        "phone": "+849858893556",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7822275885,
+      "lat": 10.2934214,
+      "lon": 103.9115485,
+      "tags": {
+        "name": "Phuquoc Ecolodge",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10182443118,
+      "lat": 10.1324574,
+      "lon": 103.9845258,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "MTown Hotel & Residences Phu Quoc",
+        "name:vi": "SS12 Sonasea Villas & Resort Dương Tơ",
+        "phone": "+84 90 318 58 36",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10665124205,
+      "lat": 10.2202955,
+      "lon": 104.0720709,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Lotus Home",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10676055257,
+      "lat": 10.2917059,
+      "lon": 103.898977,
+      "tags": {
+        "name": "Green Bay Pho Quoc Ressort & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10736272923,
+      "lat": 10.1795264,
+      "lon": 103.9746547,
+      "tags": {
+        "name": "Santa Garden Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10736657729,
+      "lat": 10.2926244,
+      "lon": 103.9124242,
+      "tags": {
+        "name": "Eco Lagoon",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10736672296,
+      "lat": 10.2931151,
+      "lon": 103.9117012,
+      "tags": {
+        "name": "HT Holiday Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10741667621,
+      "lat": 10.2001399,
+      "lon": 103.9707514,
+      "tags": {
+        "name": "Star Hill Village Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11373456236,
+      "lat": 10.1950114,
+      "lon": 103.9646788,
+      "tags": {
+        "addr:city": "Phu Quoc Island",
+        "addr:postcode": "920000",
+        "addr:province": "Kien Giang",
+        "addr:street": "Hẻm 118 Trần Hưng Đạo, Dương Đông, Phú Quốc. 920000",
+        "air_conditioning": "yes",
+        "bar": "yes",
+        "brand": "Bon Bon Bungalow Phu Quoc",
+        "contact:facebook": "https://www.facebook.com/BonBonBungalow",
+        "email": "phuquocbonbon@gmail.com",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Bon Bon Bungalow Phu Quoc",
+        "phone": "+84789748729",
+        "rooms": "16",
+        "tourism": "hotel",
+        "website": "https://www.facebook.com/BonBonBungalow"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11383154942,
+      "lat": 10.0308471,
+      "lon": 104.0054519,
+      "tags": {
+        "addr:city": "Thành phố Phú Quốc",
+        "addr:district": "An Thoi",
+        "addr:housenumber": "19",
+        "addr:province": "Kiên Giang",
+        "addr:street": "Venice Street",
+        "addr:subdistrict": "Sunset Town",
+        "brand": "Atina Boutique Homestay",
+        "email": "sun.law.68infinity@gmail.com",
+        "name": "Atina Boutique Homestay",
+        "phone": "+84774067555",
+        "tourism": "hotel",
+        "website": "https://www.atinahomestay.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11499885685,
+      "lat": 10.029491,
+      "lon": 104.0073728,
+      "tags": {
+        "addr:city": "Thành phố Phú Quốc",
+        "addr:postcode": "91000",
+        "addr:province": "Kiên Giang",
+        "addr:street": "Sunset Town",
+        "brand": "Curion Collection",
+        "brand:wikidata": "Q19903229",
+        "brand:wikipedia": "en:Curio",
+        "building": "yes",
+        "building:levels": "6",
+        "contact:facebook": "https://www.facebook.com/lafestaphuquoc",
+        "contact:instagram": "https://www.instagram.com/lafestaphuquoc/",
+        "email": "pqcpq_res@hilton.com",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "La Festa Phu Quoc, Curio Collection by Hilton",
+        "operator": "Hilton",
+        "phone": "+84 297 352 5555",
+        "rooms": "197",
+        "stars": "5",
+        "tourism": "hotel",
+        "website": "https://www.hilton.com/en/hotels/pqcpqqq-la-festa-phu-quoc/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11659099069,
+      "lat": 10.2446464,
+      "lon": 103.9493905,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "The Shells Resort & Spa",
+        "name:en": "The Shells Resort & Spa Phu Quoc",
+        "phone": "+842973718888",
+        "tourism": "hotel",
+        "website": "https://shellsresort.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11932329850,
+      "lat": 10.2458396,
+      "lon": 103.9868449,
+      "tags": {
+        "name": "H&A House 158",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11932334227,
+      "lat": 10.2331594,
+      "lon": 103.9935746,
+      "tags": {
+        "name": "Waterfall Phú Quốc Homestay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11932334234,
+      "lat": 10.2349299,
+      "lon": 103.9929248,
+      "tags": {
+        "name": "Nhà nghỉ Minh nghĩa 1",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11932334242,
+      "lat": 10.2332063,
+      "lon": 103.9907375,
+      "tags": {
+        "name": "Nhà nghỉ PHÚ AN BÌNH",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11932334252,
+      "lat": 10.2313514,
+      "lon": 103.9922999,
+      "tags": {
+        "name": "Phu Quoc Blue Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11932334255,
+      "lat": 10.2310999,
+      "lon": 103.9914912,
+      "tags": {
+        "name": "CENTER PHÚ QUỐC",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12073653650,
+      "lat": 10.1989991,
+      "lon": 103.9685924,
+      "tags": {
+        "addr:city": "Thành phố Phú Quốc",
+        "addr:district": "Phú Quốc",
+        "addr:housenumber": "127/2",
+        "addr:postcode": "92500",
+        "addr:province": "Kiên Giang",
+        "addr:street": "Trần Hưng Đạo",
+        "addr:subdistrict": "Dương Đông",
+        "email": "info.rosettahotelphuquoc@gmail.com",
+        "internet_access": "wlan",
+        "name": "Rosetta Hotel Phu Quoc",
+        "phone": "+84 853854646",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12076569505,
+      "lat": 10.0577636,
+      "lon": 104.0175266,
+      "tags": {
+        "description": "Cette hôtel est situé pas très loin de l'aéroport, il y a de la nouriturre aux environs.",
+        "name": "Tây Tiến Bungalow",
+        "opening_hours": "24/7",
+        "tourism": "hotel",
+        "website": "https://www.taytienbungalowphuquoc.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12206408961,
+      "lat": 10.0319136,
+      "lon": 104.0052242,
+      "tags": {
+        "name": "Positano 59",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12313206801,
+      "lat": 10.2394701,
+      "lon": 104.0781332,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Cosian Bay Phu Quoc Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12339492401,
+      "lat": 10.2565782,
+      "lon": 103.9394537,
+      "tags": {
+        "contact:facebook": "https://www.facebook.com/oceanbayphuquoc",
+        "email": "info@oceanbayphuquoc.com",
+        "image": "https://photos.app.goo.gl/G49GPXv7sEpDvLKQ7",
+        "name": "Grand Ocean Bay Resort",
+        "phone": "+84 297 3909 979",
+        "tourism": "hotel",
+        "url": "https://youtu.be/B7w962UeNYY",
+        "website": "https://oceanbayphuquoc.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12346059901,
+      "lat": 10.1308696,
+      "lon": 103.9891824,
+      "tags": {
+        "name": "Best Western Premier Sonasea Phu Quoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12490279701,
+      "lat": 10.2022381,
+      "lon": 103.9667697,
+      "tags": {
+        "addr:housenumber": "111/9",
+        "addr:street": "Trần Hưng Đạo",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "level": "1",
+        "name": "Solivo Ecolodge Phu Quoc",
+        "name:en": "Solivo Ecolodge Phu Quoc",
+        "opening_hours": "24/7",
+        "phone": "0332258195",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12490283601,
+      "lat": 10.1900462,
+      "lon": 103.9739117,
+      "tags": {
+        "addr:housenumber": "5XQF+XHJ",
+        "addr:street": "Kam pốt",
+        "internet_access": "wlan",
+        "level": "1",
+        "name": "Wings Bungalow",
+        "opening_hours": "24/7",
+        "phone": "0297 3607 286",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12497412501,
+      "lat": 10.2678845,
+      "lon": 103.9374948,
+      "tags": {
+        "email": "islandlodgephuquoc@gmail.com",
+        "internet_access": "wlan",
+        "name": "Island Lodge Phu Quoc",
+        "name:en": "Island Lodge Phu Quoc",
+        "opening_hours": "24/7",
+        "phone": "+84843592110",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12520963931,
+      "lat": 10.1165987,
+      "lon": 103.9842595,
+      "tags": {
+        "name": "Elene hotel Phu Quoc",
+        "tourism": "hotel",
+        "website": "https://elenephuquoc.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12529089401,
+      "lat": 10.0370787,
+      "lon": 104.0065063,
+      "tags": {
+        "name": "Little Phu Quoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12542053601,
+      "lat": 10.1098768,
+      "lon": 103.9875052,
+      "tags": {
+        "addr:housenumber": "SK Hotel,MP-135",
+        "addr:postcode": "92509",
+        "addr:street": "Marina Square, BIM Group, Ấp Đường Bào, Dương Tơ, Phú Quốc, Kiên Gia",
+        "internet_access": "wlan",
+        "name": "SK Boutique Hotel",
+        "opening_hours": "24/7",
+        "phone": "+84 908 233 583",
+        "self_service": "yes",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12543056358,
+      "lat": 10.1166,
+      "lon": 103.9842658,
+      "tags": {
+        "name": "Anka Home",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12543059046,
+      "lat": 10.1165602,
+      "lon": 103.9841084,
+      "tags": {
+        "name": "Carp House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12581499561,
+      "lat": 10.2351195,
+      "lon": 104.0070334,
+      "tags": {
+        "addr:city": "Phú Quốc",
+        "addr:district": "Phú Quốc",
+        "addr:postcode": "92500",
+        "addr:province": "Kiên Giang",
+        "addr:street": "Bến Tràm",
+        "addr:subdistrict": "Cửa Dương",
+        "bar": "yes",
+        "brand": "Home Coffee shop",
+        "contact:facebook": "https://www.facebook.com/homestayTyUyen",
+        "email": "tyuyenhomestay@gmail.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Home Coffee shop Ty Uyen",
+        "opening_hours": "Mo-Su 06:00-23:00",
+        "phone": "+84 329869468",
+        "rooms": "12",
+        "tourism": "hotel",
+        "website": "https://www.facebook.com/homestayTyUyen"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12640854290,
+      "lat": 10.1815509,
+      "lon": 103.9846073,
+      "tags": {
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Quynh Mai Resort",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12825189902,
+      "lat": 10.1157158,
+      "lon": 103.9842833,
+      "tags": {
+        "addr:housenumber": "3",
+        "addr:street": "Đường tỉnh 975",
+        "name": "Ha Tay",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13290213130,
+      "lat": 10.2054695,
+      "lon": 103.9626237,
+      "tags": {
+        "email": "info@thienthanhphuquocresort.com.vn",
+        "name": "Thiên Thanh Phú Quốc Resort",
+        "name:en": "Thien Thanh Resort",
+        "tourism": "hotel",
+        "website": "https://thienthanhphuquocresort.com.vn"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13397297401,
+      "lat": 10.1856893,
+      "lon": 103.9686431,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Praha hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13404033601,
+      "lat": 10.133362,
+      "lon": 103.9995636,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Hoàng Đô Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13420436701,
+      "lat": 10.2314136,
+      "lon": 103.9670639,
+      "tags": {
+        "name": "Fla Village",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13432529801,
+      "lat": 10.1999363,
+      "lon": 103.968126,
+      "tags": {
+        "name": "Kls Holidays",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13432529901,
+      "lat": 10.1993269,
+      "lon": 103.9673371,
+      "tags": {
+        "name": "KLC Holidayss",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13437202908,
+      "lat": 10.1983547,
+      "lon": 103.9638641,
+      "tags": {
+        "name": "Cassia Cottage",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13535815162,
+      "lat": 10.2904498,
+      "lon": 103.9135473,
+      "tags": {
+        "air_conditioning": "yes",
+        "contact:facebook": "https://www.facebook.com/bienngotphuquoc/",
+        "email": "bienngotvn@gmail.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Bien Ngot Resort",
+        "phone": "094 486 11 22",
+        "tourism": "hotel",
+        "website": "https://www.facebook.com/bienngotphuquoc/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13586157701,
+      "lat": 10.1319716,
+      "lon": 103.9851559,
+      "tags": {
+        "name": "Anise Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13666733201,
+      "lat": 10.3170258,
+      "lon": 103.8578219,
+      "tags": {
+        "check_date": "2026-03-21",
+        "name": "Crowne Plaza",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14221897463,
+      "lat": 10.2147364,
+      "lon": 103.9587798,
+      "tags": {
+        "name": "Cát Lợi",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14269677476,
+      "lat": 10.2147361,
+      "lon": 103.9610897,
+      "tags": {
+        "name": "Thiên Phú Nghĩa",
+        "name:en": "Thien Phu Nghia",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14296359201,
+      "lat": 10.2564089,
+      "lon": 103.9429294,
+      "tags": {
+        "name": "Sweet home resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14335338401,
+      "lat": 10.1161902,
+      "lon": 103.9844212,
+      "tags": {
+        "check_date": "2026-10-31",
+        "internet_access": "wlan",
+        "name": "Cosi Beach",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14338058801,
+      "lat": 10.1788294,
+      "lon": 103.9734124,
+      "tags": {
+        "addr:street": "Suối Mây",
+        "name": "Leaf Hotel Phu Quoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14366165801,
+      "lat": 10.1885356,
+      "lon": 103.9661947,
+      "tags": {
+        "name": "WorldHotels Long Beach Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 407507165,
+      "center": {
+        "lat": 10.1848861,
+        "lon": 103.9665816
+      },
+      "nodes": [
+        4095615448,
+        4095615495,
+        4095615503,
+        4095615511,
+        4095618543,
+        4095615518,
+        4095615172,
+        4095615161,
+        4095615021,
+        4095615409,
+        4095615182,
+        4095615167,
+        4095618541,
+        4095615448
+      ],
+      "tags": {
+        "barrier": "wall",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Paris Beach Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 550539615,
+      "center": {
+        "lat": 10.1955683,
+        "lon": 103.9641875
+      },
+      "nodes": [
+        5317516230,
+        5317516231,
+        5317522778,
+        5317516232,
+        5317516233,
+        5317516230
+      ],
+      "tags": {
+        "addr:city": "Duong Dong",
+        "addr:district": "Phu Quoc",
+        "addr:province": "Kien Giang",
+        "addr:street": "Tran Hung Dao",
+        "addr:subdistrict": "Ward 7",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Arcadia Resort",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 550539852,
+      "center": {
+        "lat": 10.1952996,
+        "lon": 103.9645168
+      },
+      "nodes": [
+        5317522778,
+        5317522779,
+        5317522780,
+        5317516232,
+        5317522778
+      ],
+      "tags": {
+        "name": "Brenta Phu Quoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 550539882,
+      "center": {
+        "lat": 10.1953639,
+        "lon": 103.9649366
+      },
+      "nodes": [
+        5317527484,
+        5317527485,
+        5317527486,
+        5317527487,
+        5317527484
+      ],
+      "tags": {
+        "name": "Brenta Phu Quoc Annex",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 558599995,
+      "center": {
+        "lat": 10.1844411,
+        "lon": 103.9680546
+      },
+      "nodes": [
+        5387714391,
+        5387714392,
+        5387714393,
+        5387714394,
+        5387714391
+      ],
+      "tags": {
+        "addr:street": "Trần Hưng Đạo",
+        "addr:subdistrict": "Cửa Lấp",
+        "building": "yes",
+        "building:levels": "2",
+        "name": "Famiana",
+        "tourism": "hotel",
+        "website": "https://famianaresort.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 658719915,
+      "center": {
+        "lat": 10.146113,
+        "lon": 103.9767311
+      },
+      "nodes": [
+        6168063989,
+        6168063990,
+        6168063991,
+        6168063992,
+        6168063993,
+        6168063994,
+        6168063995,
+        6168063996,
+        6168063997,
+        6168063998,
+        6168063999,
+        6168064000,
+        6168064001,
+        6168064002,
+        6168064003,
+        6168064004,
+        6168064005,
+        6168064006,
+        6168064007,
+        6168064008,
+        6168064009,
+        6168064010,
+        6168064011,
+        6168064012,
+        6168064013,
+        6168064014,
+        6168064015,
+        6168064016,
+        6168064017,
+        6168064018,
+        6168063989
+      ],
+      "tags": {
+        "name": "Sol Beach House Phu Quoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 905676289,
+      "center": {
+        "lat": 10.1613657,
+        "lon": 103.9718416
+      },
+      "nodes": [
+        8410672325,
+        8410672326,
+        8410672327,
+        8410672328,
+        11794812646,
+        8410672329,
+        8410672330,
+        13712910381,
+        13712910380,
+        13712910379,
+        13712910378,
+        13712910377,
+        13712910376,
+        8410672331,
+        8410672325
+      ],
+      "tags": {
+        "addr:city": "Phu Quoc",
+        "addr:province": "Kien Giang",
+        "addr:subdistrict": "Duong To",
+        "air_conditioning": "yes",
+        "bar": "yes",
+        "brand": "Mercury Phu Quoc Resort & Villas",
+        "building": "villa",
+        "contact:facebook": "https://www.facebook.com/mercuryphuquoc",
+        "contact:instagram": "https://www.instagram.com/mercury.phuquoc",
+        "contact:youtube": "https://www.youtube.com/@mercuryphuquocresortandvillas",
+        "email": "info@mercuryphuquoc.vn",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Mercury Phu Quoc Resort & Villas",
+        "not:name": "Mercure Phu Quoc Resort & Villas;Mercury Phu Quoc Resort",
+        "official_name": "Mercury Phu Quoc Resort & Villas",
+        "phone": "+842976263999",
+        "reservation": "yes",
+        "rooms": "152",
+        "smoking": "outside",
+        "stars": "4",
+        "tourism": "hotel",
+        "website": "https://mercuryphuquoc.vn/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1266043525,
+      "center": {
+        "lat": 10.2013677,
+        "lon": 103.9638987
+      },
+      "nodes": [
+        11760533340,
+        11760533358,
+        11760533343,
+        11760533341,
+        11760533340
+      ],
+      "tags": {
+        "addr:housenumber": "98/1",
+        "addr:postcode": "92509",
+        "addr:street": "Trần Hưng Đạo",
+        "building": "hotel",
+        "email": "sohophuquoc@gmai.com",
+        "internet_access": "wlan",
+        "name": "SOHO INN",
+        "opening_hours": "24/7",
+        "phone": "+84866863368",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1266043528,
+      "center": {
+        "lat": 10.2003518,
+        "lon": 103.9637819
+      },
+      "nodes": [
+        11760533360,
+        11760533365,
+        11760533338,
+        11760533362,
+        11760533360
+      ],
+      "tags": {
+        "building": "hotel",
+        "internet_access": "wlan",
+        "name": "Nesta Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1266472566,
+      "center": {
+        "lat": 10.2007568,
+        "lon": 103.9638791
+      },
+      "nodes": [
+        11763671072,
+        11763671071,
+        11763671073,
+        11763671070,
+        11763671072
+      ],
+      "tags": {
+        "building": "hotel",
+        "building:levels": "9",
+        "image": "https://photos.app.goo.gl/fTfEcKYNfPBaamHRA",
+        "name": "AVS HOTEL PHU QUOC",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1270360752,
+      "center": {
+        "lat": 10.3241902,
+        "lon": 103.8585638
+      },
+      "nodes": [
+        11795376001,
+        11795376197,
+        11795376130,
+        11795375982,
+        11795324065,
+        11795376081,
+        11795324049,
+        11795376183,
+        11795376001
+      ],
+      "tags": {
+        "building": "hotel",
+        "building:levels": "8",
+        "image": "https://photos.app.goo.gl/6rPBicFGSjBZY4238",
+        "name": "Vinholidays Fiesta Phu Quoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1270360759,
+      "center": {
+        "lat": 10.3232568,
+        "lon": 103.8564327
+      },
+      "nodes": [
+        11795376021,
+        11795376055,
+        11795376094,
+        11795376145,
+        11795376049,
+        11795376127,
+        11795376059,
+        11795375973,
+        11795376074,
+        11795376098,
+        11795376176,
+        11795376095,
+        11795376188,
+        11795376139,
+        11795376050,
+        11795375986,
+        11795376021
+      ],
+      "tags": {
+        "brand": "Wyndham Garden",
+        "brand:wikidata": "Q112144847",
+        "building": "hotel",
+        "building:levels": "8",
+        "image": "https://photos.app.goo.gl/Ktm4KgGBcXvGRLZV7",
+        "name": "Wyndham Garden Grandworld Phu Quoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1272195371,
+      "center": {
+        "lat": 10.2153783,
+        "lon": 103.9581573
+      },
+      "nodes": [
+        11813636435,
+        11813554762,
+        11813636417,
+        11813636411,
+        11813636386,
+        11813636400,
+        11813636416,
+        11813636379,
+        11813636404,
+        11813636435
+      ],
+      "tags": {
+        "building": "hotel",
+        "contact:facebook": "https://www.facebook.com/seashellspq",
+        "email": "reservation@seashellshotel.vn",
+        "image": "https://photos.app.goo.gl/eCw34UzdJxgfxmVi9",
+        "name": "Seashells Phu Quoc Hotel & Spa",
+        "phone": "+842977300999",
+        "tourism": "hotel",
+        "website": "https://www.seashellshotel.vn/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1279286824,
+      "center": {
+        "lat": 10.0181434,
+        "lon": 104.0152517
+      },
+      "nodes": [
+        13676294395,
+        13676294396,
+        13676294399,
+        13676294398,
+        13676294397,
+        11876036655,
+        11876036654,
+        13676294400,
+        13676323501,
+        13676323504,
+        13676323503,
+        13676323502,
+        13676294395
+      ],
+      "tags": {
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/phunghungboutique",
+        "contact:youtube": "https://www.youtube.com/channel/UC9RuhZgGuINxkj1RKhxiWIg",
+        "email": "phunghunghotel@gmail.com",
+        "image": "https://photos.app.goo.gl/F2oF7uBG84j1EjMGA",
+        "name": "Phung Hung Boutique Hotel",
+        "phone": "+84 297 3991 929",
+        "tourism": "hotel",
+        "website": "https://phunghunghotel.vn/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1283087247,
+      "center": {
+        "lat": 10.2570177,
+        "lon": 103.9388553
+      },
+      "nodes": [
+        11905771235,
+        13671783965,
+        3319583924,
+        13671783966,
+        11905771233,
+        11905771234,
+        11905771237,
+        11905771235
+      ],
+      "tags": {
+        "building": "yes",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Coco Palm Resort",
+        "phone": "+84 773 987 979",
+        "tourism": "hotel",
+        "website": "http://cocopalmphuquoc.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1287348369,
+      "center": {
+        "lat": 10.2284341,
+        "lon": 103.956288
+      },
+      "nodes": [
+        11939395149,
+        11939395146,
+        11939395145,
+        11939395147,
+        11939395151,
+        11939395152,
+        11939395150,
+        11939395149
+      ],
+      "tags": {
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/FishermanHomestayPQ/",
+        "email": "pq.fisherman@gmail.com",
+        "image": "https://photos.app.goo.gl/edQCvYcWpj5zLA1k9",
+        "name": "Fisherman Homestay",
+        "phone": "+84 98 630 25 49",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1287649767,
+      "center": {
+        "lat": 10.0286823,
+        "lon": 104.0085363
+      },
+      "nodes": [
+        11941956317,
+        11941956310,
+        11941956311,
+        11941956312,
+        11941956315,
+        11941956314,
+        11941956313,
+        11941956316,
+        11941956319,
+        11941956318,
+        11941956317
+      ],
+      "tags": {
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/p/Times-Corner-Amalfi-61571651927582/",
+        "email": "amalfi@timescornerhotel.com",
+        "image": "https://photos.app.goo.gl/nFaydyK91YxtrsJh8",
+        "name": "Times Corner Amalfi Hotel",
+        "phone": "+84 81 233 1199",
+        "tourism": "hotel",
+        "website": "https://timescornerphuquoc.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1292342936,
+      "center": {
+        "lat": 10.2143413,
+        "lon": 103.9594092
+      },
+      "nodes": [
+        11980612059,
+        11980612056,
+        11980612057,
+        11980612058,
+        11980612059
+      ],
+      "tags": {
+        "building": "yes",
+        "email": "monacohotelphuquoc@gmail.com",
+        "image": "https://photos.app.goo.gl/83tWCoAo3DfoU2LC8",
+        "name": "MONACO HOTEL",
+        "phone": "+84565225599",
+        "tourism": "hotel",
+        "website": "https://monacohotelphuquoc.com.vn/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1292343025,
+      "center": {
+        "lat": 10.2161179,
+        "lon": 103.9582219
+      },
+      "nodes": [
+        11980630421,
+        11980630416,
+        11980630415,
+        11980630420,
+        11980630419,
+        11980630417,
+        2590496222,
+        13665598193,
+        13665598194,
+        11980630418,
+        11980630421
+      ],
+      "tags": {
+        "building": "yes",
+        "image": "https://photos.app.goo.gl/PbzSYSgH4MkkuXNX7",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Nhà Nghỉ Phú Quốc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1327474862,
+      "center": {
+        "lat": 10.1882579,
+        "lon": 103.979016
+      },
+      "nodes": [
+        12281171900,
+        12281412601,
+        12281412625,
+        12281412602,
+        12281412603,
+        12281412604,
+        12281171900
+      ],
+      "tags": {
+        "landuse": "residential",
+        "name": "Valley Sen Bungalow",
+        "surface": "grass/trees",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1327474866,
+      "center": {
+        "lat": 10.1885185,
+        "lon": 103.979901
+      },
+      "nodes": [
+        12281412624,
+        12281412602,
+        12281412625,
+        12281412626,
+        12281412627,
+        12281412624
+      ],
+      "tags": {
+        "landuse": "residential",
+        "name": "Valley Village Phu Quoc",
+        "surface": "grass/trees",
+        "tourism": "hotel",
+        "website": "https://www.valleyvillagephuquoc.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1327486767,
+      "center": {
+        "lat": 10.1837672,
+        "lon": 103.9700011
+      },
+      "nodes": [
+        12281471571,
+        12281471572,
+        12281471573,
+        12281471574,
+        12281471575,
+        12281471576,
+        12281091176,
+        12282062222,
+        12281091175,
+        12281091174,
+        12281091173,
+        12281091172,
+        12281471577,
+        12282054398,
+        12282054399,
+        12282054400,
+        12282062201,
+        12282062202,
+        12281471571
+      ],
+      "tags": {
+        "barrier": "wall",
+        "height": "2.5",
+        "landuse": "residential",
+        "name": "Famiana Green Villa",
+        "surface": "grass/trees",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1327555000,
+      "center": {
+        "lat": 10.1825933,
+        "lon": 103.9721868
+      },
+      "nodes": [
+        12282054360,
+        12282054361,
+        12282054369,
+        12282054362,
+        12282054371,
+        12282054363,
+        12282054360
+      ],
+      "tags": {
+        "barrier": "wall",
+        "height": "2",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "landuse": "residential",
+        "name": "Dương Đông",
+        "name:en": "Duong Dong Hotel",
+        "name:vi": "Khách sạn Dương Đông",
+        "surface": "grass/trees",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1467316936,
+      "center": {
+        "lat": 10.1933056,
+        "lon": 103.964682
+      },
+      "nodes": [
+        4068135663,
+        13458340559,
+        13458340516,
+        13458340517,
+        13458340560,
+        13458340561,
+        13458340514,
+        13458340515,
+        4068135663
+      ],
+      "tags": {
+        "check_date": "2026-01-05",
+        "name": "Coral Bay Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1467316938,
+      "center": {
+        "lat": 10.1937421,
+        "lon": 103.965529
+      },
+      "nodes": [
+        13437096961,
+        13458340567,
+        13458340568,
+        13458340569,
+        13437096961
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Aquasun Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1467316939,
+      "center": {
+        "lat": 10.1936543,
+        "lon": 103.9657828
+      },
+      "nodes": [
+        13437092960,
+        13458340570,
+        13458340571,
+        13458340572,
+        13437092960
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Night Sea Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1467995853,
+      "center": {
+        "lat": 10.1931205,
+        "lon": 103.9662527
+      },
+      "nodes": [
+        13464154993,
+        13464154995,
+        13464154996,
+        13464154997,
+        13464154998,
+        13464154993
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Home Park Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1470342867,
+      "center": {
+        "lat": 10.0348739,
+        "lon": 104.028918
+      },
+      "nodes": [
+        11134276405,
+        13484438548,
+        13484438549,
+        13484438550,
+        13484438551,
+        1651104629,
+        1651104640,
+        13484438552,
+        13484438553,
+        13484438554,
+        13484438555,
+        13484438556,
+        13484438557,
+        11134276405
+      ],
+      "tags": {
+        "brand": "Accor",
+        "landuse": "commercial",
+        "name": "Premier Residences Phu Quoc Emerald Bay",
+        "tourism": "hotel",
+        "website": "https://premierresidencesphuquoc.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1486236092,
+      "center": {
+        "lat": 10.1381857,
+        "lon": 104.0290132
+      },
+      "nodes": [
+        7161404185,
+        13624543449,
+        13624543450,
+        13624543451,
+        7161404185
+      ],
+      "tags": {
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/sereneresort.com.vn/",
+        "email": "serene.resort.pq@gmail.com",
+        "image": "https://photos.app.goo.gl/CynM8T7z2uYS4Fzc9",
+        "internet_access": "wlan",
+        "name": "Serene Resort Phu Quoc",
+        "opening_hours": "24/7",
+        "phone": "+84 85 499 0155",
+        "tourism": "hotel",
+        "url": "https://youtu.be/zyMLEPgORNU?si=5YgHAE-TtlNcGgpu&t=333"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1488375319,
+      "center": {
+        "lat": 10.1840277,
+        "lon": 103.9678198
+      },
+      "nodes": [
+        13643682016,
+        13643682017,
+        13643682018,
+        13643682021,
+        13643682023,
+        13643682022,
+        13643682020,
+        13643682019,
+        13643682016
+      ],
+      "tags": {
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/Homesteadseaviewpq",
+        "email": "sales@homesteadphuquoc.com",
+        "image": "https://photos.app.goo.gl/zn1pwNkPwerrtV74A",
+        "name": "Homestead Seaview Phu Quoc",
+        "phone": "+84 96 150 05 00",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1547833581,
+      "center": {
+        "lat": 10.2621189,
+        "lon": 103.9429955
+      },
+      "nodes": [
+        14078035729,
+        14078035728,
+        14078035727,
+        14078035726,
+        14078035725,
+        14078035775,
+        14078035724,
+        14078035723,
+        14078035722,
+        14078035729
+      ],
+      "tags": {
+        "name": "Blue Nose Private 3BR Villa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1554497497,
+      "center": {
+        "lat": 10.2730609,
+        "lon": 103.9402764
+      },
+      "nodes": [
+        14142298673,
+        14142298672,
+        14142298671,
+        14142298670,
+        14142298669,
+        14142298668,
+        14142298667,
+        14142298673
+      ],
+      "tags": {
+        "name": "Lisa House Phu Quoc",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 20369635,
+      "center": {
+        "lat": 10.112639,
+        "lon": 103.9830098
+      },
+      "members": [
+        {
+          "type": "way",
+          "ref": 820792591,
+          "role": "outer"
+        },
+        {
+          "type": "way",
+          "ref": 1492214908,
+          "role": "inner"
+        },
+        {
+          "type": "way",
+          "ref": 1492214909,
+          "role": "inner"
+        },
+        {
+          "type": "way",
+          "ref": 1492214910,
+          "role": "inner"
+        },
+        {
+          "type": "way",
+          "ref": 1492214911,
+          "role": "inner"
+        }
+      ],
+      "tags": {
+        "brand": "InterContinental",
+        "brand:wikidata": "Q1825730",
+        "building": "yes",
+        "check_date": "2026-01-03",
+        "contact:facebook": "https://www.facebook.com/InterContinentalPhuQuoc",
+        "contact:instagram": "https://www.instagram.com/intercontinentalphuquoc",
+        "contact:youtube": "https://www.youtube.com/@intercontinentalphuquoc/featured",
+        "email": "info.icpq@ihg.com",
+        "image": "https://photos.app.goo.gl/8omKLYrzrN8wfgx28",
+        "name": "InterContinental Phu Quoc Long Beach Resort",
+        "phone": "+84 297 3978 888",
+        "tourism": "hotel",
+        "type": "multipolygon",
+        "url": "https://youtu.be/SZPULelsAvA",
+        "website": "https://phuquoc.intercontinental.com/"
+      }
+    }
+  ]
+}

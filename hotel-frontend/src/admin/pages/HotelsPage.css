@@ -1,0 +1,964 @@
+/* ================= PAGE ================= */
+
+.admin-hotels-page,
+.admin-hotels-page * {
+  box-sizing: border-box;
+}
+
+.admin-hotels-page {
+  width: 100%;
+  max-width: 1560px;
+  min-width: 0;
+  min-height: calc(100vh - 76px);
+  margin: 0 auto;
+  padding: 30px;
+  color: #17233b;
+}
+
+/* ================= HEADER ================= */
+
+.admin-hotels-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-hotels-eyebrow {
+  margin: 0 0 10px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.admin-hotels-header h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+}
+
+.admin-hotels-subtitle {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-hotels-page > .admin-hotels-btn {
+  margin-bottom: 4px;
+}
+
+/* ================= BUTTONS ================= */
+
+.admin-hotels-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.admin-hotels-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-hotels-btn--primary {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.admin-hotels-btn--primary:not(:disabled):hover {
+  background: #1d4ed8;
+}
+
+.admin-hotels-btn--ghost {
+  border-color: #d3dfee;
+  background: #ffffff;
+  color: #334155;
+}
+
+.admin-hotels-btn--ghost:not(:disabled):hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.admin-hotels-btn--danger {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.admin-hotels-btn--danger:not(:disabled):hover {
+  background: #fee2e2;
+}
+
+.admin-hotels-btn--success {
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.admin-hotels-btn--success:not(:disabled):hover {
+  background: #dcfce7;
+}
+
+.admin-hotels-btn:focus-visible,
+.admin-hotels-close:focus-visible,
+.admin-hotels-detail-link:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+/* ================= OVERVIEW ================= */
+
+.admin-hotels-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+  margin-bottom: 24px;
+}
+
+.admin-hotels-overview > div {
+  display: flex;
+  min-width: 235px;
+  flex-direction: column;
+  gap: 7px;
+  padding: 20px 22px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #eff6ff;
+}
+
+.admin-hotels-overview span {
+  color: #47648e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-hotels-overview strong {
+  color: #1d4ed8;
+  font-size: 29px;
+}
+
+.admin-hotels-overview small {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.admin-hotels-overview
+.admin-hotels-overview-note {
+  max-width: 350px;
+  border-color: #e2e8f0;
+  background: #ffffff;
+}
+
+.admin-hotels-overview-note strong {
+  color: #334155;
+  font-size: 19px;
+}
+
+/* ================= FILTER ================= */
+
+.admin-hotels-filter {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.admin-hotels-filter label {
+  display: flex;
+  min-width: 170px;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-hotels-filter label:first-child {
+  flex: 2;
+}
+
+.admin-hotels-filter input,
+.admin-hotels-filter select,
+.admin-hotels-edit-form input,
+.admin-hotels-edit-form select,
+.admin-hotels-edit-form textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 1px solid #ccd8e9;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+  color: #17233b;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.admin-hotels-filter input:focus,
+.admin-hotels-filter select:focus,
+.admin-hotels-edit-form input:focus,
+.admin-hotels-edit-form select:focus,
+.admin-hotels-edit-form textarea:focus {
+  border-color: #2563eb;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* ================= MESSAGES ================= */
+
+.admin-hotels-success,
+.admin-hotels-error,
+.admin-hotels-placeholder {
+  margin-bottom: 20px;
+  padding: 16px 18px;
+  border-radius: 11px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.admin-hotels-success {
+  border: 1px solid #bbf7d0;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.admin-hotels-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.admin-hotels-placeholder {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #64748b;
+  text-align: center;
+}
+
+/* ================= HOTEL TABLE ================= */
+
+.admin-hotels-table-scroll {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.admin-hotels-table {
+  width: 100%;
+  min-width: 870px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-hotels-table th,
+.admin-hotels-table td {
+  padding: 16px 13px;
+  border-bottom: 1px solid #edf2f7;
+  font-size: 12px;
+  line-height: 1.6;
+  vertical-align: middle;
+}
+
+.admin-hotels-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-hotels-table th {
+  background: #f4f7fc;
+  color: #52647f;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ================= HOTEL INFO ================= */
+
+.admin-hotels-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 210px;
+}
+
+.admin-hotels-identity img,
+.admin-hotels-no-image {
+  width: 65px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.admin-hotels-no-image {
+  display: grid;
+  place-items: center;
+  background: #eaf2ff;
+  color: #2563eb;
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.admin-hotels-identity > div:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.admin-hotels-identity strong {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.admin-hotels-identity small,
+.admin-hotels-review-count {
+  display: block;
+  max-width: 240px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* ================= STATUS ================= */
+
+.admin-hotels-status {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-hotels-status--active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.admin-hotels-status--draft {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.admin-hotels-status--inactive {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ================= ACTIONS ================= */
+
+.admin-hotels-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.admin-hotels-row-actions
+.admin-hotels-btn {
+  min-height: 35px;
+  padding: 8px 10px;
+  font-size: 11px;
+}
+
+.admin-hotels-detail-link {
+  padding: 7px 8px;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.admin-hotels-detail-link:hover {
+  text-decoration: underline;
+}
+
+/* ================= PAGINATION ================= */
+
+.admin-hotels-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 25px;
+  color: #52647f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ================= HOTEL MODAL ================= */
+
+.admin-hotels-modal-backdrop {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.admin-hotels-modal {
+  width: min(100%, 580px);
+  max-height: calc(100vh - 44px);
+  overflow-y: auto;
+  padding: 26px;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow:
+    0 20px 70px rgba(15, 23, 42, 0.26);
+}
+
+.admin-hotels-modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.admin-hotels-modal-heading p {
+  margin: 0 0 7px;
+  color: #2563eb;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+
+.admin-hotels-modal-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.admin-hotels-close {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #52647f;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.admin-hotels-modal-note {
+  margin: 14px 0 21px;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ================= HOTEL FORM ================= */
+
+.admin-hotels-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.admin-hotels-edit-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.admin-hotels-edit-form label span {
+  color: #dc2626;
+}
+
+.admin-hotels-edit-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.admin-hotels-form-error {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 12px;
+}
+
+.admin-hotels-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 5px;
+}
+
+/* ================= HOTEL SERVICES ================= */
+
+.admin-hotels-services {
+  margin: 22px 0;
+  padding: 22px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.admin-hotels-services:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+}
+
+.admin-hotels-services-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.admin-hotels-services-heading
+> div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-hotels-services-heading h2 {
+  margin: 0 0 7px;
+  font-size: 20px;
+}
+
+.admin-hotels-services-heading p,
+.admin-hotels-services-note {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.admin-hotels-services-heading p {
+  margin: 0;
+}
+
+.admin-hotels-services-heading h2,
+.admin-hotels-services-heading p,
+.admin-hotels-service-card h3 {
+  overflow-wrap: anywhere;
+}
+
+.admin-hotels-services-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.admin-hotels-service-card {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.admin-hotels-service-card h3 {
+  margin: 0;
+  color: #17233b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.admin-hotels-service-card
+.admin-hotels-btn {
+  width: 100%;
+  margin-top: auto;
+}
+
+.admin-hotels-services-note {
+  margin: 16px 0 0;
+}
+
+/* ================= PRODUCT CATALOG ================= */
+
+.admin-hotels-products {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.admin-hotels-products
+.admin-hotels-table-scroll {
+  margin: 18px 0;
+}
+
+.admin-hotels-products
+.admin-hotels-table {
+  min-width: 720px;
+}
+
+.admin-hotels-products
+.admin-hotels-table td:nth-child(2) {
+  min-width: 180px;
+  overflow-wrap: anywhere;
+}
+
+.admin-hotels-products
+.admin-hotels-table td:nth-child(3),
+.admin-hotels-products
+.admin-hotels-table td:nth-child(4) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.admin-hotels-products
+> .admin-hotels-row-actions:last-child {
+  justify-content: flex-end;
+  margin-top: 18px;
+  color: #52647f;
+  font-size: 13px;
+}
+
+/* ================= PRODUCT FORM ================= */
+
+.admin-hotels-product-form {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.admin-hotels-product-form h3 {
+  margin: 0 0 18px;
+  font-size: 17px;
+}
+
+.admin-hotels-product-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.admin-hotels-product-fields {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.admin-hotels-product-fields label {
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-hotels-product-fields
+input:not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #17233b;
+  font: inherit;
+}
+
+.admin-hotels-product-fields
+input:not([type="checkbox"]):focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.admin-hotels-product-fields
+.admin-hotels-product-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-hotels-product-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.admin-hotels-product-form
+.admin-hotels-row-actions {
+  justify-content: flex-end;
+}
+
+.admin-hotels-product-form input:disabled,
+.admin-hotels-edit-form input:disabled,
+.admin-hotels-edit-form select:disabled,
+.admin-hotels-edit-form textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1000px) {
+  .admin-hotels-services-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-hotels-page {
+    padding: 23px;
+  }
+
+  .admin-hotels-product-fields {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .admin-hotels-page {
+    padding: 18px 14px;
+  }
+
+  .admin-hotels-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .admin-hotels-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-hotels-filter label {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-hotels-overview > div {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .admin-hotels-modal-backdrop {
+    padding: 10px;
+  }
+
+  .admin-hotels-modal {
+    max-height: calc(100vh - 20px);
+    padding: 19px;
+  }
+
+  .admin-hotels-services {
+    padding: 16px;
+  }
+
+  .admin-hotels-services-heading {
+    flex-direction: column;
+  }
+
+  .admin-hotels-services-heading > div,
+  .admin-hotels-products {
+    min-width: 0;
+  }
+
+  .admin-hotels-services-heading
+  > .admin-hotels-row-actions {
+    width: 100%;
+  }
+
+  .admin-hotels-services-heading
+  > .admin-hotels-row-actions
+  > button {
+    flex: 1;
+  }
+
+  .admin-hotels-services-grid {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .admin-hotels-product-form {
+    padding: 14px;
+  }
+
+  .admin-hotels-error {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .admin-hotels-pagination {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .admin-hotels-products
+  > .admin-hotels-row-actions:last-child {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-hotels-product-fields {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-hotels-btn {
+    transition: none;
+  }
+}
+
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-hotels ===== */
+.pms-hotel-partner .pms-hotels .admin-hotels-header{display:flex;flex-wrap:wrap;gap:15px;justify-content:space-between;align-items:center;background:linear-gradient(112deg,#fff 55%,#e6f7f4)}
+.pms-hotel-partner .pms-hotels .admin-hotels-filter{display:flex;flex-wrap:wrap;gap:11px;align-items:end;padding:14px;border:1px solid #dce8ed;border-radius:12px;background:#fff}
+.pms-hotel-partner .pms-hotels .admin-hotels-table-scroll{max-width:100%;overflow:auto;background:#fff;border:1px solid #dce8ed;border-radius:12px}
+.pms-hotel-partner .pms-hotels .admin-hotels-table{min-width:870px;width:100%}
+.pms-hotel-partner .pms-hotels .admin-hotels-identity{display:flex;align-items:center;gap:10px;min-width:210px}
+.pms-hotel-partner .pms-hotels .admin-hotels-identity img{width:62px;height:48px;object-fit:cover;border-radius:8px}
+.pms-hotel-partner .pms-hotels .admin-hotels-services{margin-top:15px;padding:19px;background:#fff;border:1px solid #dce8ed;border-radius:13px}
+.pms-hotel-partner .pms-hotels .admin-hotels-services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
+.pms-hotel-partner .pms-hotels .admin-hotels-service-card{min-width:0;border:1px solid #e0e9ee;border-radius:10px;padding:13px}
+.pms-hotel-partner .pms-hotels .admin-hotels-btn--primary{background:#007c76;border-color:#007c76;color:#fff}
+
+/* Form Thêm / Chỉnh sửa khách sạn: header mềm và trường nhập rõ. */
+.pms-hotel-partner .pms-hotels .admin-hotels-modal {
+  font-family: 'Nunito Sans', 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  color: #274856;
+  border: 1px solid #d7e7e9;
+  border-radius: 18px;
+  box-shadow: 0 22px 62px #133d5030;
+}
+.pms-hotel-partner .pms-hotels .admin-hotels-modal-heading {
+  background: linear-gradient(112deg,#fff 50%,#ecf9f6);
+  border-bottom: 1px solid #dcebea;
+  padding: 20px 24px;
+}
+.pms-hotel-partner .pms-hotels .admin-hotels-modal-heading h2 {
+  font-size: 22px;
+  line-height: 1.38;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.pms-hotel-partner .pms-hotels .admin-hotels-edit-form {
+  column-gap: 17px;
+  row-gap: 15px;
+}
+.pms-hotel-partner .pms-hotels .admin-hotels-edit-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #496675;
+}
+.pms-hotel-partner .pms-hotels .admin-hotels-edit-form :is(input, select, textarea) {
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid #cbdfe5;
+  border-radius: 10px;
+  background: white;
+  font: 500 13.5px/1.5 'Nunito Sans','Be Vietnam Pro',sans-serif;
+}
+.pms-hotel-partner .pms-hotels .admin-hotels-edit-form :is(input, select, textarea):focus {
+  outline: 0;
+  border-color: #148e84;
+  box-shadow: 0 0 0 3px #148e8422;
+}
+.pms-hotel-partner .pms-hotels .admin-hotels-form-actions {
+  border-top: 1px solid #e4eef0;
+  padding-top: 15px;
+  gap: 10px;
+}
+
+/* Bố cục hai cột cho form Thêm / Sửa khách sạn, không sửa nghiệp vụ. */
+.pms-hotel-partner .pms-hotels .admin-hotels-modal {
+  width: min(760px, calc(100vw - 28px));
+  max-height: calc(100dvh - 34px);
+  padding: 24px;
+}
+
+.pms-hotel-partner .pms-hotels .admin-hotels-edit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pms-hotel-partner .pms-hotels .admin-hotels-edit-form > label:has(
+  input[maxlength='180'],
+  input[maxlength='255'],
+  textarea
+),
+.pms-hotel-partner .pms-hotels .admin-hotels-edit-form > .admin-hotels-form-actions {
+  grid-column: 1 / -1;
+}
+
+.pms-hotel-partner .pms-hotels .admin-hotels-edit-form > label {
+  min-width: 0;
+  gap: 7px;
+}
+
+.pms-hotel-partner .pms-hotels .admin-hotels-modal-heading {
+  margin: -24px -24px 18px;
+  border-radius: 18px 18px 0 0;
+}
+
+@media (max-width: 640px) {
+  .pms-hotel-partner .pms-hotels .admin-hotels-modal {
+    width: min(100%, calc(100vw - 16px));
+    padding: 18px;
+  }
+
+  .pms-hotel-partner .pms-hotels .admin-hotels-modal-heading {
+    margin: -18px -18px 17px;
+  }
+
+  .pms-hotel-partner .pms-hotels .admin-hotels-edit-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

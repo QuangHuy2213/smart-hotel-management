@@ -1,0 +1,931 @@
+
+@baseUrl = http://localhost:3000/api
+
+# ==================== BIẾN DÙNG CHUNG ====================
+
+# ID dữ liệu mẫu hiện có trong database
+@hotelId = c4f6b85a-7ac5-4ee4-937a-64b441c5627f
+@roomTypeId = 5a3fc893-d127-4570-b600-44790a9fcbee
+@roomId = 0878dc65-f727-4ea1-967b-216db2a61742
+
+# Đổi ngày khi muốn kiểm thử một đợt lưu trú mới.
+# Muốn kiểm thử check-in thì checkIn phải là ngày hiện tại
+# tại Việt Nam.
+@checkIn = 2026-09-30
+@checkOut = 2026-10-01
+
+# Các biến được REST Client tự động lấy từ response.
+# Chạy customerLogin hoặc adminLogin trước khi sử dụng.
+@customerToken = {{customerLogin.response.body.$.accessToken}}
+@adminToken = {{adminLogin.response.body.$.accessToken}}
+
+@availableRoomTypeId = {{searchAvailability.response.body.$.data[0].id}}
+@holdToken = {{createHold.response.body.$.hold.holdToken}}
+@bookingId = {{confirmBooking.response.body.$.booking.id}}
+@assignedRoomId = {{managementBookingDetail.response.body.$.rooms[0].id}}
+
+# Review cũ đã tồn tại trong database.
+@reviewId = 7b4d5264-6cbc-4907-9fa2-28b9e355fa61
+
+# Booking đã CHECKED_OUT và chưa có review
+# tại thời điểm kiểm tra trước đó.
+# Nếu đã tạo review cho booking này,
+# phải chọn một booking khác chưa được đánh giá.
+@reviewTestBookingId = 88ed959c-842c-4f34-b7ca-0df9802b7d50
+
+# Tự lấy ID từ kết quả tạo review mới.
+# Nếu đã tạo review trước đó và không còn response,
+# thay biểu thức này bằng UUID của review đã tạo.
+@newReviewId = {{createNewReviewTest.response.body.$.review.id}}
+
+
+### ==================== 1. AUTHENTICATION ====================
+
+
+### Đăng ký CUSTOMER - chỉ chạy một lần
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "quanghuy123@gmail.com",
+  "password": "huy123456",
+  "fullName": "Đối tác khách sạn thử nghiệm",
+  "phone": "0901234568"
+}
+
+
+### Đăng nhập CUSTOMER - chạy trước API khách hàng
+# @name customerLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "quanghuy@gmail.com",
+  "password": "huy123456"
+}
+
+
+### Đăng nhập ADMIN - chạy trước API quản trị
+# @name adminLogin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@gmail.com",
+  "password": "huy123456"
+}
+
+
+### Thông tin CUSTOMER đang đăng nhập
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{customerToken}}
+
+
+### Thông tin ADMIN đang đăng nhập
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{adminToken}}
+
+
+### Kiểm tra quyền ADMIN
+GET {{baseUrl}}/auth/admin-check
+Authorization: Bearer {{adminToken}}
+
+
+### ==================== 2. DỮ LIỆU DÙNG CHUNG ====================
+
+
+### Danh sách tỉnh/thành
+GET {{baseUrl}}/locations/provinces
+
+
+### Danh sách quận/huyện của tỉnh 79
+GET {{baseUrl}}/locations/provinces/79/districts
+
+
+### Danh sách tiện nghi
+GET {{baseUrl}}/amenities
+
+
+### ==================== 3. KHÁCH SẠN CÔNG KHAI ====================
+
+
+### Danh sách khách sạn có phân trang
+GET {{baseUrl}}/hotels?page=1&limit=10
+
+
+### Tìm kiếm khách sạn
+GET {{baseUrl}}/hotels?search=Smart&page=1&limit=10
+
+
+### Lọc khách sạn theo tỉnh và số sao
+GET {{baseUrl}}/hotels?provinceCode=79&starRating=5&page=1&limit=10
+
+
+### Chi tiết khách sạn bằng slug
+GET {{baseUrl}}/hotels/smart-hotel-premium
+
+
+### ==================== 4. QUẢN LÝ KHÁCH SẠN ====================
+
+
+### ADMIN xem toàn bộ khách sạn
+GET {{baseUrl}}/hotels/admin/all?page=1&limit=10
+Authorization: Bearer {{adminToken}}
+
+
+### ADMIN lọc khách sạn ACTIVE
+GET {{baseUrl}}/hotels/admin/all?status=ACTIVE&page=1&limit=10
+Authorization: Bearer {{adminToken}}
+
+
+### ADMIN cập nhật thông tin khách sạn
+PATCH {{baseUrl}}/hotels/{{hotelId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Smart Hotel Premium",
+  "starRating": 5
+}
+
+
+### ADMIN ngừng hoạt động khách sạn
+# Chỉ chạy khi thực sự muốn kiểm thử.
+# Thao tác này có thể ảnh hưởng đến các request phía sau.
+DELETE {{baseUrl}}/hotels/{{hotelId}}
+Authorization: Bearer {{adminToken}}
+
+
+### ADMIN kích hoạt lại khách sạn
+PATCH {{baseUrl}}/hotels/{{hotelId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "ACTIVE"
+}
+
+
+### ==================== 5. HẠNG PHÒNG ====================
+
+
+### Danh sách hạng phòng của khách sạn
+GET {{baseUrl}}/room-types/hotel/{{hotelId}}
+
+
+### ADMIN tạo hạng phòng
+# Chỉ chạy một lần với cùng tên.
+POST {{baseUrl}}/room-types
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "hotelId": "{{hotelId}}",
+  "name": "Phòng Family",
+  "description": "Hạng phòng dành cho gia đình",
+  "basePrice": 1800000,
+  "maxAdults": 2,
+  "maxChildren": 2,
+  "bedType": "DOUBLE",
+  "bedCount": 2,
+  "areaSqm": 45,
+  "isActive": true
+}
+
+
+### ADMIN cập nhật hạng phòng
+PATCH {{baseUrl}}/room-types/{{roomTypeId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Phòng Family Premium",
+  "basePrice": 2000000,
+  "maxAdults": 3
+}
+
+
+### ADMIN ngừng hoạt động hạng phòng
+# Chỉ chạy khi cần kiểm thử.
+DELETE {{baseUrl}}/room-types/{{roomTypeId}}
+Authorization: Bearer {{adminToken}}
+
+
+### ADMIN kích hoạt lại hạng phòng
+PATCH {{baseUrl}}/room-types/{{roomTypeId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "isActive": true
+}
+
+
+### ==================== 6. PHÒNG VẬT LÝ ====================
+
+
+### ADMIN tạo phòng 301
+# Chỉ chạy một lần.
+POST {{baseUrl}}/rooms
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "hotelId": "{{hotelId}}",
+  "roomTypeId": "{{roomTypeId}}",
+  "roomNumber": "301",
+  "floor": 3,
+  "status": "AVAILABLE",
+  "isActive": true
+}
+
+
+### ADMIN/STAFF xem danh sách phòng
+GET {{baseUrl}}/rooms/hotel/{{hotelId}}?page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+
+### Lọc phòng theo hạng phòng
+GET {{baseUrl}}/rooms/hotel/{{hotelId}}?roomTypeId={{roomTypeId}}&page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+
+### Chuyển phòng sang CLEANING
+PATCH {{baseUrl}}/rooms/{{roomId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "CLEANING"
+}
+
+
+### Chuyển phòng về AVAILABLE
+PATCH {{baseUrl}}/rooms/{{roomId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "AVAILABLE"
+}
+
+
+### ADMIN cập nhật thông tin phòng
+PATCH {{baseUrl}}/rooms/{{roomId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "roomNumber": "302",
+  "floor": 3
+}
+
+
+### ADMIN ngừng hoạt động phòng
+# Chỉ chạy khi cần kiểm thử.
+DELETE {{baseUrl}}/rooms/{{roomId}}
+Authorization: Bearer {{adminToken}}
+
+
+### ADMIN kích hoạt lại phòng
+PATCH {{baseUrl}}/rooms/{{roomId}}
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "isActive": true,
+  "status": "AVAILABLE"
+}
+
+
+### ==================== 7. TÌM PHÒNG TRỐNG ====================
+
+
+### Tìm hạng phòng còn trống
+# Chạy trước luồng đặt phòng.
+# @name searchAvailability
+GET {{baseUrl}}/availability/search?hotelId={{hotelId}}&checkIn={{checkIn}}&checkOut={{checkOut}}&adults=2&children=0
+
+
+### Kiểm thử lỗi: check-out trước check-in
+GET {{baseUrl}}/availability/search?hotelId={{hotelId}}&checkIn={{checkOut}}&checkOut={{checkIn}}&adults=2&children=0
+
+
+### Kiểm thử không có hạng phòng phù hợp
+GET {{baseUrl}}/availability/search?hotelId={{hotelId}}&checkIn={{checkIn}}&checkOut={{checkOut}}&adults=20&children=10
+
+
+### ==================== 8. ĐẶT PHÒNG CUSTOMER ====================
+
+# Thứ tự:
+# searchAvailability -> createHold -> confirmBooking
+
+
+### CUSTOMER giữ phòng
+# @name createHold
+POST {{baseUrl}}/bookings/hold
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "roomTypeId": "{{availableRoomTypeId}}",
+  "checkIn": "{{checkIn}}",
+  "checkOut": "{{checkOut}}",
+  "adults": 2,
+  "children": 0,
+  "guestName": "Nguyễn Quang Huy",
+  "guestEmail": "quanghuy@gmail.com",
+  "guestPhone": "0901234567",
+  "specialRequest": "Phòng yên tĩnh"
+}
+
+
+### Xem lượt giữ phòng
+GET {{baseUrl}}/bookings/hold/{{holdToken}}
+Authorization: Bearer {{customerToken}}
+
+
+### Xem booking đang chờ thanh toán
+GET {{baseUrl}}/bookings/me?status=PENDING_PAYMENT&page=1&limit=10
+Authorization: Bearer {{customerToken}}
+
+
+### CUSTOMER xác nhận booking bằng tiền mặt
+# @name confirmBooking
+POST {{baseUrl}}/bookings/confirm
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "holdToken": "{{holdToken}}",
+  "paymentMethod": "CASH"
+}
+
+
+### Xem chi tiết booking vừa xác nhận
+GET {{baseUrl}}/bookings/{{bookingId}}
+Authorization: Bearer {{customerToken}}
+
+
+### Danh sách toàn bộ booking của tôi
+GET {{baseUrl}}/bookings/me?page=1&limit=10
+Authorization: Bearer {{customerToken}}
+
+
+### Danh sách booking đã xác nhận
+GET {{baseUrl}}/bookings/me?status=CONFIRMED&page=1&limit=10
+Authorization: Bearer {{customerToken}}
+
+
+### Danh sách booking đã hết hạn
+GET {{baseUrl}}/bookings/me?status=EXPIRED&page=1&limit=10
+Authorization: Bearer {{customerToken}}
+
+
+### ==================== 9. QUẢN LÝ BOOKING ====================
+
+# Tiếp tục từ confirmBooking.
+# Không cần tạo một booking khác.
+
+
+### ADMIN xem tất cả booking
+GET {{baseUrl}}/management/bookings?page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+
+### ADMIN lọc booking CONFIRMED
+GET {{baseUrl}}/management/bookings?status=CONFIRMED&page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+
+### ADMIN lọc booking theo khách sạn
+GET {{baseUrl}}/management/bookings?hotelId={{hotelId}}&page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+
+### ADMIN tìm kiếm booking
+GET {{baseUrl}}/management/bookings?search=Nguyễn&page=1&limit=20
+Authorization: Bearer {{adminToken}}
+
+
+### ADMIN xem chi tiết booking vừa xác nhận
+# @name managementBookingDetail
+GET {{baseUrl}}/management/bookings/{{bookingId}}
+Authorization: Bearer {{adminToken}}
+
+
+### Đảm bảo phòng AVAILABLE trước khi check-in
+PATCH {{baseUrl}}/rooms/{{assignedRoomId}}/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "AVAILABLE"
+}
+
+
+### ADMIN xác nhận đã thu tiền mặt
+PATCH {{baseUrl}}/management/bookings/{{bookingId}}/payment/cash/complete
+Authorization: Bearer {{adminToken}}
+
+
+### ADMIN check-in
+# Chỉ chạy nếu booking đủ điều kiện check-in.
+PATCH {{baseUrl}}/management/bookings/{{bookingId}}/check-in
+Authorization: Bearer {{adminToken}}
+
+
+### Kiểm tra chi tiết sau khi check-in
+GET {{baseUrl}}/management/bookings/{{bookingId}}
+Authorization: Bearer {{adminToken}}
+
+
+### ADMIN check-out
+PATCH {{baseUrl}}/management/bookings/{{bookingId}}/check-out
+Authorization: Bearer {{adminToken}}
+
+
+### Kiểm tra chi tiết sau khi check-out
+GET {{baseUrl}}/management/bookings/{{bookingId}}
+Authorization: Bearer {{adminToken}}
+
+
+### ==================== 10. NHÁNH TEST TÙY CHỌN ====================
+
+# Không chạy các request dưới đây trong luồng
+# check-in/check-out ở phần 9.
+
+
+### CUSTOMER hủy lượt giữ phòng
+# Chỉ chạy sau createHold và trước confirmBooking.
+DELETE {{baseUrl}}/bookings/hold/{{holdToken}}
+Authorization: Bearer {{customerToken}}
+
+
+### CUSTOMER hủy booking đã xác nhận
+# Chỉ chạy sau confirmBooking và trước thu tiền/check-in.
+PATCH {{baseUrl}}/bookings/{{bookingId}}/cancel
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "reason": "Tôi thay đổi kế hoạch chuyến đi"
+}
+
+
+### Danh sách booking đã hủy
+GET {{baseUrl}}/bookings/me?status=CANCELLED&page=1&limit=10
+Authorization: Bearer {{customerToken}}
+
+
+### ==================== 11. REVIEWS CÓ SẴN ====================
+
+# Chạy customerLogin và adminLogin trước.
+# reviewId là ID review đã có trong database.
+#
+# Không cần tạo lại review cũ.
+# Request createReview chỉ dành cho booking
+# vừa CHECKED_OUT và chưa có review.
+
+
+### CUSTOMER tạo đánh giá cho booking vừa hoàn thành
+# CHỈ chạy nếu bookingId chưa có review.
+# @name createReview
+POST {{baseUrl}}/reviews
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "bookingId": "{{bookingId}}",
+  "rating": 5,
+  "title": "Trải nghiệm rất tốt",
+  "content": "Phòng sạch sẽ, nhân viên thân thiện và phục vụ rất chu đáo."
+}
+
+
+### CUSTOMER xem đánh giá của mình
+GET {{baseUrl}}/reviews/me?page=1&limit=10&sort=newest
+Authorization: Bearer {{customerToken}}
+
+
+### Xem đánh giá công khai của khách sạn
+GET {{baseUrl}}/reviews/hotel/{{hotelId}}?page=1&limit=10&sort=newest
+
+
+### Lọc đánh giá 5 sao
+GET {{baseUrl}}/reviews/hotel/{{hotelId}}?rating=5&page=1&limit=10
+
+
+### Xem chi tiết đánh giá có sẵn
+GET {{baseUrl}}/reviews/{{reviewId}}
+
+
+### CUSTOMER cập nhật đánh giá có sẵn
+PATCH {{baseUrl}}/reviews/{{reviewId}}
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "rating": 4,
+  "title": "Trải nghiệm tốt",
+  "content": "Phòng sạch sẽ và nhân viên thân thiện, dịch vụ nhìn chung rất tốt."
+}
+
+
+### ADMIN ẩn đánh giá có sẵn
+PATCH {{baseUrl}}/reviews/{{reviewId}}/hide
+Authorization: Bearer {{adminToken}}
+
+
+### Kiểm tra danh sách công khai sau khi ẩn
+GET {{baseUrl}}/reviews/hotel/{{hotelId}}?page=1&limit=10
+
+
+### ADMIN công khai lại đánh giá có sẵn
+PATCH {{baseUrl}}/reviews/{{reviewId}}/publish
+Authorization: Bearer {{adminToken}}
+
+
+### Kiểm tra điểm trung bình và số lượng đánh giá
+GET {{baseUrl}}/hotels/smart-hotel-premium
+
+
+### ==================== 12. FAVORITES ====================
+
+
+### 1. Kiểm tra trạng thái yêu thích ban đầu
+GET {{baseUrl}}/favorites/{{hotelId}}/check
+Authorization: Bearer {{customerToken}}
+
+
+### 2. CUSTOMER thêm khách sạn vào yêu thích
+POST {{baseUrl}}/favorites/{{hotelId}}
+Authorization: Bearer {{customerToken}}
+
+
+### 3. Thêm lại để kiểm tra trùng lặp
+POST {{baseUrl}}/favorites/{{hotelId}}
+Authorization: Bearer {{customerToken}}
+
+
+### 4. Lấy danh sách khách sạn yêu thích
+GET {{baseUrl}}/favorites/me?page=1&limit=10
+Authorization: Bearer {{customerToken}}
+
+
+### 5. Kiểm tra trạng thái sau khi thêm
+GET {{baseUrl}}/favorites/{{hotelId}}/check
+Authorization: Bearer {{customerToken}}
+
+
+### 6. CUSTOMER xóa khách sạn khỏi yêu thích
+DELETE {{baseUrl}}/favorites/{{hotelId}}
+Authorization: Bearer {{customerToken}}
+
+
+### 7. Xóa lần nữa để kiểm tra idempotency
+DELETE {{baseUrl}}/favorites/{{hotelId}}
+Authorization: Bearer {{customerToken}}
+
+
+### 8. Kiểm tra trạng thái sau khi xóa
+GET {{baseUrl}}/favorites/{{hotelId}}/check
+Authorization: Bearer {{customerToken}}
+
+
+### 9. Kiểm tra validation phân trang
+# Mong đợi: 400 Bad Request
+GET {{baseUrl}}/favorites/me?page=1&limit=51
+Authorization: Bearer {{customerToken}}
+
+
+### 10. Kiểm tra phân quyền ADMIN
+# Mong đợi: 403 Forbidden
+GET {{baseUrl}}/favorites/me
+Authorization: Bearer {{adminToken}}
+
+
+### ==================== 13. REVIEW SMOKE TEST ====================
+
+# KIỂM THỬ REVIEWS PHIÊN BẢN MỚI
+#
+# Điều kiện:
+# 1. Backend đã chạy phiên bản ReviewsService mới.
+# 2. Đã chạy customerLogin.
+# 3. Đã chạy adminLogin.
+# 4. reviewTestBookingId là booking CHECKED_OUT.
+# 5. Booking đó chưa từng có đánh giá.
+#
+# Request tạo review chỉ thành công một lần.
+# Nếu đã tạo thành công trước đây:
+# - Không chạy lại request 1 để mong đợi 201.
+# - Dán ID review đã tạo vào biến newReviewId.
+# - Tiếp tục từ request 3.
+
+
+### 1. TẠO REVIEW MỚI
+# Mong đợi: 201 Created
+# status = PUBLISHED
+# Tạo thêm interaction REVIEW trong cùng transaction.
+# @name createNewReviewTest
+POST {{baseUrl}}/reviews
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "bookingId": "{{reviewTestBookingId}}",
+  "rating": 5,
+  "title": "Đánh giá kiểm thử mới",
+  "content": "Phòng sạch sẽ, nhân viên nhiệt tình và trải nghiệm lưu trú rất tốt."
+}
+
+
+### 2. KIỂM TRA KHÔNG TẠO REVIEW TRÙNG
+# Mong đợi: 409 Conflict
+# Không được tạo thêm interaction REVIEW.
+POST {{baseUrl}}/reviews
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "bookingId": "{{reviewTestBookingId}}",
+  "rating": 5,
+  "title": "Thử tạo trùng đánh giá",
+  "content": "Đây là yêu cầu kiểm tra không cho tạo đánh giá trùng booking."
+}
+
+
+### 3. XEM REVIEW VỪA TẠO
+# Mong đợi: 200 OK
+# status = PUBLISHED
+GET {{baseUrl}}/reviews/{{newReviewId}}
+
+
+### 4. CUSTOMER CẬP NHẬT REVIEW
+# Mong đợi: 200 OK
+# rating = 3
+# sentimentLabel = UNPROCESSED
+PATCH {{baseUrl}}/reviews/{{newReviewId}}
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "rating": 3,
+  "title": "Đánh giá sau khi cập nhật",
+  "content": "Phòng sạch sẽ nhưng vẫn còn một số điểm cần cải thiện."
+}
+
+
+### 5. KIỂM TRA SAU KHI CẬP NHẬT
+# Mong đợi: 200 OK
+# rating = 3
+# sentimentLabel = UNPROCESSED
+GET {{baseUrl}}/reviews/{{newReviewId}}
+
+
+### 6. ADMIN ẨN REVIEW
+# Mong đợi: 200 OK
+# status = HIDDEN
+PATCH {{baseUrl}}/reviews/{{newReviewId}}/hide
+Authorization: Bearer {{adminToken}}
+
+
+### 7. KIỂM TRA REVIEW ĐÃ ẨN
+# API công khai không được trả về review đã ẩn.
+# Mong đợi: 404 Not Found
+GET {{baseUrl}}/reviews/{{newReviewId}}
+
+
+### 8. CUSTOMER VẪN XEM ĐƯỢC REVIEW CỦA MÌNH
+# Mong đợi: 200 OK
+# Danh sách vẫn chứa review có status HIDDEN.
+GET {{baseUrl}}/reviews/me?page=1&limit=10&sort=newest
+Authorization: Bearer {{customerToken}}
+
+
+### 9. ADMIN CÔNG KHAI LẠI REVIEW
+# Mong đợi: 200 OK
+# status = PUBLISHED
+PATCH {{baseUrl}}/reviews/{{newReviewId}}/publish
+Authorization: Bearer {{adminToken}}
+
+
+### 10. KIỂM TRA REVIEW ĐÃ CÔNG KHAI LẠI
+# Mong đợi: 200 OK
+GET {{baseUrl}}/reviews/{{newReviewId}}
+
+
+### 11. VALIDATION: RATING KHÔNG HỢP LỆ
+# Mong đợi: 400 Bad Request
+PATCH {{baseUrl}}/reviews/{{newReviewId}}
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "rating": 6
+}
+
+
+### 12. VALIDATION: CONTENT BẰNG NULL
+# Mong đợi: 400 Bad Request
+PATCH {{baseUrl}}/reviews/{{newReviewId}}
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "content": null
+}
+
+
+### 13. KIỂM TRA DANH SÁCH REVIEW CÔNG KHAI
+# Mong đợi: 200 OK
+# Có review mới với rating = 3.
+GET {{baseUrl}}/reviews/hotel/{{hotelId}}?page=1&limit=10&sort=newest
+
+
+### 14. KIỂM TRA ĐIỂM TRUNG BÌNH KHÁCH SẠN
+# Mong đợi: 200 OK
+GET {{baseUrl}}/hotels/smart-hotel-premium
+
+
+### 15. KIỂM TRA PHÂN QUYỀN ADMIN
+# ADMIN không được tạo review thay CUSTOMER.
+# Mong đợi: 403 Forbidden
+POST {{baseUrl}}/reviews
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "bookingId": "{{reviewTestBookingId}}",
+  "rating": 5,
+  "content": "Tài khoản quản trị không được tạo đánh giá khách hàng."
+}
+
+
+### ==================== KẾT THÚC ====================
+
+# Sau khi request tạo review mới thành công,
+# kiểm tra interaction trong Supabase SQL Editor.
+#
+# Đây là SQL, KHÔNG chạy trong REST Client:
+#
+# SELECT
+#     id,
+#     user_id,
+#     hotel_id,
+#     room_type_id,
+#     type,
+#     weight,
+#     metadata,
+#     occurred_at
+# FROM public.user_interactions
+# WHERE type = 'REVIEW'
+# ORDER BY occurred_at DESC
+# LIMIT 10;
+#
+# Review mới phải có đúng một interaction REVIEW.
+# Request tạo đánh giá trùng không được tạo thêm interaction.
+### ==================== 14. INTERACTIONS ====================
+
+@interactionSessionId = smart-hotel-test-session-001
+
+
+### TEST 1: Khách chưa đăng nhập xem khách sạn
+# Mong đợi: 201 Created
+# recorded = true, type = VIEW, weight = 1
+
+POST {{baseUrl}}/interactions
+Content-Type: application/json
+
+{
+  "sessionId": "{{interactionSessionId}}",
+  "type": "VIEW",
+  "hotelId": "{{hotelId}}"
+}
+
+
+### TEST 2: CUSTOMER nhấn xem hạng phòng
+# Mong đợi: 201 Created
+# type = CLICK, weight = 1.5
+# hotelId được xác định từ roomTypeId nếu không truyền.
+
+POST {{baseUrl}}/interactions
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "sessionId": "{{interactionSessionId}}",
+  "type": "CLICK",
+  "roomTypeId": "864c1fcf-d995-4919-bbf8-bf3bd8a2c81c"
+}
+
+
+### TEST 3: Kiểm tra chống ghi trùng VIEW
+# Gửi request này hai lần liên tiếp trong vòng 5 giây.
+# Lần đầu thường recorded = true.
+# Lần thứ hai phải recorded = false.
+
+POST {{baseUrl}}/interactions
+Content-Type: application/json
+
+{
+  "sessionId": "duplicate-test-session-001",
+  "type": "VIEW",
+  "hotelId": "{{hotelId}}"
+}
+
+
+### TEST 4A: Ghi nhận lượt tìm kiếm đầu tiên
+# Mong đợi: recorded = true, weight = 0.5
+
+POST {{baseUrl}}/interactions
+Content-Type: application/json
+
+{
+  "sessionId": "{{interactionSessionId}}",
+  "type": "SEARCH",
+  "metadata": {
+    "query": "khách sạn Đà Nẵng"
+  }
+}
+
+
+### TEST 4B: Tìm kiếm khác nội dung
+# Chạy ngay sau TEST 4A.
+# Mong đợi: recorded = true dù trong vòng 5 giây.
+
+POST {{baseUrl}}/interactions
+Content-Type: application/json
+
+{
+  "sessionId": "{{interactionSessionId}}",
+  "type": "SEARCH",
+  "metadata": {
+    "query": "khách sạn Đà Lạt"
+  }
+}
+
+
+### TEST 5: Client giả mạo sự kiện BOOKING
+# Mong đợi: 400 Bad Request
+
+POST {{baseUrl}}/interactions
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "sessionId": "{{interactionSessionId}}",
+  "type": "BOOKING",
+  "hotelId": "{{hotelId}}"
+}
+
+
+### TEST 6: VIEW không có khách sạn hoặc hạng phòng
+# Mong đợi: 400 Bad Request
+
+POST {{baseUrl}}/interactions
+Content-Type: application/json
+
+{
+  "sessionId": "{{interactionSessionId}}",
+  "type": "VIEW"
+}
+
+
+### TEST 7: Hạng phòng không tồn tại
+# Mong đợi: 404 Not Found
+
+POST {{baseUrl}}/interactions
+Content-Type: application/json
+
+{
+  "sessionId": "{{interactionSessionId}}",
+  "type": "CLICK",
+  "roomTypeId": "00000000-0000-4000-8000-000000000001"
+}
+
+
+### TEST 8: Session ID quá ngắn
+# Mong đợi: 400 Bad Request
+
+POST {{baseUrl}}/interactions
+Content-Type: application/json
+
+{
+  "sessionId": "abc",
+  "type": "VIEW",
+  "hotelId": "{{hotelId}}"
+}
+
+
+### TEST 9: Metadata không hợp lệ
+# Mong đợi: 400 Bad Request
+
+POST {{baseUrl}}/interactions
+Content-Type: application/json
+
+{
+  "sessionId": "{{interactionSessionId}}",
+  "type": "SEARCH",
+  "metadata": null
+}

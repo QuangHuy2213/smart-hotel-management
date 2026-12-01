@@ -1,0 +1,33 @@
+
+
+/* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-services ===== */
+.pms-hotel-partner .pms-services .gx-heading{margin-bottom:13px}
+.pms-hotel-partner .pms-services .gx-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.pms-hotel-partner .pms-services .gx-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.pms-hotel-partner .pms-services .gx-card{margin:0;padding:17px;min-width:0;border:1px solid #dce9ee;border-radius:13px;background:#fff}
+.pms-hotel-partner .pms-services .gx-card-heading{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:10px;margin-bottom:11px}
+.pms-hotel-partner .pms-services .gx-card h2{font-size:16px;line-height:1.4}
+.pms-hotel-partner .pms-services .gx-price{color:#007d75;font-weight:800}
+.pms-hotel-partner .pms-services .gx-form{display:grid;gap:11px}
+.pms-hotel-partner .pms-services .gx-section{padding:16px;border:1px solid #dce9ee;border-radius:13px;background:#fff}
+@media(max-width:950px){.pms-hotel-partner .pms-services .gx-list{grid-template-columns:1fr}}
+
+/* Yêu cầu dịch vụ: popup tạo và xử lý yêu cầu. */
+.pms-hotel-partner .pms-services .gx-card h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.pms-hotel-partner .pms-services .gx-card .gx-note {
+  font-size: 12.5px;
+}
+body:has(.pms-hotel-partner) .sh-popup-dialog .gx-form label {
+  font-size: 13px;
+  font-weight: 600;
+}
+body:has(.pms-hotel-partner) .sh-popup-dialog .gx-form .gx-info {
+  border-radius: 11px;
+  background: #eff9f6;
+  color: #345a5f;
+  font-size: 13px;
+  padding: 12px 14px;
+}

@@ -1,0 +1,3543 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-11T13:51:08Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 1412288821,
+      "lat": 12.2350426,
+      "lon": 109.1967819,
+      "tags": {
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Happy House",
+        "name:de": "Happy House",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1629522440,
+      "lat": 12.2333321,
+      "lon": 109.1947633,
+      "tags": {
+        "name": "Green Peace",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1629551643,
+      "lat": 12.2338957,
+      "lon": 109.194625,
+      "tags": {
+        "name": "Van Long",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1629551656,
+      "lat": 12.2357739,
+      "lon": 109.1940169,
+      "tags": {
+        "name": "Saigon",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1629551659,
+      "lat": 12.23428,
+      "lon": 109.1945153,
+      "tags": {
+        "name": "Cuong Long",
+        "name:vi": "Cuong Long отель",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1629551669,
+      "lat": 12.2345891,
+      "lon": 109.1944401,
+      "tags": {
+        "name": "Thang Long Nhatrang",
+        "name:de": "Thang Long Nhatrang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1629551681,
+      "lat": 12.2342208,
+      "lon": 109.1945392,
+      "tags": {
+        "name": "Blue Ocean",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1629551695,
+      "lat": 12.2337506,
+      "lon": 109.1946707,
+      "tags": {
+        "name": "Hoang Thanh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1629553037,
+      "lat": 12.2362286,
+      "lon": 109.1939303,
+      "tags": {
+        "name": "AP",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1629553039,
+      "lat": 12.2364234,
+      "lon": 109.193895,
+      "tags": {
+        "addr:housenumber": "34E",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Barcelona",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1629553040,
+      "lat": 12.2364924,
+      "lon": 109.1938766,
+      "tags": {
+        "addr:housenumber": "34 C-D",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "The Summer",
+        "stars": "3",
+        "tourism": "hotel",
+        "website": "http://www.thesummerhotel.com.vn"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1629558950,
+      "lat": 12.2375937,
+      "lon": 109.1935997,
+      "tags": {
+        "name": "C30 Glory",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1631209361,
+      "lat": 12.2332854,
+      "lon": 109.1960366,
+      "tags": {
+        "name": "Golden Summer",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1631209362,
+      "lat": 12.2332298,
+      "lon": 109.1957691,
+      "tags": {
+        "name": "Sakura",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1631209381,
+      "lat": 12.2336921,
+      "lon": 109.1966519,
+      "tags": {
+        "air_conditioning": "yes",
+        "name": "Azura hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1631229588,
+      "lat": 12.234405,
+      "lon": 109.1946722,
+      "tags": {
+        "name": "Sao Mai Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1631229603,
+      "lat": 12.2332565,
+      "lon": 109.1952023,
+      "tags": {
+        "addr:housenumber": "30",
+        "addr:postcode": "650000",
+        "addr:street": "Trần Quang Khải",
+        "amenity": "restaurant",
+        "name": "Gia * Poseidon",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1631244495,
+      "lat": 12.2338373,
+      "lon": 109.195833,
+      "tags": {
+        "addr:housenumber": "146",
+        "name": "Kim Hoan Hong",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1631244502,
+      "lat": 12.2358855,
+      "lon": 109.1957044,
+      "tags": {
+        "addr:housenumber": "06",
+        "name": "Asia Paradise Hotel",
+        "name:de": "Asia Paradise",
+        "tourism": "hotel",
+        "website": "https://www.asiaparadisehotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1631244538,
+      "lat": 12.2334982,
+      "lon": 109.1959144,
+      "tags": {
+        "addr:street": "Hùng Vương",
+        "name": "Golden Rain Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1631244570,
+      "lat": 12.2351649,
+      "lon": 109.1955843,
+      "tags": {
+        "addr:housenumber": "136",
+        "addr:street": "Hùng Vương",
+        "name": "Golden hotel",
+        "name:de": "Golden",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1817661216,
+      "lat": 12.2449363,
+      "lon": 109.1898307,
+      "tags": {
+        "name": "Thanh Bình",
+        "name:de": "Thanh Bình",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1997696104,
+      "lat": 12.232725,
+      "lon": 109.1953495,
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "73/6",
+        "addr:postcode": "650000",
+        "addr:province": "Khanh Hoa",
+        "addr:street": "Trần Quang Khải",
+        "addr:subdistrict": "Lộc Thọ",
+        "email": "reception@havanhotel.com",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Ha Van Hotel Nha Trang",
+        "operator": "Cty Lau Nam",
+        "phone": "+84 167 343 4761",
+        "rooms": "26",
+        "stars": "2",
+        "tourism": "hotel",
+        "website": "https://www.havanhotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2068752759,
+      "lat": 12.2373522,
+      "lon": 109.1939769,
+      "tags": {
+        "name": "ABC",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2068752764,
+      "lat": 12.2374177,
+      "lon": 109.1951087,
+      "tags": {
+        "name": "Bao Long",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2068752767,
+      "lat": 12.2358245,
+      "lon": 109.1965452,
+      "tags": {
+        "name": "Blue Star",
+        "name:de": "Blue Star",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2068752778,
+      "lat": 12.2381779,
+      "lon": 109.1937495,
+      "tags": {
+        "addr:housenumber": "31",
+        "addr:street": "Nguyễn Thiện Thuật",
+        "name": "Ha Thanh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2068752796,
+      "lat": 12.2367568,
+      "lon": 109.1941407,
+      "tags": {
+        "name": "Long Beach",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2068752854,
+      "lat": 12.2368769,
+      "lon": 109.1952015,
+      "tags": {
+        "name": "Thien Tan",
+        "name:de": "Thien Tan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2069606483,
+      "lat": 12.2359114,
+      "lon": 109.1959954,
+      "tags": {
+        "name": "Hai Canh",
+        "name:de": "Hai Canh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2069606499,
+      "lat": 12.2357527,
+      "lon": 109.1951656,
+      "tags": {
+        "addr:housenumber": "10",
+        "name": "Nhi Phi",
+        "name:de": "Nhi Phi",
+        "name:en": "NHI PHI HOTEL",
+        "tourism": "hotel",
+        "website": "https://www.nhiphihotel.vn"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2069606503,
+      "lat": 12.2361455,
+      "lon": 109.1939532,
+      "tags": {
+        "name": "Oriole",
+        "stars": "2",
+        "tourism": "hotel",
+        "website": "www.oriolehotelvietnam.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2070423184,
+      "lat": 12.2361707,
+      "lon": 109.1956181,
+      "tags": {
+        "name": "Golden Sea",
+        "name:de": "Golden Sea",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2070423188,
+      "lat": 12.2412846,
+      "lon": 109.1942635,
+      "tags": {
+        "name": "Green",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2070423191,
+      "lat": 12.2366292,
+      "lon": 109.1938681,
+      "tags": {
+        "addr:housenumber": "34B",
+        "name": "Khach San",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2070423199,
+      "lat": 12.2387025,
+      "lon": 109.1933659,
+      "tags": {
+        "name": "My Long",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2070423207,
+      "lat": 12.2391058,
+      "lon": 109.1948974,
+      "tags": {
+        "name": "Phu Quy",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2070423569,
+      "lat": 12.2400358,
+      "lon": 109.1936438,
+      "tags": {
+        "internet_access": "yes",
+        "name": "Quoc Te",
+        "name:vi": "Quốc tế",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2070423572,
+      "lat": 12.2368345,
+      "lon": 109.1932844,
+      "tags": {
+        "name": "ReMi",
+        "name:de": "ReMi",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2070423575,
+      "lat": 12.2387501,
+      "lon": 109.1933603,
+      "tags": {
+        "name": "Rose",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2076777551,
+      "lat": 12.2337109,
+      "lon": 109.1946864,
+      "tags": {
+        "addr:housenumber": "88",
+        "name": "Canary",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2076777554,
+      "lat": 12.2340655,
+      "lon": 109.1957782,
+      "tags": {
+        "addr:housenumber": "142",
+        "name": "Golden Rain",
+        "tourism": "hotel",
+        "website": "http://www.goldenrainhotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2076777557,
+      "lat": 12.2336873,
+      "lon": 109.1946864,
+      "tags": {
+        "addr:housenumber": "90",
+        "name": "Minh Trang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2076777565,
+      "lat": 12.2344909,
+      "lon": 109.1959974,
+      "tags": {
+        "name": "Hanka Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2331882163,
+      "lat": 12.2378739,
+      "lon": 109.191152,
+      "tags": {
+        "address": "67 Nguyen Thi Minh Khai",
+        "internet_access": "wlan",
+        "name": "Daisy Flower Hotel",
+        "tourism": "hotel",
+        "website": "http://www.contempohotel.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2574087800,
+      "lat": 12.2377368,
+      "lon": 109.1961682,
+      "tags": {
+        "addr:housenumber": "4",
+        "addr:street": "Ton Dan",
+        "internet_access": "wlan",
+        "name": "Sun City",
+        "name:de": "SUN CITY",
+        "phone": "0586253366, 0583521957",
+        "tourism": "hotel",
+        "website": "https://suncitynhatrang.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2789683772,
+      "lat": 12.2402067,
+      "lon": 109.1947808,
+      "tags": {
+        "name": "Indochine",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3093676888,
+      "lat": 12.2787829,
+      "lon": 109.2024435,
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:district": "Khanh Hoa",
+        "addr:housenumber": "50",
+        "addr:street": "Phạm Văn Đồng",
+        "name": "VDB Nha Trang Hotel",
+        "phone": "0583.728 728",
+        "tourism": "hotel",
+        "website": "https://vdbnhatranghotel.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3093677429,
+      "lat": 12.280282,
+      "lon": 109.2022987,
+      "tags": {
+        "name": "Fairy Bay Hotel",
+        "tourism": "hotel",
+        "website": "https://fairybayhotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3333280123,
+      "lat": 12.2312281,
+      "lon": 109.1960912,
+      "tags": {
+        "name": "Starlet",
+        "name:de": "Starlet",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3448354850,
+      "lat": 12.2378023,
+      "lon": 109.1964739,
+      "tags": {
+        "brand": "Novotel",
+        "brand:wikidata": "Q420545",
+        "brand:wikipedia": "en:Novotel",
+        "name": "Novotel",
+        "name:de": "Novotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3448354851,
+      "lat": 12.2362451,
+      "lon": 109.1962015,
+      "tags": {
+        "name": "Palm Beach",
+        "name:de": "Palm Beach",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3448354854,
+      "lat": 12.237917,
+      "lon": 109.1961367,
+      "tags": {
+        "name": "Galaxy",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3864394198,
+      "lat": 12.2352552,
+      "lon": 109.1964264,
+      "tags": {
+        "name": "Sunny Sea",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4007360983,
+      "lat": 12.2331791,
+      "lon": 109.1961567,
+      "tags": {
+        "air_conditioning": "yes",
+        "check_date": "2024-09-19",
+        "name": "Sophia",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4055841687,
+      "lat": 12.2375915,
+      "lon": 109.1961762,
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "22",
+        "addr:street": "Tôn Đàn",
+        "contact:website": "http://www.primehotel.com.vn",
+        "name": "Prime",
+        "name:de": "Prime",
+        "operator": "Hai Dang group",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4055841688,
+      "lat": 12.2376658,
+      "lon": 109.1961734,
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "20",
+        "addr:street": "Tôn Đàn",
+        "contact:website": "http://www.dubainhatranghotel.com",
+        "name": "Dubai Nha Trang",
+        "name:de": "Dubai Nha Trang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4082426393,
+      "lat": 12.2378326,
+      "lon": 109.1961493,
+      "tags": {
+        "name": "Sea Light",
+        "name:de": "Sea Light",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4100359968,
+      "lat": 12.2376413,
+      "lon": 109.1945875,
+      "tags": {
+        "addr:housenumber": "17/15b",
+        "addr:street": "Nguyễn Thị Minh Khai",
+        "internet_access": "wlan",
+        "name": "hien luong",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4110471905,
+      "lat": 12.2880066,
+      "lon": 109.1956119,
+      "tags": {
+        "name": "Nhà nghỉ Tây Nguyên",
+        "name:en": "Tay Nguyen guest house",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4130343689,
+      "lat": 12.227103,
+      "lon": 109.1993344,
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "98 b/5/9",
+        "addr:province": "Khánh Hòa",
+        "addr:street": "Trần Phú",
+        "addr:subdistrict": "Lộc Thọ",
+        "name": "Sochi hotel",
+        "name:en": "Sochi hotel",
+        "name:ru": "Сочи",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4132578991,
+      "lat": 12.2272885,
+      "lon": 109.1994034,
+      "tags": {
+        "addr:housenumber": "98/1",
+        "addr:street": "Trần Phú",
+        "name": "Galaxy-3 hotel",
+        "name:de": "Galaxy-3 hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4132582603,
+      "lat": 12.2274301,
+      "lon": 109.1997282,
+      "tags": {
+        "addr:housenumber": "98/1",
+        "addr:street": "Trần Phú",
+        "name": "Majestic Star hotel",
+        "name:de": "Majestic Star hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4146349428,
+      "lat": 12.2273302,
+      "lon": 109.1984968,
+      "tags": {
+        "name": "An Vista",
+        "name:de": "An Vista",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4146662989,
+      "lat": 12.2533014,
+      "lon": 109.1955228,
+      "tags": {
+        "name": "TTC Michelia",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4146663089,
+      "lat": 12.236036,
+      "lon": 109.1943683,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Galiot",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4157178694,
+      "lat": 12.2354354,
+      "lon": 109.196521,
+      "tags": {
+        "addr:housenumber": "64B/6",
+        "addr:street": "Trần Phú",
+        "internet_access": "wlan",
+        "name": "An Hoa",
+        "name:de": "An Hoa",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4159028691,
+      "lat": 12.23452,
+      "lon": 109.1950923,
+      "tags": {
+        "name": "Dung Trinh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4209074189,
+      "lat": 12.2332244,
+      "lon": 109.1947606,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Phuong Dong",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4213660089,
+      "lat": 12.2343168,
+      "lon": 109.1953991,
+      "tags": {
+        "addr:housenumber": "176/25",
+        "addr:street": "Hùng Vương",
+        "name": "Adam Viet Nam",
+        "name:de": "Adam Viet Nam",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4215932889,
+      "lat": 12.2322006,
+      "lon": 109.1954838,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Truong Giang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4242489889,
+      "lat": 12.255014,
+      "lon": 109.193699,
+      "tags": {
+        "addr:housenumber": "6-8",
+        "addr:street": "Phan Bội Châu",
+        "internet_access": "wlan",
+        "name": "Olympic Hotel",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4248781489,
+      "lat": 12.2344536,
+      "lon": 109.1946554,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Phuong Dong",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4258040289,
+      "lat": 12.240089,
+      "lon": 109.1947824,
+      "tags": {
+        "name": "vetnam",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4264673002,
+      "lat": 12.2453836,
+      "lon": 109.189674,
+      "tags": {
+        "name": "Pha Le Xanh 1",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4264674190,
+      "lat": 12.2971961,
+      "lon": 109.2197615,
+      "tags": {
+        "name": "Blue Sea Hotel 3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4274752293,
+      "lat": 12.2193197,
+      "lon": 109.2042728,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "VU QUY 1 (**)",
+        "phone": "+84583881606",
+        "tourism": "hotel",
+        "website": "http://www.hotelvuquy1.com/en/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4303609494,
+      "lat": 12.2272308,
+      "lon": 109.1986506,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "thu hien hotel",
+        "name:de": "thu hien hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4307150607,
+      "lat": 12.2316046,
+      "lon": 109.19754,
+      "tags": {
+        "name": "Hoang Son",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4308159692,
+      "lat": 12.2315722,
+      "lon": 109.197376,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Thanh Thao",
+        "name:de": "Thanh Thao",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4310182690,
+      "lat": 12.2362747,
+      "lon": 109.1943293,
+      "tags": {
+        "name": "Dong Hai Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4326494608,
+      "lat": 12.2362387,
+      "lon": 109.1953684,
+      "tags": {
+        "addr:street": "Hùng Vương",
+        "internet_access": "wlan",
+        "name": "Trúc Linh",
+        "name:de": "Trúc Linh",
+        "opening_hours": "24/7",
+        "phone": "0583522201",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4336490394,
+      "lat": 12.2355373,
+      "lon": 109.1954901,
+      "tags": {
+        "addr:housenumber": "11",
+        "addr:street": "Biệt Thưj",
+        "name": "Lengend sea 蓝泽",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4336492891,
+      "lat": 12.233964,
+      "lon": 109.19476,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Ks Rosaka 罗莎卡",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4336493891,
+      "lat": 12.2527664,
+      "lon": 109.192923,
+      "tags": {
+        "name": "Ks Sunniva",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4379228004,
+      "lat": 12.2273757,
+      "lon": 109.1990149,
+      "tags": {
+        "name": "Lucky Star",
+        "name:de": "Lucky Star",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4381424991,
+      "lat": 12.232853,
+      "lon": 109.1953114,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Khách sạn Golden Rain 2",
+        "name:en": "Golden Rain 2",
+        "name:ru": "Золотой дождь 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4467462296,
+      "lat": 12.2349086,
+      "lon": 109.1965434,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "vietgrand",
+        "name:en": "vietgrand",
+        "name:fr": "vietgrand",
+        "name:vi": "vietgrand",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4628612490,
+      "lat": 12.2413807,
+      "lon": 109.1917684,
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:country": "VN",
+        "addr:street": "Võ Trứ",
+        "email": "hotelphuongnhung@gmail.com",
+        "fax": "+84583515945",
+        "internet_access": "wired",
+        "name": "Phuong Nhung",
+        "name:ru": "Фунг Нунг",
+        "phone": "+84583510827",
+        "rooms": "40",
+        "stars": "2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4650755589,
+      "lat": 12.2187703,
+      "lon": 109.1971203,
+      "tags": {
+        "addr:housenumber": "38",
+        "addr:street": "Nguyễn Thị Định",
+        "name": "Lam Thai 38",
+        "name:vi": "Lam Thai 38",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4657354380,
+      "lat": 12.2331443,
+      "lon": 109.1948087,
+      "tags": {
+        "name": "Thien Chau",
+        "name:en": "Blue Pearl",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4712972590,
+      "lat": 12.250714,
+      "lon": 109.1886086,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Den Long Đỗ",
+        "name:en": "Den Long Do",
+        "name:ru": "Ден Лонг До",
+        "name:vi": "Den Long Đỗ",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4723810391,
+      "lat": 12.2440695,
+      "lon": 109.193967,
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "17B",
+        "addr:postcode": "650000",
+        "addr:province": "khánh hòa",
+        "addr:street": "Hoàng Hoa Thám",
+        "addr:subdistrict": "Lộc thọ",
+        "brand": "Khách SạnHồng Hạc",
+        "internet_access:fee": "0914036484",
+        "name": "Hotel Hong Hac",
+        "operator": "Nguyễn Tiến Lâm",
+        "rooms": "10",
+        "smoking": "outside",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4763438521,
+      "lat": 12.2395787,
+      "lon": 109.1926037,
+      "tags": {
+        "addr:housenumber": "69/11",
+        "addr:street": "Tô Hiến Thành",
+        "email": "nhatrangparadisehotel@gmail.com",
+        "internet_access": "wlan",
+        "name": "Nha trang Paradise",
+        "name:en": "Hotel Paradise",
+        "opening_hours": "24/7",
+        "phone": "0583514919",
+        "tourism": "hotel",
+        "website": "http://nhatrangparadisehotel.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4784099429,
+      "lat": 12.2349016,
+      "lon": 109.1941823,
+      "tags": {
+        "name": "Son and Daughter",
+        "name:en": "Son and Daughter",
+        "name:vi": "Son and Daughter",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4888648298,
+      "lat": 12.2374808,
+      "lon": 109.1961789,
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "24",
+        "addr:street": "Tôn Đàn",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Venue",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4890960521,
+      "lat": 12.2806915,
+      "lon": 109.2024419,
+      "tags": {
+        "name": "Thien thanh 32 pham van dong",
+        "name:vi": "Thien thanh 32 pham van dong",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4893456024,
+      "lat": 12.2566195,
+      "lon": 109.1947117,
+      "tags": {
+        "name": "Bavico ngo quyen",
+        "name:vi": "Bavico ngo quyen",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4903354121,
+      "lat": 12.2431944,
+      "lon": 109.1931392,
+      "tags": {
+        "name": "Isena",
+        "name:vi": "Isena",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4906943821,
+      "lat": 12.218668,
+      "lon": 109.20344,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Yellow Sea Hotel",
+        "name:ru": "Yellow Sea Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4915862421,
+      "lat": 12.2402111,
+      "lon": 109.1949361,
+      "tags": {
+        "name": "Dong duong 14 hung vuong",
+        "name:vi": "Dong duong 14 hung vuong",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4937858325,
+      "lat": 12.2455409,
+      "lon": 109.1943163,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Hotel",
+        "name:en": "Hai Au",
+        "name:vi": "Hootel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4943492321,
+      "lat": 12.2289295,
+      "lon": 109.1990786,
+      "tags": {
+        "name": "Lam my 96 trần phú",
+        "name:vi": "Lam my 96 trần phú",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4943524121,
+      "lat": 12.2264717,
+      "lon": 109.2002392,
+      "tags": {
+        "addr:housenumber": "98b",
+        "addr:street": "Trần Phú",
+        "check_date": "2026-05-16",
+        "name": "Nami hotel",
+        "phone": "+84 982 892 266",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5031395026,
+      "lat": 12.2401663,
+      "lon": 109.1859746,
+      "tags": {
+        "name": "Qp gia",
+        "name:vi": "Qp gia",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5060154558,
+      "lat": 12.2274258,
+      "lon": 109.1987224,
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "96/2",
+        "addr:postcode": "70000",
+        "addr:province": "Khánh Hòa",
+        "addr:street": "Trần Phú",
+        "email": "info@anvistagroup.com",
+        "internet_access": "wlan",
+        "name": "Sunny Hotel",
+        "opening_hours": "24/7",
+        "operator": "An Vista Group",
+        "phone": "+84 58 3525 244",
+        "stars": "3",
+        "tourism": "hotel",
+        "website": "http://www.anvistagroup.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5251370122,
+      "lat": 12.22832,
+      "lon": 109.1992605,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Hoan Hai",
+        "name:en": "hoan hai",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5265446337,
+      "lat": 12.1974466,
+      "lon": 109.2079877,
+      "tags": {
+        "name": "Praywish",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5302705021,
+      "lat": 12.2372402,
+      "lon": 109.1949042,
+      "tags": {
+        "name": "New Day - Ngày Mới",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5302705022,
+      "lat": 12.2372213,
+      "lon": 109.1947832,
+      "tags": {
+        "name": "Thuỳ Dương",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5417788821,
+      "lat": 12.233776,
+      "lon": 109.1963631,
+      "tags": {
+        "air_conditioning": "yes",
+        "internet_access": "wlan",
+        "name": "New Sky Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5420707122,
+      "lat": 12.2657348,
+      "lon": 109.2005564,
+      "tags": {
+        "name": "Hanana hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5502900094,
+      "lat": 12.2428384,
+      "lon": 109.1870441,
+      "tags": {
+        "name": "Скутер",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5773486253,
+      "lat": 12.238164,
+      "lon": 109.1953589,
+      "tags": {
+        "addr:housenumber": "5A",
+        "addr:street": "Hùng Vương",
+        "internet_access": "wlan",
+        "name": "Tuyet Mai Hotel",
+        "name:de": "Tuyet Mai Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6070251385,
+      "lat": 12.2792476,
+      "lon": 109.1960841,
+      "tags": {
+        "addr:housenumber": "129",
+        "addr:street": "Củ Chi",
+        "name": "Blue Sea Hotel 2",
+        "name:vi": "Biển xanh 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6345219986,
+      "lat": 12.199694,
+      "lon": 109.212336,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Crown Nguyen Nhoang hotel",
+        "tourism": "hotel",
+        "website": "http://crownnguyenhoang.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6571450285,
+      "lat": 12.2374823,
+      "lon": 109.1942937,
+      "tags": {
+        "internet_access": "wlan",
+        "name": "Ale Nha Trang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6899499285,
+      "lat": 12.2668749,
+      "lon": 109.1998866,
+      "tags": {
+        "name": "Chau loan",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7080151885,
+      "lat": 12.235004,
+      "lon": 109.1964718,
+      "tags": {
+        "addr:housenumber": "64b/17",
+        "addr:street": "Trần Phú",
+        "internet_access": "wlan",
+        "name": "OPOX",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7084192096,
+      "lat": 12.2417038,
+      "lon": 109.1943329,
+      "tags": {
+        "name": "Libra",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7139999385,
+      "lat": 12.2268017,
+      "lon": 109.1994328,
+      "tags": {
+        "addr:housenumber": "98C/4",
+        "addr:postcode": "650000",
+        "addr:street": "Trần Phú",
+        "name": "Lavender",
+        "name:en": "Lavender Hotel",
+        "name:ru": "Лавандер",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7248892885,
+      "lat": 12.2356921,
+      "lon": 109.1965024,
+      "tags": {
+        "name": "Emerald bay & spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7475286885,
+      "lat": 12.2315242,
+      "lon": 109.1972911,
+      "tags": {
+        "name": "Queen 7 Hotel",
+        "name:ru": "Королева 7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9842016862,
+      "lat": 12.2418093,
+      "lon": 109.1945546,
+      "tags": {
+        "addr:street": "8 Hùng Vương, Lộc Thọ, Nha Trang, Khánh Hòa 650000",
+        "name": "V Hotel Nha Trang",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11383252453,
+      "lat": 12.297962,
+      "lon": 109.215365,
+      "tags": {
+        "air_conditioning": "yes",
+        "name": "Amelie Apartments",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11383252454,
+      "lat": 12.2979463,
+      "lon": 109.2146653,
+      "tags": {
+        "air_conditioning": "yes",
+        "name": "Gia Bao Apartments",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11383252462,
+      "lat": 12.2978642,
+      "lon": 109.2191138,
+      "tags": {
+        "name": "My do",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11573298469,
+      "lat": 12.2552452,
+      "lon": 109.1936335,
+      "tags": {
+        "name": "Crystal Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11613570997,
+      "lat": 12.2336788,
+      "lon": 109.1965629,
+      "tags": {
+        "air_conditioning": "yes",
+        "check_date": "2024-09-21",
+        "name": "Aaron Hotel in Nha Trang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11645484169,
+      "lat": 12.2353946,
+      "lon": 109.1963907,
+      "tags": {
+        "addr:housenumber": "64/10",
+        "addr:street": "Đường Trần Phú",
+        "internet_access": "wlan",
+        "name": "Apollo",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11920306502,
+      "lat": 12.2315196,
+      "lon": 109.1956283,
+      "tags": {
+        "name": "Sea Soul Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361113,
+      "lat": 12.2286049,
+      "lon": 109.1991347,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Oliver",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361116,
+      "lat": 12.2256436,
+      "lon": 109.2006275,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Juno",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361117,
+      "lat": 12.2257228,
+      "lon": 109.2005918,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Masova",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361118,
+      "lat": 12.2277814,
+      "lon": 109.1996261,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Manchester",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361119,
+      "lat": 12.2336775,
+      "lon": 109.1969842,
+      "tags": {
+        "check_date": "2024-09-19",
+        "name": "Rembrandt",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361121,
+      "lat": 12.2270821,
+      "lon": 109.1999335,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Sea Pearl",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361123,
+      "lat": 12.228351,
+      "lon": 109.1992415,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Oriental Nha",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361124,
+      "lat": 12.2284857,
+      "lon": 109.199177,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Lammy",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361125,
+      "lat": 12.2293154,
+      "lon": 109.1987329,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Blue Pearl",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361127,
+      "lat": 12.2409933,
+      "lon": 109.1956295,
+      "tags": {
+        "brand": "Hyatt Regency",
+        "brand:wikidata": "Q115794868",
+        "check_date": "2024-09-19",
+        "name": "Hyatt Regency",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361128,
+      "lat": 12.2333583,
+      "lon": 109.1972488,
+      "tags": {
+        "check_date": "2024-09-19",
+        "name": "Vinpearl Beachfront",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361129,
+      "lat": 12.2331756,
+      "lon": 109.1962606,
+      "tags": {
+        "air_conditioning": "yes",
+        "check_date": "2024-09-19",
+        "name": "Maris",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361130,
+      "lat": 12.2333071,
+      "lon": 109.1967438,
+      "tags": {
+        "check_date": "2024-09-19",
+        "name": "Alana",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361132,
+      "lat": 12.2332979,
+      "lon": 109.195168,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Poseidon",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361133,
+      "lat": 12.2329987,
+      "lon": 109.1957493,
+      "tags": {
+        "air_conditioning": "yes",
+        "check_date": "2024-09-20",
+        "name": "Green Beach",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361134,
+      "lat": 12.2360664,
+      "lon": 109.1942221,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Edele",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361135,
+      "lat": 12.2496031,
+      "lon": 109.1903318,
+      "tags": {
+        "check_date": "2024-09-18",
+        "name": "Florida",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361136,
+      "lat": 12.2299208,
+      "lon": 109.1985914,
+      "tags": {
+        "check_date": "2024-09-20",
+        "name": "Merpearl Beach",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12189361137,
+      "lat": 12.2382341,
+      "lon": 109.1930075,
+      "tags": {
+        "check_date": "2024-09-19",
+        "name": "Virgio",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12229747401,
+      "lat": 12.2481016,
+      "lon": 109.1928069,
+      "tags": {
+        "addr:street": "12/7 Lý Tự Trọng, Lộc Thọ, Nha Trang, Khánh Hòa 650000",
+        "name": "Luu Gia Hotel",
+        "phone": "0258 3522 166",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12231268001,
+      "lat": 12.2800236,
+      "lon": 109.2000706,
+      "tags": {
+        "addr:street": "50 Đ. Củ Chi, Vĩnh Hải, Nha Trang, Khánh Hòa 650000",
+        "internet_access": "wlan",
+        "name": "Elite Hotel Nha Trang",
+        "opening_hours": "24/7",
+        "phone": "0258 3543 367",
+        "tourism": "hotel",
+        "website": "http://elitehotelnhatrang.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12250723501,
+      "lat": 12.2852181,
+      "lon": 109.2032003,
+      "tags": {
+        "addr:street": "51 D. Hiến Quyền, Vĩnh Hải, Nha Trang, Khánh Hòa 650000",
+        "name": "Marilyn Nha Trang Hotel",
+        "phone": "0258 6251 357",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12273624901,
+      "lat": 12.2778014,
+      "lon": 109.2016616,
+      "tags": {
+        "addr:street": "1/24, Đ. Bắc Sơn, Vĩnh Hải, Nha Trang, Khánh Hòa 650000",
+        "name": "Arise Seaside Hotel",
+        "phone": "0258 3542 279",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12372781003,
+      "lat": 12.2352961,
+      "lon": 109.1935567,
+      "tags": {
+        "addr:housenumber": "38",
+        "addr:street": "Biệt Thự",
+        "contact:facebook": "AmberHotelNhaTrang",
+        "internet_access": "wlan",
+        "name": "Amber Hotel",
+        "phone": "+84 258 3553 555",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12398934701,
+      "lat": 12.2420433,
+      "lon": 109.194554,
+      "tags": {
+        "name": "New Sun Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12550891201,
+      "lat": 12.2378379,
+      "lon": 109.1961945,
+      "tags": {
+        "name": "Le Soleil",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12567044301,
+      "lat": 12.2667761,
+      "lon": 109.1999574,
+      "tags": {
+        "name": "Lasan view hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12622197901,
+      "lat": 12.2315062,
+      "lon": 109.1972609,
+      "tags": {
+        "air_conditioning": "yes",
+        "name": "Khanh Nhung",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12730813276,
+      "lat": 12.2303504,
+      "lon": 109.1964689,
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:district": "Lộc thọ",
+        "addr:housenumber": "51/17",
+        "addr:postcode": "65000",
+        "addr:province": "Khánh Hòa",
+        "addr:street": "Tuệ Tĩnh",
+        "contact:facebook": "https://www.facebook.com/nhatrang.larosa.1",
+        "email": "Larosahotel2019@gmail.com",
+        "internet_access": "yes",
+        "internet_access:fee": "yes",
+        "name": "Larosa 2 hotel",
+        "phone": "+842583529848",
+        "rooms": "22",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12774621062,
+      "lat": 12.2425888,
+      "lon": 109.192204,
+      "tags": {
+        "name": "Diamond Nha Trang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13033705727,
+      "lat": 12.2523576,
+      "lon": 109.1918495,
+      "tags": {
+        "name": "Khách sạn Areca Hotel Nha Trang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13161510818,
+      "lat": 12.2811711,
+      "lon": 109.2015432,
+      "tags": {
+        "addr:city": "Thành phố Nha Trang",
+        "addr:district": "Thành phố Nha Trang",
+        "addr:housenumber": "26",
+        "addr:postcode": "651247",
+        "addr:province": "Tỉnh Khánh Hòa",
+        "addr:street": "Phạm Ngọc Thạch",
+        "addr:subdistrict": "Phường Vĩnh Hải",
+        "brand": "Scenia Bay",
+        "email": "contact@nhatrangbay.net.vn",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Scenia Bay Nha Trang Hotel",
+        "phone": "024 7107 5222",
+        "tourism": "hotel",
+        "website": "https://www.sceniabay.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13176156797,
+      "lat": 12.2338415,
+      "lon": 109.1949301,
+      "tags": {
+        "check_date": "2025-09-28",
+        "name": "Rasaka",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13188663101,
+      "lat": 12.2266389,
+      "lon": 109.2001085,
+      "tags": {
+        "name": "Regalia hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13410730201,
+      "lat": 12.2568421,
+      "lon": 109.1969217,
+      "tags": {
+        "addr:housenumber": "181-183",
+        "addr:street": "Nguyễn Bình Khiêm",
+        "name": "Gem Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13414586524,
+      "lat": 12.2377312,
+      "lon": 109.1941623,
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "127/5",
+        "addr:postcode": "650000",
+        "addr:street": "Nguyễn Thiện Thuật",
+        "internet_access": "wlan",
+        "name": "Ventana Nha Trang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13467982359,
+      "lat": 12.2351404,
+      "lon": 109.1967217,
+      "tags": {
+        "name": "Oasis Home",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13512493929,
+      "lat": 12.2548228,
+      "lon": 109.1934863,
+      "tags": {
+        "name": "Mangolia",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13513534001,
+      "lat": 12.2369068,
+      "lon": 109.1958182,
+      "tags": {
+        "addr:housenumber": "39",
+        "addr:street": "Hùng Vương",
+        "email": "info@panamanhatrang.com",
+        "internet_access": "wlan",
+        "name": "PANAMA HOTEL",
+        "name:zh": "巴拿马芽庄酒店",
+        "phone": "+842583550555",
+        "tourism": "hotel",
+        "website": "http://panamanhatrang.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13663986162,
+      "lat": 12.2399665,
+      "lon": 109.1879275,
+      "tags": {
+        "air_conditioning": "yes",
+        "contact:phone": "0258 3510 179",
+        "internet_access": "wlan",
+        "name": "Sen Vàng Luxury Hotel",
+        "sauna": "no",
+        "swimming_pool": "outdoor",
+        "tourism": "hotel",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13725437201,
+      "lat": 12.300155,
+      "lon": 109.211827,
+      "tags": {
+        "addr:housenumber": "48",
+        "addr:street": "Nguyễn An, Đường Đệ, Bắc Nha Trang",
+        "internet_access": "wlan",
+        "name": "Homestay 48 Nguyen An",
+        "phone": "+84 96 845 94 97",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13734330001,
+      "lat": 12.2759579,
+      "lon": 109.2019181,
+      "tags": {
+        "check_date": "2026-04-16",
+        "internet_access": "wlan",
+        "name": "Navada",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13828454607,
+      "lat": 12.2355224,
+      "lon": 109.1957338,
+      "tags": {
+        "addr:housenumber": "9",
+        "addr:street": "Biệt Thưj",
+        "name": "Liberty Central Nha Trang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13833662902,
+      "lat": 12.2298371,
+      "lon": 109.1966372,
+      "tags": {
+        "addr:housenumber": "27",
+        "addr:street": "Hẻm 51 Tuệ Tĩnh",
+        "name": "Dolphin hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13834536836,
+      "lat": 12.2310427,
+      "lon": 109.1980477,
+      "tags": {
+        "building:levels": "25",
+        "name": "Comodo",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13834536838,
+      "lat": 12.2316827,
+      "lon": 109.1979087,
+      "tags": {
+        "name": "Thanh binh",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13834536841,
+      "lat": 12.2316218,
+      "lon": 109.1979709,
+      "tags": {
+        "addr:housenumber": "84a",
+        "addr:street": "Trần Phú",
+        "name": "Glory hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13835467101,
+      "lat": 12.2373606,
+      "lon": 109.1919611,
+      "tags": {
+        "check_date": "2026-05-18",
+        "internet_access": "wlan",
+        "name": "DOLPHIN BAY HOTEL",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13908931101,
+      "lat": 12.2349072,
+      "lon": 109.1963937,
+      "tags": {
+        "name": "DTX Hotel Nha Trang",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13958363785,
+      "lat": 12.2483462,
+      "lon": 109.1960706,
+      "tags": {
+        "name": "Diamond Bay Hotel",
+        "phone": "+842583819777",
+        "tourism": "hotel",
+        "website": "https://www.diamondbayhotel.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13963701319,
+      "lat": 12.2410041,
+      "lon": 109.1944542,
+      "tags": {
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Gonsala",
+        "official_name": "Gonsala Hotel Nha Trang",
+        "phone": "+842583541666",
+        "tourism": "hotel",
+        "website": "https://gonsalahotel.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13976707801,
+      "lat": 12.2506808,
+      "lon": 109.195841,
+      "tags": {
+        "addr:housenumber": "12-14",
+        "addr:street": "Trần Phú",
+        "name": "Sunrise Nha Trang Beach Hotel & Spa",
+        "phone": "+842583820999",
+        "tourism": "hotel",
+        "website": "https://sunrisenhatrang.com.vn/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14065599301,
+      "lat": 12.2378476,
+      "lon": 109.194459,
+      "tags": {
+        "addr:housenumber": "17/15",
+        "addr:street": "Đường Nguyễn Thị Minh Khai",
+        "email": "bnhotelnhatrang2021@gmail.com",
+        "name": "BN CENTER HOTEL",
+        "opening_hours": "24/7",
+        "phone": "02583552222",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14104485076,
+      "lat": 12.233361,
+      "lon": 109.1940936,
+      "tags": {
+        "name": "Laholm Hotel - Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14295356202,
+      "lat": 12.2110131,
+      "lon": 109.2135265,
+      "tags": {
+        "name": "Khách sạn Cliffhouse",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 162825701,
+      "center": {
+        "lat": 12.2424873,
+        "lon": 109.1951651
+      },
+      "nodes": [
+        1746420426,
+        1746420417,
+        7248129408,
+        7248129407,
+        13798403543,
+        7248129406,
+        1746420416,
+        1746420425,
+        1746420426
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Viễn Đông Hotel",
+        "name:ja": "ヴィエン ドン ホテル",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 206245067,
+      "center": {
+        "lat": 12.2462675,
+        "lon": 109.1958655
+      },
+      "nodes": [
+        2162470301,
+        2162470352,
+        2162470398,
+        2162470445,
+        2162470457,
+        2162470467,
+        2162470466,
+        2162470458,
+        2162470465,
+        2162470301
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "26-28",
+        "addr:street": "Đường Trần Phú",
+        "brand": "Sheraton",
+        "brand:wikidata": "Q634831",
+        "building": "yes",
+        "email": "reservations.nhatrang@sheraton.com",
+        "internet_access": "yes",
+        "internet_access:fee": "yes",
+        "name": "Sheraton Nha Trang Hotel & Spa",
+        "operator": "starwood perfect guest",
+        "phone": "+84583880000",
+        "rooms": "280",
+        "stars": "5",
+        "tourism": "hotel",
+        "website": "https://www.starwoodhotels.com/sheraton/property/overview/index.html?propertyID=3217"
+      }
+    },
+    {
+      "type": "way",
+      "id": 207742944,
+      "center": {
+        "lat": 12.241677,
+        "lon": 109.1961575
+      },
+      "nodes": [
+        2179925997,
+        13825114031,
+        2179926244,
+        2179926236,
+        2179926260,
+        2179926262,
+        2179926266,
+        2179926263,
+        2179926246,
+        2179925936,
+        2179925890,
+        2179925830,
+        2179925997
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "building": "hotel",
+        "building:levels": "3",
+        "name": "Nha Trang Lodge Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 207742945,
+      "center": {
+        "lat": 12.2487045,
+        "lon": 109.1957895
+      },
+      "nodes": [
+        2179926292,
+        2179926280,
+        2179926276,
+        2179926290,
+        3889050034,
+        2179926292
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Yasaka Saigon Nhatrang",
+        "stars": "4",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 207879141,
+      "center": {
+        "lat": 12.2443339,
+        "lon": 109.1958268
+      },
+      "nodes": [
+        2181219007,
+        2181219008,
+        2181219006,
+        2181219004,
+        2181219007
+      ],
+      "tags": {
+        "building": "yes",
+        "fixme": "yes",
+        "name": "Havama hotel Nha Trang",
+        "operator": "Best Western Premier",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 232450814,
+      "center": {
+        "lat": 12.2377946,
+        "lon": 109.1956141
+      },
+      "nodes": [
+        2408033058,
+        13873403253,
+        2408033060,
+        2408033061,
+        2408033059,
+        2408033058
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:postcode": "650000",
+        "addr:province": "Khánh Hòa",
+        "addr:street": "Hùng Vương",
+        "addr:subdistrict": "Lộc Thọ",
+        "building": "hotel",
+        "building:levels": "10",
+        "name": "Galina Hotel",
+        "name:ru": "Галина",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 232450853,
+      "center": {
+        "lat": 12.2374228,
+        "lon": 109.1956171
+      },
+      "nodes": [
+        2408033017,
+        2408033035,
+        2408033056,
+        2408033020,
+        2408033017
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "7",
+        "addr:postcode": "650000",
+        "addr:province": "Khánh Hòa",
+        "addr:street": "Hùng Vương",
+        "addr:subdistrict": "Lộc Thọ",
+        "building": "hotel",
+        "building:levels": "26",
+        "name": "The Art Nest Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 232453940,
+      "center": {
+        "lat": 12.2375614,
+        "lon": 109.1958739
+      },
+      "nodes": [
+        2408056392,
+        2408056397,
+        2408056401,
+        2408056394,
+        2408056392
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "16",
+        "addr:postcode": "650000",
+        "addr:province": "Khánh Hòa",
+        "addr:street": "Tôn Đàn",
+        "addr:subdistrict": "Lộc Thọ",
+        "brand": "Maple",
+        "building": "hotel",
+        "building:levels": "26",
+        "name": "Maple",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 265142482,
+      "center": {
+        "lat": 12.1962441,
+        "lon": 109.2102485
+      },
+      "nodes": [
+        2707997288,
+        2707997289,
+        2707997290,
+        2707997291,
+        2707997292,
+        2707997293,
+        2707997294,
+        2707997295,
+        2707997296,
+        2707997297,
+        2707997298,
+        2707997299,
+        2707997288
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:street": "Vinh Nguyen ward",
+        "building": "yes",
+        "name": "Paragon Villa Hotel 3*s",
+        "phone": "(+84) 58 2214 214",
+        "tourism": "hotel",
+        "website": "http://www.paragonhotel.com.vn"
+      }
+    },
+    {
+      "type": "way",
+      "id": 267171701,
+      "center": {
+        "lat": 12.2450452,
+        "lon": 109.1957912
+      },
+      "nodes": [
+        2726473928,
+        2726473929,
+        2726473930,
+        2726473931,
+        2726473928
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "32-34",
+        "addr:street": "Đường Trần Phú",
+        "brand": "InterContinental",
+        "brand:wikidata": "Q1825730",
+        "building": "yes",
+        "ele": "19",
+        "name": "InterContinental Nha Trang",
+        "operator": "InterContinental Hotels Group",
+        "phone": "+84 58 388 7777",
+        "tourism": "hotel",
+        "website": "https://www.intercontinental.com/nhatrang",
+        "wheelchair": "yes",
+        "wikipedia": "en:InterContinental Nha Trang"
+      }
+    },
+    {
+      "type": "way",
+      "id": 385568776,
+      "center": {
+        "lat": 12.2465956,
+        "lon": 109.1958737
+      },
+      "nodes": [
+        3889096563,
+        3889096585,
+        3889096603,
+        3889096577,
+        3889096579,
+        3889096602,
+        3889096612,
+        3889096607,
+        3889096570,
+        3889096569,
+        3889096563
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Luxury Nha Trang Hotel",
+        "stars": "3",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 442904754,
+      "center": {
+        "lat": 12.2383812,
+        "lon": 109.1958216
+      },
+      "nodes": [
+        4405543313,
+        4405543314,
+        4405543315,
+        4405543316,
+        4405543317,
+        4405543318,
+        4405543313
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "1",
+        "addr:postcode": "650000",
+        "addr:province": "Khánh Hòa",
+        "addr:street": "Nguyễn Thị Minh Khai",
+        "addr:subdistrict": "Lộc Thọ",
+        "building": "yes",
+        "internet_access": "wlan",
+        "level": "9",
+        "name": "Happy Light",
+        "operator": "Công ty Quang Hạnh",
+        "smoking": "outside",
+        "stars": "3",
+        "tourism": "hotel",
+        "website": "https://happylighthotel.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 473947870,
+      "center": {
+        "lat": 12.2339214,
+        "lon": 109.1972052
+      },
+      "nodes": [
+        4336492893,
+        4679788782,
+        13834536872,
+        13798403541,
+        4679788776,
+        7248065426,
+        4679788777,
+        13798403576,
+        4679788779,
+        13798403577,
+        13798403578,
+        4336492893
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "72-74",
+        "addr:province": "Khánh Hòa",
+        "addr:street": "Đường Trần Phú",
+        "building": "yes",
+        "building:levels": "3",
+        "check_date": "2026-05-05",
+        "name": "Star City Hotel",
+        "name:ko": "Ks Star City 城市星星",
+        "tourism": "hotel",
+        "website": "https://starcitynhatrang.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 476099696,
+      "center": {
+        "lat": 12.2143444,
+        "lon": 109.2089701
+      },
+      "nodes": [
+        4697498951,
+        4697498950,
+        4697498949,
+        4697498948,
+        4697498947,
+        4697498946,
+        4697498951
+      ],
+      "tags": {
+        "addr:country": "VN",
+        "addr:housenumber": "34",
+        "addr:street": "Trần Phú",
+        "building": "hotel",
+        "building:levels": "5",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "Maritime",
+        "name:en": "Maritime",
+        "official_name": "Maritime hotel & Galina SPA",
+        "operator": "Hai Dang group",
+        "tourism": "hotel",
+        "website": "https://maritimehotel.com.vn"
+      }
+    },
+    {
+      "type": "way",
+      "id": 477987756,
+      "center": {
+        "lat": 12.2339709,
+        "lon": 109.1935895
+      },
+      "nodes": [
+        4712694360,
+        11613371204,
+        4712694361,
+        4712694362,
+        4712694360
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "120/62",
+        "addr:street": "Nguyen Thien Thuat",
+        "building": "yes",
+        "name": "Carpe DM Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 503726841,
+      "center": {
+        "lat": 12.2531183,
+        "lon": 109.1953297
+      },
+      "nodes": [
+        4940058691,
+        4940058694,
+        4940058690,
+        4940058705,
+        4940058706,
+        4940058693,
+        4940058703,
+        4940058702,
+        4940058701,
+        4940058700,
+        4940058699,
+        4940058698,
+        4940058697,
+        4940058696,
+        4940058695,
+        4940058692,
+        4940058707,
+        4940058709,
+        4940058708,
+        4940058704,
+        4940058691
+      ],
+      "tags": {
+        "brand": "TTC",
+        "building": "yes",
+        "building:levels": "10",
+        "name": "Khách sạn Thành Thành Công",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 540450017,
+      "center": {
+        "lat": 12.2788429,
+        "lon": 109.2024895
+      },
+      "nodes": [
+        5228553647,
+        5228553648,
+        5228553649,
+        5228553650,
+        5228553647
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "VDB Nha Trang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 650959856,
+      "center": {
+        "lat": 12.2435093,
+        "lon": 109.1958215
+      },
+      "nodes": [
+        6105387967,
+        6105387968,
+        6105387969,
+        6105387970,
+        6105387971,
+        6105387972,
+        6105387973,
+        6105387967
+      ],
+      "tags": {
+        "addr:street": "Trần Phú",
+        "building": "yes",
+        "internet_access": "wlan",
+        "name": "Havana premier 5 star",
+        "name:vi": "Khách sạn Havana",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 753503119,
+      "center": {
+        "lat": 12.2383395,
+        "lon": 109.1960476
+      },
+      "nodes": [
+        7040330542,
+        7040330539,
+        7040330540,
+        7040330541,
+        7040330542
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:housenumber": "4",
+        "addr:street": "Tôn Đàn",
+        "building": "yes",
+        "name": "Monaco Hotel",
+        "tourism": "hotel",
+        "website": "http://www.monaconhatrang.com"
+      }
+    },
+    {
+      "type": "way",
+      "id": 776802018,
+      "center": {
+        "lat": 12.2289121,
+        "lon": 109.1968457
+      },
+      "nodes": [
+        7248065170,
+        7248065169,
+        7248065168,
+        7248065167,
+        7248065170
+      ],
+      "tags": {
+        "building": "hotel",
+        "building:levels": "22",
+        "name": "Dendro Gold",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 776802092,
+      "center": {
+        "lat": 12.2379056,
+        "lon": 109.1949606
+      },
+      "nodes": [
+        7248065671,
+        7248065670,
+        7248065669,
+        7248065668,
+        7248065671
+      ],
+      "tags": {
+        "addr:street": "Hùng Vương",
+        "brand": "Ibis",
+        "brand:wikidata": "Q920166",
+        "building": "yes",
+        "building:levels": "12",
+        "name": "Ibis style hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 776807575,
+      "center": {
+        "lat": 12.2260512,
+        "lon": 109.1998479
+      },
+      "nodes": [
+        7248141573,
+        7248141570,
+        7248141571,
+        7248141572,
+        7248141573
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Lucky Sun hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 776829600,
+      "center": {
+        "lat": 12.25894,
+        "lon": 109.1974335
+      },
+      "nodes": [
+        7248344649,
+        11515873707,
+        7248344648,
+        7248344647,
+        7248344646,
+        11515873708,
+        7248344645,
+        12507281372,
+        12507281368,
+        7248344644,
+        7248344643,
+        7248344642,
+        7248344641,
+        12105657155,
+        7248344640,
+        7248344649
+      ],
+      "tags": {
+        "addr:housenumber": "04",
+        "addr:street": "Trần Phú",
+        "building": "yes",
+        "building:levels": "40",
+        "name": "Dịch vụ cho thuê căn hộ",
+        "name:en": "Sens House Nha Trang - The Skyline",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 776833749,
+      "center": {
+        "lat": 12.2490311,
+        "lon": 109.1951563
+      },
+      "nodes": [
+        7248373391,
+        7248373390,
+        8849199140,
+        7248373389,
+        7248373388,
+        7248373387,
+        7248373386,
+        7248373385,
+        7248373384,
+        7248373383,
+        7248373382,
+        7248373381,
+        7248373380,
+        7248373379,
+        11515853379,
+        11515853384,
+        7248373377,
+        7248373391
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Nha Trang Palace Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 776834858,
+      "center": {
+        "lat": 12.2339624,
+        "lon": 109.1949525
+      },
+      "nodes": [
+        7248384717,
+        11304019518,
+        7248384716,
+        7248384715,
+        11304019519,
+        7248384714,
+        7248384717
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:district": "Nha Trang",
+        "addr:housenumber": "107",
+        "addr:postcode": "650000",
+        "addr:province": "Khánh Hòa",
+        "addr:street": "Nguyễn Thiện Thuật",
+        "addr:subdistrict": "Lộc Thọ",
+        "air_conditioning": "yes",
+        "bar": "yes",
+        "building": "yes",
+        "building:levels": "4",
+        "check_date": "2024-09-20",
+        "contact:facebook": "https://www.facebook.com/profile.php?id=100094366359152",
+        "email": "info@navynhatrang.vn",
+        "image": "https://www.navynhatrang.vn/ImagesInfo/Admin_267202312410531.png",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Navy Nha Trang",
+        "opening_hours": "24/7",
+        "phone": "+84 837 999 088",
+        "rooms": "86",
+        "tourism": "hotel",
+        "website": "https://www.navynhatrang.vn/?Lang=1"
+      }
+    },
+    {
+      "type": "way",
+      "id": 777256619,
+      "center": {
+        "lat": 12.2882842,
+        "lon": 109.2050671
+      },
+      "nodes": [
+        7252572941,
+        7252572940,
+        7252572939,
+        7252572938,
+        7252572941
+      ],
+      "tags": {
+        "addr:housenumber": "5",
+        "addr:street": "Điện Biên Phủ",
+        "building": "yes",
+        "building:levels": "4",
+        "name": "Hồng đức",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 777256621,
+      "center": {
+        "lat": 12.287834,
+        "lon": 109.2051721
+      },
+      "nodes": [
+        7252572949,
+        7252572946,
+        7252572947,
+        7252572948,
+        7252572949
+      ],
+      "tags": {
+        "building": "hotel",
+        "building:levels": "22",
+        "name": "Joy trip",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 777256623,
+      "center": {
+        "lat": 12.2888086,
+        "lon": 109.2051134
+      },
+      "nodes": [
+        7252572957,
+        7252572954,
+        7252572955,
+        7252572956,
+        7252572957
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "1",
+        "name": "Phong Lan Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 777337282,
+      "center": {
+        "lat": 12.2757548,
+        "lon": 109.201601
+      },
+      "nodes": [
+        7253595539,
+        7253595536,
+        7253595537,
+        7253595538,
+        7253595539
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "22",
+        "name": "Hòn Chồng Retreat Hotel Nha Trang",
+        "phone": "+84984974031",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 778460009,
+      "center": {
+        "lat": 12.2272129,
+        "lon": 109.1993934
+      },
+      "nodes": [
+        7265413240,
+        7265413241,
+        7265413242,
+        7265413243,
+        7265413240
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "27",
+        "name": "Majestic Premium Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 790443821,
+      "center": {
+        "lat": 12.2380226,
+        "lon": 109.1927347
+      },
+      "nodes": [
+        7389863187,
+        7389863186,
+        7389863185,
+        7389859984,
+        7389859983,
+        7389859982,
+        7389859981,
+        7389859980,
+        7389859979,
+        7389859978,
+        7389859977,
+        7389859976,
+        7389859975,
+        7389859974,
+        7389859973,
+        7389859972,
+        7389863187
+      ],
+      "tags": {
+        "building": "hotel",
+        "name": "Regalia Gold",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 790446299,
+      "center": {
+        "lat": 12.2262013,
+        "lon": 109.2002677
+      },
+      "nodes": [
+        7389881930,
+        7389881929,
+        7389881928,
+        7389881927,
+        7389881926,
+        7389881925,
+        7389881930
+      ],
+      "tags": {
+        "addr:housenumber": "100",
+        "addr:street": "Trần Phú",
+        "building": "hotel",
+        "check_date": "2024-09-20",
+        "name": "Queen Ann Hotel Nha Trang",
+        "phone": "+84583597888",
+        "tourism": "hotel",
+        "website": "https://queenannnhatrang.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 790446300,
+      "center": {
+        "lat": 12.2259642,
+        "lon": 109.2004122
+      },
+      "nodes": [
+        7389881933,
+        7389881932,
+        7389881931,
+        7389881942,
+        7389881943,
+        7389881933
+      ],
+      "tags": {
+        "building": "hotel",
+        "check_date": "2024-09-20",
+        "name": "Melissa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 790446301,
+      "center": {
+        "lat": 12.2258426,
+        "lon": 109.2003879
+      },
+      "nodes": [
+        7389881945,
+        7389881944,
+        7389881933,
+        7389881943,
+        7389881942,
+        7389881941,
+        7389881940,
+        7389881939,
+        7389881938,
+        7389881937,
+        7389881936,
+        7389881935,
+        7389881934,
+        7389881945
+      ],
+      "tags": {
+        "addr:housenumber": "100",
+        "addr:street": "Trần Phú",
+        "building": "hotel",
+        "check_date": "2024-09-20",
+        "name": "Vesna",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 890743732,
+      "center": {
+        "lat": 12.1979417,
+        "lon": 109.2093292
+      },
+      "nodes": [
+        8278518189,
+        8278518190,
+        8278518191,
+        8278518192,
+        8278518189
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Boutik Cham Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 891183872,
+      "center": {
+        "lat": 12.1967493,
+        "lon": 109.2077297
+      },
+      "nodes": [
+        8282937944,
+        8282937945,
+        8282937946,
+        8282937947,
+        8282937949,
+        8282937950,
+        8282937944
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Verano",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 891801962,
+      "center": {
+        "lat": 12.1959706,
+        "lon": 109.2107291
+      },
+      "nodes": [
+        8288720638,
+        8288720639,
+        8288720640,
+        8883388645,
+        8883388642,
+        8288720641,
+        8288720638
+      ],
+      "tags": {
+        "addr:housenumber": "DL - B01",
+        "addr:street": "Đường 1E",
+        "building": "yes",
+        "name": "Sun & Sea Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 899386020,
+      "center": {
+        "lat": 12.1963306,
+        "lon": 109.2082022
+      },
+      "nodes": [
+        8356611893,
+        8356611894,
+        8356611895,
+        8356611896,
+        8356611893
+      ],
+      "tags": {
+        "addr:housenumber": "191-192 DL-F",
+        "addr:street": "Đường 1A",
+        "building": "yes",
+        "internet_access": "wlan",
+        "name": "ORBIT RESORT & SPA",
+        "phone": "+842586261666",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1089353499,
+      "center": {
+        "lat": 12.2388817,
+        "lon": 109.1918427
+      },
+      "nodes": [
+        9978905484,
+        9978905485,
+        9978905486,
+        9978905487,
+        9978905484
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Aloha Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1227426874,
+      "center": {
+        "lat": 12.2879819,
+        "lon": 109.2052324
+      },
+      "nodes": [
+        11382196776,
+        11382196777,
+        11382196778,
+        11382196779,
+        11382196776
+      ],
+      "tags": {
+        "building": "hotel",
+        "building:levels": "22",
+        "name": "May Ngu Sac",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1239587431,
+      "center": {
+        "lat": 12.2473735,
+        "lon": 109.1942997
+      },
+      "nodes": [
+        11515853402,
+        11515853383,
+        11515853390,
+        11515853378,
+        11515853402
+      ],
+      "tags": {
+        "building": "hotel",
+        "building:levels": "39",
+        "name": "Annova Nha Trang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1258974379,
+      "center": {
+        "lat": 12.2364892,
+        "lon": 109.1957804
+      },
+      "nodes": [
+        11703570718,
+        11703570708,
+        11703570714,
+        11703570709,
+        11703570718
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Grand Tourane",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1268315755,
+      "center": {
+        "lat": 12.2652477,
+        "lon": 109.1909086
+      },
+      "nodes": [
+        11779981754,
+        11779981762,
+        11779982882,
+        11779981758,
+        11779981766,
+        11779981753,
+        11779981754
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "6",
+        "name": "Cham Oasis Nha Trang Resort",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1268315758,
+      "center": {
+        "lat": 12.2654275,
+        "lon": 109.1896193
+      },
+      "nodes": [
+        11779981751,
+        12397054251,
+        11779981759,
+        11779982883,
+        12397054260,
+        11779982881,
+        11779982870,
+        11779981751
+      ],
+      "tags": {
+        "building": "yes",
+        "building:levels": "6",
+        "name": "Kubera Condotel Cham Oasis",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1372897905,
+      "center": {
+        "lat": 12.2258756,
+        "lon": 109.1999513
+      },
+      "nodes": [
+        13253510101,
+        12712286289,
+        12712286290,
+        12712286291,
+        13253510101
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Lucky sun",
+        "stars": "4",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1425923373,
+      "center": {
+        "lat": 12.2249787,
+        "lon": 109.200801
+      },
+      "nodes": [
+        13107744226,
+        13107744227,
+        13107744230,
+        13107744228,
+        13107744229,
+        13107744226
+      ],
+      "tags": {
+        "brand": "Best Western Premier",
+        "brand:wikidata": "Q135248460",
+        "building": "yes",
+        "name": "Best Western Premier Marvela",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1451012322,
+      "center": {
+        "lat": 12.2788264,
+        "lon": 109.2014372
+      },
+      "nodes": [
+        13307671204,
+        13307671205,
+        13307671206,
+        13307671207,
+        13307671204
+      ],
+      "tags": {
+        "addr:city": "Nha Trang",
+        "addr:district": "Khanh Hoa",
+        "addr:housenumber": "32",
+        "addr:postcode": "650000",
+        "addr:street": "Bắc Sơn",
+        "building": "yes",
+        "internet_access": "wlan",
+        "internet_access:fee": "no",
+        "name": "daphovina hotel",
+        "tourism": "hotel",
+        "website": "https://daphovinahotel.com/"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1462452256,
+      "center": {
+        "lat": 12.2377705,
+        "lon": 109.194126
+      },
+      "nodes": [
+        13414586525,
+        13414586526,
+        13414586527,
+        13414586528,
+        13414586525
+      ],
+      "tags": {
+        "building": "yes",
+        "name": "Ventana Nha Trang Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1469687638,
+      "center": {
+        "lat": 12.2552917,
+        "lon": 109.1933325
+      },
+      "nodes": [
+        13478385170,
+        13478385181,
+        13478385159,
+        13478385182,
+        13478385170
+      ],
+      "tags": {
+        "building": "hotel",
+        "building:levels": "8",
+        "name": "Yen Vang Hotel & Apartment",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1509468206,
+      "center": {
+        "lat": 12.2359581,
+        "lon": 109.1948441
+      },
+      "nodes": [
+        13798403551,
+        13798403552,
+        13798403553,
+        13798403554,
+        13798403551
+      ],
+      "tags": {
+        "addr:housenumber": "16/1",
+        "building": "yes",
+        "name": "Aaron Boutique",
+        "tourism": "hotel"
+      }
+    }
+  ]
+}

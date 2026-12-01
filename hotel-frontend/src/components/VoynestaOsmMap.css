@@ -1,0 +1,41 @@
+/* VOYNESTA map fix 2026 — Leaflet + OpenStreetMap */
+.hd-map-shell .leaflet-container {
+  height: 100%;
+  width: 100%;
+  font-family: inherit;
+  background: #dcebf6;
+  z-index: 0;
+}
+.hd-map-shell .leaflet-control-attribution {
+  background: rgba(255,255,255,.88);
+  color: #41536b;
+  font-size: 10px;
+}
+.hd-map-shell .leaflet-control-attribution a {
+  color: #1765e8;
+}
+.hd-map-shell .hd-leaflet-icon {
+  background: transparent;
+  border: none;
+}
+.hd-map-shell .hd-leaflet-icon .hd-map-pin {
+  display: inline-block;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+}
+.hd-map-shell .hd-leaflet-icon .hd-map-pin.selected {
+  transform: translate(-50%, -100%) scale(1.12);
+}
+.hd-map-shell .hd-map-area { z-index: 450; }
+.hd-map-shell .hd-map-unavailable { z-index: 500; }
+.hd-map-shell .hd-map-unavailable a {
+  color: #1765e8;
+  font-weight: 700;
+}
+.hd-map-shell .leaflet-control-zoom {
+  border: 1px solid #d8e3f2;
+  box-shadow: 0 6px 24px #153d6122;
+}
+.hd-map-shell .leaflet-control-zoom a {
+  color: #123d5f;
+}

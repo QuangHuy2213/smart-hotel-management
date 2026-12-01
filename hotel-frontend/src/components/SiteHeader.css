@@ -1,0 +1,458 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 77px;
+  padding: 13px max(24px, calc((100vw - 1240px) / 2));
+  border-bottom: 1px solid #deeaef;
+  box-sizing: border-box;
+  background: #ffffffef;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1px 8px #142e3d05;
+  color: #142e3d;
+  font: 13px/1.6 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+}
+
+.site-header *, .site-header *::before {
+  box-sizing: border-box;
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+.site-header :is(a, button, input, summary):focus-visible {
+  outline: 3px solid #70cbbb;
+  outline-offset: 3px;
+}
+
+.site-header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  color: #173947;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -.045em;
+}
+
+.site-header__logo {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 9px;
+  background: #153b4b;
+  color: #a8eddf;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  box-shadow: 0 3px 9px #143b4b15;
+}
+
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.site-header__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #506b79;
+  font: 500 11px/1.6 'Be Vietnam Pro', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color .18s, background .18s;
+}
+
+.site-header__link:hover, .site-header__dropdown[open] > .site-header__link {
+  background: #e9f5f1;
+  color: #08786c;
+}
+
+.site-header__link.active {
+  background: #e7f2f6;
+  color: #204d5e;
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.site-header__quick-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 170px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #e2edf3;
+  border-radius: 9px;
+  background: #eff6fc;
+}
+
+.site-header__quick-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: #355a6c;
+  font: 11px/1.6 'Be Vietnam Pro', sans-serif;
+}
+
+.site-header__quick-search input::placeholder {
+  color: #7a929f;
+}
+
+.site-header__quick-search button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: #6b8999;
+  cursor: pointer;
+}
+
+.site-header__quick-search svg {
+  width: 15px;
+  height: 15px;
+}
+
+.site-header__login {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  background: #007f7c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.site-header__login:hover {
+  background: #006b65;
+}
+
+.site-header__dropdown {
+  position: relative;
+}
+
+.site-header__dropdown > summary {
+  list-style: none;
+}
+
+.site-header__dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-header__chevron {
+  width: 13px;
+  height: 13px;
+  transition: transform .18s;
+}
+
+.site-header__dropdown[open] > summary .site-header__chevron {
+  transform: rotate(180deg);
+}
+
+.site-header__dropdown-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 120;
+  display: grid;
+  width: max-content;
+  min-width: 230px;
+  max-width: min(320px, calc(100vw - 30px));
+  padding: 8px;
+  border: 1px solid #d9e7ec;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 16px 40px #173f4e1c;
+  max-height: min(550px, calc(100dvh - 150px));
+  overflow-y: auto;
+}
+
+.site-header__dropdown-panel::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.site-header__dropdown-panel a, .site-header__dropdown-panel > button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: #476575;
+  text-align: left;
+  font: 500 12px/1.6 'Be Vietnam Pro', sans-serif;
+  cursor: pointer;
+}
+
+.site-header__dropdown-panel :is(a, button):hover {
+  background: #edf7f2;
+  color: #00796f;
+}
+
+.site-header__dropdown-panel > button {
+  color: #b15a47;
+}
+
+.site-header__account-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.site-header__account-summary:hover {
+  background: #edf5f7;
+}
+
+.site-header__account-avatar {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #daeae9;
+  color: #275f64;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.site-header__welcome {
+  display: block;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-header__welcome > strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.site-header__account-menu .site-header__dropdown-panel {
+  right: 0;
+  left: auto;
+}
+
+.site-header__dropdown-account {
+  display: grid;
+  gap: 4px;
+  margin: 1px 2px 7px;
+  padding: 10px 10px 14px;
+  border-bottom: 1px solid #e8f0f3;
+}
+
+.site-header__dropdown-account strong {
+  color: #264f5f;
+  font-size: 12px;
+}
+
+.site-header__dropdown-account small {
+  color: #7e94a0;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.site-header__mobile-label {
+  display: none;
+}
+
+.site-header .hotel-notification__trigger {
+  border-color: #dce8ed;
+  border-radius: 10px;
+  background: #fff;
+}
+
+@media (max-width: 1200px) {
+
+  .site-header {
+    gap: 12px;
+    padding-inline: 24px;
+  }
+
+  .site-header__quick-search {
+    width: 140px;
+  }
+
+  .site-header__link {
+    padding-inline: 8px;
+    font-size: 10px;
+  }
+
+  .site-header__welcome {
+    max-width: 100px;
+  }
+}
+
+@media (max-width: 1050px) {
+
+  .site-header__quick-search {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+
+  .site-header {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 12px 18px 8px;
+  }
+
+  .site-header__brand {
+    font-size: 18px;
+  }
+
+  .site-header__actions {
+    margin-left: auto;
+  }
+
+  .site-header__nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    gap: 3px;
+    padding-top: 6px;
+    border-top: 1px solid #edf2f6;
+  }
+
+  .site-header__link {
+    font-size: 11px;
+    padding: 7px 8px;
+  }
+
+  .site-header__desktop-label {
+    display: none;
+  }
+
+  .site-header__mobile-label {
+    display: inline;
+  }
+
+  .site-header__dropdown-panel {
+    max-height: calc(100dvh - 175px);
+  }
+
+  .site-header__account-menu .site-header__dropdown-panel {
+    max-height: calc(100dvh - 90px);
+  }
+}
+
+@media (max-width: 540px) {
+
+  .site-header {
+    padding: 10px 15px 7px;
+  }
+
+  .site-header__nav {
+    gap: 1px;
+    justify-content: space-between;
+  }
+
+  .site-header__link {
+    font-size: 10px;
+    padding: 7px 5px;
+    gap: 3px;
+  }
+
+  .site-header__welcome {
+    display: none;
+  }
+
+  .site-header__account-summary {
+    padding: 2px;
+    gap: 5px;
+  }
+
+  .site-header__account-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .site-header__actions {
+    gap: 9px;
+  }
+
+  .site-header__login {
+    min-height: 35px;
+    padding: 8px 13px;
+  }
+
+  .site-header__nav .site-header__dropdown-panel {
+    position: fixed;
+    left: 15px;
+    right: 15px;
+    top: 108px;
+    width: auto;
+    max-width: none;
+  }
+
+  .site-header__account-menu .site-header__dropdown-panel {
+    width: min(285px, calc(100vw - 30px));
+  }
+
+  .site-header__nav > a:last-child:not(:nth-child(-n+4)) {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .site-header * {
+    transition: none !important;
+  }
+}
+
+/* Match the compact, pale header in the detailed homepage reference. */
+.site-header { min-height: 74px; padding-block: 11px; background: #f9fcffed; box-shadow: none; }
+.site-header__brand { font-size: 19px; color: #10384a; }
+.site-header__logo { width: 31px; height: 31px; border-radius: 7px; background: #0a4c57; color: #a3e3df; }
+.site-header__link { border-radius: 7px; padding: 9px 11px; font-size: 11px; color: #35596e; }
+.site-header__quick-search { background: #eaf3ff; border-color: #e1ebf7; border-radius: 7px; }
+.site-header__dropdown-panel { border-radius: 10px; box-shadow: 0 12px 30px #062e421a; }
+@media (max-width: 800px) {
+  .site-header { padding-block: 10px; min-height: 65px; }
+  .site-header__brand { font-size: 17px; }
+}
