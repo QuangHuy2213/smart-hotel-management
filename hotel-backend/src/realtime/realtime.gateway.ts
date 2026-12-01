@@ -23,7 +23,13 @@ import { PrismaService } from '../prisma/prisma.service.js';
 
 @WebSocketGateway({
   namespace: '/realtime',
-  cors: { origin: 'http://localhost:5173', credentials: true },
+  cors: {
+    origin: [
+      'http://localhost:5173',
+      process.env.FRONTEND_URL,
+    ].filter((origin): origin is string => Boolean(origin)),
+    credentials: true,
+  },
   transports: ['websocket', 'polling'],
 })
 export class RealtimeGateway implements OnGatewayConnection, OnGatewayDisconnect {

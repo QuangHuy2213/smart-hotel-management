@@ -26,6 +26,6 @@
     "types": ["node"],
     "incremental": true
   },
-  "include": ["src/**/*.ts", "../hotel-frontend/src/admin/services/business.service.ts"],
+  "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist"]
 }
