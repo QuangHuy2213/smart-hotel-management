@@ -16,18 +16,21 @@ async function bootstrap(): Promise<void> {
     }),
   );
 
-app.enableCors({
-  origin: [
+  const allowedOrigins = [
     'http://localhost:5173',
     process.env.FRONTEND_URL,
-  ].filter(Boolean) as string[],
-  credentials: true,
-});
+  ].filter((origin): origin is string => Boolean(origin));
+
+  app.enableCors({
+    origin: allowedOrigins,
+    credentials: true,
+  });
 
   const port = process.env.PORT ?? 3000;
 
   await app.listen(port, '0.0.0.0');
 
+  console.log(`Allowed origins: ${allowedOrigins.join(', ')}`);
   console.log(`Health: http://localhost:${port}/api/health`);
 }
 
