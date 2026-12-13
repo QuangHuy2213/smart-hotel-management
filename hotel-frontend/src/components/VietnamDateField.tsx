@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { displayLocalDate, parseLocalDate } from './vietnam-date';
 import './VietnamDateField.css';
 
-type Props = { value: string; onChange: (value: string) => void; disabled?: boolean; required?: boolean; min?: string; max?: string; withTime?: boolean };
-export default function VietnamDateField({ value, onChange, disabled, required, min, max, withTime = false }: Props) {
+type Props = { id?: string; value: string; onChange: (value: string) => void; disabled?: boolean; required?: boolean; min?: string; max?: string; withTime?: boolean };
+export default function VietnamDateField({ id, value, onChange, disabled, required, min, max, withTime = false }: Props) {
   const [draft, setDraft] = useState(() => displayLocalDate(value));
   const lastEmitted = useRef(value);
   const text = useRef<HTMLInputElement>(null);
@@ -27,7 +27,7 @@ export default function VietnamDateField({ value, onChange, disabled, required, 
     onChange(valid);
   }
   return <span className="vn-date-field">
-    <input ref={text} type="text" value={draft} disabled={disabled} required={required}
+    <input id={id} ref={text} type="text" value={draft} disabled={disabled} required={required}
       placeholder={withTime ? 'dd/mm/yyyy HH:mm' : 'dd/mm/yyyy'} maxLength={withTime ? 16 : 10}
       autoComplete="off" aria-invalid={invalid} onChange={e => change(e.target.value)} />
     <span className="vn-date-picker-slot">

@@ -1,4 +1,5 @@
 import { listPublicDestinations, DESTINATION_CATEGORIES, type PublicDestination } from '../services/destination.service';
+import VietnamDateField from '../components/VietnamDateField';
 import VoynestaLogo from '../components/VoynestaLogo';
 import FavoriteButton from '../components/FavoriteButton';
 import { useAuthStore } from '../stores/auth.store';
@@ -20,6 +21,7 @@ import type { HotelSummary, PaginationMeta } from '../types/hotel.types';
 
 import './HomePage.css';
 import './DestinationHome.css';
+import './HomeTripDate.css';
 
 /* ==================== TYPES ==================== */
 
@@ -816,17 +818,18 @@ export function HomePage() {
                 </div>
                 <div className="sh-trip-dates">
                   <HomeIcon name="calendar" />
-                  <label>Nhận phòng
-                    <input type="date" value={trip.checkIn} min={todayInVietnam()}
-                      onChange={(event) => updateCheckIn(event.target.value)} required />
-                  </label>
+                  <div className="sh-trip-date-item">
+                    <label htmlFor="home-check-in">Nhận phòng</label>
+                    <VietnamDateField id="home-check-in" value={trip.checkIn} min={todayInVietnam()}
+                      onChange={updateCheckIn} required />
+                  </div>
                   <span aria-hidden="true">→</span>
-                  <label>Trả phòng
-                    <input type="date" value={trip.checkOut} min={addNight(trip.checkIn)}
-                      onChange={(event) => setTrip((value) => ({
-                        ...value, checkOut: event.target.value,
-                      }))} required />
-                  </label>
+                  <div className="sh-trip-date-item">
+                    <label htmlFor="home-check-out">Trả phòng</label>
+                    <VietnamDateField id="home-check-out" value={trip.checkOut}
+                      min={trip.checkIn ? addNight(trip.checkIn) : todayInVietnam()}
+                      onChange={(checkOut) => setTrip((value) => ({ ...value, checkOut }))} required />
+                  </div>
                 </div>
                 <button type="button" className="sh-trip-guests"
                   onClick={() => setGuestsOpen(true)}>

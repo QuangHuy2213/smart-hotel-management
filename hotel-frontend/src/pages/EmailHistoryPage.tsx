@@ -134,14 +134,14 @@ export default function EmailHistoryPage() {
           { label: 'Đang chờ gửi', value: response?.data.filter(r => ['PENDING','SENDING'].includes(r.status)).length ?? '—', detail: 'Trong trang hiện tại', tone: 'amber' },
           { label: 'Gửi thất bại', value: response?.data.filter(r => r.status === 'FAILED').length ?? '—', detail: 'Trong trang hiện tại', tone: 'red' },
         ]} />}
-      {response?.mode === 'smtp' && <p className="gx-info mail-mode-live"><strong>Chế độ gửi thật:</strong> {response.smtpRestricted ? 'đang giới hạn người nhận để kiểm thử. Email ngoài danh sách chỉ tạo bản xem trước.' : 'máy chủ gửi qua SMTP.'} Trạng thái Đã gửi qua SMTP xác nhận máy chủ thư đã tiếp nhận.</p>}
-      {response?.mode === 'preview' && (
+      {management && response?.mode === 'smtp' && <p className="gx-info mail-mode-live"><strong>Chế độ gửi thật:</strong> {response.smtpRestricted ? 'đang giới hạn người nhận để kiểm thử. Email ngoài danh sách chỉ tạo bản xem trước.' : 'máy chủ gửi qua SMTP.'} Trạng thái Đã gửi qua SMTP xác nhận máy chủ thư đã tiếp nhận.</p>}
+      {management && response?.mode === 'preview' && (
         <p className="gx-info">
           <strong>Chế độ xem trước:</strong> hệ thống tạo nội dung để demo tại local; chưa
           gửi email ra bên ngoài.
         </p>
       )}
-      {response?.mode === 'off' && (
+      {management && response?.mode === 'off' && (
         <p className="gx-info">Hàng đợi email đang tạm dừng.</p>
       )}
       <div className={`pms-email-workspace ${management ? "mail-workspace-management" : ""}`}>

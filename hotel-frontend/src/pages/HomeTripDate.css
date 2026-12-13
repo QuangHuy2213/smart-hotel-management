@@ -1,0 +1,28 @@
+/* Only the two date fields in the home search bar. */
+.home-stitch .sh-trip-dates { gap: 6px; }
+.home-stitch .sh-trip-date-item { flex: 1 1 0; min-width: 0; }
+.home-stitch .sh-trip-date-item > label { white-space: nowrap; font-size: 13px; }
+.home-stitch .sh-trip-date-item .vn-date-field > input[type=text] {
+  padding: 4px 25px 4px 0 !important;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 1.4;
+  min-height: 30px;
+  color: #183e4c;
+}
+.home-stitch .sh-trip-date-item .vn-date-field .vn-date-picker-slot {
+  right: 0; width: 24px; height: 28px;
+}
+.home-stitch .sh-trip-date-item .vn-date-field .vn-date-picker-slot > button {
+  width: 24px; height: 28px;
+}
+.home-stitch .sh-trip-dates > svg { flex: 0 0 17px; }
+@media (min-width: 901px) and (max-width: 1200px) {
+  .home-stitch .sh-trip-fields { grid-template-columns: minmax(0,1fr) minmax(292px,1.35fr) minmax(0,1fr); }
+  .home-stitch .sh-trip-fields > .sh-button { grid-column: 1 / -1; }
+}
+@media (max-width: 380px) {
+  .home-stitch .sh-trip-dates > svg { display: none; }
+  .home-stitch .sh-trip-dates { gap: 5px; }
+  .home-stitch .sh-trip-date-item .vn-date-field > input[type=text] { font-size: 13px; }
+}
