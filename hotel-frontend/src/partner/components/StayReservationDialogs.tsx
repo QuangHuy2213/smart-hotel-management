@@ -140,7 +140,6 @@ export function EditStayDialog({ stay, onClose, onSaved }: DialogProps) {
       event.preventDefault(); void save();
     }}>
       <div className="fd-reservation-intro">
-        <span className="fd-eyebrow">CẬP NHẬT ĐẶT PHÒNG</span>
         <h3>{stay.guest.name}</h3>
         <p>Giữ các phòng và đơn giá đã thỏa thuận.
           Hồ sơ khách lưu trú vẫn được lưu riêng.</p>
@@ -309,7 +308,6 @@ export function CancelRefundDialog({ stay, mode, onClose, onSaved }: DialogProps
       event.preventDefault(); void submit();
     }}>
       <div className="fd-reservation-intro">
-        <span className="fd-eyebrow">{cancelling ? 'HỦY GIỮ PHÒNG' : 'PHIẾU HOÀN TIỀN'}</span>
         <h3>{stay.guest.name}</h3>
         <p>Phòng {stay.rooms.map((room) => room.number).join(', ')} · {stay.code}</p>
       </div>

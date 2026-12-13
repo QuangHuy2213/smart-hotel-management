@@ -1,5 +1,8 @@
+import VietnamDateField from './VietnamDateField';
+import { vietnamTime } from './vietnam-date';
+import SearchableHotelSelect from './SearchableHotelSelect';
 import { useEffect, useState, type ReactNode } from 'react';
-import { getAdminHotels } from '../admin/services/hotel-admin.service';
+import { getAdminHotels, type AdminHotel } from '../admin/services/hotel-admin.service';
 import { getAdminApiError } from '../admin/services/admin.service';
 import { useAuthStore } from '../stores/auth.store';
 import { notifyPopup } from './RealtimeToast';
@@ -20,44 +23,41 @@ export const businessMoney = (value: string | number | null) =>
         currency: 'VND',
         maximumFractionDigits: 0,
       }).format(Number(value));
-export const businessTime = (value: string | null) =>
-  value
-    ? new Intl.DateTimeFormat('vi-VN', {
-        timeZone: 'Asia/Ho_Chi_Minh',
-        dateStyle: 'short',
-        timeStyle: 'short',
-      }).format(new Date(value))
-    : '—';
-export function useBusinessHotels() {
+export const businessTime = vietnamTime;
+export function useBusinessHotels(reload = 0) {
   const user = useAuthStore((s) => s.user);
-  const [hotels, setHotels] = useState<{ id: string; name: string }[]>([]);
+  const [hotels, setHotels] = useState<AdminHotel[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
     setHotels([]);
+    setError(false);
     void (async () => {
-      const rows: { id: string; name: string }[] = [];
+      const rows = new Map<string, AdminHotel>();
       let page = 1;
-      while (page <= 20) {
+      while (!controller.signal.aborted) {
         const result = await getAdminHotels({ page, limit: 50 }, controller.signal);
         if (controller.signal.aborted) return;
-        rows.push(...result.data.map(({ id, name }) => ({ id, name })));
+        for (const hotel of result.data) rows.set(hotel.id, hotel);
         if (page >= result.meta.totalPages) break;
         page++;
       }
-      if (!controller.signal.aborted) setHotels(rows);
+      if (!controller.signal.aborted) setHotels(Array.from(rows.values()));
     })()
       .catch((error: unknown) => {
-        if (!controller.signal.aborted)
+        if (!controller.signal.aborted) {
+          setError(true);
           notifyPopup(getAdminApiError(error), { kind: 'error' });
+        }
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [user?.id, user?.role]);
-  return { hotels, loading };
+  }, [user?.id, user?.role, reload]);
+  return { hotels, loading, error };
 }
 export function BusinessHeading({
   eyebrow,
@@ -65,7 +65,7 @@ export function BusinessHeading({
   description,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
   children?: ReactNode;
@@ -73,7 +73,7 @@ export function BusinessHeading({
   return (
     <header className="biz-heading">
       <div>
-        <p className="biz-eyebrow">{eyebrow}</p>
+        {eyebrow && <p className="biz-eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
         <p>{description}</p>
       </div>
@@ -86,20 +86,23 @@ export function BusinessHotelSelect({
   onChange,
   disabled = false,
   all = true,
+  required = false,
 }: {
   value: string;
   onChange: (value: string) => void;
   disabled?: boolean;
   all?: boolean;
+  required?: boolean;
 }) {
   const { hotels, loading } = useBusinessHotels();
   return (
     <label>
       Khách sạn
-      <select
+      <SearchableHotelSelect
         value={value}
         onChange={(e) => onChange(e.target.value)}
         disabled={disabled || loading}
+        required={required}
       >
         <option value="">
           {loading
@@ -108,12 +111,15 @@ export function BusinessHotelSelect({
               ? 'Tất cả trong phạm vi'
               : 'Chọn khách sạn'}
         </option>
+        {value && !hotels.some((hotel) => hotel.id === value) && (
+          <option value={value}>Khách sạn đã chọn</option>
+        )}
         {hotels.map((hotel) => (
           <option key={hotel.id} value={hotel.id}>
             {hotel.name}
           </option>
         ))}
-      </select>
+      </SearchableHotelSelect>
     </label>
   );
 }
@@ -130,24 +136,22 @@ export function BusinessRangeFields({
     <>
       <label>
         Từ ngày
-        <input
-          type="date"
+        <VietnamDateField
           required
           value={value.from}
           max={value.to}
           disabled={disabled}
-          onChange={(e) => onChange({ ...value, from: e.target.value })}
+          onChange={(from) => onChange({ ...value, from })}
         />
       </label>
       <label>
         Đến ngày
-        <input
-          type="date"
+        <VietnamDateField
           required
           value={value.to}
           min={value.from}
           disabled={disabled}
-          onChange={(e) => onChange({ ...value, to: e.target.value })}
+          onChange={(to) => onChange({ ...value, to })}
         />
       </label>
       <BusinessHotelSelect

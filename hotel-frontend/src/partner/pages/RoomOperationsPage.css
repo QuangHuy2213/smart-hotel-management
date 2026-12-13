@@ -637,3 +637,26 @@ body:has(.pms-hotel-partner) .sh-popup-dialog .ops-form-grid label {
 body:has(.pms-hotel-partner) .sh-popup-dialog .ops-dialog-actions {
   margin-top: 16px;
 }
+/* Thao tác nhanh — giữ nguyên các trạng thái nghiệp vụ. */
+.ops-page .ops-fast-card {display:flex;flex-direction:column;gap:0;min-width:0;padding:16px;color:#193e4b;background:#fff;border:1px solid #deeaee;border-radius:13px;}
+.ops-page .ops-fast-card.is-overdue {border-left:4px solid #ef4444;}
+.ops-fast-card .ops-card-bottom {margin-top:auto;}
+.ops-fast-actions {display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px;}
+.ops-page .ops-fast-actions button:not(.ops-secondary), .ops-dialog .ops-start-strip button, .ops-dialog .ops-dialog-actions button:not(.ops-secondary):not(.ops-danger) {background:#087f76;color:white;}
+.ops-page .ops-fast-actions button.ops-secondary {color:#18665f;border-color:#cfe3df;background:white;}
+.ops-fast-actions button {min-height:40px;}
+.ops-edit-details {border:1px solid #dce8e8;border-radius:10px;background:#f7fafb;margin-bottom:14px;}
+.ops-edit-details > summary {cursor:pointer;padding:13px 14px;color:#24545c;font-weight:650;}
+.ops-edit-details > .ops-form-grid {padding:0 14px 14px;gap:12px;}
+.ops-start-strip {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#eaf6f2;border-radius:10px;padding:12px;margin:12px 0;}
+.ops-checklist-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 8px;}
+.ops-dialog .ops-checklist-heading h3 {margin:0;}
+.ops-checklist-heading strong {color:#087f76;}
+.ops-dialog .ops-fast-progress {margin:0 0 12px;background:#e5efef;height:6px;border-radius:20px;overflow:hidden;}
+.ops-dialog .ops-fast-progress > span {display:block;height:100%;background:#087f76;}
+.ops-dialog .ops-checklist label {padding:10px 12px;margin:0;cursor:pointer;}
+.ops-dialog .ops-checklist input {accent-color:#087f76;}
+.ops-dialog .ops-checklist label:has(input:checked) {background:#eaf6f2;border-color:#cce7de;}
+.ops-dialog .ops-checklist label:has(input:disabled) {cursor:default;}
+.ops-dialog .ops-dialog-actions {gap:8px;}
+@media(max-width:560px){.ops-fast-actions button{flex:1 1 auto}.ops-dialog .ops-start-strip button{width:100%}}

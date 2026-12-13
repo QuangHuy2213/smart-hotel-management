@@ -1,6 +1,7 @@
 import { confirmPopup, usePopupMessage } from '../../components/RealtimeToast';
 import { savePendingVnpayPayment } from '../../services/vnpay-result.service';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import './BookingProductUsagePanel.css';
 import { useAuthStore } from '../../stores/auth.store';
 import {
   formatBookingMoney,
@@ -12,6 +13,7 @@ import {
   reconcileProductVnpay,
   recordBookingProduct,
   voidBookingProduct,
+  type BookingProductUsage,
   type BookingProductsResponse,
 } from '../services/admin.service';
 
@@ -21,6 +23,51 @@ interface Props {
   customerMode?: boolean;
   onChanged?: () => void;
   onBusyChange?: (busy: boolean) => void;
+}
+
+interface GroupedUsageRow {
+  key: string;
+  productName: string;
+  unit: string;
+  unitPrice: string;
+  quantity: number;
+  amount: number;
+  voided: boolean;
+  rows: BookingProductUsage[];
+}
+
+function usageStatusLabel(row: Pick<BookingProductUsage, 'voidedAt' | 'payment'>) {
+  if (row.voidedAt) return 'Đã hủy';
+  if (row.payment?.status === 'SUCCESS') return 'Đã thanh toán';
+  if (row.payment?.status === 'PENDING') return 'Đang chờ VNPay';
+  if (row.payment?.status === 'REFUNDED') return 'Đã hoàn tiền';
+  if (row.payment?.status === 'PARTIALLY_REFUNDED') return 'Hoàn tiền một phần';
+  return 'Chưa thanh toán';
+}
+
+function groupUsageRows(rows: BookingProductUsage[]): GroupedUsageRow[] {
+  const grouped = new Map<string, GroupedUsageRow>();
+  for (const row of rows) {
+    const key = JSON.stringify([row.productId, row.productName, row.unit, Number(row.unitPrice), row.voidedAt ? 'VOIDED' : usageStatusLabel(row)]);
+    const existing = grouped.get(key);
+    if (existing) {
+      existing.quantity += row.quantity;
+      existing.amount += Number(row.amount);
+      existing.rows.push(row);
+      continue;
+    }
+    grouped.set(key, {
+      key,
+      productName: row.productName,
+      unit: row.unit,
+      unitPrice: row.unitPrice,
+      quantity: row.quantity,
+      amount: Number(row.amount),
+      voided: Boolean(row.voidedAt),
+      rows: [row],
+    });
+  }
+  return Array.from(grouped.values());
 }
 
 export default function BookingProductUsagePanel({
@@ -80,6 +127,7 @@ export default function BookingProductUsagePanel({
     summary?.booking.status === 'CHECKED_IN';
   const disabled = blocked || saving || loading;
   const selected = summary?.products.find((item) => item.id === productId);
+  const groupedUsages = useMemo(() => groupUsageRows(summary?.data ?? []), [summary?.data]);
 
   function beginWrite() {
     writeLock.current = true;
@@ -216,16 +264,16 @@ export default function BookingProductUsagePanel({
   }
 
   return (
-    <section className="admin-booking-products" aria-label="Sản phẩm sử dụng">
+    <section className="admin-booking-products usage-panel" aria-label="Sản phẩm sử dụng">
       <div className="admin-booking-products-heading">
         <div>
-          <h3>Sản phẩm khách sử dụng</h3>
+          <h3>{customerMode ? 'Sản phẩm & dịch vụ đã sử dụng' : 'Sản phẩm khách sử dụng'}</h3>
           <p>Giá được lưu tại thời điểm ghi nhận.</p>
         </div>
         <button
           type="button"
           disabled={disabled}
-          onClick={() => setReload((current) => current + 1)}
+          onClick={() => { setReload((current) => current + 1); onChanged?.(); }}
         >
           Tải lại
         </button>
@@ -309,44 +357,50 @@ export default function BookingProductUsagePanel({
                     <th>Số lượng</th>
                     <th>Thành tiền</th>
                     <th>Trạng thái</th>
-                    <th>Thao tác</th>
+                    {!customerMode && <th>Thao tác</th>}
                   </tr>
                 </thead>
                 <tbody>
-                  {summary.data.map((row) => (
-                    <tr
-                      key={row.id}
-                      className={row.voidedAt ? 'admin-booking-products-voided' : ''}
-                    >
-                      <td>{row.productName}</td>
-                      <td>{formatBookingMoney(row.unitPrice)}</td>
-                      <td>{row.quantity} {row.unit}</td>
-                      <td>{formatBookingMoney(row.amount)}</td>
-                      <td>
-                        {row.voidedAt ? 'Đã hủy'
-                          : row.payment?.status === 'SUCCESS' ? 'Đã thanh toán'
-                          : row.payment?.status === 'PENDING' ? 'Đang chờ VNPay'
-                          : 'Chưa thanh toán'}
-                      </td>
-                      <td>
-                        {canOperate && !row.voidedAt &&
-                          (!row.payment || row.payment.status === 'FAILED') ? (
-                          <button
-                            type="button"
-                            disabled={disabled}
-                            onClick={() => void handleVoid(row.id, row.productName)}
-                          >
-                            Hủy dòng
-                          </button>
-                        ) : '—'}
-                      </td>
-                    </tr>
-                  ))}
+                  {groupedUsages.map((group) => {
+                    const voidableRows = group.rows.filter(
+                      (row) => !row.voidedAt && (!row.payment || row.payment.status === 'FAILED'),
+                    );
+                    const status = usageStatusLabel(group.rows[0]);
+                    return (
+                      <tr
+                        key={group.key}
+                        className={group.voided ? 'admin-booking-products-voided' : ''}
+                      >
+                        <td>
+                          <div className="admin-booking-product-name">
+                            <strong>{group.productName}</strong>
+                          </div>
+                        </td>
+                        <td>{formatBookingMoney(group.unitPrice)}</td>
+                        <td>{group.quantity} {group.unit}</td>
+                        <td>{formatBookingMoney(String(group.amount))}</td>
+                        <td><span className="usage-state" data-state={group.voided ? 'voided' : group.rows[0].payment?.status ?? 'unpaid'}>{status}</span></td>
+                        {!customerMode && <td>
+                          {canOperate && voidableRows.length === 1 && group.rows.length === 1 ? (
+                            <button type="button" disabled={disabled} onClick={() => void handleVoid(voidableRows[0].id, group.productName)}>Hủy dòng</button>
+                          ) : canOperate && voidableRows.length > 0 ? (
+                            <details className="usage-detail"><summary>Chi tiết ({group.rows.length})</summary>
+                              {group.rows.map(row => <div key={row.id} className="usage-detail-row">
+                                <span>{row.quantity} {row.unit} · {formatBookingMoney(row.amount)}<small>{new Date(row.createdAt).toLocaleString('vi-VN')}</small></span>
+                                {voidableRows.some(v => v.id === row.id) && <button type="button" disabled={disabled} onClick={() => void handleVoid(row.id, row.productName)}>Hủy</button>}
+                              </div>)}
+                            </details>
+                          ) : '—'}
+                        </td>}
+
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
           )}
-          <div className="admin-booking-products-total">
+          <div className="usage-totals"><div className="admin-booking-products-total">
             <span>Tổng tiền sản phẩm</span>
             <strong>{formatBookingMoney(summary.totalAmount)}</strong>
           </div>
@@ -357,7 +411,7 @@ export default function BookingProductUsagePanel({
           <div className="admin-booking-products-total">
             <span>Còn phải thanh toán</span>
             <strong>{formatBookingMoney(summary.outstandingAmount)}</strong>
-          </div>
+          </div></div>
 
           {summary.pendingPayment && (
             <div>

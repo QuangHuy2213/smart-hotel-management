@@ -42,16 +42,12 @@ export function AuthLayout({ children, mode = 'login' }: {
   return <div className={`guest-auth guest-auth--${mode}`}>
     <header className="guest-auth-header">
       <div><GuestBrand /><Link to="/">← Trang chủ</Link></div>
-      <nav aria-label="Liên kết tài khoản">
-        <Link to="/explore">Khám phá khách sạn ↗</Link>
-        <span>Tiếng Việt · VND</span>
-      </nav>
     </header>
     <main className="guest-auth-main">
       <aside className="guest-auth-story">
-        <span className="guest-auth-story-badge">VOYNESTA · TRỌN VẸN HÀNH TRÌNH</span>
+        
         <h2>{mode === 'register'
-          ? 'Khởi đầu kỳ nghỉ hoàn hảo cùng VOYNESTA.'
+          ? 'Khởi đầu kỳ nghỉ hoàn hảo.'
           : mode === 'security'
             ? 'An tâm trở lại, tiếp nối hành trình.'
             : 'Một tài khoản. Trọn vẹn hành trình của bạn.'}</h2>
@@ -71,7 +67,7 @@ export function AuthLayout({ children, mode = 'login' }: {
         <div className="guest-auth-story-note">
           <span>ĐẶT PHÒNG THÔNG MINH</span>
           <strong>Từ cảm hứng khám phá<br />đến một kỳ nghỉ đáng nhớ.</strong>
-          <small>VOYNESTA · Kết nối khách hàng và khách sạn</small>
+          <small>Kết nối khách hàng và khách sạn</small>
         </div>
       </aside>
       <section className="guest-auth-form-panel">{children}</section>
@@ -87,7 +83,7 @@ export function CustomerFooter() {
   return <footer className="guest-site-footer">
     <div className="guest-site-footer-grid">
       <div><GuestBrand /><p>Đặt phòng dễ dàng –<br />Trải nghiệm mọi hành trình.</p>
-        <span>Tiếng Việt · VND</span></div>
+      </div>
       <div><h3>DÀNH CHO KHÁCH HÀNG</h3>
         <Link to="/explore">Tìm khách sạn & bản đồ</Link>
         <Link to="/my-bookings">Đơn đặt phòng của tôi</Link>

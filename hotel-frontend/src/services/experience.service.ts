@@ -1,3 +1,4 @@
+import { vietnamTime } from '../components/vietnam-date';
 import http from '../api/http';
 
 export interface PageMeta {
@@ -112,7 +113,7 @@ export const experienceMoney = (value: string | number) =>
     currency: 'VND',
     maximumFractionDigits: 0,
   }).format(Number(value));
-export const experienceTime = (value: string) => new Date(value).toLocaleString('vi-VN');
+export const experienceTime = vietnamTime;
 export async function getCancellationPolicy(
   id: string,
   signal?: AbortSignal,
@@ -387,7 +388,7 @@ export interface EmailDelivery {
 }
 export async function getEmails(page: number, signal?: AbortSignal) {
   return (
-    await http.get<ApiPage<EmailDelivery> & { mode: string }>('/email-deliveries', {
+    await http.get<ApiPage<EmailDelivery> & { mode: string; smtpRestricted?: boolean }>('/email-deliveries', {
       params: { page },
       signal,
     })

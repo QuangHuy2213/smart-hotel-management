@@ -1,3 +1,4 @@
+import { BusinessHotelSelect } from '../../components/BusinessShared';
 import { confirmPopup, usePopupMessage } from '../../components/RealtimeToast';
 import { useAuthStore } from '../../stores/auth.store';
 
@@ -104,6 +105,7 @@ export default function PaymentsPage() {
   const [search, setSearch] = useState('');
 
   const [status, setStatus] = useState('');
+  const [hotelFilter, setHotelFilter] = useState('');
 
   const [page, setPage] = useState(1);
 
@@ -158,6 +160,7 @@ export default function PaymentsPage() {
             limit: PAGE_SIZE,
             search: search || undefined,
             status: status || undefined,
+            hotelId: hotelFilter || undefined,
           },
           controller.signal,
         );
@@ -266,7 +269,7 @@ export default function PaymentsPage() {
     return () => {
       controller.abort();
     };
-  }, [page, search, status, reload]);
+  }, [page, search, status, hotelFilter, reload]);
 
   /* ==================== LOAD POPUP ==================== */
 
@@ -431,6 +434,7 @@ export default function PaymentsPage() {
     setSearchInput('');
     setSearch('');
     setStatus('');
+    setHotelFilter('');
     setPage(1);
     closeDetail();
 
@@ -500,7 +504,7 @@ export default function PaymentsPage() {
 
         <header className="admin-payments-heading">
           <div>
-            <p className="admin-payments-eyebrow">VOYNESTA MANAGEMENT</p>
+            
 
             <h1>Quản lý thanh toán</h1>
 
@@ -550,6 +554,9 @@ export default function PaymentsPage() {
             </select>
           </label>
 
+          <BusinessHotelSelect value={hotelFilter} disabled={processing} onChange={(id) => {
+            setHotelFilter(id); setPage(1); closeDetail();
+          }} />
           <div className="admin-payments-filter-actions">
             <button
               type="submit"
@@ -728,7 +735,7 @@ export default function PaymentsPage() {
 
               <div className="admin-payment-modal-heading">
                 <div>
-                  <p>VOYNESTA MANAGEMENT</p>
+                  
 
                   <h2 id="admin-payment-modal-title">Chi tiết thanh toán</h2>
 

@@ -25,8 +25,9 @@ const states: Record<string, string> = {
 };
 export default function EmailHistoryPage() {
   const user = useAuthStore((s) => s.user);
+  const management = user?.role === 'STAFF' || user?.role === 'ADMIN';
   const [response, setResponse] = useState<
-    (ApiPage<EmailDelivery> & { mode: string }) | null
+    (ApiPage<EmailDelivery> & { mode: string; smtpRestricted?: boolean }) | null
   >(null);
   const [page, setPage] = useState(1);
   const [reload, setReload] = useState(0);
@@ -45,7 +46,7 @@ export default function EmailHistoryPage() {
       .then((value) => {
         if (!controller.signal.aborted) {
           setResponse(value);
-          if (user?.role === 'STAFF') setSelected(current =>
+          if (management) setSelected(current =>
             value.data.some(row => row.id === current) ? current : value.data[0]?.id ?? '');
         }
       })
@@ -59,10 +60,17 @@ export default function EmailHistoryPage() {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [page, reload, user?.id, user?.role]);
+  }, [page, reload, user?.id, management]);
+  const selectedStatus = response?.data.find(row => row.id === selected)?.status;
+  const hasPending = response?.data.some(row => ['PENDING', 'SENDING'].includes(row.status)) ?? false;
+  useEffect(() => {
+    if (!hasPending || loading || response?.mode === 'off') return;
+    const timer = window.setTimeout(() => setReload(v => v + 1), 6000);
+    return () => window.clearTimeout(timer);
+  }, [hasPending, loading, response?.mode, reload]);
   useEffect(() => {
     setPreview(null);
-    if (!selected) return;
+    if (!selected) { setPreviewLoading(false); return; }
     const controller = new AbortController();
     setPreviewLoading(true);
     void getEmailPreview(selected, controller.signal)
@@ -77,7 +85,7 @@ export default function EmailHistoryPage() {
         if (!controller.signal.aborted) setPreviewLoading(false);
       });
     return () => controller.abort();
-  }, [selected]);
+  }, [selected, selectedStatus, user?.id]);
   async function retry(id: string) {
     if (lock.current) return;
     lock.current = true;
@@ -104,7 +112,7 @@ export default function EmailHistoryPage() {
     <main className={`gx-page pms-page pms-emails ${user?.role === 'CUSTOMER' ? 'gx-page--customer' : ''}`}>
       <header className="gx-heading">
         <div>
-          <p className="gx-eyebrow">VOYNESTA · EMAIL GIAO DỊCH</p>
+          
           <h1>
             {user?.role === 'CUSTOMER'
               ? 'Thông tin chuyến đi qua email'
@@ -119,13 +127,14 @@ export default function EmailHistoryPage() {
           {user?.role === 'CUSTOMER' && <Link to="/account">Tùy chọn nhận email →</Link>}
         </div>
       </header>
-      {user?.role === 'STAFF' && <PmsHighlights busy={loading} label="Giao dịch email"
+      {(user?.role === 'STAFF' || user?.role === 'ADMIN') && <PmsHighlights busy={loading} label="Giao dịch email"
         items={[
           { label: 'Email theo trang lọc', value: response?.meta.total ?? '—', detail: 'Tổng từ API' },
           { label: 'Đã gửi', value: response?.data.filter(r => r.status === 'SENT').length ?? '—', detail: 'Trong trang hiện tại', tone: 'blue' },
           { label: 'Đang chờ gửi', value: response?.data.filter(r => ['PENDING','SENDING'].includes(r.status)).length ?? '—', detail: 'Trong trang hiện tại', tone: 'amber' },
           { label: 'Gửi thất bại', value: response?.data.filter(r => r.status === 'FAILED').length ?? '—', detail: 'Trong trang hiện tại', tone: 'red' },
         ]} />}
+      {response?.mode === 'smtp' && <p className="gx-info mail-mode-live"><strong>Chế độ gửi thật:</strong> {response.smtpRestricted ? 'đang giới hạn người nhận để kiểm thử. Email ngoài danh sách chỉ tạo bản xem trước.' : 'máy chủ gửi qua SMTP.'} Trạng thái Đã gửi qua SMTP xác nhận máy chủ thư đã tiếp nhận.</p>}
       {response?.mode === 'preview' && (
         <p className="gx-info">
           <strong>Chế độ xem trước:</strong> hệ thống tạo nội dung để demo tại local; chưa
@@ -135,7 +144,7 @@ export default function EmailHistoryPage() {
       {response?.mode === 'off' && (
         <p className="gx-info">Hàng đợi email đang tạm dừng.</p>
       )}
-      <div className="pms-email-workspace">
+      <div className={`pms-email-workspace ${management ? "mail-workspace-management" : ""}`}>
       <section className="pms-email-list">
       {loading ? (
         <p className="gx-empty" role="status">
@@ -173,9 +182,9 @@ export default function EmailHistoryPage() {
               </div>
               <div className="gx-actions">
                 <button onClick={() => setSelected(row.id)}>Xem nội dung</button>
-                {user?.role !== 'STAFF' && ['FAILED', 'PREVIEW'].includes(row.status) && (
+                {user?.role !== 'STAFF' && response.mode !== 'off' && ['FAILED', 'PREVIEW'].includes(row.status) && (
                   <button disabled={busy} onClick={() => void retry(row.id)}>
-                    Xử lý lại
+                    {response.mode === 'smtp' ? 'Gửi lại' : 'Tạo lại bản xem trước'}
                   </button>
                 )}
               </div>
@@ -203,25 +212,26 @@ export default function EmailHistoryPage() {
         </nav>
       )}
       </section>
-      {user?.role === 'STAFF' && <aside className="pms-email-reader">
+      {management && <aside className="pms-email-reader">
         <header className="pms-reader-heading">
-          <div><small>CHI TIẾT GIAO DỊCH</small><h2>{preview?.subject ?? 'Chọn email để xem'}</h2></div>
+          <div><h2>{preview?.subject ?? 'Chọn email để xem'}</h2></div>
           <button type="button" disabled={!selected} onClick={() => setSelected('')}>Đóng</button>
         </header>
         {previewLoading ? <p role="status">Đang tải nội dung…</p> : !preview ? (
           <p className="pms-reader-placeholder">Chọn một email ở danh sách để xem nội dung và trạng thái gửi.</p>
         ) : <div className="pms-reader-body">
-          <p><strong>Đến:</strong> {preview.recipient}</p>
-          <p><strong>Trạng thái:</strong> {states[preview.status] ?? preview.status}</p>
+          <div className="mail-reader-meta"><p><strong>Đến:</strong> {preview.recipient}</p>
+          <p><strong>Trạng thái:</strong> <span className={`gx-badge gx-badge--${preview.status.toLowerCase()}`}>{states[preview.status] ?? preview.status}</span></p>
+          {preview.sentAt && <p><strong>Đã gửi:</strong> {experienceTime(preview.sentAt)}</p>}</div>
           {previewBookingId && <Link to={`/invoices/${encodeURIComponent(previewBookingId)}`}>
             Xem đặt phòng / chứng từ →
           </Link>}
-          {preview.html ? <iframe className="gx-email-preview" title={preview.subject || 'Email VOYNESTA'}
+          {preview.html ? <iframe className="gx-email-preview" title={preview.subject || 'Email giao dịch'}
             sandbox="" srcDoc={preview.html} /> : <p>Email chưa có nội dung xem trước.</p>}
         </div>}
       </aside>}
       </div>
-      {selected && user?.role !== 'STAFF' && (
+      {selected && !management && (
         <PopupDialog title="Nội dung email giao dịch" onClose={() => setSelected('')}>
           <div className="gx-form">
             {previewLoading ? (
@@ -241,7 +251,7 @@ export default function EmailHistoryPage() {
                 {preview.html ? (
                   <iframe
                     className="gx-email-preview"
-                    title={preview.subject || 'Email VOYNESTA'}
+                    title={preview.subject || 'Email giao dịch'}
                     sandbox=""
                     srcDoc={preview.html}
                   />

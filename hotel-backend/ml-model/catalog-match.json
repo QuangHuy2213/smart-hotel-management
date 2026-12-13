@@ -1,0 +1,59 @@
+{
+  "source": "public-match-audit",
+  "createdAt": "2026-12-13T05:21:25.156370+00:00",
+  "catalogExportedAt": "2026-12-13T05:21:23.510Z",
+  "truncated": false,
+  "publicHotels": 560,
+  "voynestaHotels": 107,
+  "counts": {
+    "no_exact_name": 103,
+    "unique_name_location": 4
+  },
+  "matches": [
+    {
+      "voynestaName": "Sheraton Nha Trang Hotel & Spa",
+      "status": "unique_name_location",
+      "hotelStatus": "DRAFT",
+      "publicNames": [
+        {
+          "name": "Sheraton Nha Trang Hotel & Spa",
+          "location": "Nha Trang"
+        }
+      ]
+    },
+    {
+      "voynestaName": "Khách sạn Ladalat",
+      "status": "unique_name_location",
+      "hotelStatus": "DRAFT",
+      "publicNames": [
+        {
+          "name": "Khách Sạn LADALAT",
+          "location": "Đà Lạt"
+        }
+      ]
+    },
+    {
+      "voynestaName": "Laluna Hoi An Riverside Hotel & Spa",
+      "status": "unique_name_location",
+      "hotelStatus": "DRAFT",
+      "publicNames": [
+        {
+          "name": "Laluna Hoi An Riverside Hotel & Spa",
+          "location": "Hội An"
+        }
+      ]
+    },
+    {
+      "voynestaName": "Hoi An Heart Lodge",
+      "status": "unique_name_location",
+      "hotelStatus": "DRAFT",
+      "publicNames": [
+        {
+          "name": "HOI AN HEART LODGE",
+          "location": "Hội An"
+        }
+      ]
+    }
+  ],
+  "note": "Exact normalized name and textual city evidence only. All matches require manual verification; no transfer, no imports, no rating or booking changes. Missing matches do not prove distinct properties."
+}

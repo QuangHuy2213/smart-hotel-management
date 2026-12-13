@@ -183,10 +183,10 @@ function DashboardContent({ displayName, isAdmin }: {
   }, [reload]);
 
   return (
-    <main className="admin-dashboard-page">
+    <main className="admin-dashboard-page pms-page">
       <header className="admin-dashboard-heading">
         <div>
-          <p className="admin-dashboard-eyebrow">VOYNESTA MANAGEMENT</p>
+          
           <h1>{isAdmin ? 'Tổng quan nền tảng' : 'Tổng quan khách sạn'}</h1>
           <p className="admin-dashboard-subtitle">
             Xin chào, {displayName}.

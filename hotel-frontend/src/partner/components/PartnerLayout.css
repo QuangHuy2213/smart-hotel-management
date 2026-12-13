@@ -1,4 +1,4 @@
-.partner-layout {
+:is(.partner-layout, .pms-platform-admin) {
   --sh-blue: #007f7c;
   --sh-soft: #e1f2ee;
   --sh-sidebar: #142e3d;
@@ -7,33 +7,33 @@
   background: radial-gradient(ellipse at 95% 0%, #d2ede7 0%, transparent 43%), radial-gradient(ellipse at 80% 100%, #ffece4 0%, transparent 38%), #eef3f5;
 }
 
-.partner-layout .admin-topbar {
+:is(.partner-layout, .pms-platform-admin) .admin-topbar {
   background: #ffffffeb;
   border-color: #ffffffdb;
 }
 
-.partner-layout .admin-role-badge {
+:is(.partner-layout, .pms-platform-admin) .admin-role-badge {
   border-color: #c9e7dd;
   background: #e5f4ef;
   color: #437366;
 }
 
-.partner-layout .admin-page-content .hotel-work-heading h1 {
+:is(.partner-layout, .pms-platform-admin) .admin-page-content .hotel-work-heading h1 {
   margin: 0 0 8px;
 }
 
-.partner-layout .admin-page-content .hotel-work-toolbar {
+:is(.partner-layout, .pms-platform-admin) .admin-page-content .hotel-work-toolbar {
   align-items: center;
   margin-bottom: 20px;
 }
 
-.partner-layout .hotel-work-toolbar label {
+:is(.partner-layout, .pms-platform-admin) .hotel-work-toolbar label {
   flex: 1;
   max-width: 430px;
   font-size: 11px;
 }
 
-.partner-layout .partner-dashboard-primary {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -49,11 +49,11 @@
   text-decoration: none;
 }
 
-.partner-layout .partner-dashboard-primary:hover {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-primary:hover {
   background: #0c6c60;
 }
 
-.partner-layout .partner-dashboard-section-heading {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -61,32 +61,32 @@
   margin: 21px 0 13px;
 }
 
-.partner-layout .partner-dashboard-section-heading h2 {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-section-heading h2 {
   margin: 0;
   color: #324951;
   font-size: 15px;
   font-weight: 600;
 }
 
-.partner-layout .partner-dashboard-section-heading > span {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-section-heading > span {
   color: #71838d;
   font-size: 11px;
 }
 
-.partner-layout .partner-dashboard-section-heading a {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-section-heading a {
   color: #128476;
   font-size: 11px;
   text-decoration: none;
 }
 
-.partner-layout .partner-dashboard-metrics {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-metrics {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   margin: 0 0 20px;
 }
 
-.partner-layout .partner-dashboard-stat {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat {
   min-width: 0;
   padding: 18px 17px;
   border: 1px solid #ffffffdc;
@@ -97,7 +97,7 @@
   color: #425c63;
 }
 
-.partner-layout .partner-dashboard-stat > span {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat > span {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -105,7 +105,7 @@
   font-weight: 500;
 }
 
-.partner-layout .partner-dashboard-stat > span::before {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat > span::before {
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -113,23 +113,23 @@
   content: '';
 }
 
-.partner-layout .partner-dashboard-stat.occupied > span::before {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat.occupied > span::before {
   background: #5374e1;
 }
 
-.partner-layout .partner-dashboard-stat.cleaning > span::before {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat.cleaning > span::before {
   background: #e4aa31;
 }
 
-.partner-layout .partner-dashboard-stat.maintenance > span::before {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat.maintenance > span::before {
   background: #e48254;
 }
 
-.partner-layout .partner-dashboard-stat.out_of_service > span::before {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat.out_of_service > span::before {
   background: #84929d;
 }
 
-.partner-layout .partner-dashboard-stat strong {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat strong {
   display: block;
   margin: 12px 0 6px;
   color: #254754;
@@ -138,23 +138,23 @@
   font-weight: 700;
 }
 
-.partner-layout .partner-dashboard-stat small {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat small {
   color: #738c96;
   font-size: 9px;
 }
 
-.partner-layout .partner-dashboard-stat:hover {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat:hover {
   border-color: #a8cfc6;
 }
 
-.partner-layout .partner-dashboard-highlights {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-highlights {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
   gap: 16px;
   margin-bottom: 24px;
 }
 
-.partner-layout .partner-dashboard-highlights > section {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-highlights > section {
   display: grid;
   gap: 10px;
   padding: 21px 23px;
@@ -163,18 +163,18 @@
   background: #fff;
 }
 
-.partner-layout .partner-dashboard-highlights > section:first-child {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-highlights > section:first-child {
   background: linear-gradient(120deg, #1c4354, #15636b);
   border-color: #28616c;
   box-shadow: 0 9px 22px #183d5217;
 }
 
-.partner-layout .partner-dashboard-highlights span {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-highlights span {
   color: #628178;
   font-size: 11px;
 }
 
-.partner-layout .partner-dashboard-highlights strong {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-highlights strong {
   color: #175f51;
   font-size: 29px;
   font-weight: 700;
@@ -182,18 +182,18 @@
   overflow-wrap: anywhere;
 }
 
-.partner-layout .partner-dashboard-highlights small {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-highlights small {
   color: #7e928e;
   font-size: 10px;
 }
 
-.partner-layout .partner-dashboard-highlights a {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-highlights a {
   color: #217e6b;
   font-size: 11px;
   text-decoration: none;
 }
 
-.partner-layout .partner-dashboard-table-panel {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-table-panel {
   overflow: hidden;
   border: 1px solid #dbe4e7;
   border-radius: 16px;
@@ -202,53 +202,53 @@
   box-shadow: 0 4px 15px #36503d04;
 }
 
-.partner-layout .partner-dashboard-table-panel .partner-dashboard-section-heading {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-table-panel .partner-dashboard-section-heading {
   margin: 0;
   padding: 19px 20px;
 }
 
-.partner-layout .partner-dashboard-table-panel .hotel-work-table-scroll {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-table-panel .hotel-work-table-scroll {
   margin-top: 0;
   border: 0;
   border-radius: 0;
 }
 
-.partner-layout .partner-dashboard-table-panel .hotel-work-table td > a {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-table-panel .hotel-work-table td > a {
   color: #128476;
   text-decoration: none;
   font-size: 11px;
 }
 
-.partner-layout .partner-dashboard-table-panel .hotel-work-table td small {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-table-panel .hotel-work-table td small {
   font-size: 10px;
 }
 
-.partner-layout .partner-dashboard-table-panel .partner-dashboard-section-heading > div > span {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-table-panel .partner-dashboard-section-heading > div > span {
   color: #7e9097;
   font-size: 11px;
 }
 
-.partner-layout .partner-dashboard-stat.available {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat.available {
   border-top: 1px solid #dce6e7;
 }
 
-.partner-layout .partner-dashboard-stat.occupied {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat.occupied {
   border-top: 1px solid #dce6e7;
 }
 
-.partner-layout .partner-dashboard-stat.cleaning {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat.cleaning {
   border-top: 1px solid #dce6e7;
 }
 
-.partner-layout .partner-dashboard-stat.maintenance {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat.maintenance {
   border-top: 1px solid #dce6e7;
 }
 
-.partner-layout .partner-dashboard-stat.out_of_service {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat.out_of_service {
   border-top: 1px solid #dce6e7;
 }
 
-.partner-layout .partner-dashboard-status {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-status {
   display: inline-flex;
   padding: 4px 8px;
   border-radius: 6px;
@@ -257,27 +257,27 @@
   font-size: 10px;
 }
 
-.partner-layout .partner-dashboard-status--checked_in {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-status--checked_in {
   background: #e6f5ee;
   color: #27845b;
 }
 
-.partner-layout .partner-dashboard-status--confirmed {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-status--confirmed {
   background: #eaf0ff;
   color: #4a68ad;
 }
 
-.partner-layout .partner-dashboard-status--pending_payment {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-status--pending_payment {
   background: #fff5dc;
   color: #9b751c;
 }
 
-.partner-layout .partner-dashboard-status--cancelled {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-status--cancelled {
   background: #fcebed;
   color: #b55763;
 }
 
-.partner-layout .partner-dashboard-failure {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-failure {
   padding: 28px;
   border: 1px dashed #cbd9dc;
   border-radius: 12px;
@@ -287,18 +287,18 @@
   font-size: 13px;
 }
 
-.partner-layout .partner-dashboard-failure p {
+:is(.partner-layout, .pms-platform-admin) .partner-dashboard-failure p {
   margin: 0 0 13px;
 }
 
 /* Front desk: one primary action; secondary tools open when requested. */
-.partner-layout .fd-page {
+:is(.partner-layout, .pms-platform-admin) .fd-page {
   --fd-blue: #128476;
   --fd-ink: #263e46;
   background: transparent;
 }
 
-.partner-layout .fd-hero {
+:is(.partner-layout, .pms-platform-admin) .fd-hero {
   align-items: center;
   padding: 0;
   margin-bottom: 23px;
@@ -309,23 +309,23 @@
   box-shadow: none;
 }
 
-.partner-layout .fd-hero-copy h1 {
+:is(.partner-layout, .pms-platform-admin) .fd-hero-copy h1 {
   margin: 0 0 7px;
   color: #253b46;
   font-size: 27px;
 }
 
-.partner-layout .fd-hero-copy p {
+:is(.partner-layout, .pms-platform-admin) .fd-hero-copy p {
   color: #73858c;
   font-size: 12px;
 }
 
-.partner-layout .fd-hero-copy > .fd-eyebrow,
-.partner-layout .fd-live {
+:is(.partner-layout, .pms-platform-admin) .fd-hero-copy > .fd-eyebrow,
+:is(.partner-layout, .pms-platform-admin) .fd-live {
   display: none;
 }
 
-.partner-layout .fd-hero-actions {
+:is(.partner-layout, .pms-platform-admin) .fd-hero-actions {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -334,23 +334,23 @@
   gap: 10px;
 }
 
-.partner-layout .fd-primary-white {
+:is(.partner-layout, .pms-platform-admin) .fd-primary-white {
   border-color: #128476;
   background: #128476;
   color: #fff;
   box-shadow: none;
 }
 
-.partner-layout .fd-primary-white:hover:not(:disabled) {
+:is(.partner-layout, .pms-platform-admin) .fd-primary-white:hover:not(:disabled) {
   background: #0c6c60;
   color: #fff;
 }
 
-.partner-layout .management-tools-menu {
+:is(.partner-layout, .pms-platform-admin) .management-tools-menu {
   position: relative;
 }
 
-.partner-layout .management-tools-menu > summary {
+:is(.partner-layout, .pms-platform-admin) .management-tools-menu > summary {
   padding: 11px 14px;
   border: 1px solid #d5e0e3;
   border-radius: 8px;
@@ -362,15 +362,15 @@
   list-style: none;
 }
 
-.partner-layout .management-tools-menu > summary::-webkit-details-marker {
+:is(.partner-layout, .pms-platform-admin) .management-tools-menu > summary::-webkit-details-marker {
   display: none;
 }
 
-.partner-layout .management-tools-menu[open] > summary {
+:is(.partner-layout, .pms-platform-admin) .management-tools-menu[open] > summary {
   border-color: #87b6ad;
 }
 
-.partner-layout .management-tools-menu .fd-hero-tools {
+:is(.partner-layout, .pms-platform-admin) .management-tools-menu .fd-hero-tools {
   position: absolute;
   right: 0;
   top: calc(100% + 8px);
@@ -384,7 +384,7 @@
   box-shadow: 0 12px 30px #19393d1a;
 }
 
-.partner-layout .fd-hero-tools .fd-policy-trigger {
+:is(.partner-layout, .pms-platform-admin) .fd-hero-tools .fd-policy-trigger {
   display: block;
   width: 100%;
   padding: 11px 12px;
@@ -396,11 +396,11 @@
   text-align: left;
 }
 
-.partner-layout .fd-hero-tools .fd-policy-trigger:hover {
+:is(.partner-layout, .pms-platform-admin) .fd-hero-tools .fd-policy-trigger:hover {
   background: #edf6f3;
 }
 
-.partner-layout .fd-toolbar {
+:is(.partner-layout, .pms-platform-admin) .fd-toolbar {
   padding: 16px;
   border: 1px solid #dce4e8;
   border-radius: 14px;
@@ -408,38 +408,38 @@
   border-color: #e0e9e1;
 }
 
-.partner-layout .fd-workspace-switch {
+:is(.partner-layout, .pms-platform-admin) .fd-workspace-switch {
   margin-block: 16px;
 }
 
-.partner-layout .fd-workspace-switch > span {
+:is(.partner-layout, .pms-platform-admin) .fd-workspace-switch > span {
   color: #7f929a;
   font-size: 11px;
 }
 
-.partner-layout .fd-view-switch {
+:is(.partner-layout, .pms-platform-admin) .fd-view-switch {
   padding: 4px;
   border: 1px solid #dde5e7;
   border-radius: 9px;
   background: #fff;
 }
 
-.partner-layout .fd-view-switch button {
+:is(.partner-layout, .pms-platform-admin) .fd-view-switch button {
   padding: 8px 12px;
   font-size: 11px;
 }
 
-.partner-layout .fd-view-switch button.active {
+:is(.partner-layout, .pms-platform-admin) .fd-view-switch button.active {
   background: #e4f2ed;
   color: #177e6e;
   box-shadow: none;
 }
 
-.partner-layout .fd-content-layout {
+:is(.partner-layout, .pms-platform-admin) .fd-content-layout {
   display: block;
 }
 
-.partner-layout .fd-filters {
+:is(.partner-layout, .pms-platform-admin) .fd-filters {
   margin-bottom: 15px;
   padding: 0;
   border: 1px solid #dce5e7;
@@ -449,7 +449,7 @@
   border-color: #e0e9e1;
 }
 
-.partner-layout .management-room-filters > summary {
+:is(.partner-layout, .pms-platform-admin) .management-room-filters > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -462,66 +462,66 @@
   list-style: none;
 }
 
-.partner-layout .management-room-filters > summary::after {
+:is(.partner-layout, .pms-platform-admin) .management-room-filters > summary::after {
   content: '+';
   color: #728a92;
   font-size: 17px;
 }
 
-.partner-layout .management-room-filters[open] > summary::after {
+:is(.partner-layout, .pms-platform-admin) .management-room-filters[open] > summary::after {
   content: '−';
 }
 
-.partner-layout .management-room-filters > summary > span {
+:is(.partner-layout, .pms-platform-admin) .management-room-filters > summary > span {
   margin-left: auto;
   color: #87979c;
   font-size: 10px;
   font-weight: 400;
 }
 
-.partner-layout .management-room-filter-fields {
+:is(.partner-layout, .pms-platform-admin) .management-room-filter-fields {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px 15px;
   padding: 5px 17px 17px;
 }
 
-.partner-layout .management-room-filter-fields h3,
-.partner-layout .management-room-filter-fields .fd-filter-help {
+:is(.partner-layout, .pms-platform-admin) .management-room-filter-fields h3,
+:is(.partner-layout, .pms-platform-admin) .management-room-filter-fields .fd-filter-help {
   grid-column: 1 / -1;
   margin: 0;
 }
 
-.partner-layout .management-room-filter-fields label {
+:is(.partner-layout, .pms-platform-admin) .management-room-filter-fields label {
   margin: 0;
 }
 
-.partner-layout .management-room-filter-fields .fd-filter {
+:is(.partner-layout, .pms-platform-admin) .management-room-filter-fields .fd-filter {
   margin: 0;
 }
 
-.partner-layout .fd-board {
+:is(.partner-layout, .pms-platform-admin) .fd-board {
   padding: 19px;
   border-color: #dce5e7;
   border-radius: 13px;
   box-shadow: none;
 }
 
-.partner-layout .fd-board-heading h2 {
+:is(.partner-layout, .pms-platform-admin) .fd-board-heading h2 {
   font-size: 16px;
   font-weight: 600;
 }
 
-.partner-layout .fd-board-heading span {
+:is(.partner-layout, .pms-platform-admin) .fd-board-heading span {
   font-size: 10px;
 }
 
-.partner-layout .fd-summary-strip {
+:is(.partner-layout, .pms-platform-admin) .fd-summary-strip {
   gap: 8px;
   margin: 15px 0 22px;
 }
 
-.partner-layout .fd-summary-strip button {
+:is(.partner-layout, .pms-platform-admin) .fd-summary-strip button {
   padding: 9px 12px;
   background: #f7fafb;
   border: 1px solid #e2eaed;
@@ -530,12 +530,12 @@
   font-size: 10px;
 }
 
-.partner-layout .fd-room-grid {
+:is(.partner-layout, .pms-platform-admin) .fd-room-grid {
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 13px;
 }
 
-.partner-layout .fd-room-card {
+:is(.partner-layout, .pms-platform-admin) .fd-room-card {
   border: 1px solid #dce5e7;
   border-top: 3px solid #249778;
   border-radius: 14px;
@@ -543,148 +543,148 @@
   box-shadow: 0 3px 11px #36503d05;
 }
 
-.partner-layout .fd-room-card:hover {
+:is(.partner-layout, .pms-platform-admin) .fd-room-card:hover {
   box-shadow: 0 7px 19px #153d3a0b;
 }
 
-.partner-layout .fd-room-card--occupied {
+:is(.partner-layout, .pms-platform-admin) .fd-room-card--occupied {
   border-top-color: #557ee4;
 }
 
-.partner-layout .fd-room-card--reserved {
+:is(.partner-layout, .pms-platform-admin) .fd-room-card--reserved {
   border-top-color: #d9a347;
 }
 
-.partner-layout .fd-room-card--cleaning {
+:is(.partner-layout, .pms-platform-admin) .fd-room-card--cleaning {
   border-top-color: #e5b750;
 }
 
-.partner-layout .fd-room-card--maintenance {
+:is(.partner-layout, .pms-platform-admin) .fd-room-card--maintenance {
   border-top-color: #d9845b;
 }
 
-.partner-layout .fd-room-card--blocked {
+:is(.partner-layout, .pms-platform-admin) .fd-room-card--blocked {
   border-top-color: #99a3ad;
 }
 
-.partner-layout .fd-room-card-head strong {
+:is(.partner-layout, .pms-platform-admin) .fd-room-card-head strong {
   font-size: 23px;
 }
 
-.partner-layout .fd-room-card-head > span {
+:is(.partner-layout, .pms-platform-admin) .fd-room-card-head > span {
   font-size: 9px;
 }
 
-.partner-layout .fd-room-main {
+:is(.partner-layout, .pms-platform-admin) .fd-room-main {
   min-height: 101px;
 }
 
-.partner-layout .fd-room-footer {
+:is(.partner-layout, .pms-platform-admin) .fd-room-footer {
   border-top-color: #edf1f3;
 }
 
-.partner-layout .fd-room-footer button {
+:is(.partner-layout, .pms-platform-admin) .fd-room-footer button {
   border-radius: 7px;
   font-size: 10px;
 }
 
-.partner-layout .fd-room-footer > span {
+:is(.partner-layout, .pms-platform-admin) .fd-room-footer > span {
   font-size: 9px;
 }
 
 @media (max-width: 1250px) {
-  .partner-layout .partner-dashboard-metrics {
+  :is(.partner-layout, .pms-platform-admin) .partner-dashboard-metrics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .partner-layout .fd-hero {
+  :is(.partner-layout, .pms-platform-admin) .fd-hero {
     align-items: start;
     gap: 17px;
   }
 
-  .partner-layout .fd-hero-actions {
+  :is(.partner-layout, .pms-platform-admin) .fd-hero-actions {
     max-width: 360px;
   }
 
 }
 
 @media (max-width: 700px) {
-  .partner-layout .partner-dashboard-metrics {
+  :is(.partner-layout, .pms-platform-admin) .partner-dashboard-metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .partner-layout .partner-dashboard-stat {
+  :is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat {
     padding: 16px;
   }
 
-  .partner-layout .partner-dashboard-stat strong {
+  :is(.partner-layout, .pms-platform-admin) .partner-dashboard-stat strong {
     font-size: 28px;
   }
 
-  .partner-layout .partner-dashboard-highlights {
+  :is(.partner-layout, .pms-platform-admin) .partner-dashboard-highlights {
     grid-template-columns: 1fr;
     gap: 12px;
   }
 
-  .partner-layout .partner-dashboard-highlights strong {
+  :is(.partner-layout, .pms-platform-admin) .partner-dashboard-highlights strong {
     font-size: 26px;
   }
 
-  .partner-layout .hotel-work-toolbar label {
+  :is(.partner-layout, .pms-platform-admin) .hotel-work-toolbar label {
     max-width: none;
     flex-basis: 100%;
   }
 
-  .partner-layout .partner-dashboard-primary {
+  :is(.partner-layout, .pms-platform-admin) .partner-dashboard-primary {
     width: 100%;
     margin-left: 0;
   }
 
-  .partner-layout .fd-hero {
+  :is(.partner-layout, .pms-platform-admin) .fd-hero {
     flex-direction: column;
   }
 
-  .partner-layout .fd-hero-actions {
+  :is(.partner-layout, .pms-platform-admin) .fd-hero-actions {
     width: 100%;
     max-width: none;
     justify-content: space-between;
   }
 
-  .partner-layout .fd-workspace-switch {
+  :is(.partner-layout, .pms-platform-admin) .fd-workspace-switch {
     flex-wrap: wrap;
     gap: 9px;
   }
 
-  .partner-layout .fd-workspace-switch > span {
+  :is(.partner-layout, .pms-platform-admin) .fd-workspace-switch > span {
     display: none;
   }
 
-  .partner-layout .fd-view-switch {
+  :is(.partner-layout, .pms-platform-admin) .fd-view-switch {
     width: 100%;
     display: flex;
   }
 
-  .partner-layout .fd-view-switch button {
+  :is(.partner-layout, .pms-platform-admin) .fd-view-switch button {
     flex: 1;
     padding: 8px 7px;
     font-size: 10px;
   }
 
-  .partner-layout .management-room-filter-fields {
+  :is(.partner-layout, .pms-platform-admin) .management-room-filter-fields {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .partner-layout .management-room-filters > summary > span {
+  :is(.partner-layout, .pms-platform-admin) .management-room-filters > summary > span {
     display: none;
   }
 
-  .partner-layout .management-tools-menu .fd-hero-tools {
+  :is(.partner-layout, .pms-platform-admin) .management-tools-menu .fd-hero-tools {
     right: auto;
     left: 0;
   }
 
-  .partner-layout .fd-board {
+  :is(.partner-layout, .pms-platform-admin) .fd-board {
     padding: 14px;
   }
 
@@ -694,10 +694,10 @@
    VOYNESTA | HOTEL PARTNER — 2026-11-02
    Bản điều chỉnh tổng thể: sidebar, topbar, KPI, lịch, form, bảng.
    Giữ nguyên bố cục chức năng của dashboard và lễ tân ở trên.
-   Chỉ áp dụng cho .partner-layout.pms-hotel-partner.
+   Chỉ áp dụng cho :is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin).
    ============================================================= */
 
-body .admin-layout.partner-layout.pms-hotel-partner {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) {
   --sh-blue: #007f7c;
   --hotel-blue: #007f7c;
   --hotel-blue-dark: #006c69;
@@ -717,18 +717,18 @@ body .admin-layout.partner-layout.pms-hotel-partner {
   font: 14px/1.6 'Nunito Sans', 'Be Vietnam Pro', 'Segoe UI', sans-serif;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-main-wrapper,
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-main-wrapper,
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content {
   min-width: 0;
   max-width: 100%;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content {
   background: transparent;
 }
 
 /* SIDEBAR — cùng hệ xanh ngọc/navy với trang chủ */
-body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-sidebar {
   color: #274d5d;
   background: linear-gradient(165deg, #ffffff 12%, #f5fafb 100%);
   border: 1px solid #dce9ed;
@@ -736,47 +736,47 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar {
   overflow: hidden;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar-brand,
-body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar-brand strong {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-sidebar-brand,
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-sidebar-brand strong {
   color: #0d3448;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-brand-text > span,
-body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-heading {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-brand-text > span,
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-nav-heading {
   color: #678391;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-brand-logo {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-brand-logo {
   background: #edf7f7;
   box-shadow: 0 5px 15px #0c455015;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-menu-search {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-menu-search {
   background: #f0f6f8;
   color: #567788;
   border-color: #d9e7ed;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-menu-search input {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-menu-search input {
   background: transparent;
   color: #183d4c;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-menu-search input::placeholder {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-menu-search input::placeholder {
   color: #708994;
   opacity: 1;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar-nav {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-sidebar-nav {
   scrollbar-color: #b9d7dc transparent;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .management-primary-nav,
-body .admin-layout.partner-layout.pms-hotel-partner .management-nav-group {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .management-primary-nav,
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .management-nav-group {
   border-color: #e1edf0;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-link {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-nav-link {
   color: #3a6170;
   border-radius: 10px;
   font-size: 12px;
@@ -784,24 +784,24 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-link {
   line-height: 1.5;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-link:hover {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-nav-link:hover {
   color: #006e6b;
   background: #e9f5f3;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-link--active,
-body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-link--active:hover {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-nav-link--active,
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-nav-link--active:hover {
   color: #006966;
   background: #e0f3ef;
   border-color: #b5ddd5;
   box-shadow: inset 3px 0 #00877f;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-nav-link--active::after {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-nav-link--active::after {
   background: #007f7c;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .management-group-toggle {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .management-group-toggle {
   color: #2f5b6b;
   background: #f0f6f8;
   border: 1px solid #e0eaee;
@@ -810,62 +810,62 @@ body .admin-layout.partner-layout.pms-hotel-partner .management-group-toggle {
   font-weight: 700;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .management-group-toggle:hover,
-body .admin-layout.partner-layout.pms-hotel-partner .management-group-toggle.is-current {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .management-group-toggle:hover,
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .management-group-toggle.is-current {
   color: #006f6c;
   background: #e5f3f1;
   border-color: #c8e3de;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar-bottom {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-sidebar-bottom {
   padding: 12px;
   background: #f1f8f9;
   border-top: 1px solid #dce9ed;
   min-width: 0;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-sidebar-account {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-sidebar-account {
   background: #ffffff;
   border: 1px solid #d8e7e9;
   border-radius: 12px;
   box-shadow: 0 5px 15px #0d34480c;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-account-avatar {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-account-avatar {
   background: #def2ee;
   color: #007571;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-account-info strong {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-account-info strong {
   color: #143c4e;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-account-info span {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-account-info span {
   color: #667f8b;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-back-link {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-back-link {
   color: #007572;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-logout-button {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-logout-button {
   color: #a8444d;
 }
 
 /* TOPBAR VÀ VÙNG NỘI DUNG */
-body .admin-layout.partner-layout.pms-hotel-partner .admin-topbar {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-topbar {
   background: #ffffffed;
   border: 1px solid #dfe9ed;
   box-shadow: 0 5px 20px #0d34480a;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-role-badge {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-role-badge {
   color: #007673;
   background: #e9f7f5;
   border-color: #cae7e4;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content > :is(main, .biz-page) {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content > :is(main, .biz-page) {
   width: 100%;
   min-width: 0;
   max-width: 1560px;
@@ -875,7 +875,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content > :is(ma
 }
 
 /* TIÊU ĐỀ: dạng thẻ đồng bộ, không đẩy nút ra xa */
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-bookings-heading,
   .hotel-work-heading,
   .ops-hero,
@@ -904,7 +904,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   box-shadow: 0 6px 18px #0d344809;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-bookings-heading,
   .hotel-work-heading,
   .ops-hero,
@@ -915,7 +915,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   min-width: 0;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-bookings-heading,
   .hotel-work-heading,
   .ops-hero,
@@ -930,7 +930,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   letter-spacing: -0.025em;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-bookings-heading,
   .hotel-work-heading,
   .gx-heading
@@ -938,7 +938,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   line-height: 1.6;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .bchange-page-actions,
   .pms-bookings-heading-actions,
   .pms-calendar-header-actions
@@ -950,7 +950,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   gap: 9px;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .bchange-page-actions,
   .pms-bookings-heading-actions,
   .pms-calendar-header-actions
@@ -970,7 +970,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   box-shadow: 0 3px 9px #0d344807;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .bchange-page-actions,
   .pms-bookings-heading-actions
 ) > button:first-of-type {
@@ -980,7 +980,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
 }
 
 /* KPI — KHẮC PHỤC CHỮ/SỐ DÍNH VÀO NHAU Ở NHIỀU TRANG */
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .pms-stats,
   .pm-bookings-kpis,
   .pms-bookings-kpis,
@@ -996,7 +996,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   margin: 0 0 17px;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .pms-stats,
   .pm-bookings-kpis,
   .pms-bookings-kpis,
@@ -1017,7 +1017,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   text-align: left;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .pms-stat,
   .pm-bookings-kpi,
   .pms-bookings-kpi,
@@ -1033,7 +1033,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   text-transform: none;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .pms-stat,
   .pm-bookings-kpi,
   .pms-bookings-kpi,
@@ -1050,7 +1050,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   overflow-wrap: anywhere;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .pms-stat,
   .pm-bookings-kpi,
   .pms-bookings-kpi,
@@ -1065,13 +1065,13 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
 }
 
 /* Không hiển thị thêm thẻ đếm trùng số KPI trên trang đặt phòng. */
-body .admin-layout.partner-layout.pms-hotel-partner
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin)
 .pms-bookings:has(> .pms-stats) > .admin-booking-total {
   display: none;
 }
 
 /* BỘ LỌC, NÚT VÀ BẢNG DỮ LIỆU */
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-booking-filters,
   .hotel-work-toolbar,
   .pms-calendar-filter,
@@ -1097,7 +1097,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   box-shadow: 0 4px 16px #0d344807;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-booking-filters,
   .hotel-work-toolbar,
   .pms-calendar-filter,
@@ -1114,7 +1114,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   font-weight: 700;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-booking-filters,
   .hotel-work-toolbar,
   .pms-calendar-filter
@@ -1122,7 +1122,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   flex-grow: 1.4;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-booking-filters,
   .hotel-work-toolbar,
   .pms-calendar-filter,
@@ -1140,7 +1140,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   font-size: 12.5px;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-booking-filters,
   .hotel-work-toolbar,
   .pms-calendar-filter
@@ -1157,14 +1157,14 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   white-space: nowrap;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content
 .admin-booking-filters > button[type='submit'] {
   background: #007f7c;
   color: #fff;
   border-color: #007f7c;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-booking-table-scroll,
   .hotel-work-table-scroll,
   .biz-table-wrap,
@@ -1181,11 +1181,11 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   box-shadow: 0 5px 18px #0d344808;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content table {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content table {
   font-variant-numeric: tabular-nums;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content table th {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content table th {
   color: #3c5b6a;
   background: #edf5f6;
   font-size: 12px;
@@ -1193,20 +1193,20 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content table th
   line-height: 1.45;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content table td {
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content table td {
   font-size: 12.5px;
   color: #365766;
   line-height: 1.5;
 }
 
 /* LỊCH PHÒNG: bảng có cuộn ngang bên trong, không kéo cả trang. */
-body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .pms-calendar
 .hotel-calendar-scroll {
   overflow: auto;
   max-height: 70vh;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .pms-calendar
 .hotel-calendar {
   width: max-content;
   min-width: 100%;
@@ -1214,7 +1214,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
   border-spacing: 0;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .pms-calendar
 .hotel-calendar :is(th, td) {
   min-width: 125px;
   height: 65px;
@@ -1223,7 +1223,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
   border-bottom: 1px solid #e4edf0;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .pms-calendar
 .hotel-calendar thead th {
   position: sticky;
   top: 0;
@@ -1231,7 +1231,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
   background: #eaf4f5;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .pms-calendar
 .hotel-calendar tbody th {
   position: sticky;
   left: 0;
@@ -1241,14 +1241,14 @@ body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
   text-align: left;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .pms-calendar
 .hotel-calendar thead th:first-child {
   left: 0;
   z-index: 5;
   min-width: 190px;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .pms-calendar
 .calendar-booking {
   display: block;
   overflow: hidden;
@@ -1262,7 +1262,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .pms-calendar
 }
 
 /* Một số trang có bảng phụ và panel hai cột. */
-body .admin-layout.partner-layout.pms-hotel-partner .pms-bookings
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings
 .pms-booking-columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(225px, 265px);
@@ -1270,12 +1270,12 @@ body .admin-layout.partner-layout.pms-hotel-partner .pms-bookings
   min-width: 0;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .pms-bookings
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings
 .pms-booking-table-area {
   min-width: 0;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .pms-bookings
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings
 .pms-booking-side {
   border: 1px solid #dce8ed;
   border-radius: 13px;
@@ -1285,7 +1285,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .pms-bookings
 }
 
 /* Tránh button mở form bị giữ kiểu trình duyệt mặc định. */
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-booking-table button,
   .hotel-work-table button,
   .pms-booking-side button
@@ -1300,7 +1300,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   font-weight: 700;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
   .admin-booking-table button,
   .hotel-work-table button,
   .pms-booking-side button
@@ -1308,14 +1308,14 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
   background: #d9f1ec;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content
 :focus-visible {
   outline-color: #1a9b93;
 }
 
 /* RESPONSIVE */
 @media (max-width: 1270px) {
-  body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
     .pms-stats,
     .pm-bookings-kpis,
     .pms-bookings-kpis,
@@ -1325,19 +1325,19 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  body .admin-layout.partner-layout.pms-hotel-partner .pms-bookings
+  body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings
   .pms-booking-columns {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 740px) {
-  body .admin-layout.partner-layout.pms-hotel-partner
+  body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin)
   .admin-page-content > :is(main, .biz-page) {
     padding: 15px 12px 27px;
   }
 
-  body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
     .admin-bookings-heading,
     .hotel-work-heading,
     .ops-hero,
@@ -1347,7 +1347,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content
     padding: 17px;
   }
 
-  body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
     .admin-booking-filters,
     .hotel-work-toolbar,
     .pms-calendar-filter
@@ -1357,7 +1357,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content
 }
 
 @media (max-width: 520px) {
-  body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
     .pms-stats,
     .pm-bookings-kpis,
     .pms-bookings-kpis,
@@ -1367,7 +1367,7 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content
     gap: 9px;
   }
 
-  body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content :is(
+  body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin) .admin-page-content :is(
     .pms-stat,
     .pm-bookings-kpi,
     .pms-bookings-kpi,
@@ -1379,22 +1379,22 @@ body .admin-layout.partner-layout.pms-hotel-partner .admin-page-content
 }
 
 /* Panel nổi bật: luôn có tương phản đủ rõ khi dùng nền navy. */
-body .admin-layout.partner-layout.pms-hotel-partner
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin)
 .partner-dashboard-highlights > section:first-child > span {
   color: #d7eff1;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin)
 .partner-dashboard-highlights > section:first-child > strong {
   color: #ffffff;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin)
 .partner-dashboard-highlights > section:first-child > small {
   color: #cce4e6;
 }
 
-body .admin-layout.partner-layout.pms-hotel-partner
+body .admin-layout:is(.partner-layout, .pms-platform-admin):is(.pms-hotel-partner, .pms-platform-admin)
 .partner-dashboard-highlights > section:first-child > a {
   color: #aaf0dd;
 }

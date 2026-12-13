@@ -91,7 +91,7 @@ export default function AccountSecurityPage() {
   return (
     <AuthLayout mode="security">
 
-        <p className="guest-auth-eyebrow">VOYNESTA · BẢO MẬT</p>
+        
         <h1>{title}</h1>
         <p className="guest-auth-intro">
           {mode === 'forgot'

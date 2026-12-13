@@ -295,9 +295,7 @@ export default function MyFavoritesPage() {
               ← Trang chủ
             </Link>
 
-            <p className="favorites-eyebrow">
-              VOYNESTA · BỘ SƯU TẬP CỦA BẠN
-            </p>
+            
 
             <h1>
               Khách sạn yêu thích

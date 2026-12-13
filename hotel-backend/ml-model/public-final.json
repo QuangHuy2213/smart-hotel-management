@@ -1,0 +1,686 @@
+{
+  "source": "public",
+  "dataset": "ViHoRec",
+  "schemaVersion": 2,
+  "status": "ok",
+  "createdAt": "2026-12-13T05:20:00.880620+00:00",
+  "fileSha256": {
+    "interactions": "f63dba2c8e6e23302f1bd16e501d37bc5e1e2fec6f3117f0ab90263ffce7b086",
+    "hotels": "75431a485a2ad2f8a19406aa30ed807ea1b140c20bd19113ab1b343b3632bd08",
+    "users": "01e3702b6fe84435c78eba1fed1064289ce1b922bf3960b0e7bdbd56801af56c"
+  },
+  "totalEvents": 18267,
+  "users": 6832,
+  "hotels": 560,
+  "uniquePairs": 16387,
+  "duplicateRowsRemoved": 0,
+  "trainEvents": 12791,
+  "validationEvents": 2738,
+  "testEvents": 2738,
+  "trainThrough": "2022-07-15",
+  "validationThrough": "2023-03-01",
+  "validation": {
+    "usersWithProfile": 3670,
+    "candidateHotels": 497,
+    "evaluatedUsers": 361,
+    "targetPairs": 753,
+    "excluded": {
+      "coldUserPairs": 310,
+      "seenPairs": 155,
+      "coldItemPairs": 22
+    }
+  },
+  "test": {
+    "usersWithProfile": 3961,
+    "candidateHotels": 519,
+    "evaluatedUsers": 418,
+    "targetPairs": 756,
+    "excluded": {
+      "seenPairs": 208,
+      "coldUserPairs": 273,
+      "coldItemPairs": 18
+    }
+  },
+  "seed": 42,
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1"
+  },
+  "sparsity": 0.9957168471896956,
+  "protocol": "Exploratory reuse of the V3.2 already viewed chronological test. Validation NDCG@5 selects parameters; refit on train+validation. Warm users/items only, previously reviewed hotels excluded; rating >=8. Midrank normalization for adaptive hybrid; 1000 user bootstrap replicates for descriptive NDCG intervals (not confirmatory). No Voynesta deployment or transfer.",
+  "metrics": {
+    "5": {
+      "popularity": {
+        "precision": 0.015789473684210534,
+        "recall": 0.04572036150983518,
+        "ndcg": 0.02908195920553037,
+        "hitRate": 0.07894736842105263,
+        "coverage": 0.02697495183044316,
+        "users": 418,
+        "ndcgCI95": [
+          0.01920127242388849,
+          0.040725358178563764
+        ]
+      },
+      "content": {
+        "precision": 0.01770334928229666,
+        "recall": 0.04913135110503532,
+        "ndcg": 0.033373912695503986,
+        "hitRate": 0.08373205741626795,
+        "coverage": 0.1252408477842004,
+        "users": 418,
+        "ndcgCI95": [
+          0.022110738911283248,
+          0.04513777721326777
+        ]
+      },
+      "svd": {
+        "precision": 0.016746411483253596,
+        "recall": 0.03429976456292245,
+        "ndcg": 0.026481258533587296,
+        "hitRate": 0.07894736842105263,
+        "coverage": 0.7475915221579962,
+        "users": 418,
+        "ndcgCI95": [
+          0.016708323744181363,
+          0.036840250907189724
+        ]
+      },
+      "knn": {
+        "precision": 0.027751196172248804,
+        "recall": 0.05787574998101312,
+        "ndcg": 0.04373798071744275,
+        "hitRate": 0.11961722488038277,
+        "coverage": 0.5163776493256262,
+        "users": 418,
+        "ndcgCI95": [
+          0.031049913443705238,
+          0.05766672537330471
+        ]
+      },
+      "als": {
+        "precision": 0.031100478468899503,
+        "recall": 0.08327162603478391,
+        "ndcg": 0.0618186769089458,
+        "hitRate": 0.145933014354067,
+        "coverage": 0.23892100192678228,
+        "users": 418,
+        "ndcgCI95": [
+          0.04541441538013881,
+          0.07999700124870256
+        ]
+      },
+      "adaptive": {
+        "precision": 0.025358851674641143,
+        "recall": 0.04791809068124857,
+        "ndcg": 0.03670898506212724,
+        "hitRate": 0.11244019138755981,
+        "coverage": 0.7495183044315993,
+        "users": 418,
+        "ndcgCI95": [
+          0.026934689339398913,
+          0.047949411979984646
+        ]
+      }
+    },
+    "10": {
+      "popularity": {
+        "precision": 0.012440191387559805,
+        "recall": 0.07369750132908028,
+        "ndcg": 0.03893456107718546,
+        "hitRate": 0.11722488038277512,
+        "coverage": 0.04046242774566474,
+        "users": 418,
+        "ndcgCI95": [
+          0.027890818311449524,
+          0.05165291544530127
+        ]
+      },
+      "content": {
+        "precision": 0.013157894736842098,
+        "recall": 0.07381237183868762,
+        "ndcg": 0.042299282420186275,
+        "hitRate": 0.12440191387559808,
+        "coverage": 0.23121387283236994,
+        "users": 418,
+        "ndcgCI95": [
+          0.030560496417332644,
+          0.05479639611947823
+        ]
+      },
+      "svd": {
+        "precision": 0.016267942583732046,
+        "recall": 0.07053523961418696,
+        "ndcg": 0.04004430057117103,
+        "hitRate": 0.14832535885167464,
+        "coverage": 0.8921001926782274,
+        "users": 418,
+        "ndcgCI95": [
+          0.02842853404476983,
+          0.051586896286968026
+        ]
+      },
+      "knn": {
+        "precision": 0.025837320574162655,
+        "recall": 0.11195887445887448,
+        "ndcg": 0.06396282972541444,
+        "hitRate": 0.20095693779904306,
+        "coverage": 0.6878612716763006,
+        "users": 418,
+        "ndcgCI95": [
+          0.04968324336976123,
+          0.07818155034496904
+        ]
+      },
+      "als": {
+        "precision": 0.0260765550239234,
+        "recall": 0.1401695526695527,
+        "ndcg": 0.082389416607448,
+        "hitRate": 0.23684210526315788,
+        "coverage": 0.2928709055876686,
+        "users": 418,
+        "ndcgCI95": [
+          0.06541006828476564,
+          0.10189118938941329
+        ]
+      },
+      "adaptive": {
+        "precision": 0.024401913875598053,
+        "recall": 0.10486443381180222,
+        "ndcg": 0.0577053753400665,
+        "hitRate": 0.1937799043062201,
+        "coverage": 0.838150289017341,
+        "users": 418,
+        "ndcgCI95": [
+          0.04556927266407351,
+          0.07084125175205813
+        ]
+      }
+    },
+    "20": {
+      "popularity": {
+        "precision": 0.010526315789473668,
+        "recall": 0.1290328092959672,
+        "ndcg": 0.05438744817332419,
+        "hitRate": 0.19617224880382775,
+        "coverage": 0.07514450867052024,
+        "users": 418,
+        "ndcgCI95": [
+          0.042672860402779955,
+          0.06810638720357759
+        ]
+      },
+      "content": {
+        "precision": 0.009928229665071757,
+        "recall": 0.11338858509911141,
+        "ndcg": 0.05378482864637703,
+        "hitRate": 0.18660287081339713,
+        "coverage": 0.4277456647398844,
+        "users": 418,
+        "ndcgCI95": [
+          0.04108467113412696,
+          0.06694127843700325
+        ]
+      },
+      "svd": {
+        "precision": 0.015430622009569357,
+        "recall": 0.14234354826460088,
+        "ndcg": 0.0613355415105157,
+        "hitRate": 0.24162679425837322,
+        "coverage": 0.9460500963391136,
+        "users": 418,
+        "ndcgCI95": [
+          0.048280260469426364,
+          0.07360298324439299
+        ]
+      },
+      "knn": {
+        "precision": 0.021411483253588503,
+        "recall": 0.1873186754765702,
+        "ndcg": 0.0871770092243001,
+        "hitRate": 0.31100478468899523,
+        "coverage": 0.8169556840077071,
+        "users": 418,
+        "ndcgCI95": [
+          0.07150235006659796,
+          0.10197168789971643
+        ]
+      },
+      "als": {
+        "precision": 0.022009569377990416,
+        "recall": 0.21589769879243564,
+        "ndcg": 0.10625309584671477,
+        "hitRate": 0.3397129186602871,
+        "coverage": 0.40655105973025046,
+        "users": 418,
+        "ndcgCI95": [
+          0.08834653343514891,
+          0.12603084363639572
+        ]
+      },
+      "adaptive": {
+        "precision": 0.021052631578947354,
+        "recall": 0.19309637730690368,
+        "ndcg": 0.08407383543125059,
+        "hitRate": 0.3014354066985646,
+        "coverage": 0.9479768786127167,
+        "users": 418,
+        "ndcgCI95": [
+          0.07088059031437167,
+          0.09871436386364066
+        ]
+      }
+    }
+  },
+  "selected": {
+    "svd": {
+      "params": {
+        "dimensions": 8
+      },
+      "ndcg": 0.03658907086941424
+    },
+    "knn": {
+      "params": {
+        "neighbors": 60,
+        "shrink": 10
+      },
+      "ndcg": 0.04347952935914442
+    },
+    "als": {
+      "params": {
+        "dim": 8,
+        "reg": 0.1
+      },
+      "ndcg": 0.050874632063424394
+    },
+    "adaptive": {
+      "params": {
+        "collaborative": "svd",
+        "tau": 3.0
+      },
+      "ndcg": 0.03492278537295234
+    }
+  },
+  "trials": {
+    "svd": [
+      {
+        "params": {
+          "dimensions": 2
+        },
+        "ndcg": 0.019391784496129178
+      },
+      {
+        "params": {
+          "dimensions": 4
+        },
+        "ndcg": 0.02562043940056276
+      },
+      {
+        "params": {
+          "dimensions": 8
+        },
+        "ndcg": 0.03658907086941424
+      },
+      {
+        "params": {
+          "dimensions": 16
+        },
+        "ndcg": 0.027790047159119754
+      },
+      {
+        "params": {
+          "dimensions": 32
+        },
+        "ndcg": 0.017285350839191173
+      }
+    ],
+    "knn": [
+      {
+        "params": {
+          "neighbors": 10,
+          "shrink": 2
+        },
+        "ndcg": 0.03902513105947833
+      },
+      {
+        "params": {
+          "neighbors": 10,
+          "shrink": 10
+        },
+        "ndcg": 0.03929517730038997
+      },
+      {
+        "params": {
+          "neighbors": 30,
+          "shrink": 2
+        },
+        "ndcg": 0.04122508210116845
+      },
+      {
+        "params": {
+          "neighbors": 30,
+          "shrink": 10
+        },
+        "ndcg": 0.042179012961258734
+      },
+      {
+        "params": {
+          "neighbors": 60,
+          "shrink": 2
+        },
+        "ndcg": 0.03941762776206618
+      },
+      {
+        "params": {
+          "neighbors": 60,
+          "shrink": 10
+        },
+        "ndcg": 0.04347952935914442
+      }
+    ],
+    "als": [
+      {
+        "params": {
+          "dim": 8,
+          "reg": 0.1
+        },
+        "ndcg": 0.050874632063424394
+      },
+      {
+        "params": {
+          "dim": 8,
+          "reg": 1.0
+        },
+        "ndcg": 0.050586845987500094
+      },
+      {
+        "params": {
+          "dim": 16,
+          "reg": 0.1
+        },
+        "ndcg": 0.04027109706542212
+      },
+      {
+        "params": {
+          "dim": 16,
+          "reg": 1.0
+        },
+        "ndcg": 0.042833422426686696
+      }
+    ],
+    "adaptive": [
+      {
+        "params": {
+          "collaborative": "svd",
+          "tau": 1.0
+        },
+        "ndcg": 0.03401161004460651
+      },
+      {
+        "params": {
+          "collaborative": "svd",
+          "tau": 3.0
+        },
+        "ndcg": 0.03492278537295234
+      },
+      {
+        "params": {
+          "collaborative": "svd",
+          "tau": 5.0
+        },
+        "ndcg": 0.033916100410109055
+      },
+      {
+        "params": {
+          "collaborative": "svd",
+          "tau": 10.0
+        },
+        "ndcg": 0.03306730420978466
+      },
+      {
+        "params": {
+          "collaborative": "knn",
+          "tau": 1.0
+        },
+        "ndcg": 0.03430794703587139
+      },
+      {
+        "params": {
+          "collaborative": "knn",
+          "tau": 3.0
+        },
+        "ndcg": 0.03277313715647106
+      },
+      {
+        "params": {
+          "collaborative": "knn",
+          "tau": 5.0
+        },
+        "ndcg": 0.032611871561339524
+      },
+      {
+        "params": {
+          "collaborative": "knn",
+          "tau": 10.0
+        },
+        "ndcg": 0.03257913041672226
+      },
+      {
+        "params": {
+          "collaborative": "als",
+          "tau": 1.0
+        },
+        "ndcg": 0.03243913383471076
+      },
+      {
+        "params": {
+          "collaborative": "als",
+          "tau": 3.0
+        },
+        "ndcg": 0.032742482204647594
+      },
+      {
+        "params": {
+          "collaborative": "als",
+          "tau": 5.0
+        },
+        "ndcg": 0.031590644848018705
+      },
+      {
+        "params": {
+          "collaborative": "als",
+          "tau": 10.0
+        },
+        "ndcg": 0.03354781455284052
+      }
+    ]
+  },
+  "timings": {
+    "svd": {
+      "validationSeconds": 0.12340560000302503,
+      "refitScoreSeconds": 0.010358100000303239
+    },
+    "knn": {
+      "validationSeconds": 0.33756220000213943,
+      "refitScoreSeconds": 0.04573549999986426
+    },
+    "als": {
+      "validationSeconds": 2.5924774999984947,
+      "refitScoreSeconds": 0.6992645999998786
+    }
+  },
+  "coldStart": {
+    "validation": {
+      "coldUserPairs": 310,
+      "seenPairs": 155,
+      "coldItemPairs": 22
+    },
+    "test": {
+      "seenPairs": 208,
+      "coldUserPairs": 273,
+      "coldItemPairs": 18
+    }
+  },
+  "groups": {
+    "1": {
+      "users": 104,
+      "metrics": {
+        "popularity": {
+          "precision": 0.017307692307692305,
+          "recall": 0.07692307692307693,
+          "ndcg": 0.04819494274955691,
+          "hitRate": 0.08653846153846154,
+          "coverage": 0.011560693641618497,
+          "users": 104
+        },
+        "content": {
+          "precision": 0.007692307692307693,
+          "recall": 0.038461538461538464,
+          "ndcg": 0.0277582000695629,
+          "hitRate": 0.038461538461538464,
+          "coverage": 0.09248554913294797,
+          "users": 104
+        },
+        "svd": {
+          "precision": 0.0038461538461538464,
+          "recall": 0.014423076923076924,
+          "ndcg": 0.013335123146485977,
+          "hitRate": 0.019230769230769232,
+          "coverage": 0.5491329479768786,
+          "users": 104
+        },
+        "knn": {
+          "precision": 0.009615384615384616,
+          "recall": 0.04326923076923077,
+          "ndcg": 0.026912081404817045,
+          "hitRate": 0.04807692307692308,
+          "coverage": 0.43545279383429675,
+          "users": 104
+        },
+        "als": {
+          "precision": 0.01346153846153846,
+          "recall": 0.0673076923076923,
+          "ndcg": 0.04235226315423597,
+          "hitRate": 0.0673076923076923,
+          "coverage": 0.17341040462427745,
+          "users": 104
+        },
+        "adaptive": {
+          "precision": 0.0019230769230769232,
+          "recall": 0.009615384615384616,
+          "ndcg": 0.004807692307692308,
+          "hitRate": 0.009615384615384616,
+          "coverage": 0.5414258188824663,
+          "users": 104
+        }
+      }
+    },
+    "2-4": {
+      "users": 137,
+      "metrics": {
+        "popularity": {
+          "precision": 0.00875912408759124,
+          "recall": 0.03345498783454988,
+          "ndcg": 0.0165193876451972,
+          "hitRate": 0.043795620437956206,
+          "coverage": 0.015414258188824663,
+          "users": 137
+        },
+        "content": {
+          "precision": 0.018978102189781024,
+          "recall": 0.0681265206812652,
+          "ndcg": 0.040076139519798035,
+          "hitRate": 0.08759124087591241,
+          "coverage": 0.11175337186897881,
+          "users": 137
+        },
+        "svd": {
+          "precision": 0.01605839416058394,
+          "recall": 0.032238442822384424,
+          "ndcg": 0.022434315360925224,
+          "hitRate": 0.06569343065693431,
+          "coverage": 0.48554913294797686,
+          "users": 137
+        },
+        "knn": {
+          "precision": 0.01605839416058394,
+          "recall": 0.04927007299270073,
+          "ndcg": 0.030138620341263547,
+          "hitRate": 0.08029197080291971,
+          "coverage": 0.302504816955684,
+          "users": 137
+        },
+        "als": {
+          "precision": 0.017518248175182483,
+          "recall": 0.05413625304136253,
+          "ndcg": 0.03844550917247691,
+          "hitRate": 0.08029197080291971,
+          "coverage": 0.18304431599229287,
+          "users": 137
+        },
+        "adaptive": {
+          "precision": 0.01313868613138686,
+          "recall": 0.03223844282238443,
+          "ndcg": 0.026612917008312344,
+          "hitRate": 0.06569343065693431,
+          "coverage": 0.4701348747591522,
+          "users": 137
+        }
+      }
+    },
+    "5+": {
+      "users": 177,
+      "metrics": {
+        "popularity": {
+          "precision": 0.020338983050847463,
+          "recall": 0.03688010043942247,
+          "ndcg": 0.027575303924100323,
+          "hitRate": 0.1016949152542373,
+          "coverage": 0.02697495183044316,
+          "users": 177
+        },
+        "content": {
+          "precision": 0.02259887005649718,
+          "recall": 0.040698143664245366,
+          "ndcg": 0.03148594115973895,
+          "hitRate": 0.10734463276836158,
+          "coverage": 0.11368015414258188,
+          "users": 177
+        },
+        "svd": {
+          "precision": 0.0248587570621469,
+          "recall": 0.04757420859115775,
+          "ndcg": 0.03733792121671296,
+          "hitRate": 0.12429378531073447,
+          "coverage": 0.394990366088632,
+          "users": 177
+        },
+        "knn": {
+          "precision": 0.04745762711864408,
+          "recall": 0.07311900278001975,
+          "ndcg": 0.06415044342958752,
+          "hitRate": 0.192090395480226,
+          "coverage": 0.16955684007707128,
+          "users": 177
+        },
+        "als": {
+          "precision": 0.05197740112994351,
+          "recall": 0.11520267240606227,
+          "ndcg": 0.09134766566818908,
+          "hitRate": 0.24293785310734464,
+          "coverage": 0.20616570327552985,
+          "users": 177
+        },
+        "adaptive": {
+          "precision": 0.048587570621468935,
+          "recall": 0.08255986010223298,
+          "ndcg": 0.0632677182250305,
+          "hitRate": 0.20903954802259886,
+          "coverage": 0.42003853564547206,
+          "users": 177
+        }
+      }
+    }
+  }
+}

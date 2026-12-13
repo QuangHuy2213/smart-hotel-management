@@ -97,7 +97,8 @@ export const ModelName = {
   AccountAction: 'AccountAction',
   TeamInvitation: 'TeamInvitation',
   LoyaltyLedger: 'LoyaltyLedger',
-  LoyaltyRedemption: 'LoyaltyRedemption'
+  LoyaltyRedemption: 'LoyaltyRedemption',
+  Destination: 'Destination'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1016,6 +1017,27 @@ export const LoyaltyRedemptionScalarFieldEnum = {
 } as const
 
 export type LoyaltyRedemptionScalarFieldEnum = (typeof LoyaltyRedemptionScalarFieldEnum)[keyof typeof LoyaltyRedemptionScalarFieldEnum]
+
+
+export const DestinationScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  name: 'name',
+  provinceCode: 'provinceCode',
+  districtCode: 'districtCode',
+  category: 'category',
+  imageUrl: 'imageUrl',
+  summary: 'summary',
+  description: 'description',
+  status: 'status',
+  featured: 'featured',
+  sortOrder: 'sortOrder',
+  revision: 'revision',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DestinationScalarFieldEnum = (typeof DestinationScalarFieldEnum)[keyof typeof DestinationScalarFieldEnum]
 
 
 export const SortOrder = {

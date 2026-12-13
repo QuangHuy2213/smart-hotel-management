@@ -83,7 +83,7 @@ export default function RegisterPage() {
     /[a-z]/.test(password) && /[A-Z]/.test(password),
     /[0-9]/.test(password) && /[^a-zA-Z0-9]/.test(password)].filter(Boolean).length;
   return <AuthLayout mode="register">
-    <p className="guest-auth-eyebrow">ĐỒNG HÀNH CÙNG VOYNESTA</p>
+    
     <h1>Đăng ký tài khoản</h1>
     <p className="guest-auth-intro">Tạo tài khoản khách hàng để lưu hành trình,
       quản lý đặt phòng và khám phá ưu đãi dành cho bạn.</p>

@@ -45,9 +45,9 @@ export function BookingPassCard({ bookingId }: { bookingId: string }) {
     }).finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [bookingId, reload]);
-  return <section className="voy-booking-pass" aria-label="Mã nhận phòng VOYNESTA">
+  return <section className="voy-booking-pass" aria-label="Mã nhận phòng">
     <header><VoynestaLogo size={40} />
-      <div><b>VOYNESTA PASS</b><span>Mã xác nhận đặt phòng</span></div></header>
+      <div><b>Phiếu nhận phòng</b><span>Mã xác nhận đặt phòng</span></div></header>
     {loading ? <p className="voy-pass-state" role="status">Đang tải mã xác nhận…</p>
       : image && info ? <>
         <div className="voy-pass-qr"><img src={image}

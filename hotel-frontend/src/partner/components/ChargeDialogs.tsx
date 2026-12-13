@@ -69,7 +69,7 @@ export function HotelChargePolicyDialog({ hotelId, hotelName, onClose }: {
 
   return <PopupDialog title="Cấu hình phụ thu khách sạn" onClose={onClose} busy={busy}>
     <form className="fd-charge-form" onSubmit={(event) => void save(event)}>
-      <div className="fd-charge-intro"><span className="fd-eyebrow">MỨC PHÍ · VNĐ</span>
+      <div className="fd-charge-intro">
         <h3>{hotelName}</h3><p>Để trống để tắt loại phí. Phí chỉ được ghi vào booking
           khi nhân viên xác nhận với khách.</p></div>
       {loading ? <div className="fd-progress" role="status">Đang tải cấu hình...</div>

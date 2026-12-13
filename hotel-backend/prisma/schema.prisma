@@ -460,6 +460,7 @@ model Province {
 
   districts District[]
   hotels    Hotel[]
+  destinations Destination[]
 
   @@map("provinces")
 }
@@ -472,6 +473,7 @@ model District {
   province Province @relation(fields: [provinceCode], references: [code], onDelete: Restrict)
 
   hotels Hotel[]
+  destinations Destination[]
 
   @@unique([code, provinceCode])
   @@index([provinceCode, name])
@@ -1761,4 +1763,29 @@ model LoyaltyRedemption {
 
   @@index([userId, createdAt])
   @@map("loyalty_redemptions")
+}
+// Editorial destinations; geographic codes and hotel records remain unchanged.
+model Destination {
+  id           String   @id @default(uuid()) @db.Uuid
+  slug         String   @unique @db.VarChar(180)
+  name         String   @db.VarChar(180)
+  provinceCode String   @map("province_code") @db.VarChar(20)
+  districtCode String?  @map("district_code") @db.VarChar(20)
+  category     String   @default("OTHER") @db.VarChar(20)
+  imageUrl     String?  @map("image_url") @db.Text
+  summary      String   @default("") @db.VarChar(240)
+  description  String   @default("") @db.Text
+  status       String   @default("HIDDEN") @db.VarChar(20)
+  featured     Boolean  @default(false)
+  sortOrder    Int      @default(0) @map("sort_order")
+  revision     Int      @default(0)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  province Province @relation(fields: [provinceCode], references: [code], onDelete: Restrict)
+  district District? @relation(fields: [districtCode, provinceCode], references: [code, provinceCode], onDelete: Restrict)
+
+  @@index([status, featured, sortOrder])
+  @@index([provinceCode, districtCode])
+  @@map("destinations")
 }

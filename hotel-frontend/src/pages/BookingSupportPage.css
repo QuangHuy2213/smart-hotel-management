@@ -1379,31 +1379,31 @@
 
 
 /* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-support ===== */
-.pms-hotel-partner .pms-support .bsp-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.pms-hotel-partner .pms-support .bsp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.pms-hotel-partner .pms-support .bsp-stats>*{background:#fff;border:1px solid #dce8ed;border-radius:12px;padding:14px;min-width:0}
-.pms-hotel-partner .pms-support .bsp-filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px;padding:14px;background:#fff;border:1px solid #dce8ed;border-radius:12px}
-.pms-hotel-partner .pms-support .bsp-inbox{min-width:0;max-width:100%;overflow:hidden;background:#fff;border:1px solid #dce8ed;border-radius:13px}
-.pms-hotel-partner .pms-support .bsp-thread{min-width:0;background:#fff;border:1px solid #dce8ed;border-radius:13px}
-.pms-hotel-partner .pms-support .bsp-ticket{background:#fff;border-color:#e0ebee}
-.pms-hotel-partner .pms-support .bsp-ticket--selected{background:#ebf8f4;border-color:#9bcec6}
-.pms-hotel-partner .pms-support .bsp-messages{background:#f8fbfc}
-@media(max-width:920px){.pms-hotel-partner .pms-support .bsp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-heading{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-stats>*{background:#fff;border:1px solid #dce8ed;border-radius:12px;padding:14px;min-width:0}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px;padding:14px;background:#fff;border:1px solid #dce8ed;border-radius:12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-inbox{min-width:0;max-width:100%;overflow:hidden;background:#fff;border:1px solid #dce8ed;border-radius:13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-thread{min-width:0;background:#fff;border:1px solid #dce8ed;border-radius:13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-ticket{background:#fff;border-color:#e0ebee}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-ticket--selected{background:#ebf8f4;border-color:#9bcec6}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-messages{background:#f8fbfc}
+@media(max-width:920px){:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Ticket và hội thoại hỗ trợ: chữ êm, hành động dễ chọn. */
-.pms-hotel-partner .pms-support :is(.bsp-heading h1,.bsp-modal h2) {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support :is(.bsp-heading h1,.bsp-modal h2) {
   font-weight: 700;
   letter-spacing: -0.03em;
 }
-.pms-hotel-partner .pms-support :is(.bsp-ticket,.bsp-message) {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support :is(.bsp-ticket,.bsp-message) {
   font-size: 13.5px;
   line-height: 1.65;
 }
-.pms-hotel-partner .pms-support .bsp-modal label {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-modal label {
   font-size: 13px;
   font-weight: 600;
 }
-.pms-hotel-partner .pms-support .bsp-modal :is(input, select, textarea) {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-support .bsp-modal :is(input, select, textarea) {
   border-radius: 11px;
   min-height: 44px;
 }

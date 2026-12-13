@@ -1,35 +1,49 @@
 
 
 /* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-emails ===== */
-.pms-hotel-partner .pms-emails .pms-email-workspace{display:grid;grid-template-columns:minmax(0,1fr)minmax(320px,.92fr);gap:13px;align-items:start}
-.pms-hotel-partner .pms-emails .pms-email-list{min-width:0}
-.pms-hotel-partner .pms-emails .pms-email-list .gx-list{display:block}
-.pms-hotel-partner .pms-emails .pms-email-list .gx-email-row{display:grid;grid-template-columns:39px minmax(0,1fr);gap:8px 11px;min-width:0;margin:0 0 9px;padding:13px;border:1px solid #dce8ed;border-left:3px solid transparent;border-radius:11px;background:#fff}
-.pms-hotel-partner .pms-emails .pms-email-list .gx-email-row.pms-email-selected{border-left-color:#007c76;background:#eff9f6}
-.pms-hotel-partner .pms-emails .gx-email-row>.gx-actions{grid-column:2;justify-content:start}
-.pms-hotel-partner .pms-emails .pms-email-reader{position:sticky;top:75px;max-height:calc(100vh - 90px);min-height:330px;overflow:auto;background:#fff;border:1px solid #dce8ed;border-radius:13px}
-.pms-hotel-partner .pms-emails .pms-reader-heading{display:flex;justify-content:space-between;align-items:start;gap:10px;border-bottom:1px solid #e3edf0;padding:17px}
-.pms-hotel-partner .pms-emails .pms-reader-heading h2{margin:5px 0 0;font-size:15px}
-.pms-hotel-partner .pms-emails .pms-reader-body,.pms-hotel-partner .pms-emails .pms-reader-placeholder{padding:17px}
-.pms-hotel-partner .pms-emails .pms-reader-body iframe{width:100%;min-height:540px;border:1px solid #e1ebef;border-radius:8px;background:#fff}
-@media(max-width:1050px){.pms-hotel-partner .pms-emails .pms-email-workspace{grid-template-columns:1fr}.pms-hotel-partner .pms-emails .pms-email-reader{position:static;max-height:none}}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-email-workspace{display:grid;grid-template-columns:minmax(0,1fr)minmax(320px,.92fr);gap:13px;align-items:start}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-email-list{min-width:0}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-email-list .gx-list{display:block}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-email-list .gx-email-row{display:grid;grid-template-columns:39px minmax(0,1fr);gap:8px 11px;min-width:0;margin:0 0 9px;padding:13px;border:1px solid #dce8ed;border-left:3px solid transparent;border-radius:11px;background:#fff}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-email-list .gx-email-row.pms-email-selected{border-left-color:#007c76;background:#eff9f6}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .gx-email-row>.gx-actions{grid-column:2;justify-content:start}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-email-reader{position:sticky;top:75px;max-height:calc(100vh - 90px);min-height:330px;overflow:auto;background:#fff;border:1px solid #dce8ed;border-radius:13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-reader-heading{display:flex;justify-content:space-between;align-items:start;gap:10px;border-bottom:1px solid #e3edf0;padding:17px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-reader-heading h2{margin:5px 0 0;font-size:15px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-reader-body,:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-reader-placeholder{padding:17px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-reader-body iframe{width:100%;min-height:540px;border:1px solid #e1ebef;border-radius:8px;background:#fff}
+@media(max-width:1050px){:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-email-workspace{grid-template-columns:1fr}:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-email-reader{position:static;max-height:none}}
 
 /* Danh sách email: phân cấp tiêu đề / người nhận / nội dung. */
-.pms-hotel-partner .pms-emails .gx-email-row h2 {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .gx-email-row h2 {
   font-size: 15px;
   line-height: 1.45;
   font-weight: 700;
 }
-.pms-hotel-partner .pms-emails .gx-email-row :is(p,small) {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .gx-email-row :is(p,small) {
   font-size: 12px;
   font-weight: 450;
 }
-.pms-hotel-partner .pms-emails .pms-reader-heading h2 {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-reader-heading h2 {
   font-size: 19px;
   font-weight: 700;
   line-height: 1.45;
 }
-.pms-hotel-partner .pms-emails .pms-reader-body {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-emails .pms-reader-body {
   font-size: 13.5px;
   line-height: 1.7;
 }
+/* Mail reader: a single workspace for ADMIN and STAFF. */
+:is(.pms-hotel-partner,.pms-platform-admin) .pms-emails .mail-workspace-management{grid-template-columns:minmax(260px,.85fr) minmax(350px,1.15fr);gap:14px;align-items:start}
+:is(.pms-hotel-partner,.pms-platform-admin) .pms-emails .mail-workspace-management .gx-email-row{padding:11px;gap:7px 9px;grid-template-columns:30px minmax(0,1fr)}
+.mail-workspace-management .gx-email-icon{width:30px;height:30px;font-size:15px;border-radius:8px;background:#e8f5f2;color:#087e74}
+.mail-workspace-management .gx-email-row h2{margin:5px 0;font-size:14px;overflow-wrap:anywhere}
+.mail-workspace-management .gx-email-row p{margin:4px 0;overflow-wrap:anywhere}
+.mail-workspace-management .gx-email-row .gx-actions button{padding:5px 10px;min-height:32px;font-size:12px}
+:is(.pms-hotel-partner,.pms-platform-admin) .pms-emails .mail-workspace-management .pms-email-reader{min-height:300px;max-height:none;overflow:visible;position:sticky;top:80px}
+:is(.pms-hotel-partner,.pms-platform-admin) .pms-emails .mail-workspace-management .pms-reader-body{padding:13px;overflow-wrap:anywhere}
+.mail-reader-meta{background:#f1f7f7;border:1px solid #dfebed;border-radius:9px;padding:9px 12px;margin-bottom:10px}
+.mail-reader-meta p{margin:3px 0;font-size:12px}
+:is(.pms-hotel-partner,.pms-platform-admin) .pms-emails .mail-workspace-management .pms-reader-body iframe{margin-top:12px;display:block;height:clamp(420px,64vh,720px);min-height:0;border-radius:10px;border:1px solid #dce8e9}
+.mail-mode-live{background:#edf8f3!important;border-color:#b8ded1!important;color:#215a4c!important}
+@media(max-width:1100px){:is(.pms-hotel-partner,.pms-platform-admin) .pms-emails .mail-workspace-management{grid-template-columns:1fr}:is(.pms-hotel-partner,.pms-platform-admin) .pms-emails .mail-workspace-management .pms-email-reader{position:static}}

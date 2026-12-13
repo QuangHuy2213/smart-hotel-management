@@ -1,3 +1,4 @@
+import { smtpAllowlist, smtpRecipientAllowed } from './smtp-policy.js';
 import {
   ConflictException,
   ForbiddenException,
@@ -22,6 +23,7 @@ const money = (value: Prisma.Decimal) => new Intl.NumberFormat('vi-VN', {
   currency: 'VND',
   maximumFractionDigits: 0,
 }).format(value.toNumber());
+const bookingDate = (value: Date) => value.toISOString().slice(0, 10).split('-').reverse().join('/');
 const labels: Record<string, string> = {
   CONFIRMED: 'Đã xác nhận',
   CHECKED_IN: 'Đang lưu trú',
@@ -148,6 +150,7 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
     const total = await this.prisma.emailDelivery.count({ where });
     return {
       mode: this.mode(),
+      smtpRestricted: smtpAllowlist(this.config.get<string>('MAIL_SMTP_ALLOWED_RECIPIENTS', '')).length > 0,
       data,
       meta: { page, limit: 12, total, totalPages: Math.ceil(total / 12) },
     };
@@ -174,6 +177,7 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
     const row = await this.prisma.emailDelivery.findFirst({ where: { ...where, id } });
     if (!row)
       throw new NotFoundException('Không tìm thấy email');
+    if (this.mode() === 'off') throw new ConflictException('Hàng đợi email đang tạm dừng');
     if (!['FAILED', 'PREVIEW'].includes(row.status))
       throw new ConflictException('Chỉ gửi lại email thất bại hoặc bản xem trước');
     if (row.lastRetryAt && Date.now() - row.lastRetryAt.getTime() < 120000)
@@ -338,6 +342,11 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
         return;
       }
       const recipient = booking.user?.email ?? bookingGuestData(booking).guestEmail;
+      const arrival = booking.arrivalAt ?? new Date(`${booking.checkIn.toISOString().slice(0, 10)}T${booking.hotel.checkInTime.toISOString().slice(11, 19)}+07:00`);
+      if (row.kind === 'booking.reminder' && (booking.status !== 'CONFIRMED' || arrival.getTime() <= Date.now())) {
+        await this.prisma.emailDelivery.updateMany({ where: { id, claimToken: token }, data: { status: 'SKIPPED', lockedUntil: null, claimToken: null, lastError: 'Đã qua thời điểm nhắc nhận phòng.' } });
+        return;
+      }
       const paid = booking.payments.reduce((sum, p) => sum.plus(p.amount), new Prisma.Decimal(0));
       const refunded = booking.payments.reduce((sum, p) => p.refunds.reduce((s, f) => s.plus(f.amount), sum), new Prisma.Decimal(0));
       const products = booking.productUsages.reduce((sum, p) => sum.plus(p.amount), new Prisma.Decimal(0));
@@ -357,13 +366,14 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
       const intro = row.kind === 'booking.reminder'
         ? 'Chuyến đi của bạn đang đến gần. Vui lòng kiểm tra thông tin nhận phòng bên dưới.'
         : 'Thông tin đặt phòng của bạn đã được cập nhật. Bạn có thể xem chi tiết trong tài khoản VOYNESTA.';
-      const line = (label: string, value: unknown) => `<tr><td style="padding:10px 0;color:#64748b">${escape(label)}</td><td style="padding:10px 0;text-align:right;font-weight:600">${escape(value)}</td></tr>`;
-      const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${escape(subject)}</title></head><body style="margin:0;padding:30px 12px;background:#eef4ff;font-family:Arial,sans-serif;color:#19365d"><div style="max-width:620px;margin:auto;background:white;padding:32px;border-radius:20px"><p style="color:#2563eb;font-weight:bold;letter-spacing:2px">VOYNESTA</p><h1 style="font-size:24px">${escape(subjects[row.kind] ?? 'Đặt phòng của bạn')}</h1><p>Xin chào ${escape(bookingGuestData(booking).guestName)},</p><p style="line-height:1.8;color:#64748b">${escape(intro)}</p><h2 style="font-size:20px">${escape(booking.hotel.name)}</h2><p style="color:#64748b">${escape(booking.hotel.addressLine)}</p><table style="width:100%;border-collapse:collapse">${line('Mã đặt phòng', booking.code)}${line('Trạng thái', labels[booking.status] ?? booking.status)}${line('Nhận phòng', booking.checkIn.toISOString().slice(0, 10))}${line('Trả phòng', booking.checkOut.toISOString().slice(0, 10))}${line(cancellation ? 'Phí hủy được giữ lại' : 'Tiền phòng sau ưu đãi', money(room))}${line('Sản phẩm / dịch vụ', money(products))}${line('Phụ thu', money(charges))}${line('Tổng giá trị chứng từ', money(total))}${line('Đã thu', money(paid))}${line('Đã hoàn thực tế', money(refunded))}${line('Còn cần thanh toán', money(Prisma.Decimal.max(total.minus(paid.minus(refunded)), 0)))}</table><p style="margin:24px 0"><a style="display:inline-block;padding:13px 20px;background:#2563eb;color:white;border-radius:10px;text-decoration:none" href="${escape(link)}">Xem đặt phòng và chứng từ</a></p><p style="font-size:12px;line-height:1.8;color:#8492a8">Email giao dịch từ VOYNESTA. Đây là chứng từ hệ thống, không thay thế hóa đơn điện tử thuế. Thông tin thanh toán được cập nhật theo các giao dịch đã xác nhận.</p></div></body></html>`;
+      const line = (label: string, value: unknown) => `<tr><td style="padding:7px 3px;border-bottom:1px solid #e7efef;color:#536775;font-size:13px">${escape(label)}</td><td style="padding:7px 3px;border-bottom:1px solid #e7efef;text-align:right;font-size:13px;font-weight:bold;overflow-wrap:anywhere">${escape(value)}</td></tr>`;
+      const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(subject)}</title></head><body style="margin:0;background:#edf4f4;font-family:Arial,sans-serif;color:#173946"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#edf4f4"><tr><td align="center" style="padding:18px 8px"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#fff;border:1px solid #dce9e8;border-radius:14px;overflow:hidden"><tr><td style="padding:20px 22px;background:#087e74;color:white"><div style="font-size:18px;font-weight:bold;letter-spacing:1px">VOYNESTA</div><div style="font-size:12px;margin-top:5px">Your Journey, Your Stay.</div></td></tr><tr><td style="padding:20px 22px"><h1 style="font-size:23px;line-height:1.3;margin:0 0 12px;color:#173946">${escape(subjects[row.kind] ?? 'Đặt phòng của bạn')}</h1><p style="font-size:14px;margin:0 0 8px">Xin chào ${escape(bookingGuestData(booking).guestName)},</p><p style="font-size:14px;line-height:1.65;color:#536775;margin:0 0 18px">${escape(intro)}</p><div style="background:#eef7f5;border-radius:9px;padding:13px 14px;margin:0 0 13px"><h2 style="font-size:16px;margin:0 0 5px">${escape(booking.hotel.name)}</h2><div style="font-size:13px;color:#536775">${escape(booking.hotel.addressLine)}</div></div><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;border-collapse:collapse">${line('Mã đặt phòng', booking.code)}${line('Trạng thái', labels[booking.status] ?? booking.status)}${line('Nhận phòng', bookingDate(booking.checkIn))}${line('Trả phòng', bookingDate(booking.checkOut))}</table><h2 style="font-size:15px;margin:18px 0 6px">Chi tiết thanh toán</h2><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="table-layout:fixed;border-collapse:collapse">${line(cancellation ? 'Phí hủy được giữ lại' : 'Tiền phòng sau ưu đãi', money(room))}${line('Sản phẩm / dịch vụ', money(products))}${line('Phụ thu', money(charges))}${line('Tổng giá trị chứng từ', money(total))}${line('Đã thu', money(paid))}${line('Đã hoàn thực tế', money(refunded))}</table><div style="background:#edf7f4;border-radius:9px;padding:14px;margin-top:12px;font-weight:bold;font-size:15px;color:#075c55">Còn cần thanh toán: ${escape(money(Prisma.Decimal.max(total.minus(paid.minus(refunded)), 0)))}</div><p style="margin:20px 0 0;text-align:center"><a style="display:inline-block;padding:12px 18px;background:#087e74;color:white;border-radius:8px;text-decoration:none;font-size:14px;font-weight:bold" href="${escape(link)}">Xem đặt phòng và chứng từ</a></p></td></tr><tr><td style="padding:15px 22px;background:#f6f9f9;border-top:1px solid #e2ebeb;color:#667c84;font-size:11px;line-height:1.65">Email giao dịch từ VOYNESTA. Đây là chứng từ hệ thống, không thay thế hóa đơn điện tử thuế. Thông tin thanh toán được cập nhật theo các giao dịch đã xác nhận.</td></tr></table></td></tr></table></body></html>`;
       await this.prisma.emailDelivery.updateMany({
         where: { id, claimToken: token },
         data: { recipient, subject, previewHtml: html },
       });
-      if (this.mode() !== 'smtp') {
+      const blockedForTest = !smtpRecipientAllowed(this.config.get<string>('MAIL_SMTP_ALLOWED_RECIPIENTS', ''), recipient);
+      if (this.mode() !== 'smtp' || blockedForTest) {
         await this.prisma.emailDelivery.updateMany({
           where: { id, claimToken: token },
           data: {
@@ -371,12 +381,13 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
             sentAt: null,
             lockedUntil: null,
             claimToken: null,
-            lastError: null,
+            lastError: blockedForTest ? 'Chế độ kiểm thử: người nhận không nằm trong danh sách cho phép; chưa gửi thật.' : null,
           },
         });
         return;
       }
       const port = Number(this.config.get<string>('SMTP_PORT', '587'));
+      const from = this.config.getOrThrow<string>('SMTP_FROM');
       const transport = nodemailer.createTransport({
         host: this.config.getOrThrow<string>('SMTP_HOST'),
         port,
@@ -384,7 +395,7 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
         requireTLS: port !== 465,
         auth: {
           user: this.config.getOrThrow<string>('SMTP_USER'),
-          pass: this.config.getOrThrow<string>('SMTP_PASSWORD'),
+          pass: this.config.getOrThrow<string>('SMTP_PASSWORD').trim(),
         },
         connectionTimeout: 10000,
         greetingTimeout: 10000,
@@ -392,8 +403,7 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
         disableFileAccess: true,
         disableUrlAccess: true,
       });
-      const from = this.config.getOrThrow<string>('SMTP_FROM');
-      const result = await transport.sendMail({
+      const result = await (async () => { try { return await transport.sendMail({
         from,
         to: recipient,
         subject,
@@ -409,7 +419,7 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
             },
           ]
           : [],
-      });
+      }); } finally { transport.close(); } })();
       if (!result.accepted?.length)
         throw new Error('SMTP_REJECTED');
       await this.prisma.emailDelivery.updateMany({
@@ -424,15 +434,18 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
         },
       });
     }
-    catch {
+    catch (error: unknown) {
+      const code = typeof error === 'object' && error !== null && 'code' in error ? String(error.code) : '';
+      const authFailed = code === 'EAUTH';
+      const reason = authFailed ? 'SMTP từ chối xác thực. Kiểm tra Gmail và mật khẩu ứng dụng.' : ['ETIMEDOUT', 'ECONNECTION', 'ESOCKET'].includes(code) ? 'Không kết nối được SMTP. Kiểm tra mạng, cổng và hosting.' : 'Chưa gửi được email. Kiểm tra cấu hình SMTP và thử lại.';
       await this.prisma.emailDelivery.updateMany({
         where: { id, claimToken: token },
         data: {
-          status: row.attempts >= 5 ? 'FAILED' : 'PENDING',
+          status: authFailed || row.attempts >= 5 ? 'FAILED' : 'PENDING',
           availableAt: new Date(Date.now() + Math.min(300000, 5000 * 2 ** row.attempts)),
           lockedUntil: null,
           claimToken: null,
-          lastError: 'Chưa gửi được email. Kiểm tra cấu hình SMTP và thử lại.',
+          lastError: reason,
         },
       });
     }

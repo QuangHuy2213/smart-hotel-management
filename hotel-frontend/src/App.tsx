@@ -1,3 +1,4 @@
+import ChatWidget from './components/chatbot/ChatWidget';
 
 import { CustomerFooter } from './components/GuestLayout';
 import CancellationsPage from './pages/CancellationsPage';
@@ -59,6 +60,7 @@ import { useAuthStore } from './stores/auth.store';
 import './App.css';
 import RoomOperationsPage from './partner/pages/RoomOperationsPage';
 
+const MachineLearningPage = lazy(() => import('./admin/pages/MachineLearningPage'));
 const RecommendationsPage = lazy(() => import('./pages/RecommendationsPage'));
 const LoyaltyPage = lazy(() => import('./pages/LoyaltyPage'));
 const LoyaltyProgramPage = lazy(() => import('./pages/LoyaltyProgramPage'));
@@ -335,6 +337,7 @@ function App() {
           >
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<DashboardPage />} />
+            <Route path="machine-learning" element={<MachineLearningPage />} />
             <Route path="reports" element={<Navigate to="/admin/finance" replace />} />
             <Route path="users" element={<UserManagementPage />} />
             <Route path="team" element={<TeamPage />} />
@@ -417,6 +420,7 @@ function App() {
       </Suspense>
 
       {hasGuestFooter && <CustomerFooter />}
+      {!isAdminRoute && !isAuthRoute && location.pathname !== '/booking/checkout' && location.pathname !== '/payment/vnpay-result' && <ChatWidget />}
     </>
   );
 }

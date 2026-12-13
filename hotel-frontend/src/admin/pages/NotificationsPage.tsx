@@ -1,3 +1,4 @@
+import { useAuthStore } from '../../stores/auth.store';
 import { managementPath } from '../../services/management-navigation';
 import { confirmPopup, usePopupMessage } from '../../components/RealtimeToast';
 import { useEffect, useRef, useState } from 'react';
@@ -357,15 +358,18 @@ export default function NotificationsPage() {
     ? `${managementPath(experiencePage)}${typeof experienceBooking === 'string' ? `?bookingId=${encodeURIComponent(experienceBooking)}` : ''}`
     : null;
   const supportId = selected?.data?.supportConversationId;
+  const bookingRoute = typeof experienceBooking === 'string' && experienceBooking &&
+    (selected?.type === 'BOOKING' || selected?.type === 'PAYMENT')
+    ? `${managementPath(useAuthStore.getState().user?.role === 'STAFF' ? 'rooms' : 'bookings')}?bookingId=${encodeURIComponent(experienceBooking)}` : null;
   const selectedRoute =
     experienceRoute ??
     (typeof supportId === 'string'
       ? `${managementPath('support')}?ticketId=${encodeURIComponent(supportId)}`
-      : selected?.type === 'BOOKING'
+      : bookingRoute ?? (selected?.type === 'BOOKING'
         ? managementPath('bookings')
         : selected?.type === 'PAYMENT'
           ? managementPath('payments')
-          : null);
+          : null));
 
   /* =========================================
      RENDER
@@ -373,12 +377,12 @@ export default function NotificationsPage() {
 
   return (
     <>
-      <main className="admin-notifications-page">
+      <main className="admin-notifications-page pms-page">
         {/* HEADER */}
 
         <header className="admin-notifications-heading">
           <div>
-            <p className="admin-notifications-eyebrow">VOYNESTA MANAGEMENT</p>
+            
 
             <h1>Trung tâm thông báo</h1>
 

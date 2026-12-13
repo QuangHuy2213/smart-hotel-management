@@ -7,16 +7,14 @@ import {
   usePopupMessage,
 } from '../../components/RealtimeToast';
 import { useAuthStore } from '../../stores/auth.store';
-import { type FormEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import RoomTypeForm from '../components/RoomTypeForm';
 
 import { getAdminApiError } from '../services/admin.service';
 
-import {
-  getAdminHotels,
-  type AdminHotelListResponse,
-} from '../services/hotel-admin.service';
+import { useBusinessHotels } from '../../components/BusinessShared';
+import SearchableHotelSelect from '../../components/SearchableHotelSelect';
 
 import {
   getRateCalendar,
@@ -36,7 +34,6 @@ import './RoomTypesPage.css';
 
 /* ==================== CONSTANTS ==================== */
 
-const HOTEL_PAGE_SIZE = 20;
 
 type StatusFilter = 'ALL' | 'ACTIVE' | 'INACTIVE';
 
@@ -48,17 +45,7 @@ export default function RoomTypesPage() {
   const [viewMode, setViewMode] = useState<'CARDS' | 'TABLE'>('CARDS');
   /* ---------- HOTELS ---------- */
 
-  const [hotels, setHotels] = useState<AdminHotelListResponse | null>(null);
-
-  const [hotelPage, setHotelPage] = useState(1);
-
-  const [hotelSearchInput, setHotelSearchInput] = useState('');
-
-  const [hotelSearch, setHotelSearch] = useState('');
-
-  const [hotelLoading, setHotelLoading] = useState(true);
-
-  const [, setHotelError] = usePopupMessage('error');
+  const { hotels, loading: hotelLoading } = useBusinessHotels();
 
   const [selectedHotelId, setSelectedHotelId] = useState('');
 
@@ -95,54 +82,6 @@ export default function RoomTypesPage() {
   const [, setActionError] = usePopupMessage('error');
 
   const [, setNotice] = usePopupMessage('success');
-
-  /* ==================== LOAD HOTELS ==================== */
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    setHotelLoading(true);
-    setHotelError('');
-
-    void getAdminHotels(
-      {
-        page: hotelPage,
-        limit: HOTEL_PAGE_SIZE,
-
-        search: hotelSearch || undefined,
-      },
-      controller.signal,
-    )
-      .then((result) => {
-        if (controller.signal.aborted) {
-          return;
-        }
-
-        setHotels(result);
-
-        if (hotelPage > 1 && result.meta.totalPages < hotelPage) {
-          setHotelPage(Math.max(1, result.meta.totalPages));
-        }
-      })
-      .catch((caught: unknown) => {
-        if (controller.signal.aborted) {
-          return;
-        }
-
-        setHotels(null);
-
-        setHotelError(getAdminApiError(caught));
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) {
-          setHotelLoading(false);
-        }
-      });
-
-    return () => {
-      controller.abort();
-    };
-  }, [hotelPage, hotelSearch]);
 
   /* ==================== LOAD ROOM TYPES ==================== */
 
@@ -188,20 +127,13 @@ export default function RoomTypesPage() {
 
   /* ==================== HOTEL HANDLERS ==================== */
 
-  function handleHotelSearch(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    setHotelPage(1);
-
-    setHotelSearch(hotelSearchInput.trim());
-  }
 
   function selectHotel(hotelId: string) {
     if (saving || changingId !== null) {
       return;
     }
 
-    const hotel = hotels?.data.find((item) => item.id === hotelId);
+    const hotel = hotels.find((item) => item.id === hotelId);
 
     setSelectedHotelId(hotelId);
 
@@ -417,7 +349,7 @@ export default function RoomTypesPage() {
   const activeCount = roomTypes.filter((item) => item.isActive).length;
 
   const selectedHotelOnPage =
-    hotels?.data.some((hotel) => hotel.id === selectedHotelId) ?? false;
+    hotels.some((hotel) => hotel.id === selectedHotelId) ?? false;
 
   /* ==================== RENDER ==================== */
 
@@ -435,7 +367,7 @@ export default function RoomTypesPage() {
 
       <header className="admin-rt-heading">
         <div>
-          <p className="admin-rt-eyebrow">VOYNESTA MANAGEMENT</p>
+          
 
           <h1>Hạng phòng & cấu hình giá</h1>
 
@@ -453,24 +385,11 @@ export default function RoomTypesPage() {
       <section className="admin-rt-panel">
         <h2>1. Chọn khách sạn</h2>
 
-        <form className="admin-rt-hotel-search" onSubmit={handleHotelSearch}>
-          <input
-            type="search"
-            value={hotelSearchInput}
-            onChange={(event) => setHotelSearchInput(event.target.value)}
-            placeholder="Tìm tên khách sạn..."
-            aria-label="Tìm khách sạn"
-          />
-
-          <button type="submit" className="admin-rt-button admin-rt-button--primary">
-            Tìm kiếm
-          </button>
-        </form>
 
         <label className="admin-rt-field">
           <span>Khách sạn</span>
 
-          <select
+          <SearchableHotelSelect
             value={selectedHotelId}
             disabled={hotelLoading || saving || changingId !== null}
             onChange={(event) => selectHotel(event.target.value)}
@@ -483,39 +402,14 @@ export default function RoomTypesPage() {
               <option value={selectedHotelId}>{selectedHotelName}</option>
             )}
 
-            {hotels?.data.map((hotel) => (
+            {hotels.map((hotel) => (
               <option key={hotel.id} value={hotel.id}>
                 {hotel.name}
               </option>
             ))}
-          </select>
+          </SearchableHotelSelect>
         </label>
 
-        <div className="admin-rt-pagination">
-          <button
-            type="button"
-            className="admin-rt-button"
-            disabled={hotelLoading || hotelPage <= 1}
-            onClick={() => setHotelPage((current) => current - 1)}
-          >
-            Trước
-          </button>
-
-          <span>
-            Trang {hotels?.meta.page ?? hotelPage}
-            {' / '}
-            {hotels?.meta.totalPages ?? '—'}
-          </span>
-
-          <button
-            type="button"
-            className="admin-rt-button"
-            disabled={hotelLoading || !hotels || hotelPage >= hotels.meta.totalPages}
-            onClick={() => setHotelPage((current) => current + 1)}
-          >
-            Sau
-          </button>
-        </div>
       </section>
 
       {/* ROOM TYPE CONTENT */}

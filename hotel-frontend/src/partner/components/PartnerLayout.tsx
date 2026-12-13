@@ -1,3 +1,5 @@
+import { StaffBookingLookupDialog } from '../../components/BookingQrDialog';
+import '../../components/SearchableHotelSelect.css';
 import VoynestaLogo from '../../components/VoynestaLogo';
 import { useEffect, useState } from 'react';
 import {
@@ -78,6 +80,7 @@ export default function PartnerLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [lookupOpen, setLookupOpen] = useState(false);
   const [search, setSearch] = useState('');
   const allItems = [...primary, ...groups.flatMap((group) => group.items)];
   const page = allItems.find((item) =>
@@ -130,6 +133,9 @@ export default function PartnerLayout() {
 
   return (
     <div className="admin-layout partner-layout management-clean pms-hotel-partner">
+      {lookupOpen && <StaffBookingLookupDialog onClose={() => setLookupOpen(false)} onOpen={(id) => {
+        setLookupOpen(false); navigate(`/partner/rooms?bookingId=${encodeURIComponent(id)}`);
+      }} />}
       {sidebarOpen && <button type="button" className="admin-sidebar-overlay"
         aria-label="Đóng menu" onClick={() => setSidebarOpen(false)} />}
       <aside id="partner-sidebar" className={`admin-sidebar${sidebarOpen
@@ -202,6 +208,7 @@ export default function PartnerLayout() {
             </div>
           </div>
           <div className="admin-topbar-actions">
+            <button type="button" className="partner-quick-lookup" onClick={() => setLookupOpen(true)}><ManagementIcon name="search" /> Tra cứu booking</button>
             <span className="admin-role-badge">HOTEL PARTNER</span>
             <NotificationsBell key={`${user.id}:${user.role}`} />
           </div>

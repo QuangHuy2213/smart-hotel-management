@@ -1,3 +1,5 @@
+import { useAuthStore } from '../../stores/auth.store';
+import SearchableHotelSelect from '../../components/SearchableHotelSelect';
 import './CalendarPage.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -26,8 +28,14 @@ function addDays(value: string, days: number) {
 }
 
 export default function CalendarPage() {
+  const actorId = useAuthStore((state) => state.user?.id);
   const [hotels, setHotels] = useState<AdminHotel[]>([]);
   const [hotelId, setHotelId] = useState('');
+  useEffect(() => {
+    if (actorId && hotelId && hotels.some((hotel) => hotel.id === hotelId)) {
+      localStorage.setItem(`front-desk-hotel:${actorId}`, hotelId);
+    }
+  }, [actorId, hotelId, hotels]);
   const [from, setFrom] = useState(localToday);
   const [days, setDays] = useState(14);
   const [data, setData] = useState<CalendarData | null>(null);
@@ -43,12 +51,12 @@ export default function CalendarPage() {
       for (let page = 2; page <= first.meta.totalPages; page++) {
         rows.push(...(await getAdminHotels({ page, limit: 50 }, controller.signal)).data);
       }
-      if (!controller.signal.aborted) { setHotels(rows); setHotelId(rows[0]?.id ?? ''); }
+      if (!controller.signal.aborted) { setHotels(rows); setHotelId(rows.find((hotel) => hotel.id === localStorage.getItem(`front-desk-hotel:${actorId}`))?.id ?? rows[0]?.id ?? ''); }
     })().catch((caught: unknown) => {
       if (!controller.signal.aborted) notifyPopup(getAdminApiError(caught), { kind: 'error' });
     });
     return () => controller.abort();
-  }, []);
+  }, [actorId]);
   useEffect(() => {
     if (!hotelId || !from) return;
     const controller = new AbortController(); setLoading(true); setData(null);
@@ -91,9 +99,9 @@ export default function CalendarPage() {
       <article className="pms-stat"><small>Tỉ lệ ô có đặt</small><strong>{rooms.some(r => r.isActive) ? Math.round(bookedCells / (rooms.filter(r => r.isActive).length * days) * 100) : 0}%</strong><span>Trong lưới hiện tại</span></article>
     </div>
     <div className="hotel-work-toolbar">
-      <label>Khách sạn<select value={hotelId} onChange={(event) => { setHotelId(event.target.value); setFloor(''); }}>
+      <label>Khách sạn<SearchableHotelSelect value={hotelId} onChange={(event) => { setHotelId(event.target.value); setFloor(''); }}>
         {hotels.map((hotel) => <option key={hotel.id} value={hotel.id}>{hotel.name}</option>)}
-      </select></label>
+      </SearchableHotelSelect></label>
       <label>Từ ngày<input type="date" value={from} required onChange={(event) => {
         if (event.target.value) setFrom(event.target.value);
       }} /></label>

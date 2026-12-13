@@ -1,0 +1,33 @@
+{
+  "status": "ok",
+  "cutoff": "2025-01-21T00:00:03+00:00",
+  "trainEvents": 240,
+  "testEvents": 60,
+  "evaluatedUsers": 60,
+  "coldItemPairsExcluded": 0,
+  "coldUsersExcluded": 0,
+  "k": 5,
+  "protocol": "global chronological holdout; warm users/items; new positive hotels only; full warm candidate set excluding seen; SVD component vs interaction popularity (not full production hybrid)",
+  "metrics": {
+    "svd": {
+      "precision": 0.1966666666666665,
+      "recall": 0.9833333333333333,
+      "ndcg": 0.6516771475980835,
+      "hitRate": 0.9833333333333333
+    },
+    "popularity": {
+      "precision": 0.026666666666666665,
+      "recall": 0.13333333333333333,
+      "ndcg": 0.07953208229445262,
+      "hitRate": 0.13333333333333333
+    }
+  },
+  "source": "synthetic",
+  "totalEvents": 300,
+  "trainingStatus": "ok",
+  "modelVersion": "hybrid-svd-v1-f79480643e35",
+  "users": 60,
+  "hotels": 32,
+  "positivePairs": 300,
+  "dimensions": 16
+}

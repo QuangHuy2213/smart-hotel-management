@@ -12,10 +12,8 @@ import {
   getAdminApiError,
 } from '../services/admin.service';
 
-import {
-  getAdminHotels,
-  type AdminHotelListResponse,
-} from '../services/hotel-admin.service';
+import { useBusinessHotels } from '../../components/BusinessShared';
+import SearchableHotelSelect from '../../components/SearchableHotelSelect';
 
 import {
   getAdminReviews,
@@ -35,7 +33,6 @@ import './ReviewsPage.css';
 
 const REVIEW_PAGE_SIZE = 10;
 
-const HOTEL_PAGE_SIZE = 20;
 
 const SORT_OPTIONS: {
   value: ReviewSort;
@@ -155,21 +152,7 @@ export default function ReviewsPage() {
      HOTEL STATES
      ======================================= */
 
-  const [hotels, setHotels] =
-    useState<AdminHotelListResponse | null>(
-      null,
-    );
-
-  const [hotelPage, setHotelPage] =
-    useState(1);
-
-  const [
-    hotelSearchInput,
-    setHotelSearchInput,
-  ] = useState('');
-
-  const [hotelSearch, setHotelSearch] =
-    useState('');
+  const { hotels, loading: hotelLoading } = useBusinessHotels();
 
   const [
     selectedHotelId,
@@ -181,15 +164,7 @@ export default function ReviewsPage() {
     setSelectedHotelName,
   ] = useState('');
 
-  const [
-    hotelLoading,
-    setHotelLoading,
-  ] = useState(false);
 
-  const [
-    ,
-    setHotelError,
-  ] = usePopupMessage('error');
 
   /* =======================================
      REVIEW FILTER STATES
@@ -269,65 +244,6 @@ export default function ReviewsPage() {
     useRef<HTMLElement | null>(
       null,
     );
-
-  /* =======================================
-     LOAD HOTELS
-     ======================================= */
-
-  useEffect(() => {
-    const controller =
-      new AbortController();
-
-    async function loadHotels() {
-      setHotelLoading(true);
-
-      setHotelError('');
-
-      try {
-        const result =
-          await getAdminHotels(
-            {
-              page: hotelPage,
-
-              limit: HOTEL_PAGE_SIZE,
-
-              search:
-                hotelSearch || undefined,
-            },
-            controller.signal,
-          );
-
-        if (controller.signal.aborted) {
-          return;
-        }
-
-        setHotels(result);
-      } catch (caught: unknown) {
-        if (controller.signal.aborted) {
-          return;
-        }
-
-        setHotels(null);
-
-        setHotelError(
-          getAdminApiError(caught),
-        );
-      } finally {
-        if (!controller.signal.aborted) {
-          setHotelLoading(false);
-        }
-      }
-    }
-
-    void loadHotels();
-
-    return () => {
-      controller.abort();
-    };
-  }, [
-    hotelPage,
-    hotelSearch,
-  ]);
 
   /* =======================================
      LOAD REVIEWS
@@ -545,23 +461,12 @@ export default function ReviewsPage() {
      HOTEL HANDLERS
      ======================================= */
 
-  function handleHotelSearch(
-    event: FormEvent<HTMLFormElement>,
-  ): void {
-    event.preventDefault();
-
-    setHotelPage(1);
-
-    setHotelSearch(
-      hotelSearchInput.trim(),
-    );
-  }
 
   function handleSelectHotel(
     hotelId: string,
   ): void {
     const hotel =
-      hotels?.data.find(
+      hotels.find(
         (item) => item.id === hotelId,
       );
 
@@ -792,7 +697,7 @@ export default function ReviewsPage() {
      ======================================= */
 
   const selectedHotelOnPage =
-    hotels?.data.some(
+    hotels.some(
       (hotel) =>
         hotel.id === selectedHotelId,
     ) ?? false;
@@ -809,15 +714,13 @@ export default function ReviewsPage() {
 
   return (
     <>
-      <main className="admin-reviews-page">
+      <main className="admin-reviews-page pms-page">
 
         {/* PAGE HEADER */}
 
         <header className="admin-reviews-heading">
           <div>
-            <p className="admin-reviews-eyebrow">
-              VOYNESTA MANAGEMENT
-            </p>
+            
 
             <h1>
               Quản lý đánh giá
@@ -841,34 +744,12 @@ export default function ReviewsPage() {
 
         {/* HOTEL FILTER */}
 
-        <section className="admin-reviews-panel">
+        <section className="admin-reviews-panel hotel-combo-panel">
           <h2>
             Lọc theo khách sạn
           </h2>
 
-          <form
-            className="admin-reviews-hotel-search"
-            onSubmit={handleHotelSearch}
-          >
-            <input
-              type="search"
-              value={hotelSearchInput}
-              onChange={(event) => {
-                setHotelSearchInput(
-                  event.target.value,
-                );
-              }}
-              placeholder="Tìm tên khách sạn..."
-              aria-label="Tìm khách sạn"
-            />
 
-            <button
-              type="submit"
-              className="admin-reviews-button admin-reviews-button--primary"
-            >
-              Tìm khách sạn
-            </button>
-          </form>
 
           
 
@@ -877,7 +758,7 @@ export default function ReviewsPage() {
               Khách sạn
             </span>
 
-            <select
+            <SearchableHotelSelect
               value={selectedHotelId}
               disabled={hotelLoading}
               onChange={(event) => {
@@ -899,7 +780,7 @@ export default function ReviewsPage() {
                   </option>
                 )}
 
-              {hotels?.data.map(
+              {hotels.map(
                 (hotel) => (
                   <option
                     key={hotel.id}
@@ -909,51 +790,9 @@ export default function ReviewsPage() {
                   </option>
                 ),
               )}
-            </select>
+            </SearchableHotelSelect>
           </label>
 
-          <div className="admin-reviews-pagination">
-            <button
-              type="button"
-              className="admin-reviews-button"
-              disabled={
-                hotelLoading ||
-                hotelPage <= 1
-              }
-              onClick={() => {
-                setHotelPage(
-                  (current) => current - 1,
-                );
-              }}
-            >
-              Trước
-            </button>
-
-            <span>
-              Trang khách sạn{' '}
-              {hotels?.meta.page ?? hotelPage}
-              {' / '}
-              {hotels?.meta.totalPages ?? '—'}
-            </span>
-
-            <button
-              type="button"
-              className="admin-reviews-button"
-              disabled={
-                hotelLoading ||
-                !hotels ||
-                hotelPage >=
-                  hotels.meta.totalPages
-              }
-              onClick={() => {
-                setHotelPage(
-                  (current) => current + 1,
-                );
-              }}
-            >
-              Sau
-            </button>
-          </div>
         </section>
 
         {/* REVIEWS */}
@@ -1399,9 +1238,6 @@ export default function ReviewsPage() {
 
               <div className="admin-reviews-modal-heading">
                 <div>
-                  <p>
-                    CHI TIẾT ĐÁNH GIÁ
-                  </p>
 
                   <h2 id="admin-review-modal-title">
                     {selectedReview.title ||

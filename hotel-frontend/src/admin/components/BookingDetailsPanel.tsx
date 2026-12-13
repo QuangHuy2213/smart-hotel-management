@@ -285,38 +285,10 @@ export default function BookingDetailsPanel({
   const content = (
     <section
       className={
-        `admin-booking-detail voy-management-detail${
-          isStaff
-            ? ' voy-booking-detail-popup'
-            : ''
-        }`
+        "admin-booking-detail voy-management-detail voy-booking-detail-popup"
       }
       aria-label="Chi tiết booking"
     >
-
-      {/* Tiêu đề cũ chỉ sử dụng ở ADMIN */}
-
-      {!isStaff && (
-        <div className="admin-booking-detail-heading">
-          <div>
-            <span className="voy-eyebrow">
-              VOYNESTA · CHI TIẾT ĐẶT PHÒNG
-            </span>
-
-            <h2>
-              {booking?.code || 'Chi tiết đặt phòng'}
-            </h2>
-          </div>
-
-          <button
-            type="button"
-            onClick={onClose}
-            disabled={working || querying}
-          >
-            Đóng
-          </button>
-        </div>
-      )}
 
       {/* Loading */}
 
@@ -624,29 +596,13 @@ export default function BookingDetailsPanel({
     </section>
   );
 
-  /* =====================================================
-     STAFF — POPUP DIALOG
-  ===================================================== */
-
-  if (isStaff) {
-    return (
-      <PopupDialog
-        title={
-          booking?.code
-            ? `Chi tiết đặt phòng · ${booking.code}`
-            : 'Chi tiết đặt phòng'
-        }
-        busy={working || querying}
-        onClose={onClose}
-      >
-        {content}
-      </PopupDialog>
-    );
-  }
-
-  /* =====================================================
-     ADMIN — KEEP EXISTING LAYOUT
-  ===================================================== */
-
-  return content;
+  return (
+    <PopupDialog
+      title={booking?.code ? `Chi tiết đặt phòng · ${booking.code}` : 'Chi tiết đặt phòng'}
+      busy={working || querying}
+      onClose={onClose}
+    >
+      {content}
+    </PopupDialog>
+  );
 }

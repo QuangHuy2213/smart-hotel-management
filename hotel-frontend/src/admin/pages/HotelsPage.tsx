@@ -68,6 +68,7 @@ function HotelsContent({ canOperate }: { canOperate: boolean }) {
   const [saving, setSaving] = useState(false);
   const [formError, setFormError] = usePopupMessage('error');
   const [changingId, setChangingId] = useState<string | null>(null);
+  const [profileHotel, setProfileHotel] = useState<AdminHotel | null>(null);
   const [servicesHotel, setServicesHotel] = useState<AdminHotel | null>(null);
   const [moduleSaving, setModuleSaving] = useState(false);
   const mutationLock = useRef(false);
@@ -256,7 +257,7 @@ function HotelsContent({ canOperate }: { canOperate: boolean }) {
       </div>
       {/* SUCCESS MESSAGE */}
 
-      {servicesHotel && (
+      {servicesHotel && (canOperate ? (
         <HotelServicesPanel
           key={servicesHotel.id}
           hotel={servicesHotel}
@@ -267,7 +268,21 @@ function HotelsContent({ canOperate }: { canOperate: boolean }) {
             if (!moduleSaving) setServicesHotel(null);
           }}
         />
-      )}
+      ) : (
+        <PopupDialog title={`Dịch vụ · ${servicesHotel.name}`} busy={moduleSaving}
+          onClose={() => { if (!moduleSaving) setServicesHotel(null); }}>
+          <HotelServicesPanel
+          key={servicesHotel.id}
+          hotel={servicesHotel}
+          canOperate={canOperate}
+          blocked={saving || changingId !== null}
+          onBusyChange={setModuleSaving}
+          onClose={() => {
+            if (!moduleSaving) setServicesHotel(null);
+          }}
+        />
+        </PopupDialog>
+      ))}
 
       {/* FILTER */}
       <form className="admin-hotels-filter" onSubmit={applySearch}>
@@ -401,10 +416,10 @@ function HotelsContent({ canOperate }: { canOperate: boolean }) {
                             setEditing(hotel);
                             setFormError('');
                           }}>Sửa hồ sơ</button>
-                      ) : hotel.status === 'ACTIVE' && hotel.slug ? (
-                        <Link className="admin-hotels-detail-link"
-                          to={`/hotels/${encodeURIComponent(hotel.slug)}`}>Xem</Link>
-                      ) : null}
+                      ) : (
+                        <button type="button" className="admin-hotels-btn admin-hotels-btn--ghost"
+                          disabled={busy} onClick={() => setProfileHotel(hotel)}>Chi tiết</button>
+                      )}
                       <button type="button"
                         className="admin-hotels-btn admin-hotels-btn--ghost"
                         aria-label={`Thao tác với ${hotel.name}`}
@@ -416,6 +431,26 @@ function HotelsContent({ canOperate }: { canOperate: boolean }) {
             </tbody>
           </table>
         </div>
+      )}
+      {profileHotel && !canOperate && (
+        <PopupDialog title={`Hồ sơ khách sạn · ${profileHotel.name}`} onClose={() => setProfileHotel(null)}>
+          <div className="admin-hotel-profile">
+            {profileHotel.thumbnailUrl && <img src={profileHotel.thumbnailUrl} alt={profileHotel.name} />}
+            <dl className="admin-hotel-profile-grid">
+              <div><dt>Trạng thái</dt><dd>{getHotelStatusLabel(profileHotel.status)}</dd></div>
+              <div><dt>Hạng sao</dt><dd>{profileHotel.starRating > 0 ? `${profileHotel.starRating} sao` : 'Chưa xếp hạng'}</dd></div>
+              <div><dt>Đánh giá</dt><dd>{profileHotel.averageRating === null ? 'Chưa có' : `${profileHotel.averageRating.toFixed(1)} / 5`} · {profileHotel.reviewCount} lượt</dd></div>
+              <div><dt>Khu vực</dt><dd>{[profileHotel.districtName, profileHotel.provinceName].filter(Boolean).join(', ') || '—'}</dd></div>
+              <div className="admin-hotel-profile-wide"><dt>Địa chỉ</dt><dd>{profileHotel.addressLine || '—'}</dd></div>
+              <div className="admin-hotel-profile-wide"><dt>Mô tả</dt><dd>{profileHotel.description || 'Chưa cập nhật'}</dd></div>
+            </dl>
+            <div className="admin-hotels-row-actions">
+              <button type="button" className="admin-hotels-btn admin-hotels-btn--ghost" onClick={() => { setServicesHotel(profileHotel); setProfileHotel(null); }}>Dịch vụ</button>
+              <button type="button" className="admin-hotels-btn admin-hotels-btn--ghost" onClick={() => { setPolicyHotel(profileHotel.id); setProfileHotel(null); }}>Chính sách hủy</button>
+              {profileHotel.status === 'ACTIVE' && profileHotel.slug && <Link className="admin-hotels-detail-link" to={`/hotels/${encodeURIComponent(profileHotel.slug)}`}>Xem trang khách hàng ↗</Link>}
+            </div>
+          </div>
+        </PopupDialog>
       )}
       {actionsHotel && (
         <PopupDialog title={actionsHotel.name}
@@ -682,7 +717,7 @@ function HotelServicesPanel({
     >
       <div className="admin-hotels-services-heading">
         <div>
-          <h2>Dịch vụ khách sạn</h2>
+          {canOperate && <h2>Dịch vụ khách sạn</h2>}
           <p>{data?.hotel.name ?? hotel.name}</p>
         </div>
 
@@ -695,14 +730,14 @@ function HotelServicesPanel({
           >
             Làm mới
           </button>
-          <button
+          {canOperate && <button
             type="button"
             className="admin-hotels-btn admin-hotels-btn--ghost"
             disabled={blocked || catalogWorking || working !== null}
             onClick={onClose}
           >
             Đóng
-          </button>
+          </button>}
         </div>
       </div>
 

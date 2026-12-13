@@ -1,3 +1,4 @@
+import { listPublicDestinations, DESTINATION_CATEGORIES, type PublicDestination } from '../services/destination.service';
 import VoynestaLogo from '../components/VoynestaLogo';
 import FavoriteButton from '../components/FavoriteButton';
 import { useAuthStore } from '../stores/auth.store';
@@ -18,6 +19,7 @@ import { trackHotelSearch } from '../services/recommendation-tracking.service';
 import type { HotelSummary, PaginationMeta } from '../types/hotel.types';
 
 import './HomePage.css';
+import './DestinationHome.css';
 
 /* ==================== TYPES ==================== */
 
@@ -60,31 +62,6 @@ const HOME_IMAGES = {
     "yU8J1ErgRdb6U-dX86KR-bzKElYLXHwz7P11KKnfvhg7YqRTo_JJMcZIQSpcMum5ehpVvSsvk-j4bRirIDTIE" +
     "37U9HyQbLezBXSQRnmUwbqInCpRsAg0pf2YdS0qeszMMxpisQaEp3fly-nZWmw_-Xs78eZmQFSHf498xH_0EO" +
     "yO3UkQyF4wzPpAkdTlzUBtmU1bCjJH3LcaU7ZPXAwRO",
-  coast:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuCSWyC6d_7LFFVje1xd_MaVi63Kjq8ah92" +
-    "jAiX25lVt8O305EOebYt3usQpw9z1BM4AdBQg0VBL2O5vS49IdOC-FoG15UcMhJpmLvoAhC6UzfCulyl2k8_R" +
-    "FDlTZkL-YTT_HREYPhb_gsDdH9-CcfK0V_ks_x0x-Cj29OQ4JPFCbX3fBwzWESDwEUyebFqT4w4-fZo1uqsic" +
-    "303lPYiS9k_leUcWqZmM-zonekMaH84mWXvkIIxEqHf",
-  city:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuB9mFxBLcOJXAyQyLO2MP7bKnfMw_bXXRH" +
-    "LQfHo064_PM3wujKWU_YqAAylfW_SqA5ON_N9GQDiOWEp5Oev5N3Jdz8SpKIPYmbc2UrrGkqS5Q6GEeLVkkH5" +
-    "8NE-yQlc8kErAhEp_c0vcgtzHl7DVgFB-1BifxKjLN0VkzH24J-RG9vdfEyoIffnOxquoa_61dNrU3RZbK61C" +
-    "yAUNDFDefyaCkHzU6gqQMl7HsiCi0-6XPf2pSP0F-_Y",
-  heritage:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBZqLsXwIs-a_ioO-MiESPbqTWYCCCuueg" +
-    "dsC1Z6tnUArjxogLxRf25gUVM0TM9piIKKAY9LKnD1IjJ_RhE0ldsCYLVlE9WprwmYWMtbGDx3gOu7Fv753JX" +
-    "LrfI9bpE8n8qiFfyrz8qNEMK6wWHi4zEWQcDRcMUngKcvC_7_RjLeJS4y0LUGuUgQ_T5NpPK7LvtjEewcIwAt" +
-    "4sN70RHrTvnxFnKPpqXa-AVTLMrUeiYpuhoE33hIHgc",
-  island:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuBCF5hJb2DuAjZwepZxc5rA7qqP7YaWPH-" +
-    "j_QzLwvD1PiAShULdQYIeK4MH1-1xS27I4Dp2J75FxT8C8-OVG2HzG514PcNp0eH7W6dEj86ukRzo4n1y8_oI" +
-    "anqAfoDH2-w7bnfd5mHBGtl5lfQGKT3uuRlrNEh8RzQnqXAXVwbElOgdkwPfIdzZjFsi0OTMyIB7VZaAwiahC" +
-    "8UEWLL2BMpau40_nk9VcO36_cRjSSAKyh8z4eDiGLPw",
-  retreat:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuDNB-JSIPh0aLxxWaZhMTNlV6kUCEL0C6A" +
-    "MIycEK0d3iUwKD3MuhjKEc1n2LTAZSJrZLnPoBM8amX3nI3ba0wXopwO8QElQbTq5Y5whpFawBtLmcVU9Ufbk" +
-    "ClpMym1hi87lxgRZ5eHKNxP9ehNBkxqf3trNO37ETI4hfPfbyX52cnMb7xrSlqUaELAOgqzVMcCMDPL8mITTF" +
-    "EWztkUDDmzW-2B6nUWkNhzhRS6ECFMSBb71TP2Mx97x",
 };
 
 const ICON_PATHS = {
@@ -120,11 +97,6 @@ function HomeIcon({ name, className = '' }: {
       <path d={ICON_PATHS[name]} />
     </svg>
   );
-}
-
-function normalizePlace(value: string) {
-  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 }
 
 /* ==================== HELPERS ==================== */
@@ -320,19 +292,26 @@ function addNight(value: string): string {
   return date.toISOString().slice(0, 10);
 }
 
-function cleanPlaceName(value: string): string {
-  return value.replace(/^(Tỉnh|Thành phố)\s+/i, '');
+const DESTINATION_PHOTO_CREDITS = [
+  { url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Da_Lat_-_Xuan_Huong_Lake.jpg/960px-Da_Lat_-_Xuan_Huong_Lake.jpg', source: 'https://commons.wikimedia.org/wiki/File:Da_Lat_-_Xuan_Huong_Lake.jpg', label: 'Hồ Xuân Hương — P. Hughes', license: 'CC BY 4.0', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' },
+  { url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Nha_trang_beach.jpg/960px-Nha_trang_beach.jpg', source: 'https://commons.wikimedia.org/wiki/File:Nha_trang_beach.jpg', label: 'Biển Nha Trang — Jeong seolah', license: 'CC0 1.0', licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+] as const;
+
+// The catalog is authoritative. No substitution of a different city's photo.
+function DestinationPhoto({ destination }: { destination: PublicDestination }) {
+  const url = destination.imageUrl?.trim();
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  const visible = Boolean(url && failedUrl !== url);
+  return <span className="sh-destination-media" data-category={destination.category} aria-hidden="true">
+    {!visible && <HomeIcon name="pin" className="sh-destination-placeholder" />}
+    {visible && <img key={url} src={url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailedUrl(url ?? null)} />}
+  </span>;
 }
 
-function destinationImage(name: string, index: number): string {
-  const value = normalizePlace(name);
-  if (value.includes('da nang')) return HOME_IMAGES.coast;
-  if (value.includes('ho chi minh')) return HOME_IMAGES.city;
-  if (value.includes('ha noi')) return HOME_IMAGES.heritage;
-  if (value.includes('kien giang') || value.includes('phu quoc')) return HOME_IMAGES.island;
-  if (value.includes('lam dong') || value.includes('da lat')) return HOME_IMAGES.retreat;
-  return [HOME_IMAGES.coast, HOME_IMAGES.city, HOME_IMAGES.heritage,
-    HOME_IMAGES.island, HOME_IMAGES.retreat][index % 5];
+function DestinationPhotoCredits({ rows }: { rows: PublicDestination[] }) {
+  const credits = DESTINATION_PHOTO_CREDITS.filter(credit => rows.some(row => row.imageUrl === credit.url));
+  if (!credits.length) return null;
+  return <p className="sh-destination-credits">Nguồn ảnh: {credits.map((credit, index) => <span key={credit.url}>{index > 0 && ' · '}<a href={credit.source} target="_blank" rel="noreferrer">{credit.label}</a> (<a href={credit.licenseUrl} target="_blank" rel="noreferrer">{credit.license}</a>; hiển thị cắt khung)</span>)}</p>;
 }
 
 function shortDate(value: string): string {
@@ -693,19 +672,25 @@ export function HomePage() {
     Boolean(appliedFilters.districtCode) ||
     appliedFilters.starRating !== '';
 
-  const destinations = useMemo(() => {
-    const preferred = ['da nang', 'ho chi minh', 'ha noi', 'kien giang', 'lam dong', 'khanh hoa'];
-    const rank = (name: string) => {
-      const position = preferred.findIndex((value) => normalizePlace(name).includes(value));
-      return position < 0 ? preferred.length : position;
-    };
-    return [...provinces].sort((a, b) => rank(a.name) - rank(b.name)).slice(0, 5);
-  }, [provinces]);
+  const [destinationRows, setDestinationRows] = useState<PublicDestination[]>([]);
+  const [destinationError, setDestinationError] = useState(false);
+  const [destinationReload, setDestinationReload] = useState(0);
+  const [showAllDestinations, setShowAllDestinations] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    setDestinationError(false);
+    void listPublicDestinations(controller.signal).then(data => {
+      if (!controller.signal.aborted) setDestinationRows(data);
+    }).catch(() => {
+      if (!controller.signal.aborted) {setDestinationRows([]);setDestinationError(true);}
+    });
+    return () => controller.abort();
+  }, [destinationReload]);
+  const destinations = showAllDestinations ? destinationRows : destinationRows.slice(0, 5);
 
-  function exploreDestination(province: LocationOption) {
-    const nextFilters = { ...INITIAL_FILTERS, provinceCode: province.code };
+  function exploreDestination(destination: PublicDestination) {
+    const nextFilters = { ...INITIAL_FILTERS, provinceCode: destination.provinceCode, districtCode: destination.districtCode ?? '' };
     setDraftFilters(nextFilters);
-    setDistricts([]);
     const next = createFilterParams(nextFilters);
     if (next.toString() === queryString) setReloadKey((value) => value + 1);
     else setSearchParams(next);
@@ -802,7 +787,7 @@ export function HomePage() {
             alt="Không gian nghỉ dưỡng bên bờ biển" fetchPriority="high" />
           <div className="sh-shell sh-hero-content">
             <span className="sh-pill"><HomeIcon name="spark" /> NỀN TẢNG ĐẶT PHÒNG · KHÁM PHÁ VIỆT NAM</span>
-            <h1 id="home-heading">Chạm Đến Kỳ Nghỉ Hoàn Hảo – Đặt Phòng<br />{' '}Thông Minh Cùng VOYNESTA</h1>
+            <h1 id="home-heading">Chạm Đến Kỳ Nghỉ Hoàn Hảo – Đặt Phòng<br />{' '}Thông Minh</h1>
             <p>Khám phá khách sạn, chọn nhiều phòng trong một đơn và tận hưởng
               hành trình phù hợp với những điều bạn yêu thích.</p>
 
@@ -857,10 +842,10 @@ export function HomePage() {
               </div>
               <div className="sh-quick-search">
                 <span>Khám phá nhanh:</span>
-                {destinations.slice(0, 3).map((province) => (
-                  <button key={province.code} type="button"
+                {destinationRows.slice(0, 3).map((province) => (
+                  <button key={province.id} type="button"
                     onClick={() => exploreDestination(province)}>
-                    {cleanPlaceName(province.name)}
+                    {province.name}
                   </button>
                 ))}
                 <Link to="/explore"><HomeIcon name="map" /> Tìm trên bản đồ</Link>
@@ -894,29 +879,29 @@ export function HomePage() {
           ) : <a href="#hotel-results" className="sh-button sh-button--dark">Khám phá khách sạn <HomeIcon name="arrow" /></a>}
         </section>
 
+        {destinationError && <section className="sh-shell sh-section sh-destination-section"><p>Chưa tải được danh mục điểm đến. <button type="button" className="sh-destination-more" onClick={() => setDestinationReload(n => n + 1)}>Thử lại</button></p></section>}
         {destinations.length > 0 && (
-          <section className="sh-shell sh-section" aria-labelledby="destinations-heading">
+          <section className="sh-shell sh-section sh-destination-section" aria-labelledby="destinations-heading">
             <div className="sh-section-heading">
-              <div><span className="sh-eyebrow"><HomeIcon name="map" /> ĐIỂM ĐẾN TRUYỀN CẢM HỨNG</span>
-                <h2 id="destinations-heading">Điểm Đến Hàng Đầu Tại Việt Nam</h2></div>
+              <div><h2 id="destinations-heading">Điểm đến hàng đầu tại Việt Nam</h2>
+                <p>Khám phá những nơi lưu trú phù hợp cho hành trình của bạn.</p></div>
               <Link to="/explore" className="sh-text-link">Khám phá bản đồ <HomeIcon name="arrow" /></Link>
             </div>
-            <div className="sh-destinations" data-count={destinations.length}>
-              {destinations.map((province, index) => (
-                <button key={province.code} type="button" className="sh-destination"
-                  onClick={() => exploreDestination(province)}>
-                  <img src={destinationImage(province.name, index)} alt="" loading="lazy"
-                    onError={(event) => { event.currentTarget.style.opacity = '0'; }} />
-                  <span className="sh-destination-tag">Khám phá Việt Nam</span>
+            <div id="home-destination-list" className="sh-destinations" data-count={destinations.length}>
+              {destinations.map((destination) => (
+                <button key={destination.id} type="button" className="sh-destination"
+                  aria-label={`Tìm khách sạn tại ${destination.name}`} onClick={() => exploreDestination(destination)}>
+                  <DestinationPhoto destination={destination} />
                   <span className="sh-destination-copy">
-                    <small>CHỌN MỘT ĐIỂM DỪNG CHÂN</small>
-                    <strong>{cleanPlaceName(province.name)}</strong>
-                    <span>Tìm khách sạn phù hợp <HomeIcon name="arrow" /></span>
+                    {destination.category !== 'OTHER' && <small>{DESTINATION_CATEGORIES[destination.category]}</small>}
+                    <strong>{destination.name}</strong>
+                    <span><span className="sh-destination-summary">{destination.summary || 'Khám phá khách sạn'}</span> <HomeIcon name="arrow" /></span>
                   </span>
                 </button>
               ))}
             </div>
-            <p className="sh-footnote">Ảnh gợi cảm hứng điểm đến; thông tin khách sạn được cập nhật trong kết quả tìm kiếm.</p>
+            {destinationRows.length > 5 && <div className="sh-destination-actions"><button type="button" className="sh-destination-more" aria-controls="home-destination-list" aria-expanded={showAllDestinations} onClick={() => setShowAllDestinations(v => !v)}>{showAllDestinations ? 'Thu gọn điểm đến' : 'Xem tất cả điểm đến'} <HomeIcon name="chevron" /></button></div>}
+            <DestinationPhotoCredits rows={destinations} />
           </section>
         )}
 

@@ -1,3 +1,4 @@
+import { BusinessHotelSelect } from '../../components/BusinessShared';
 import PmsHighlights from '../../partner/components/PmsHighlights';
 import BookingChangeDialog from '../../components/BookingChangeDialog';
 import { useLocation } from 'react-router-dom';
@@ -28,12 +29,14 @@ export default function BookingsPage() {
   const [changesOpen, setChangesOpen] = useState(false);
   const [pendingChanges, setPendingChanges] = useState<number | null>(null);
   useEffect(() => {
-    if (new URLSearchParams(location.search).has('changeRequests')) setChangesOpen(true);
+    const params = new URLSearchParams(location.search);
+    if (params.has('changeRequests')) setChangesOpen(true);
   }, [location.key, location.search]);
   const user = useAuthStore((state) => state.user);
   const [list, setList] = useState<BookingListResponse | null>(null);
   const [searchInput, setSearchInput] = useState('');
   const [search, setSearch] = useState('');
+  const [hotelFilter, setHotelFilter] = useState('');
   const [status, setStatus] = useState(() => {
     const value = new URLSearchParams(window.location.search).get('status');
     return value && Object.hasOwn(BOOKING_STATUS_LABELS, value) ? value : '';
@@ -54,6 +57,11 @@ export default function BookingsPage() {
   const busy = working || productsWorking;
 
   useEffect(() => {
+    const id = new URLSearchParams(location.search).get('bookingId');
+    if (id) setSelectedId(id);
+  }, [location.key, location.search]);
+
+  useEffect(() => {
     const controller = new AbortController();
     setPendingChanges(null);
     void getBookingChanges(false, { page: 1, status: 'PENDING' }, controller.signal)
@@ -67,23 +75,34 @@ export default function BookingsPage() {
   }, [reload]);
 
   useEffect(() => {
+    let timer: number | undefined;
+    function queueRefresh() {
+      if (busy) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setReload((value) => value + 1), 250);
+    }
     function refresh(event: Event) {
       if (busy) return;
       if (event.type !== 'focus') {
         const raw = event instanceof CustomEvent ? event.detail : null;
         if (
           typeof raw?.data?.eventType !== 'string' ||
-          !raw.data.eventType.startsWith('booking.change_')
+          !/^(booking\.|payment\.)/.test(raw.data.eventType)
         )
           return;
       }
-      setReload((value) => value + 1);
+      queueRefresh();
     }
     window.addEventListener('focus', refresh);
     window.addEventListener('realtime:notification-new', refresh);
+    const refreshBookings = queueRefresh;
+    const events = ['realtime:booking-confirmed','realtime:booking-cancelled','realtime:booking-checked-in','realtime:booking-checked-out','realtime:payment-success'];
+    events.forEach((name) => window.addEventListener(name, refreshBookings));
     return () => {
+      window.clearTimeout(timer);
       window.removeEventListener('focus', refresh);
       window.removeEventListener('realtime:notification-new', refresh);
+      events.forEach((name) => window.removeEventListener(name, refreshBookings));
     };
   }, [busy]);
 
@@ -98,6 +117,7 @@ export default function BookingsPage() {
         limit: PAGE_SIZE,
         search: search || undefined,
         status: status || undefined,
+        hotelId: hotelFilter || undefined,
       },
       controller.signal,
     )
@@ -118,7 +138,7 @@ export default function BookingsPage() {
       });
 
     return () => controller.abort();
-  }, [page, search, status, reload]);
+  }, [page, search, status, hotelFilter, reload]);
 
   useEffect(() => {
     if (!selectedId) {
@@ -196,7 +216,7 @@ export default function BookingsPage() {
 
       <header className="admin-bookings-heading">
         <div>
-          <p>VOYNESTA MANAGEMENT</p>
+          
           <h1>Quản lý đặt phòng</h1>
           <span>Xin chào, {user?.fullName || user?.email || 'Nhân viên'}</span>
         </div>
@@ -214,18 +234,18 @@ export default function BookingsPage() {
         </div>
       </header>
 
-      {user?.role === 'STAFF' && <PmsHighlights busy={loading} label="Tình hình đặt phòng"
+      {(user?.role === 'STAFF' || user?.role === 'ADMIN') && <PmsHighlights busy={loading} label="Tình hình đặt phòng"
         items={[
           {label:'Booking khớp bộ lọc',value:list?.meta.total ?? '—',detail:'Tổng từ API'},
           {label:'Đang lưu trú',value:list?.data.filter(r=>r.status==='CHECKED_IN').length ?? '—',detail:'Trong trang hiện tại',tone:'blue'},
           {label:'Chờ thanh toán',value:list?.data.filter(r=>r.status==='PENDING_PAYMENT').length ?? '—',detail:'Trong trang hiện tại',tone:'amber'},
           {label:'Yêu cầu đổi lịch',value:pendingChanges ?? '—',detail:'Đang chờ xử lý',tone:'red'},
         ]} />}
-      <div className="admin-booking-total">
+      {user?.role !== 'ADMIN' && user?.role !== 'STAFF' && <div className="admin-booking-total">
         <span>Booking phù hợp</span>
         <strong>{loading ? '…' : (list?.meta.total ?? '—')}</strong>
         <small>Trong phạm vi khách sạn bạn được phép truy cập</small>
-      </div>
+      </div>}
 
       <form className="admin-booking-filters" onSubmit={applySearch}>
         <label>
@@ -258,6 +278,9 @@ export default function BookingsPage() {
             ))}
           </select>
         </label>
+        <BusinessHotelSelect value={hotelFilter} disabled={busy} onChange={(id) => {
+          setHotelFilter(id); setPage(1); setSelectedId(null);
+        }} />
         <button type="submit" disabled={busy}>
           Tìm kiếm
         </button>

@@ -791,22 +791,30 @@ export default function BookingCheckoutPage() {
             </form>
 
             {confirmedBookingCode && (
-              <div className="payment-section">
-                <h2>Đặt phòng thành công</h2>
+              <div className="payment-section checkout-success-panel">
+                <div className="checkout-success-icon" aria-hidden="true">✓</div>
+                <div className="checkout-success-content">
+                  <h2>Đặt phòng thành công</h2>
 
-                <p>
-                  Mã đặt phòng: <strong>{confirmedBookingCode}</strong>
-                </p>
+                  <p className="checkout-success-code">
+                    Mã đặt phòng: <strong>{confirmedBookingCode}</strong>
+                  </p>
 
-                <p>Bạn sẽ thanh toán tiền mặt khi đến khách sạn.</p>
+                  <p className="checkout-success-note">
+                    Bạn sẽ thanh toán tiền mặt khi đến khách sạn. Đơn đặt phòng đã
+                    được lưu trong mục theo dõi hành trình của bạn.
+                  </p>
 
-                <button
-                  type="button"
-                  className="cash-payment-button"
-                  onClick={() => navigate('/my-bookings')}
-                >
-                  Xem đơn đặt phòng
-                </button>
+                  <div className="checkout-success-actions">
+                    <button
+                      type="button"
+                      className="checkout-success-link"
+                      onClick={() => navigate('/my-bookings')}
+                    >
+                      Xem đơn đặt phòng
+                    </button>
+                  </div>
+                </div>
               </div>
             )}
 

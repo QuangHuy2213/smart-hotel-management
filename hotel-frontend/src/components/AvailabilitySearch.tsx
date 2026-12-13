@@ -24,6 +24,55 @@ function addDays(dateString: string, numberOfDays: number): string {
   return date.toISOString().slice(0, 10);
 }
 
+// Format only the display. API requests and date comparisons keep YYYY-MM-DD.
+function formatDateVN(value: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+  return match ? `${match[3]}/${match[2]}/${match[1]}` : value;
+}
+
+function VietnameseDateInput({ id, value, min, onChange }: {
+  id: string;
+  value: string;
+  min: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className="availability-date-control">
+      <span className="availability-date-display" aria-hidden="true">
+        {value ? formatDateVN(value) : 'dd/mm/yyyy'}
+      </span>
+      <svg className="availability-date-icon" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"
+        strokeLinejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M7 3v4m10-4v4M3 10h18" />
+      </svg>
+      <input
+        id={id}
+        type="date"
+        lang="vi-VN"
+        min={min}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        onClick={(event) => {
+          // Keep native calendar support, including mobile browsers.
+          try { event.currentTarget.showPicker?.(); } catch { /* native fallback */ }
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          try {
+            if (event.currentTarget.showPicker) {
+              event.currentTarget.showPicker();
+              event.preventDefault();
+            }
+          } catch { /* native keyboard handling */ }
+        }}
+        required
+      />
+    </div>
+  );
+}
+
 function formatCurrency(value: string | number): string {
   return new Intl.NumberFormat('vi-VN', {
     style: 'currency',
@@ -126,6 +175,11 @@ export default function AvailabilitySearch({ hotelId }: AvailabilitySearchProps)
       return;
     }
 
+    if (checkIn < today) {
+      setError('Ngày nhận phòng không được ở quá khứ.');
+      return;
+    }
+
     if (checkOut <= checkIn) {
       setError('Ngày trả phòng phải sau ngày nhận phòng.');
       return;
@@ -221,34 +275,27 @@ export default function AvailabilitySearch({ hotelId }: AvailabilitySearchProps)
         <div className="availability-field">
           <label htmlFor="checkIn">Ngày nhận phòng</label>
 
-          <input
+          <VietnameseDateInput
             id="checkIn"
-            type="date"
             min={today}
             value={checkIn}
-            onChange={(event) => {
-              const value = event.target.value;
-
+            onChange={(value) => {
               setCheckIn(value);
-
-              if (checkOut && value && checkOut <= value) {
+              if (value && (!checkOut || checkOut <= value)) {
                 setCheckOut(addDays(value, 1));
               }
             }}
-            required
           />
         </div>
 
         <div className="availability-field">
           <label htmlFor="checkOut">Ngày trả phòng</label>
 
-          <input
+          <VietnameseDateInput
             id="checkOut"
-            type="date"
-            min={checkIn ? addDays(checkIn, 1) : today}
+            min={checkIn ? addDays(checkIn, 1) : addDays(today, 1)}
             value={checkOut}
-            onChange={(event) => setCheckOut(event.target.value)}
-            required
+            onChange={setCheckOut}
           />
         </div>
 
@@ -316,6 +363,7 @@ export default function AvailabilitySearch({ hotelId }: AvailabilitySearchProps)
                         <img
                           src={thumbnail.url}
                           alt={thumbnail.altText ?? roomType.name}
+                          loading="lazy"
                         />
                       ) : (
                         <div className="room-image-placeholder">Chưa có hình ảnh</div>
@@ -372,7 +420,7 @@ export default function AvailabilitySearch({ hotelId }: AvailabilitySearchProps)
                             <summary>Xem giá từng đêm</summary>
                             {roomType.nightlyPrices.map((night) => (
                               <p key={night.date}>
-                                {night.date}:{' '}
+                                {formatDateVN(night.date)}:{' '}
                                 <strong>{formatCurrency(night.price)}</strong> / phòng
                               </p>
                             ))}

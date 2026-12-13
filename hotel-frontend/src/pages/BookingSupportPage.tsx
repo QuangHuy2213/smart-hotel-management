@@ -821,7 +821,6 @@ export default function BookingSupportPage() {
         <>
           <header className="bsp-heading">
             <div>
-              <p className="bsp-eyebrow">VOYNESTA · CUSTOMER CARE</p>
               <h1>
                 {customer
                   ? 'Hỗ trợ & góp ý'
@@ -1203,7 +1202,7 @@ export default function BookingSupportPage() {
             </nav>
           )}
         </section>
-        {!customer && threadContent}
+        {!customer && !admin && threadContent}
       </div>
 
       {customer && (
@@ -1253,9 +1252,9 @@ export default function BookingSupportPage() {
         </section>
       )}
 
-      {customer && selectedId && (
-        <PopupDialog title="Trao đổi với khách sạn" onClose={closeThread} busy={busy}>
-          {threadContent}
+      {(customer || admin) && selectedId && (
+        <PopupDialog title={admin ? "Chi tiết yêu cầu hỗ trợ" : "Trao đổi với khách sạn"} onClose={closeThread} busy={busy}>
+          {admin ? <div className="admin-support-popup">{threadContent}</div> : threadContent}
         </PopupDialog>
       )}
 

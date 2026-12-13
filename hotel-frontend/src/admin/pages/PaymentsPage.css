@@ -603,37 +603,37 @@
 
 
 /* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-payments ===== */
-.pms-hotel-partner .pms-payments .admin-payments-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:14px;padding:22px;background:linear-gradient(115deg,#fff 55%,#e6f6f4);border:1px solid #dce8ed;border-radius:15px}
-.pms-hotel-partner .pms-payments .admin-payments-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.pms-hotel-partner .pms-payments .admin-payments-summary>*,.pms-hotel-partner .pms-payments .admin-payments-summary article{border:1px solid #dce8ed;border-radius:12px;background:#fff;min-width:0;padding:15px;box-shadow:0 4px 17px #173b4b08}
-.pms-hotel-partner .pms-payments .admin-payments-filters{display:flex;flex-wrap:wrap;gap:11px;align-items:end;padding:14px;border:1px solid #dce8ed;border-radius:12px;background:#fff}
-.pms-hotel-partner .pms-payments .admin-payments-table-wrap{max-width:100%;overflow:auto;border:1px solid #dce8ed;border-radius:12px;background:#fff}
-.pms-hotel-partner .pms-payments .admin-payments-table{min-width:920px;width:100%}
-.pms-hotel-partner .pms-payments .admin-payment-modal{border-radius:15px}
-.pms-hotel-partner .pms-payments .admin-payments-button--primary{background:#007e77;color:#fff;border-color:#007e77}
-@media(max-width:950px){.pms-hotel-partner .pms-payments .admin-payments-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payments-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:14px;padding:22px;background:linear-gradient(115deg,#fff 55%,#e6f6f4);border:1px solid #dce8ed;border-radius:15px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payments-summary{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:14px;background:#fff;border-color:#dce8e7}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payments-summary>*{border:0;background:transparent;min-width:0;padding:0;box-shadow:none}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payments-filters{display:flex;flex-wrap:wrap;gap:11px;align-items:end;padding:14px;border:1px solid #dce8ed;border-radius:12px;background:#fff}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payments-table-wrap{max-width:100%;overflow:auto;border:1px solid #dce8ed;border-radius:12px;background:#fff}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payments-table{min-width:920px;width:100%}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payment-modal{border-radius:15px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payments-button--primary{background:#007e77;color:#fff;border-color:#007e77}
+@media(max-width:950px){:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payments-summary{flex-wrap:wrap}}
 
 /* Thanh toán: form hoàn tiền / chi tiết giao dịch. */
-.pms-hotel-partner .pms-payments .admin-payments-summary strong {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payments-summary strong {
   font-weight: 750;
   letter-spacing: -0.03em;
 }
-.pms-hotel-partner .pms-payments .admin-payment-modal {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payment-modal {
   color: #284754;
   font-size: 14px;
   line-height: 1.65;
 }
-.pms-hotel-partner .pms-payments .admin-payment-modal-heading h2 {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payment-modal-heading h2 {
   color: #173847;
   font-size: 21px;
   font-weight: 700;
 }
-.pms-hotel-partner .pms-payments .admin-payment-modal-grid label {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payment-modal-grid label {
   color: #4e6b78;
   font-size: 13px;
   font-weight: 600;
 }
-.pms-hotel-partner .pms-payments .admin-payment-modal-footer button {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-payments .admin-payment-modal-footer button {
   font-size: 13px;
   font-weight: 650;
   border-radius: 10px;

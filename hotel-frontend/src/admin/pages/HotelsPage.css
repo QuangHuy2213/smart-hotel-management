@@ -858,46 +858,46 @@ input:not([type="checkbox"]):focus {
 }
 
 /* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-hotels ===== */
-.pms-hotel-partner .pms-hotels .admin-hotels-header{display:flex;flex-wrap:wrap;gap:15px;justify-content:space-between;align-items:center;background:linear-gradient(112deg,#fff 55%,#e6f7f4)}
-.pms-hotel-partner .pms-hotels .admin-hotels-filter{display:flex;flex-wrap:wrap;gap:11px;align-items:end;padding:14px;border:1px solid #dce8ed;border-radius:12px;background:#fff}
-.pms-hotel-partner .pms-hotels .admin-hotels-table-scroll{max-width:100%;overflow:auto;background:#fff;border:1px solid #dce8ed;border-radius:12px}
-.pms-hotel-partner .pms-hotels .admin-hotels-table{min-width:870px;width:100%}
-.pms-hotel-partner .pms-hotels .admin-hotels-identity{display:flex;align-items:center;gap:10px;min-width:210px}
-.pms-hotel-partner .pms-hotels .admin-hotels-identity img{width:62px;height:48px;object-fit:cover;border-radius:8px}
-.pms-hotel-partner .pms-hotels .admin-hotels-services{margin-top:15px;padding:19px;background:#fff;border:1px solid #dce8ed;border-radius:13px}
-.pms-hotel-partner .pms-hotels .admin-hotels-services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
-.pms-hotel-partner .pms-hotels .admin-hotels-service-card{min-width:0;border:1px solid #e0e9ee;border-radius:10px;padding:13px}
-.pms-hotel-partner .pms-hotels .admin-hotels-btn--primary{background:#007c76;border-color:#007c76;color:#fff}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-header{display:flex;flex-wrap:wrap;gap:15px;justify-content:space-between;align-items:center;background:linear-gradient(112deg,#fff 55%,#e6f7f4)}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-filter{display:flex;flex-wrap:wrap;gap:11px;align-items:end;padding:14px;border:1px solid #dce8ed;border-radius:12px;background:#fff}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-table-scroll{max-width:100%;overflow:auto;background:#fff;border:1px solid #dce8ed;border-radius:12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-table{min-width:870px;width:100%}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-identity{display:flex;align-items:center;gap:10px;min-width:210px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-identity img{width:62px;height:48px;object-fit:cover;border-radius:8px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-services{margin-top:15px;padding:19px;background:#fff;border:1px solid #dce8ed;border-radius:13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-service-card{min-width:0;border:1px solid #e0e9ee;border-radius:10px;padding:13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-btn--primary{background:#007c76;border-color:#007c76;color:#fff}
 
 /* Form Thêm / Chỉnh sửa khách sạn: header mềm và trường nhập rõ. */
-.pms-hotel-partner .pms-hotels .admin-hotels-modal {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-modal {
   font-family: 'Nunito Sans', 'Be Vietnam Pro', 'Segoe UI', sans-serif;
   color: #274856;
   border: 1px solid #d7e7e9;
   border-radius: 18px;
   box-shadow: 0 22px 62px #133d5030;
 }
-.pms-hotel-partner .pms-hotels .admin-hotels-modal-heading {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-modal-heading {
   background: linear-gradient(112deg,#fff 50%,#ecf9f6);
   border-bottom: 1px solid #dcebea;
   padding: 20px 24px;
 }
-.pms-hotel-partner .pms-hotels .admin-hotels-modal-heading h2 {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-modal-heading h2 {
   font-size: 22px;
   line-height: 1.38;
   font-weight: 700;
   letter-spacing: -0.025em;
 }
-.pms-hotel-partner .pms-hotels .admin-hotels-edit-form {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-edit-form {
   column-gap: 17px;
   row-gap: 15px;
 }
-.pms-hotel-partner .pms-hotels .admin-hotels-edit-form label {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-edit-form label {
   font-size: 13px;
   font-weight: 600;
   color: #496675;
 }
-.pms-hotel-partner .pms-hotels .admin-hotels-edit-form :is(input, select, textarea) {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-edit-form :is(input, select, textarea) {
   min-height: 44px;
   padding: 11px 13px;
   border: 1px solid #cbdfe5;
@@ -905,60 +905,60 @@ input:not([type="checkbox"]):focus {
   background: white;
   font: 500 13.5px/1.5 'Nunito Sans','Be Vietnam Pro',sans-serif;
 }
-.pms-hotel-partner .pms-hotels .admin-hotels-edit-form :is(input, select, textarea):focus {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-edit-form :is(input, select, textarea):focus {
   outline: 0;
   border-color: #148e84;
   box-shadow: 0 0 0 3px #148e8422;
 }
-.pms-hotel-partner .pms-hotels .admin-hotels-form-actions {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-form-actions {
   border-top: 1px solid #e4eef0;
   padding-top: 15px;
   gap: 10px;
 }
 
 /* Bố cục hai cột cho form Thêm / Sửa khách sạn, không sửa nghiệp vụ. */
-.pms-hotel-partner .pms-hotels .admin-hotels-modal {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-modal {
   width: min(760px, calc(100vw - 28px));
   max-height: calc(100dvh - 34px);
   padding: 24px;
 }
 
-.pms-hotel-partner .pms-hotels .admin-hotels-edit-form {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-edit-form {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
-.pms-hotel-partner .pms-hotels .admin-hotels-edit-form > label:has(
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-edit-form > label:has(
   input[maxlength='180'],
   input[maxlength='255'],
   textarea
 ),
-.pms-hotel-partner .pms-hotels .admin-hotels-edit-form > .admin-hotels-form-actions {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-edit-form > .admin-hotels-form-actions {
   grid-column: 1 / -1;
 }
 
-.pms-hotel-partner .pms-hotels .admin-hotels-edit-form > label {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-edit-form > label {
   min-width: 0;
   gap: 7px;
 }
 
-.pms-hotel-partner .pms-hotels .admin-hotels-modal-heading {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-modal-heading {
   margin: -24px -24px 18px;
   border-radius: 18px 18px 0 0;
 }
 
 @media (max-width: 640px) {
-  .pms-hotel-partner .pms-hotels .admin-hotels-modal {
+  :is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-modal {
     width: min(100%, calc(100vw - 16px));
     padding: 18px;
   }
 
-  .pms-hotel-partner .pms-hotels .admin-hotels-modal-heading {
+  :is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-modal-heading {
     margin: -18px -18px 17px;
   }
 
-  .pms-hotel-partner .pms-hotels .admin-hotels-edit-form {
+  :is(.pms-hotel-partner, .pms-platform-admin) .pms-hotels .admin-hotels-edit-form {
     grid-template-columns: minmax(0, 1fr);
   }
 }

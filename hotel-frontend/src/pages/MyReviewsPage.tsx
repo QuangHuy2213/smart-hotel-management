@@ -239,9 +239,7 @@ export default function MyReviewsPage() {
             <Link to="/my-bookings" className="my-reviews-back">
               ← Đơn đặt phòng
             </Link>
-            <p className="my-reviews-eyebrow">
-              VOYNESTA · NHẬT KÝ TRẢI NGHIỆM
-            </p>
+            
             <h1>Đánh giá của tôi</h1>
             <p>Xem lại và quản lý những trải nghiệm bạn đã chia sẻ.</p>
           </div>

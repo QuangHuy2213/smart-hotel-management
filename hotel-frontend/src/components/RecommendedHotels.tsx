@@ -8,7 +8,8 @@ import {
 import { getProvinces, type Province } from '../services/location.service';
 import { getAdminApiError } from '../admin/services/admin.service';
 import { useAuthStore } from '../stores/auth.store';
-import { BusinessHeading, businessMoney } from './BusinessShared';
+import { businessMoney } from './BusinessShared';
+import '../styles/customer-page-heading.css';
 import { notifyPopup } from './RealtimeToast';
 export default function RecommendedHotels({ compact = false }: { compact?: boolean }) {
   const user = useAuthStore((s) => s.user);
@@ -80,32 +81,41 @@ export default function RecommendedHotels({ compact = false }: { compact?: boole
   if (compact && !loading && !data?.data.length) return null;
   return (
     <section className={`biz-page ${compact ? 'biz-recommend-home' : ''}`}>
-      <BusinessHeading
-        eyebrow="VOYNESTA · KHÁM PHÁ PHÙ HỢP"
-        title={compact ? 'Gợi ý cho chuyến đi của bạn' : 'Khách sạn dành cho bạn'}
-        description={
-          data?.personalized
-            ? 'Lựa chọn dựa trên địa điểm, tiện ích và ngân sách bạn đã quan tâm.'
-            : 'Khám phá khách sạn đang nhận đặt phòng, được xếp hạng theo chất lượng và mức độ quan tâm.'
-        }
-      >
-        {compact ? (
-          <Link to="/recommendations" className="biz-button">
-            Khám phá thêm →
-          </Link>
-        ) : (
-          <>
-            {user?.role === 'CUSTOMER' && (
-              <button onClick={() => void togglePreference()} disabled={busy || loading}>
-                {data?.enabled ? 'Tắt cá nhân hóa' : 'Bật cá nhân hóa'}
+      {!compact && (
+        <nav className="voy-breadcrumb vn-page-breadcrumb" aria-label="Đường dẫn">
+          <Link to="/">Trang chủ</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Gợi ý cho bạn</span>
+        </nav>
+      )}
+      <header className={`biz-heading${compact ? '' : ' vn-page-heading'}`}>
+        <div>
+          <h1>{compact ? 'Gợi ý cho chuyến đi của bạn' : 'Khách sạn dành cho bạn'}</h1>
+          <p>
+            {data?.personalized
+              ? 'Lựa chọn dựa trên địa điểm, tiện ích và ngân sách bạn đã quan tâm.'
+              : 'Khám phá khách sạn đang nhận đặt phòng, được xếp hạng theo chất lượng và mức độ quan tâm.'}
+          </p>
+        </div>
+        <div className="biz-actions">
+          {compact ? (
+            <Link to="/recommendations" className="biz-button">
+              Khám phá thêm →
+            </Link>
+          ) : (
+            <>
+              {user?.role === 'CUSTOMER' && (
+                <button onClick={() => void togglePreference()} disabled={busy || loading}>
+                  {data?.enabled ? 'Tắt cá nhân hóa' : 'Bật cá nhân hóa'}
+                </button>
+              )}
+              <button onClick={() => setReload((v) => v + 1)} disabled={loading}>
+                ↻ Làm mới
               </button>
-            )}
-            <button onClick={() => setReload((v) => v + 1)} disabled={loading}>
-              ↻ Làm mới
-            </button>
-          </>
-        )}
-      </BusinessHeading>
+            </>
+          )}
+        </div>
+      </header>
       {!compact && (
         <form className="biz-filters" onSubmit={submit}>
           <label>
@@ -204,11 +214,11 @@ export default function RecommendedHotels({ compact = false }: { compact?: boole
       {!compact && data && (
         <p className="biz-note">
           {data.note} · {data.personalized
-            ? `Đã sử dụng ${data.signalCount} lượt tương tác để cá nhân hóa.`
+            ? `Đã ghi nhận ${data.signalCount} tín hiệu sở thích từ lịch sử hiện có.`
             : data.enabled
               ? 'Chưa đủ lịch sử, đang gợi ý theo mức độ phổ biến.'
               : 'Đang hiển thị gợi ý phổ biến (cá nhân hóa đã tắt hoặc chưa đăng nhập).'}
-          {' '}Gợi ý được chấm điểm có giải thích từ tối đa 300 khách sạn phù hợp bộ lọc.
+          {' '}Phương pháp: {data.method}. Xét tối đa 300 khách sạn phù hợp bộ lọc.
         </p>
       )}
     </section>

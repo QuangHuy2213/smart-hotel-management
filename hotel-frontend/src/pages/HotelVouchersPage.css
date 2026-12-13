@@ -524,36 +524,53 @@
 }
 
 /* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-vouchers ===== */
-.pms-hotel-partner .pms-vouchers .hv-hero{background:linear-gradient(115deg,#fff 50%,#e5f7f3)}
-.pms-hotel-partner .pms-vouchers .hv-filters{display:flex;flex-wrap:wrap;gap:11px;align-items:end;background:#fff;border:1px solid #dce8ed;padding:14px;border-radius:12px}
-.pms-hotel-partner .pms-vouchers .voy-voucher-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
-.pms-hotel-partner .pms-vouchers .hv-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.pms-hotel-partner .pms-vouchers .hv-metrics>*{min-width:0;background:#fff;border:1px solid #dce8ed;border-radius:12px;padding:14px}
-.pms-hotel-partner .pms-vouchers .hv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,315px),1fr));gap:13px;align-items:start}
-.pms-hotel-partner .pms-vouchers .hv-card{min-width:0;margin:0;padding:17px;border:1px solid #dce8ed;border-radius:13px;background:#fff;box-shadow:0 4px 16px #173b4b08}
-.pms-hotel-partner .pms-vouchers .hv-card-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.pms-hotel-partner .pms-vouchers .hv-code{color:#007e77;font-weight:800}
-.pms-hotel-partner .pms-vouchers .hv-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-@media(max-width:800px){.pms-hotel-partner .pms-vouchers .hv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-hero{background:linear-gradient(115deg,#fff 50%,#e5f7f3)}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-filters{display:flex;flex-wrap:wrap;gap:11px;align-items:end;background:#fff;border:1px solid #dce8ed;padding:14px;border-radius:12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .voy-voucher-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-metrics>*{min-width:0;background:#fff;border:1px solid #dce8ed;border-radius:12px;padding:14px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,315px),1fr));gap:13px;align-items:start}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-card{min-width:0;margin:0;padding:17px;border:1px solid #dce8ed;border-radius:13px;background:#fff;box-shadow:0 4px 16px #173b4b08}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-card-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-code{color:#007e77;font-weight:800}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media(max-width:800px){:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Khuyến mãi: form tạo / sửa voucher. */
-.pms-hotel-partner .pms-vouchers .hv-card h3 {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-card h3 {
   font-size: 16px;
   font-weight: 700;
 }
-.pms-hotel-partner .pms-vouchers .hv-form {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-form {
   line-height: 1.6;
   color: #315361;
 }
-.pms-hotel-partner .pms-vouchers .hv-form label {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-form label {
   font-size: 13px;
   font-weight: 600;
 }
-.pms-hotel-partner .pms-vouchers .hv-form-grid {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-form-grid {
   column-gap: 16px;
   row-gap: 15px;
 }
-.pms-hotel-partner .pms-vouchers .hv-form-actions {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-vouchers .hv-form-actions {
   padding-top: 15px;
   border-top: 1px solid #e3eef0;
 }
+/* Compact voucher cards — scoped to both admin and staff. */
+:is(.pms-hotel-partner,.pms-platform-admin) .pms-page.pms-vouchers .hv-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+:is(.pms-hotel-partner,.pms-platform-admin) .pms-page.pms-vouchers .hv-card{padding:14px;margin:0;max-width:none;min-height:0}
+.hv-page.pms-vouchers .hv-card-top{gap:6px;font-size:12px}
+.hv-page.pms-vouchers .hv-card-top>span:last-child{overflow-wrap:anywhere}
+.hv-page.pms-vouchers .hv-card h2{margin:10px 0 4px;font-size:26px;line-height:1.15;color:#087b74}
+.hv-page.pms-vouchers .hv-card h2 small{display:inline;margin-left:8px;font-size:11px}
+.hv-page.pms-vouchers .hv-card h3{margin:6px 0 9px;font-size:14px;line-height:1.35}
+.hv-page.pms-vouchers .hv-code{padding:5px 8px;border-radius:8px}
+.hv-page.pms-vouchers .hv-code button,.hv-page.pms-vouchers .hv-card footer button{min-height:30px;padding:5px 9px;font-size:12px}
+.hv-page.pms-vouchers .hv-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin:11px 0}
+.hv-page.pms-vouchers .hv-terms>div{display:grid;gap:2px;padding:0;font-size:12px;line-height:1.3;min-width:0}
+.hv-page.pms-vouchers .hv-terms dd{text-align:left;font-size:12px;overflow-wrap:anywhere}
+.hv-page.pms-vouchers .hv-quota{padding:8px 0;gap:3px;font-size:12px}
+.hv-page.pms-vouchers .hv-discount-total{margin:8px 0 0;font-size:12px}
+.hv-page.pms-vouchers .hv-card footer{margin-top:9px;gap:6px}
+.hv-page.pms-vouchers .hv-badge{padding:4px 8px}

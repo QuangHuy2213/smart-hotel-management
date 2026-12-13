@@ -136,7 +136,6 @@ export default function HotelEditForm({
 
         <div className="admin-hotels-modal-heading">
           <div>
-            <p>CHỈNH SỬA KHÁCH SẠN</p>
 
             <h2 id="admin-hotel-edit-title">{hotel.name}</h2>
           </div>

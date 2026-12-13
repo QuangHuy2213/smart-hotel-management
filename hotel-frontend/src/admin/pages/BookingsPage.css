@@ -420,47 +420,66 @@
 }
 
 /* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-bookings ===== */
-.pms-hotel-partner .pms-bookings .admin-bookings-heading{padding:22px 24px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:linear-gradient(120deg,#fff 55%,#e6f7f3);border:1px solid #d5e9e5;border-radius:15px}
-.pms-hotel-partner .pms-bookings .admin-bookings-heading h1{font-size:clamp(23px,2.5vw,30px);color:#103747}
-.pms-hotel-partner .pms-bookings .bchange-page-actions{display:flex;gap:8px;flex-wrap:wrap}
-.pms-hotel-partner .pms-bookings .admin-booking-filters{display:flex;flex-wrap:wrap;align-items:end;gap:11px;padding:13px 16px;background:#fff;border:1px solid #dbe8ee;border-radius:12px;margin:0 0 13px}
-.pms-hotel-partner .pms-bookings .admin-booking-filters label{flex:1 1 170px;display:grid;gap:5px;color:#476473;font-weight:700}
-.pms-hotel-partner .pms-bookings .admin-booking-filters label:first-child{flex:2 1 250px}
-.pms-hotel-partner .pms-bookings .admin-booking-filters input,.pms-hotel-partner .pms-bookings .admin-booking-filters select{min-height:40px;padding:9px 11px}
-.pms-hotel-partner .pms-bookings .pms-booking-columns{display:grid;grid-template-columns:minmax(0,1fr)minmax(230px,265px);align-items:start;gap:13px}
-.pms-hotel-partner .pms-bookings .pms-booking-table-area{min-width:0}
-.pms-hotel-partner .pms-bookings .admin-booking-table-scroll{max-width:100%;overflow:auto;border:1px solid #dbe8ee;border-radius:12px;background:#fff}
-.pms-hotel-partner .pms-bookings .admin-booking-table{width:100%;min-width:900px;border-collapse:collapse}
-.pms-hotel-partner .pms-bookings .admin-booking-table th{white-space:nowrap;background:#edf5f8;color:#456674}
-.pms-hotel-partner .pms-bookings .admin-booking-table td{vertical-align:middle}
-.pms-hotel-partner .pms-bookings .pms-booking-side{padding:18px;border-radius:13px;border:1px solid #dbe8ee;background:#fff;position:sticky;top:75px}
-.pms-hotel-partner .pms-bookings .pms-booking-side h3{font-size:14px;margin:0 0 12px}
-.pms-hotel-partner .pms-bookings .pms-booking-side p{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf2f5;margin:0;color:#516f7a}
-.pms-hotel-partner .pms-bookings .pms-booking-side p strong{color:#0f4347}
-.pms-hotel-partner .pms-bookings .pms-booking-side button{width:100%;padding:10px;border-radius:9px;background:#e8f6f3;color:#006e68;border:1px solid #b8ddd5}
-.pms-hotel-partner .pms-bookings .admin-booking-total{border-radius:12px;border:1px solid #dbe8ee;background:#fff;padding:16px;margin-bottom:14px}
-.pms-hotel-partner .pms-bookings .admin-booking-pagination{display:flex;justify-content:center;gap:12px;padding:13px}
-.pms-hotel-partner .pms-bookings .admin-booking-detail{margin-top:15px;scroll-margin-top:75px}
-@media(max-width:1200px){.pms-hotel-partner .pms-bookings .pms-booking-columns{grid-template-columns:1fr}.pms-hotel-partner .pms-bookings .pms-booking-side{position:static}}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-bookings-heading{padding:22px 24px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:linear-gradient(120deg,#fff 55%,#e6f7f3);border:1px solid #d5e9e5;border-radius:15px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-bookings-heading h1{font-size:clamp(23px,2.5vw,30px);color:#103747}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .bchange-page-actions{display:flex;gap:8px;flex-wrap:wrap}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-filters{display:flex;flex-wrap:wrap;align-items:end;gap:11px;padding:13px 16px;background:#fff;border:1px solid #dbe8ee;border-radius:12px;margin:0 0 13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-filters label{flex:1 1 170px;display:grid;gap:5px;color:#476473;font-weight:700}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-filters label:first-child{flex:2 1 250px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-filters input,:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-filters select{min-height:40px;padding:9px 11px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pms-booking-columns{display:grid;grid-template-columns:minmax(0,1fr)minmax(230px,265px);align-items:start;gap:13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pms-booking-table-area{min-width:0}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-table-scroll{max-width:100%;overflow:auto;border:1px solid #dbe8ee;border-radius:12px;background:#fff}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-table{width:100%;min-width:900px;border-collapse:collapse}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-table th{white-space:nowrap;background:#edf5f8;color:#456674}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-table td{vertical-align:middle}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pms-booking-side{padding:18px;border-radius:13px;border:1px solid #dbe8ee;background:#fff;position:sticky;top:75px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pms-booking-side h3{font-size:14px;margin:0 0 12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pms-booking-side p{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf2f5;margin:0;color:#516f7a}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pms-booking-side p strong{color:#0f4347}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pms-booking-side button{width:100%;padding:10px;border-radius:9px;background:#e8f6f3;color:#006e68;border:1px solid #b8ddd5}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-total{border-radius:12px;border:1px solid #dbe8ee;background:#fff;padding:16px;margin-bottom:14px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-pagination{display:flex;justify-content:center;gap:12px;padding:13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-detail{margin-top:15px;scroll-margin-top:75px}
+@media(max-width:1200px){:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pms-booking-columns{grid-template-columns:1fr}:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pms-booking-side{position:static}}
 
 /* Chữ booking và panel thao tác giữ nhịp với thiết kế PMS. */
-.pms-hotel-partner .pms-bookings .pm-bookings-kpi > span {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pm-bookings-kpi > span {
   font-size: 12px;
   font-weight: 650;
   text-transform: none;
 }
-.pms-hotel-partner .pms-bookings .pm-bookings-kpi > strong {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pm-bookings-kpi > strong {
   font-size: 30px;
   font-weight: 750;
 }
-.pms-hotel-partner .pms-bookings .admin-booking-table td {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-table td {
   font-size: 12.5px;
   line-height: 1.6;
 }
-.pms-hotel-partner .pms-bookings .admin-booking-table td strong {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .admin-booking-table td strong {
   font-weight: 650;
 }
-.pms-hotel-partner .pms-bookings .pm-bookings-side-card h3 {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-bookings .pm-bookings-side-card h3 {
   font-size: 15px;
   font-weight: 700;
+}
+
+.admin-booking-product-name {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-booking-product-name strong {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.admin-booking-product-name small {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: normal;
 }

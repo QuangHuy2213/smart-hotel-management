@@ -240,7 +240,6 @@ export function PopupDialog({
       >
         <header className="sh-popup-heading">
           <div>
-            <span>VOYNESTA</span>
             <h2>{title}</h2>
           </div>
           <button

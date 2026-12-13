@@ -150,7 +150,7 @@ export default function AccountPage() {
     <main className="gx-page gx-page--customer">
       <header className="gx-heading">
         <div>
-          <p className="gx-eyebrow">VOYNESTA · TÀI KHOẢN CỦA BẠN</p>
+          
           <h1>Hồ sơ & tùy chọn</h1>
           <p>Quản lý thông tin cá nhân, người đi cùng và bảo mật tài khoản.</p>
         </div>

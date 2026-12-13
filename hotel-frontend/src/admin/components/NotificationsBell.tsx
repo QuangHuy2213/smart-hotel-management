@@ -68,6 +68,12 @@ function getNotificationRoute(notification: AdminNotification): {
     };
   const normalizedType = notification.type.toUpperCase();
 
+  const bookingId = notification.data?.bookingId;
+  if (typeof bookingId === 'string' && bookingId && (normalizedType.includes('BOOKING') || normalizedType.includes('PAYMENT'))) {
+    const page = useAuthStore.getState().user?.role === 'STAFF' ? 'rooms' : 'bookings';
+    return { path: `${managementPath(page)}?bookingId=${encodeURIComponent(bookingId)}`, label: 'Mở chi tiết đơn đặt phòng' };
+  }
+
   if (normalizedType.includes('PAYMENT')) {
     return {
       path: managementPath('payments'),

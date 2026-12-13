@@ -168,6 +168,7 @@ export type DistrictWhereInput = {
   name?: Prisma.StringFilter<"District"> | string
   province?: Prisma.XOR<Prisma.ProvinceScalarRelationFilter, Prisma.ProvinceWhereInput>
   hotels?: Prisma.HotelListRelationFilter
+  destinations?: Prisma.DestinationListRelationFilter
 }
 
 export type DistrictOrderByWithRelationInput = {
@@ -176,6 +177,7 @@ export type DistrictOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   province?: Prisma.ProvinceOrderByWithRelationInput
   hotels?: Prisma.HotelOrderByRelationAggregateInput
+  destinations?: Prisma.DestinationOrderByRelationAggregateInput
 }
 
 export type DistrictWhereUniqueInput = Prisma.AtLeast<{
@@ -188,6 +190,7 @@ export type DistrictWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"District"> | string
   province?: Prisma.XOR<Prisma.ProvinceScalarRelationFilter, Prisma.ProvinceWhereInput>
   hotels?: Prisma.HotelListRelationFilter
+  destinations?: Prisma.DestinationListRelationFilter
 }, "code" | "code_provinceCode">
 
 export type DistrictOrderByWithAggregationInput = {
@@ -213,6 +216,7 @@ export type DistrictCreateInput = {
   name: string
   province: Prisma.ProvinceCreateNestedOneWithoutDistrictsInput
   hotels?: Prisma.HotelCreateNestedManyWithoutDistrictInput
+  destinations?: Prisma.DestinationCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictUncheckedCreateInput = {
@@ -220,6 +224,7 @@ export type DistrictUncheckedCreateInput = {
   provinceCode: string
   name: string
   hotels?: Prisma.HotelUncheckedCreateNestedManyWithoutDistrictInput
+  destinations?: Prisma.DestinationUncheckedCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictUpdateInput = {
@@ -227,6 +232,7 @@ export type DistrictUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   province?: Prisma.ProvinceUpdateOneRequiredWithoutDistrictsNestedInput
   hotels?: Prisma.HotelUpdateManyWithoutDistrictNestedInput
+  destinations?: Prisma.DestinationUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictUncheckedUpdateInput = {
@@ -234,6 +240,7 @@ export type DistrictUncheckedUpdateInput = {
   provinceCode?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   hotels?: Prisma.HotelUncheckedUpdateManyWithoutDistrictNestedInput
+  destinations?: Prisma.DestinationUncheckedUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictCreateManyInput = {
@@ -289,6 +296,11 @@ export type DistrictMinOrderByAggregateInput = {
 export type DistrictScalarRelationFilter = {
   is?: Prisma.DistrictWhereInput
   isNot?: Prisma.DistrictWhereInput
+}
+
+export type DistrictNullableScalarRelationFilter = {
+  is?: Prisma.DistrictWhereInput | null
+  isNot?: Prisma.DistrictWhereInput | null
 }
 
 export type DistrictCreateNestedManyWithoutProvinceInput = {
@@ -347,16 +359,34 @@ export type DistrictUpdateOneRequiredWithoutHotelsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.DistrictUpdateToOneWithWhereWithoutHotelsInput, Prisma.DistrictUpdateWithoutHotelsInput>, Prisma.DistrictUncheckedUpdateWithoutHotelsInput>
 }
 
+export type DistrictCreateNestedOneWithoutDestinationsInput = {
+  create?: Prisma.XOR<Prisma.DistrictCreateWithoutDestinationsInput, Prisma.DistrictUncheckedCreateWithoutDestinationsInput>
+  connectOrCreate?: Prisma.DistrictCreateOrConnectWithoutDestinationsInput
+  connect?: Prisma.DistrictWhereUniqueInput
+}
+
+export type DistrictUpdateOneWithoutDestinationsNestedInput = {
+  create?: Prisma.XOR<Prisma.DistrictCreateWithoutDestinationsInput, Prisma.DistrictUncheckedCreateWithoutDestinationsInput>
+  connectOrCreate?: Prisma.DistrictCreateOrConnectWithoutDestinationsInput
+  upsert?: Prisma.DistrictUpsertWithoutDestinationsInput
+  disconnect?: Prisma.DistrictWhereInput | boolean
+  delete?: Prisma.DistrictWhereInput | boolean
+  connect?: Prisma.DistrictWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DistrictUpdateToOneWithWhereWithoutDestinationsInput, Prisma.DistrictUpdateWithoutDestinationsInput>, Prisma.DistrictUncheckedUpdateWithoutDestinationsInput>
+}
+
 export type DistrictCreateWithoutProvinceInput = {
   code: string
   name: string
   hotels?: Prisma.HotelCreateNestedManyWithoutDistrictInput
+  destinations?: Prisma.DestinationCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictUncheckedCreateWithoutProvinceInput = {
   code: string
   name: string
   hotels?: Prisma.HotelUncheckedCreateNestedManyWithoutDistrictInput
+  destinations?: Prisma.DestinationUncheckedCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictCreateOrConnectWithoutProvinceInput = {
@@ -398,12 +428,14 @@ export type DistrictCreateWithoutHotelsInput = {
   code: string
   name: string
   province: Prisma.ProvinceCreateNestedOneWithoutDistrictsInput
+  destinations?: Prisma.DestinationCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictUncheckedCreateWithoutHotelsInput = {
   code: string
   provinceCode: string
   name: string
+  destinations?: Prisma.DestinationUncheckedCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictCreateOrConnectWithoutHotelsInput = {
@@ -426,12 +458,58 @@ export type DistrictUpdateWithoutHotelsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   province?: Prisma.ProvinceUpdateOneRequiredWithoutDistrictsNestedInput
+  destinations?: Prisma.DestinationUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictUncheckedUpdateWithoutHotelsInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   provinceCode?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  destinations?: Prisma.DestinationUncheckedUpdateManyWithoutDistrictNestedInput
+}
+
+export type DistrictCreateWithoutDestinationsInput = {
+  code: string
+  name: string
+  province: Prisma.ProvinceCreateNestedOneWithoutDistrictsInput
+  hotels?: Prisma.HotelCreateNestedManyWithoutDistrictInput
+}
+
+export type DistrictUncheckedCreateWithoutDestinationsInput = {
+  code: string
+  provinceCode: string
+  name: string
+  hotels?: Prisma.HotelUncheckedCreateNestedManyWithoutDistrictInput
+}
+
+export type DistrictCreateOrConnectWithoutDestinationsInput = {
+  where: Prisma.DistrictWhereUniqueInput
+  create: Prisma.XOR<Prisma.DistrictCreateWithoutDestinationsInput, Prisma.DistrictUncheckedCreateWithoutDestinationsInput>
+}
+
+export type DistrictUpsertWithoutDestinationsInput = {
+  update: Prisma.XOR<Prisma.DistrictUpdateWithoutDestinationsInput, Prisma.DistrictUncheckedUpdateWithoutDestinationsInput>
+  create: Prisma.XOR<Prisma.DistrictCreateWithoutDestinationsInput, Prisma.DistrictUncheckedCreateWithoutDestinationsInput>
+  where?: Prisma.DistrictWhereInput
+}
+
+export type DistrictUpdateToOneWithWhereWithoutDestinationsInput = {
+  where?: Prisma.DistrictWhereInput
+  data: Prisma.XOR<Prisma.DistrictUpdateWithoutDestinationsInput, Prisma.DistrictUncheckedUpdateWithoutDestinationsInput>
+}
+
+export type DistrictUpdateWithoutDestinationsInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  province?: Prisma.ProvinceUpdateOneRequiredWithoutDistrictsNestedInput
+  hotels?: Prisma.HotelUpdateManyWithoutDistrictNestedInput
+}
+
+export type DistrictUncheckedUpdateWithoutDestinationsInput = {
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  provinceCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  hotels?: Prisma.HotelUncheckedUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictCreateManyProvinceInput = {
@@ -443,12 +521,14 @@ export type DistrictUpdateWithoutProvinceInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   hotels?: Prisma.HotelUpdateManyWithoutDistrictNestedInput
+  destinations?: Prisma.DestinationUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictUncheckedUpdateWithoutProvinceInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   hotels?: Prisma.HotelUncheckedUpdateManyWithoutDistrictNestedInput
+  destinations?: Prisma.DestinationUncheckedUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictUncheckedUpdateManyWithoutProvinceInput = {
@@ -463,10 +543,12 @@ export type DistrictUncheckedUpdateManyWithoutProvinceInput = {
 
 export type DistrictCountOutputType = {
   hotels: number
+  destinations: number
 }
 
 export type DistrictCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   hotels?: boolean | DistrictCountOutputTypeCountHotelsArgs
+  destinations?: boolean | DistrictCountOutputTypeCountDestinationsArgs
 }
 
 /**
@@ -486,6 +568,13 @@ export type DistrictCountOutputTypeCountHotelsArgs<ExtArgs extends runtime.Types
   where?: Prisma.HotelWhereInput
 }
 
+/**
+ * DistrictCountOutputType without action
+ */
+export type DistrictCountOutputTypeCountDestinationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.DestinationWhereInput
+}
+
 
 export type DistrictSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   code?: boolean
@@ -493,6 +582,7 @@ export type DistrictSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name?: boolean
   province?: boolean | Prisma.ProvinceDefaultArgs<ExtArgs>
   hotels?: boolean | Prisma.District$hotelsArgs<ExtArgs>
+  destinations?: boolean | Prisma.District$destinationsArgs<ExtArgs>
   _count?: boolean | Prisma.DistrictCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["district"]>
 
@@ -520,6 +610,7 @@ export type DistrictOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type DistrictInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   province?: boolean | Prisma.ProvinceDefaultArgs<ExtArgs>
   hotels?: boolean | Prisma.District$hotelsArgs<ExtArgs>
+  destinations?: boolean | Prisma.District$destinationsArgs<ExtArgs>
   _count?: boolean | Prisma.DistrictCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DistrictIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -534,6 +625,7 @@ export type $DistrictPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     province: Prisma.$ProvincePayload<ExtArgs>
     hotels: Prisma.$HotelPayload<ExtArgs>[]
+    destinations: Prisma.$DestinationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     code: string
@@ -935,6 +1027,7 @@ export interface Prisma__DistrictClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   province<T extends Prisma.ProvinceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProvinceDefaultArgs<ExtArgs>>): Prisma.Prisma__ProvinceClient<runtime.Types.Result.GetResult<Prisma.$ProvincePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   hotels<T extends Prisma.District$hotelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.District$hotelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HotelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  destinations<T extends Prisma.District$destinationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.District$destinationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DestinationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1389,6 +1482,30 @@ export type District$hotelsArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.HotelScalarFieldEnum | Prisma.HotelScalarFieldEnum[]
+}
+
+/**
+ * District.destinations
+ */
+export type District$destinationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Destination
+   */
+  select?: Prisma.DestinationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Destination
+   */
+  omit?: Prisma.DestinationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DestinationInclude<ExtArgs> | null
+  where?: Prisma.DestinationWhereInput
+  orderBy?: Prisma.DestinationOrderByWithRelationInput | Prisma.DestinationOrderByWithRelationInput[]
+  cursor?: Prisma.DestinationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.DestinationScalarFieldEnum | Prisma.DestinationScalarFieldEnum[]
 }
 
 /**

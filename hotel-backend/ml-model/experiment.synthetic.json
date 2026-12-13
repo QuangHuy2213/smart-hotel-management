@@ -1,0 +1,43 @@
+{
+  "source": "synthetic",
+  "status": "ok",
+  "totalEvents": 1800,
+  "trainEvents": 1500,
+  "testEvents": 300,
+  "users": 100,
+  "hotels": 40,
+  "positivePairs": 600,
+  "dimensions": 16,
+  "evaluatedUsers": 100,
+  "k": 5,
+  "coldItemPairsExcluded": 0,
+  "cutoff": "2025-01-21T00:00:00+00:00",
+  "protocol": "Synthetic catalog; global chronological holdout; warm candidates excluding seen; hybrid = equal content cosine + SVD cosine (not production hybrid).",
+  "metrics": {
+    "popularity": {
+      "precision": 0.03600000000000001,
+      "recall": 0.18,
+      "ndcg": 0.1005747665946241,
+      "hitRate": 0.18
+    },
+    "content": {
+      "precision": 0.13799999999999982,
+      "recall": 0.69,
+      "ndcg": 0.4432638106733279,
+      "hitRate": 0.69
+    },
+    "svd": {
+      "precision": 0.13199999999999984,
+      "recall": 0.66,
+      "ndcg": 0.3745444714621211,
+      "hitRate": 0.66
+    },
+    "hybrid": {
+      "precision": 0.14199999999999982,
+      "recall": 0.71,
+      "ndcg": 0.4250472204984241,
+      "hitRate": 0.71
+    }
+  },
+  "seed": 42
+}

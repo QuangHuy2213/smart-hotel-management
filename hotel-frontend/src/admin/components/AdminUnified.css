@@ -1,0 +1,180 @@
+/* ADMIN presentation only. Shared STAFF palette comes from PartnerLayout/PmsUnified. */
+body .admin-layout.pms-platform-admin { --sh-blue: #007f7c; --hotel-blue: #007f7c; --hotel-blue-dark: #006864; --sh-soft: #e1f2ee; }
+body .pms-platform-admin .admin-page-content > :is(main,.biz-page) { min-width:0; max-width:1560px; }
+body .pms-platform-admin .admin-page-content :is(.admin-dashboard-heading,.admin-reviews-heading,.admin-notifications-heading,.hd-admin-heading) { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; margin:0 0 16px; padding:20px 24px; border:1px solid #d4e8e5; border-radius:15px; background:linear-gradient(110deg,#fff 50%,#eaf7f5); box-shadow:0 6px 18px #0d344809; color:#173848; }
+body .pms-platform-admin .admin-dashboard-heading::after { content:none; }
+body .pms-platform-admin .admin-page-content :is(.admin-dashboard-heading,.admin-reviews-heading,.admin-notifications-heading,.hd-admin-heading) h1 { color:#173848; font-size:clamp(23px,2vw,30px); margin:0 0 6px; }
+body .pms-platform-admin .admin-dashboard-subtitle {color:#56717d;}
+body .pms-platform-admin .admin-page-content :is(.admin-dashboard-refresh,.admin-reviews-button,.admin-notifications-button,.hd-button:not(.hd-button-light)) { background:#007f7c; color:#fff; border:1px solid #007f7c; border-radius:9px; min-height:39px; }
+body .pms-platform-admin .admin-page-content :is(.admin-dashboard-panel,.admin-reviews-panel,.admin-notifications-panel,.ml-dashboard,.hd-admin-table,.admin-dashboard-metric) { background:#fff; border:1px solid #dce8ed; border-radius:14px; box-shadow:0 5px 20px #173a4a09; min-width:0; }
+body .pms-platform-admin .admin-dashboard-metric strong {color:#087e74;}
+body .pms-platform-admin .admin-page-content :is(.admin-reviews-panel,.hd-admin-table) {overflow-x:auto;}
+body .admin-layout.pms-platform-admin .admin-page-content :is(.pms-bookings .pms-booking-columns,.pms-support .bsp-workspace,.pms-emails .pms-email-workspace) {grid-template-columns:minmax(0,1fr);}
+body .pms-platform-admin .pms-support .bsp-inbox {max-width:none;}
+body .pms-platform-admin .pms-page :is(.bsp-ticket,.gx-card) {overflow-wrap:anywhere;}
+body .pms-platform-admin .pms-page :is(.bsp-ticket,.gx-card) :is(h2,h3) {color:#173848;}
+body .pms-platform-admin .pms-page .ml-dashboard {margin:16px 0;}
+body .pms-platform-admin .pms-page .ml-stats strong {color:#087e74;}
+/* Legacy dialogs already have focus/escape handling; retain behavior, unify appearance. */
+body:has(.pms-platform-admin) :is(.admin-payment-modal,.admin-reviews-modal,.admin-notifications-modal) { font-family:'Nunito Sans','Be Vietnam Pro','Segoe UI',sans-serif; color:#254653; border:1px solid #d6e5e8; border-radius:18px; box-shadow:0 24px 70px #103c4d32; max-height:calc(100dvh - 32px); }
+body:has(.pms-platform-admin) :is(.admin-payment-modal-heading,.admin-reviews-modal-heading,.admin-notifications-modal-header) {background:linear-gradient(105deg,#fff 54%,#e9f8f5); border-bottom:1px solid #dbe9e9; color:#173848;}
+body:has(.pms-platform-admin) :is(.admin-payment-modal-heading,.admin-reviews-modal-heading,.admin-notifications-modal-header) h2 {color:#173848;}
+body:has(.pms-platform-admin) :is(.admin-payment-modal-close,.admin-reviews-modal-close,.admin-notifications-modal-close) {background:#f0f6f7;color:#486771;border:1px solid #dbe9e9;border-radius:50%;}
+body:has(.pms-platform-admin) .sh-popup-dialog:has(.admin-settlement-popup,.admin-support-popup,.admin-hotels-services) {width:min(1060px,calc(100vw - 32px));max-width:1060px;}
+body:has(.pms-platform-admin) .sh-popup-dialog:has(.admin-gx-detail) {width:min(820px,calc(100vw - 32px));max-width:820px;}
+body:has(.pms-platform-admin) .sh-popup-body :is(.admin-gx-detail,.admin-settlement-popup .settlement-detail,.admin-support-popup .bsp-thread,.admin-hotels-services) {margin:0; min-width:0; border:0; box-shadow:none; background:#fff; padding:0;}
+body:has(.pms-platform-admin) .admin-gx-detail {display:grid; gap:12px;}
+body:has(.pms-platform-admin) .admin-gx-detail :is(h3,p) {margin:0; overflow-wrap:anywhere;}
+body:has(.pms-platform-admin) .admin-gx-detail .gx-money-grid {background:#f1f8f6; border-color:#dceae7;}
+body:has(.pms-platform-admin) .admin-gx-detail .gx-transfers {min-width:0;}
+body:has(.pms-platform-admin) .admin-support-popup .bsp-messages {background:#f4f8f9;max-height:min(45vh,480px);overflow:auto;}
+body:has(.pms-platform-admin) .admin-settlement-popup .finance-table-wrap {max-width:100%;overflow:auto;}
+body:has(.pms-platform-admin) .admin-settlement-popup :is(.finance-filters,.settlement-detail) {min-width:0;}
+body:has(.pms-platform-admin) .admin-settlement-popup button {min-height:38px;}
+@media(max-width:680px){body .pms-platform-admin .admin-page-content :is(.admin-dashboard-heading,.admin-reviews-heading,.admin-notifications-heading,.hd-admin-heading){padding:16px;}body:has(.pms-platform-admin) .sh-popup-dialog:has(.admin-settlement-popup,.admin-support-popup,.admin-gx-detail,.admin-hotels-services){width:calc(100vw - 16px);max-width:calc(100vw - 16px);}}
+
+body:has(.pms-platform-admin) .sh-popup-body .admin-hotels-services-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:12px;}
+body:has(.pms-platform-admin) .sh-popup-body .admin-hotels-service-card {min-width:0;border:1px solid #e0e9ee;border-radius:10px;padding:13px;}
+body:has(.pms-platform-admin) .admin-settlement-popup button.finance-primary {background:#007f7c;border-color:#007f7c;color:white;}
+body:has(.pms-platform-admin) .sh-popup-body > .biz-panel {margin:0;box-shadow:none;border:0;}
+body .pms-platform-admin .admin-notifications-stats > div {border:1px solid #dce8ed;background:#fff;border-radius:13px;}
+body .pms-platform-admin .admin-notifications-stats strong {color:#087e74;}
+body .pms-platform-admin .admin-page-content .admin-dashboard-metric {color:#173848;}
+
+.admin-hotel-profile {display:grid;gap:16px;min-width:0;}
+.admin-hotel-profile > img {width:100%;height:210px;object-fit:cover;border-radius:12px;}
+.admin-hotel-profile-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;}
+.admin-hotel-profile-grid > div {padding:12px;background:#f4f9f8;border:1px solid #dce8e7;border-radius:10px;min-width:0;}
+.admin-hotel-profile-grid dt {font-size:12px;color:#56717d;}
+.admin-hotel-profile-grid dd {margin:6px 0 0;font-weight:600;color:#173848;white-space:pre-wrap;overflow-wrap:anywhere;}
+.admin-hotel-profile-wide {grid-column:1/-1;}
+@media(max-width:480px){.admin-hotel-profile-grid{grid-template-columns:1fr;}}
+
+/* ADMIN V2 — one presentation contract for every management route.
+   Scope to the ADMIN layout, not a page-specific pms class. No role changes. */
+body .admin-layout.management-clean:not(.partner-layout) {
+  --admin-v2-ink:#163b49; --admin-v2-muted:#526d78;
+  --admin-v2-accent:#087f76; --admin-v2-border:#dce8e7;
+  --sh-blue:#087f76; --hotel-blue:#087f76; --hotel-blue-dark:#006963;
+  background:#eff5f5; color:var(--admin-v2-ink);
+}
+body .admin-layout.management-clean:not(.partner-layout) .admin-main-wrapper,
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content {background:#eff5f5; min-width:0;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content > :is(main,.biz-page,.finance-workspace),
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content > .finance-workspace > main {
+  box-sizing:border-box; width:100%; max-width:1560px; min-width:0;
+  margin:0 auto; padding:20px 24px 32px; background:transparent;
+}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content > .finance-workspace > main {padding:0;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-nav-link:is(.admin-nav-link--active,[aria-current="page"]) {
+  color:#006f68; background:#e0f2ee; border-color:transparent; box-shadow:inset 3px 0 #087f76;
+}
+body .admin-layout.management-clean:not(.partner-layout) .admin-nav-link:is(.admin-nav-link--active,[aria-current="page"]) svg {color:#087f76;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-nav-link:is(.admin-nav-link--active,[aria-current="page"])::after {background:#087f76;}
+body .admin-layout.management-clean:not(.partner-layout) .management-group-toggle.is-current,
+body .admin-layout.management-clean:not(.partner-layout) .admin-role-badge,
+body .admin-layout.management-clean:not(.partner-layout) .admin-account-avatar {color:#006f68;background:#e5f4f0;border-color:#d2e8e3;}
+
+/* Apply the exact same title card to all main headings, including nested finance views. */
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(main,.biz-page) > :is(.admin-dashboard-heading,.admin-bookings-heading,.admin-booking-heading,.admin-hotels-header,.admin-payments-heading,.finance-heading,.settlement-heading,.gx-heading,.bsp-heading,.biz-heading,.hv-hero,.admin-reviews-heading,.admin-notifications-heading,.hd-admin-heading,.admin-rt-heading,.admin-rooms-heading,.hotel-work-heading) {
+  display:flex !important; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:14px; box-sizing:border-box; width:100%; min-width:0; min-height:100px;
+  margin:0 0 18px !important; padding:20px 24px !important;
+  border:1px solid #d4e8e5 !important; border-radius:15px !important;
+  background:linear-gradient(110deg,#fff 55%,#eaf7f4) !important;
+  box-shadow:0 4px 16px #163b4908; color:#163b49;
+}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(main,.biz-page) > :is(.admin-dashboard-heading,.admin-bookings-heading,.admin-booking-heading,.admin-hotels-header,.admin-payments-heading,.finance-heading,.settlement-heading,.gx-heading,.bsp-heading,.biz-heading,.hv-hero,.admin-reviews-heading,.admin-notifications-heading,.hd-admin-heading,.admin-rt-heading,.admin-rooms-heading,.hotel-work-heading) > div:first-child {flex:1 1 260px; min-width:0;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(main,.biz-page) > :is(.admin-dashboard-heading,.admin-bookings-heading,.admin-booking-heading,.admin-hotels-header,.admin-payments-heading,.finance-heading,.settlement-heading,.gx-heading,.bsp-heading,.biz-heading,.hv-hero,.admin-reviews-heading,.admin-notifications-heading,.hd-admin-heading,.admin-rt-heading,.admin-rooms-heading,.hotel-work-heading) h1 {
+  margin:0 0 6px !important; color:#163b49 !important; font-size:clamp(22px,2vw,29px) !important;
+  font-weight:750; line-height:1.3; letter-spacing:-.025em; overflow-wrap:anywhere;
+}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(main,.biz-page) > :is(.admin-dashboard-heading,.admin-bookings-heading,.admin-booking-heading,.admin-hotels-header,.admin-payments-heading,.finance-heading,.settlement-heading,.gx-heading,.bsp-heading,.biz-heading,.hv-hero,.admin-reviews-heading,.admin-notifications-heading,.hd-admin-heading,.admin-rt-heading,.admin-rooms-heading,.hotel-work-heading) > div:first-child > :is(p,span):not([class*="eyebrow"]) {color:#526d78; font-size:13px; line-height:1.6; margin:0;}
+/* Redundant overlines, including legacy VOYNESTA MANAGEMENT / business branding. Keep sidebar and legal documents. */
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(main,.biz-page) > :is(header,.admin-hotels-header) [class*="eyebrow"],
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(main,.biz-page) > :is(header,.admin-hotels-header) [class*="overline"],
+body:has(.admin-layout.management-clean:not(.partner-layout)) :is(.admin-payment-modal-heading,.admin-reviews-modal-heading,.admin-notifications-modal-header,.sh-popup-heading) [class*="eyebrow"] {display:none !important;}
+
+/* Filters: actual controls must not fall back to native unstyled buttons. */
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.admin-booking-filters,.admin-payments-filters,.admin-hotels-filter,.finance-filters,.biz-filters,.bsp-filters,.gx-toolbar,.hv-filters,.admin-reviews-filters,.admin-notifications-filters,.admin-rt-filters,.admin-rooms-filters,.room-board-filters) {
+  display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; min-width:0;
+  padding:15px 16px; margin:0 0 16px; border:1px solid #dce8e7; border-radius:12px; background:#fff;
+}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.admin-booking-filters,.admin-payments-filters,.admin-hotels-filter,.finance-filters,.biz-filters,.bsp-filters,.gx-toolbar,.hv-filters,.admin-reviews-filters,.admin-notifications-filters,.admin-rt-filters,.admin-rooms-filters,.room-board-filters) > label {display:flex; flex-direction:column; gap:6px; flex:1 1 155px; min-width:0; margin:0; color:#3d5965; font-size:12px; font-weight:650;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.admin-booking-filters,.admin-payments-filters,.admin-hotels-filter,.bsp-filters) > label:first-child {flex:2 1 240px;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.admin-booking-filters,.admin-payments-filters,.admin-hotels-filter,.finance-filters,.biz-filters,.bsp-filters,.gx-toolbar,.hv-filters,.admin-reviews-filters,.admin-notifications-filters,.admin-rt-filters,.admin-rooms-filters,.room-board-filters) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {box-sizing:border-box; width:100%; min-width:0; min-height:42px; margin:0; padding:9px 12px; border:1px solid #cedfdf; border-radius:9px; background:#fff; color:#284853; font:inherit; font-size:13px; font-weight:500;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.bchange-page-actions,.bsp-actions,.biz-actions,.business-actions,.admin-reviews-filter-actions,.admin-payments-filter-actions) {display:flex; align-items:center; flex-wrap:wrap; gap:8px;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.bchange-page-actions,.bsp-actions,.biz-actions,.business-actions,.admin-reviews-filter-actions,.admin-payments-filter-actions,.finance-heading,.admin-bookings-heading,.admin-payments-heading,.admin-hotels-header,.gx-heading,.bsp-heading,.biz-heading,.hv-hero,.hd-admin-heading) button:not([class*="danger"]),
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.admin-booking-filters,.admin-payments-filters,.admin-hotels-filter,.finance-filters,.biz-filters,.bsp-filters,.gx-toolbar,.hv-filters,.admin-reviews-filters,.admin-notifications-filters,.admin-rt-filters) button:not([class*="danger"]) {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; box-sizing:border-box;
+  min-height:42px; padding:9px 15px; border:1px solid #d0e2e0; border-radius:9px;
+  background:#fff; color:#265762; font:inherit; font-size:12.5px; font-weight:650; white-space:normal; cursor:pointer;
+}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(button[type="submit"],.admin-booking-view-btn,.admin-booking-detail-button,.admin-booking-table button,.admin-bookings-button--primary,.admin-payments-button--primary,.finance-primary,.biz-primary,.bsp-primary,.gx-primary,.admin-hotels-btn--primary,.admin-reviews-button--primary,.admin-notifications-button--primary,.bchange-page-actions > button:first-child):not([class*="danger"]) {
+  background:#087f76 !important; color:white !important; border-color:#087f76 !important; border-radius:9px; font-weight:650;
+}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content button:disabled {opacity:.55; cursor:not-allowed;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(button,input,select,textarea,a):focus-visible {outline:2px solid #4db5a6;outline-offset:2px;}
+
+/* Consistent statistics. Labels, values and notes remain in one card. */
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.pms-stats,.bsp-stats,.voy-partner-metrics,.admin-dashboard-metrics,.admin-notifications-stats,.finance-cards,.biz-metrics,.hv-metrics) {
+  display:grid !important; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:12px;
+  align-items:stretch; width:100%; min-width:0; margin:0 0 18px;
+}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.pms-stats,.bsp-stats,.voy-partner-metrics,.admin-dashboard-metrics,.admin-notifications-stats,.finance-cards,.biz-metrics,.hv-metrics) > :is(article,div,button) {
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:8px;
+  box-sizing:border-box; min-width:0; min-height:108px; padding:15px 17px; text-align:left;
+  border:1px solid #dce8e7; border-radius:12px; background:#fff; box-shadow:0 3px 12px #163b4907;
+}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.pms-stats,.bsp-stats,.voy-partner-metrics,.admin-dashboard-metrics,.admin-notifications-stats,.finance-cards,.biz-metrics,.hv-metrics) > :is(article,div,button) > strong {display:block; margin:0; color:#087f76; font-size:clamp(22px,2vw,29px); line-height:1.2; font-variant-numeric:tabular-nums; overflow-wrap:anywhere;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.pms-stats,.bsp-stats,.voy-partner-metrics,.admin-dashboard-metrics,.admin-notifications-stats,.finance-cards,.biz-metrics,.hv-metrics) > :is(article,div,button) > :is(small,span) {display:block; color:#526d78; font-size:12px; line-height:1.5;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-stat--active {border-color:#087f76 !important;background:#e9f6f2 !important;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .pms-bookings:has(> .pms-stats) > .admin-booking-total {display:none !important;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .admin-payments-summary {display:flex !important; align-items:center; flex-wrap:wrap; gap:12px; padding:14px 16px; margin:0 0 16px; border:1px solid #dce8e7; border-radius:12px; background:#fff;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .admin-payments-summary > :is(span,strong,small) {display:inline; min-width:0; margin:0; padding:0 !important; border:0 !important; border-radius:0; background:transparent !important; box-shadow:none !important;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .admin-payments-summary > strong {color:#087f76; font-size:24px;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .admin-payments-summary > small {margin-left:auto;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .pms-settlements > .finance-cards {grid-template-columns:repeat(5,minmax(0,1fr));}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .finance-view-tabs {display:flex;flex-wrap:wrap;gap:6px;width:fit-content;max-width:100%;margin:0 0 18px;padding:6px;border:1px solid #dce8e7;border-radius:12px;background:#fff;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.finance-view-tabs,.voy-partner-tabs,.voy-voucher-tabs) button[aria-pressed="true"] {background:#087f76;color:#fff;border-color:#087f76;}
+
+/* Support inbox: independently styled (also when old page class or CSS is missing). */
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-workspace {display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:14px;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-inbox {display:block; width:100%; min-width:0; max-width:none; overflow:hidden; border:1px solid #dce8e7; border-radius:13px;background:#fff;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-panel-heading {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid #e5eded;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-panel-heading h2 {font-size:17px;margin:0;color:#163b49;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket {display:block;box-sizing:border-box;width:100%;padding:16px 20px;border:0;border-bottom:1px solid #e5eded;border-radius:0;background:#fff;color:#284853;text-align:left;font:inherit;cursor:pointer;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket:hover {background:#f1f9f6;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket--selected {box-shadow:inset 3px 0 #087f76;background:#e9f6f2;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket > div,
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket > footer {display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket > footer {justify-content:space-between;margin-top:10px;color:#526d78;font-size:12px;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket h3 {margin:9px 0 5px;font-size:15px;color:#163b49;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket p {margin:4px 0;color:#526d78;font-size:13px;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket :is(.bsp-badge,.bsp-priority) {display:inline-flex;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:650;background:#edf3f4;color:#456370;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket .bsp-priority--high {background:#fff1dc;color:#95560b;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket .bsp-priority--urgent {background:#fdeaea;color:#a33131;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket .bsp-badge--resolved {background:#e3f5eb;color:#16704c;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket .bsp-badge--open {background:#fff3dc;color:#8d570e;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-ticket .bsp-badge--in_progress {background:#e1f2ee;color:#087f76;}
+body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .bsp-workspace > .bsp-thread {display:none;}
+/* Dialog styles also apply if a popup is portaled outside AdminLayout. */
+body:has(.admin-layout.management-clean:not(.partner-layout)) :is(.admin-payment-modal-heading,.admin-reviews-modal-heading,.admin-notifications-modal-header,.sh-popup-heading) {padding:17px 22px; border-bottom:1px solid #dce8e7; background:linear-gradient(110deg,#fff 60%,#eaf7f4);}
+body:has(.admin-layout.management-clean:not(.partner-layout)) :is(.admin-payment-modal-heading,.admin-reviews-modal-heading,.admin-notifications-modal-header,.sh-popup-heading) :is(h2,h3) {color:#163b49; font-size:21px; line-height:1.3; margin:0;}
+body:has(.admin-layout.management-clean:not(.partner-layout)) .admin-payment-modal-body h3 {color:#163b49;}
+body:has(.admin-layout.management-clean:not(.partner-layout)) .admin-support-popup .bsp-thread {min-width:0;max-width:100%;border:0;box-shadow:none;}
+body:has(.admin-layout.management-clean:not(.partner-layout)) .admin-support-popup .bsp-thread :is(h2,h3) {color:#163b49;}
+body:has(.admin-layout.management-clean:not(.partner-layout)) .admin-support-popup .bsp-messages {max-height:min(48vh,480px);overflow:auto;background:#f4f8f8;}
+body:has(.admin-layout.management-clean:not(.partner-layout)) .admin-support-popup .bsp-message {overflow-wrap:anywhere;}
+@media(max-width:1200px){body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .pms-settlements > .finance-cards{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:760px){
+  body .admin-layout.management-clean:not(.partner-layout) .admin-page-content > :is(main,.biz-page,.finance-workspace){padding:14px 12px 26px;}
+  body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(main,.biz-page) > :is(header,.admin-hotels-header){min-height:0;padding:16px !important;}
+  body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.pms-stats,.bsp-stats,.voy-partner-metrics,.admin-dashboard-metrics,.admin-notifications-stats,.finance-cards,.biz-metrics,.hv-metrics),body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .pms-settlements > .finance-cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+  body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.admin-booking-filters,.admin-payments-filters,.admin-hotels-filter,.finance-filters,.biz-filters,.bsp-filters,.gx-toolbar,.hv-filters) > label {flex:1 1 100%;}
+}
+@media(max-width:400px){body .admin-layout.management-clean:not(.partner-layout) .admin-page-content :is(.pms-stats,.bsp-stats,.voy-partner-metrics,.admin-dashboard-metrics,.admin-notifications-stats,.finance-cards,.biz-metrics,.hv-metrics),body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .pms-settlements > .finance-cards{grid-template-columns:1fr;}}
+@media print {
+  body .admin-layout.management-clean:not(.partner-layout) .admin-page-content > .finance-workspace {max-width:none;padding:0;}
+  body .admin-layout.management-clean:not(.partner-layout) .admin-page-content .finance-view-tabs {display:none;}
+}

@@ -1,0 +1,14 @@
+{
+  "source": "database",
+  "status": "insufficient",
+  "trainingStatus": "ok",
+  "modelVersion": "hybrid-svd-v1-31cbbde754bf",
+  "totalEvents": 52,
+  "users": 3,
+  "hotels": 6,
+  "positivePairs": 8,
+  "dimensions": 2,
+  "trainEvents": 41,
+  "testEvents": 11,
+  "reason": "Not enough data: need at least 3 users, 3 hotels and 6 positive user-hotel pairs."
+}

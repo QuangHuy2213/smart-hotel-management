@@ -267,6 +267,7 @@ export function HotelDetailPage() {
       setError(null);
       setHotel(null);
       setSelectedImage(null);
+      setGalleryOpen(false);
 
       if (!slug) {
         setError('Đường dẫn khách sạn không hợp lệ.');
@@ -332,8 +333,46 @@ export function HotelDetailPage() {
     );
   }
 
+  const galleryImages = hotel.images;
+  const activeImageIndex = Math.max(0, galleryImages.findIndex(image => image.id === selectedImage?.id));
+  const currentImage = galleryImages[activeImageIndex];
+  function changePhoto(step: number) {
+    if (galleryImages.length < 2) return;
+    setSelectedImage(galleryImages[(activeImageIndex + step + galleryImages.length) % galleryImages.length]);
+  }
+
+  function renderThumbnails() {
+    return galleryImages.length > 1 && (
+      <div className="vn-photo-thumbs" aria-label="Chọn ảnh khách sạn">
+        {galleryImages.map((image, index) => (
+          <button type="button" key={image.id}
+            className={`vn-photo-thumb${index === activeImageIndex ? ' is-selected' : ''}`}
+            aria-pressed={index === activeImageIndex}
+            aria-label={`Xem ảnh ${index + 1} trên ${galleryImages.length}`}
+            onClick={() => setSelectedImage(image)}>
+            <img src={image.url} alt={image.altText ?? `Ảnh ${index + 1} của ${hotel!.name}`} loading="lazy" />
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  function renderPhotoControls() {
+    return galleryImages.length > 0 && <>
+      {galleryImages.length > 1 && <>
+        <button type="button" className="vn-photo-arrow vn-photo-prev" onClick={() => changePhoto(-1)} aria-label="Ảnh trước">‹</button>
+        <button type="button" className="vn-photo-arrow vn-photo-next" onClick={() => changePhoto(1)} aria-label="Ảnh tiếp theo">›</button>
+      </>}
+      <span className="vn-photo-count" aria-live="polite">{activeImageIndex + 1} / {galleryImages.length}</span>
+    </>;
+  }
+  const prices = hotel.roomTypes
+    .map((room) => Number(room.basePrice))
+    .filter((price) => Number.isFinite(price) && price > 0);
+  const startingPrice = prices.length ? Math.min(...prices) : null;
+
   return (
-    <div className="hotel-detail-page">
+    <div className="hotel-detail-page hotel-detail-modern">
       <main className="hotel-detail-main">
         <nav className="hotel-detail-breadcrumb" aria-label="Đường dẫn">
           <Link to="/">Trang chủ</Link><span>›</span>
@@ -341,61 +380,64 @@ export function HotelDetailPage() {
           <span>›</span><b>{hotel.name}</b>
         </nav>
         <section className="hotel-heading">
-          <div>
-            <div className="hotel-stars" aria-label={`${hotel.starRating} sao`}>
-              {Array.from({ length: hotel.starRating }).map((_, index) => (
-                <span key={index}>★</span>
-              ))}
+          <div className="hotel-heading-info">
+            <div className="hotel-detail-eyebrow">
+              <span className="hotel-detail-tag">Khách sạn</span>
+              {hotel.starRating > 0 && (
+                <div className="hotel-stars" aria-label={`${hotel.starRating} sao`}>
+                  {'★'.repeat(hotel.starRating)}
+                </div>
+              )}
             </div>
             <h1>{hotel.name}</h1>
-            <CompareHotelButton hotel={hotel} />
-            <p>
-              {hotel.addressLine}
-              {hotel.district?.name ? `, ${hotel.district.name}` : ''},{' '}
-              {hotel.province.name}
-            </p>
-            <FavoriteButton key={hotel.id} hotelId={hotel.id} />
-          </div>
-
-          <div className="detail-rating">
-            <strong>{Number(hotel.averageRating).toFixed(1)}</strong>
-            <span>{hotel.reviewCount} đánh giá</span>
-          </div>
-        </section>
-
-        <section className="hotel-gallery" aria-label="Ảnh khách sạn">
-          <div className="main-hotel-image">
-            {selectedImage ? (
-              <img src={selectedImage.url} alt={selectedImage.altText ?? hotel.name} />
-            ) : (
-              <div className="hotel-image-placeholder">
-                <span>VOYNESTA</span>
-              </div>
-            )}
-          </div>
-
-          {hotel.images.length > 1 && (
-            <div className="thumbnail-list">
-              {hotel.images.filter((image) => image.id !== selectedImage?.id).slice(0, 4).map((image, index) => (
-                <button
-                  type="button"
-                  key={image.id}
-                  className={
-                    selectedImage?.id === image.id ? 'thumbnail active' : 'thumbnail'
-                  }
-                  onClick={() => index === 3 && hotel.images.length > 4
-                    ? setGalleryOpen(true) : setSelectedImage(image)}
-                  aria-label={image.altText ?? 'Chọn ảnh khách sạn'}
-                  aria-pressed={selectedImage?.id === image.id}
-                >
-                  <img src={image.url} alt={image.altText ?? hotel.name} loading="lazy" />
-                  {index === 3 && hotel.images.length > 4 &&
-                    <span className="hotel-gallery-more">Xem {hotel.images.length} ảnh ↗</span>}
-                </button>
-              ))}
+            <div className="hotel-detail-address">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <p>{hotel.addressLine}{hotel.district?.name ? `, ${hotel.district.name}` : ''}, {hotel.province.name}</p>
+              <a href="#hotel-location">Xem bản đồ</a>
             </div>
-          )}
+          </div>
+          <div className="hotel-heading-actions">
+            <div className="hotel-action-row">
+              <CompareHotelButton hotel={hotel} />
+              <FavoriteButton key={hotel.id} hotelId={hotel.id} />
+            </div>
+            <a className="hotel-book-cta" href="#availability-search">Xem phòng & giá <span aria-hidden="true">→</span></a>
+          </div>
         </section>
+
+        <section className="vn-photo-gallery" aria-label="Ảnh khách sạn"
+          onKeyDown={event => {
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+              event.preventDefault();
+              changePhoto(event.key === 'ArrowLeft' ? -1 : 1);
+            }
+          }}>
+          <div className="vn-photo-stage">
+            {currentImage ? (
+              <button type="button" className="vn-photo-main" onClick={() => setGalleryOpen(true)} aria-label="Phóng to ảnh đang xem">
+                <img src={currentImage.url} alt={currentImage.altText ?? hotel.name} />
+              </button>
+            ) : <div className="hotel-image-placeholder"><span>Chưa có ảnh</span></div>}
+            {renderPhotoControls()}
+            {currentImage && <button type="button" className="vn-photo-expand" onClick={() => setGalleryOpen(true)}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>
+              Phóng to ảnh
+            </button>}
+          </div>
+          {renderThumbnails()}
+        </section>
+
+        <div className="hotel-quick-summary">
+          <a className="hotel-quick-item" href="#hotel-reviews">
+            <div className="detail-rating">
+              {hotel.reviewCount > 0 && <strong>{Number(hotel.averageRating).toFixed(1)}</strong>}
+              <div><b>{hotel.reviewCount > 0 ? 'Đánh giá khách lưu trú' : 'Chưa có đánh giá'}</b><span>{hotel.reviewCount > 0 ? `${hotel.reviewCount} đánh giá` : 'Xem phản hồi tại đây'}</span></div>
+            </div>
+          </a>
+          <a className="hotel-quick-item" href="#hotel-amenities"><b>{hotel.amenities.length} tiện nghi</b><span>Khám phá tiện ích khách sạn</span></a>
+          <a className="hotel-quick-item" href="#availability-search"><b>{hotel.roomTypes.length} hạng phòng</b><span>Chọn phòng theo nhu cầu</span></a>
+          <a className="hotel-quick-item hotel-quick-price" href="#availability-search"><span>Giá cơ bản tham khảo / đêm</span><b>{startingPrice !== null ? `Từ ${formatCurrency(String(startingPrice))}` : 'Xem giá phòng'}</b></a>
+        </div>
 
         <nav className="hotel-section-tabs" aria-label="Nội dung khách sạn">
           <a href="#hotel-overview">Tổng quan</a>
@@ -427,7 +469,7 @@ export function HotelDetailPage() {
           </div>
           <aside className="hotel-detail-sidebar">
             <section className="hotel-smart-card">
-              <span>ĐẶT PHÒNG CÙNG VOYNESTA</span>
+              
               <h2>Trải nghiệm kỳ nghỉ theo cách của bạn</h2>
               <p>Lựa chọn linh hoạt trong cùng một hành trình.</p>
               <ul><li>Chọn nhiều phòng, nhiều hạng trong một đơn</li>
@@ -466,18 +508,24 @@ export function HotelDetailPage() {
         <HotelLocation key={'location-' + hotel.id} hotelId={hotel.id} />
 
         </div>
-        <div id="hotel-reviews"><HotelReviews
+        <HotelReviews
           key={hotel.id}
           hotelId={hotel.id}
           onReviewCreated={refreshHotelRating}
-        /></div>
+        />
         {galleryOpen && <PopupDialog title={`Ảnh ${hotel.name}`}
           onClose={() => setGalleryOpen(false)}>
-          <div className="hotel-full-gallery">
-            {hotel.images.map((image) => <button type="button" key={image.id}
-              onClick={() => { setSelectedImage(image); setGalleryOpen(false); }}>
-              <img src={image.url} alt={image.altText ?? hotel.name} loading="lazy" />
-            </button>)}
+          <div className="vn-photo-dialog" onKeyDown={event => {
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+              event.preventDefault();
+              changePhoto(event.key === 'ArrowLeft' ? -1 : 1);
+            }
+          }}>
+            <div className="vn-photo-stage">
+              {currentImage && <img className="vn-photo-dialog-image" src={currentImage.url} alt={currentImage.altText ?? hotel.name} />}
+              {renderPhotoControls()}
+            </div>
+            {renderThumbnails()}
           </div>
         </PopupDialog>}
       </main>

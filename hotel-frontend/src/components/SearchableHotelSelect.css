@@ -1,0 +1,37 @@
+/* One searchable combobox, shared by ADMIN and STAFF. */
+.hotel-searchable-select { display:block; position:relative; width:100%; min-width:0; align-self:stretch; font:inherit; }
+.hotel-searchable-select:focus-within { z-index:30; }
+.hotel-combo-field { display:flex; position:relative; align-items:center; min-width:0; }
+body .hotel-searchable-select .hotel-combo-field > input { box-sizing:border-box; display:block; width:100%; min-width:0; min-height:42px; padding:9px 38px 9px 12px; border:1px solid #cedfdf; border-radius:9px; background:#fff; color:#244a54; font:inherit; font-size:13px; font-weight:500; }
+body .hotel-searchable-select .hotel-combo-field > input:focus { border-color:#087f76; outline:2px solid #087f7630; outline-offset:0; }
+body .hotel-searchable-select .hotel-combo-toggle { position:absolute; right:3px; top:50%; transform:translateY(-50%); display:grid; place-items:center; width:32px; height:32px; min-height:0; min-width:0; margin:0; padding:0; border:0; box-shadow:none; border-radius:7px; background:transparent; color:#45656d; cursor:pointer; }
+body .hotel-searchable-select .hotel-combo-toggle:hover:not(:disabled) { background:#eaf5f1; color:#087f76; }
+.hotel-searchable-select .hotel-combo-native { display:none !important; }
+.hotel-searchable-select .hotel-combo-menu { position:absolute; z-index:35; top:calc(100% + 5px); left:0; width:100%; min-width:min(280px, calc(100vw - 40px)); max-width:calc(100vw - 24px); display:block; box-sizing:border-box; background:#fff; color:#244a54; border:1px solid #cbdedb; border-radius:11px; box-shadow:0 14px 30px #173b4b20; overflow:hidden; }
+.hotel-searchable-select .hotel-combo-menu--above { top:auto; bottom:calc(100% + 5px); }
+.hotel-searchable-select .hotel-combo-count { display:block; padding:8px 12px; font-size:11px; color:#627a83; background:#f3f8f7; border-bottom:1px solid #e2edeb; }
+.hotel-searchable-select .hotel-combo-list { display:block; position:relative; max-height:248px; overflow-y:auto; overscroll-behavior:contain; padding:4px; }
+.hotel-searchable-select .hotel-combo-option { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:37px; padding:9px 10px; box-sizing:border-box; border-radius:7px; font-size:13px; font-weight:500; line-height:1.4; text-align:left; cursor:pointer; overflow-wrap:anywhere; }
+.hotel-searchable-select .hotel-combo-option:is(:hover,[data-active="true"],[aria-selected="true"]) { background:#e6f4f0; color:#006f66; }
+.hotel-searchable-select .hotel-combo-option[aria-disabled="true"] { opacity:.5; cursor:not-allowed; }
+.hotel-combo-check { flex:none; color:#087f76; font-weight:700; }
+.hotel-combo-empty,.hotel-combo-error { display:block; padding:10px; font-size:12px; color:#627a83; }
+.hotel-combo-error { color:#ad3434; padding:5px 0 0; }
+.hotel-searchable-select :disabled { opacity:.65; cursor:not-allowed; }
+@media(max-width:600px) { .hotel-searchable-select .hotel-combo-menu { min-width:0; } }
+
+.partner-quick-lookup { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:1px solid #a9d7cf; border-radius:9px; background:#e5f4f0; color:#006d64; font:inherit; font-size:13px; font-weight:650; padding:9px 12px; cursor:pointer; white-space:nowrap; }
+.partner-quick-lookup:hover { background:#d5eee7; }
+@media(max-width:600px) { .partner-quick-lookup { white-space:normal; font-size:12px; padding:7px 9px; } }
+
+.booking-copy-code { display:inline-flex; align-items:center; margin:0 4px; padding:5px 9px; border:1px solid #bcded7; border-radius:7px; background:#edf7f4; color:#006d64; font:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+.partner-quick-lookup:disabled { opacity:.65; cursor:not-allowed; }
+
+/* Only the hotel picker panel; keep overflow protection on review tables. */
+body .admin-layout.pms-platform-admin .admin-page-content .hotel-combo-panel {overflow:visible;}
+/* Existing management filter CSS styles every input/button; keep this one
+   dropdown arrow inside the field even if those styles load afterwards. */
+body .admin-layout.management-clean .admin-page-content .hotel-searchable-select .hotel-combo-field > input[role="combobox"] {padding-right:38px !important;}
+body .admin-layout.management-clean .admin-page-content .hotel-searchable-select .hotel-combo-field > button.hotel-combo-toggle[type="button"] {display:grid;place-items:center;width:32px;height:32px;min-height:0;min-width:0;max-width:32px;margin:0;padding:0;border:0;border-radius:7px;background:transparent;box-shadow:none;}
+body .admin-layout.management-clean .admin-page-content .hotel-searchable-select .hotel-combo-field > button.hotel-combo-toggle[type="button"]:hover:not(:disabled) {background:#eaf5f1;color:#087f76;}
+body .admin-layout.management-clean .admin-page-content .room-board-selector:has(> label > .hotel-searchable-select) {grid-template-columns:minmax(0, min(100%,650px));}

@@ -1,3 +1,6 @@
+import LocalityCatalog from "../components/LocalityCatalog";
+import DestinationCatalog from "../components/DestinationCatalog";
+import "../components/DestinationCatalog.css";
 import { useEffect, useState, type FormEvent } from "react";
 import { confirmPopup, notifyPopup, PopupDialog } from "../../components/RealtimeToast";
 import { getAdminApiError } from "../services/admin.service";
@@ -8,7 +11,7 @@ import {
 } from "../../services/discovery.service";
 import "../../components/HotelDiscovery.css";
 
-export default function DestinationsPage() {
+function DestinationCenters() {
   const [rows, setRows] = useState<DestinationCenter[]>([]);
   const [selected, setSelected] = useState<DestinationCenter | null>(null);
   const [search, setSearch] = useState("");
@@ -38,10 +41,9 @@ export default function DestinationsPage() {
       .includes(search.trim().toLocaleLowerCase("vi-VN")),
   );
   return (
-    <main className="hd-admin">
+    <section className="hd-admin">
       <header className="hd-admin-heading">
         <div>
-          <span className="hd-eyebrow">QUẢN TRỊ ĐIỂM ĐẾN</span>
           <h1>Mốc trung tâm khu vực</h1>
           <p>Chọn mốc có tên cụ thể để khách biết khoảng cách được đo đến đâu.</p>
         </div>
@@ -113,7 +115,7 @@ export default function DestinationsPage() {
           }}
         />
       )}
-    </main>
+    </section>
   );
 }
 
@@ -245,4 +247,17 @@ function CenterEditor({
       </form>
     </PopupDialog>
   );
+}
+export default function DestinationsPage() {
+  const [tab, setTab] = useState<"catalog" | "centers" | "provinces" | "districts">("catalog");
+  return <main className="vd-page pms-page">
+    <header className="vd-heading"><div><h1>Quản lý điểm đến</h1><p>Quản lý nội dung khám phá, danh mục địa phương và mốc trung tâm khu vực.</p></div></header>
+    <nav className="vd-tabs" aria-label="Chức năng điểm đến">
+      <button type="button" aria-pressed={tab === "catalog"} onClick={() => setTab("catalog")}>Danh mục điểm đến</button>
+      <button type="button" aria-pressed={tab === "centers"} onClick={() => setTab("centers")}>Mốc trung tâm</button>
+          <button type="button" aria-pressed={tab === "provinces"} onClick={() => setTab("provinces")}>Tỉnh/thành</button>
+      <button type="button" aria-pressed={tab === "districts"} onClick={() => setTab("districts")}>Quận/huyện</button>
+    </nav>
+    {tab === "catalog" ? <DestinationCatalog /> : tab === "centers" ? <DestinationCenters /> : <LocalityCatalog key={tab} kind={tab} />}
+  </main>;
 }

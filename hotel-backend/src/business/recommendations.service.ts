@@ -7,6 +7,8 @@ import {
 } from '../hotel-access/hotel-booking-policy.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { assertBusinessActor } from './business-access.js';
+import { loadRankingModel, eventProfile, buildMlProfile, similarity } from './ml-ranking.js';
+import { buildContentProfile, contentScore, hybridScore } from './ml-v3-score.js';
 const VERSION = 'explainable-rules-v2';
 @Injectable()
 export class RecommendationsService {
@@ -31,6 +33,7 @@ export class RecommendationsService {
   async list(
     actor: AuthenticatedUser | null,
     query: { limit: number; provinceCode?: string; minPrice?: number; maxPrice?: number },
+    readOnly = false,
   ) {
     if (
       query.minPrice !== undefined &&
@@ -220,6 +223,25 @@ export class RecommendationsService {
     }
     const maxPlace = Math.max(1, ...places.values()),
       maxAmenity = Math.max(1, ...amenities.values());
+    // Model only participates for opted-in customers. Never changes booking eligibility.
+    const model = personalized ? loadRankingModel() : null;
+    let mlProfile: number[] | null = null;
+    let contentProfile: ReturnType<typeof buildContentProfile> = [];
+    if (model && current) {
+      const events = await this.prisma.userInteraction.findMany({
+        where: { userId: current.id, hotelId: { not: null },
+          occurredAt: { gte: new Date(Date.now() - 180 * 86400000) },
+          type: { in: ['VIEW', 'CLICK', 'FAVORITE', 'UNFAVORITE', 'BOOKING', 'REVIEW'] } },
+        orderBy: [{ occurredAt: 'desc' }, { id: 'desc' }], take: 10000,
+        select: { hotelId: true, type: true },
+      });
+      const weights = eventProfile(events.reverse());
+      mlProfile = buildMlProfile(model, weights);
+      if (model.v3) contentProfile = buildContentProfile(model.v3, weights);
+    }
+    const v3Used = Boolean(model?.v3 && contentProfile.length && candidates.some(h => model.v3!.catalog[h.id]));
+    const mlUsed = Boolean(model && mlProfile && (!model.v3 || (v3Used && model.v3.alpha > 0)) && candidates.some(h => (!model.v3 || model.v3.catalog[h.id]) && similarity(model, mlProfile!, h.id) !== null));
+    const version = mlUsed || v3Used ? model!.version : VERSION;
     const ranked = candidates
       .flatMap((hotel) => {
         const type = hotel.roomTypes[0];
@@ -248,10 +270,19 @@ export class RecommendationsService {
                 20 * (1 - Math.abs(Math.log(Math.max(1, price) / Math.max(1, budget)))),
               )
             : 0;
+        const learned = model && mlProfile ? similarity(model, mlProfile, hotel.id) : null;
+        const baseScore = quality + popularity + place + amenityScore + budgetScore;
+        // Centered adjustment avoids giving unseen hotels a blanket penalty.
+        const content = model?.v3 && v3Used ? contentScore(model.v3, contentProfile, hotel.id) : null;
+        const finalScore = content !== null && model?.v3
+          ? 100 * hybridScore(content, learned, model.v3.alpha)
+          : Math.max(0, Math.min(100, baseScore + (model?.v3 || learned === null ? 0 : 20 * learned)));
         const reasons: string[] = [];
-        if (place > 5) reasons.push(`Ở ${hotel.province.name}, nơi bạn từng quan tâm`);
-        if (budgetScore >= 12) reasons.push('Gần mức giá bạn thường lựa chọn');
-        if (matching.length)
+        if (learned !== null && learned > 0.35 && (!model?.v3 || (content !== null && model.v3.alpha > 0))) reasons.push('Có đặc trưng hành vi tương đồng với khách sạn bạn đã quan tâm');
+        if (content !== null && content >= .4) reasons.push('Tương đồng về địa điểm, mức giá hoặc tiện nghi với lịch sử quan tâm');
+        if (content === null && place > 5) reasons.push(`Ở ${hotel.province.name}, nơi bạn từng quan tâm`);
+        if (content === null && budgetScore >= 12) reasons.push('Gần mức giá bạn thường lựa chọn');
+        if (content === null && matching.length)
           reasons.push(
             `Có ${matching
               .slice(0, 2)
@@ -282,9 +313,10 @@ export class RecommendationsService {
             startingPrice: type.basePrice.toFixed(2),
             roomTypeId: type.id,
             score: Number(
-              (quality + popularity + place + amenityScore + budgetScore).toFixed(2),
+              finalScore.toFixed(2),
             ),
             reasons: reasons.slice(0, 3),
+            ...(readOnly ? { breakdown: { base: baseScore, content: content === null ? null : content * 100, svdCosine: learned, alpha: content !== null && model?.v3 ? model.v3.alpha : null, final: finalScore, mode: content !== null ? "v3" : model && !model.v3 && learned !== null ? "v1" : "rules" } } : {}),
           },
         ];
       })
@@ -301,13 +333,13 @@ export class RecommendationsService {
       }
     }
     const data = [...chosen, ...deferred].slice(0, query.limit);
-    if (personalized && data.length) {
+    if (!readOnly && personalized && data.length) {
       await writeBookingTransaction(this.prisma, async (tx) => {
         const user = await assertBusinessActor(tx, actor!, [UserRole.CUSTOMER]);
         await tx.$queryRaw`SELECT id FROM users WHERE id=${user.id}::uuid FOR UPDATE`;
         if (!user.recommendationsEnabled) return;
         const last = await tx.recommendation.findFirst({
-          where: { userId: user.id, modelVersion: VERSION },
+          where: { userId: user.id, modelVersion: version },
           orderBy: { generatedAt: 'desc' },
         });
         if (last && Date.now() - last.generatedAt.getTime() < 600000) return;
@@ -315,18 +347,18 @@ export class RecommendationsService {
           // Xóa cả kết quả từ thuật toán cũ để không tích lũy dữ liệu trùng.
           where: {
             userId: user.id,
-            modelVersion: { in: ['explainable-rules-v1', VERSION] },
+            OR: [{ modelVersion: { in: ['explainable-rules-v1', VERSION] } }, { modelVersion: { startsWith: 'hybrid-svd-v1-' } }, { modelVersion: { startsWith: 'hybrid-svd-v3-' } }],
           },
         });
         await tx.recommendation.createMany({
           data: data.map((row, index) => ({
             userId: user.id,
             roomTypeId: row.roomTypeId,
-            method: 'CONTENT_BASED',
+            method: mlUsed ? 'HYBRID' : 'CONTENT_BASED',
             score: row.score,
             rank: index + 1,
             reasons: row.reasons,
-            modelVersion: VERSION,
+            modelVersion: version,
             expiresAt: new Date(Date.now() + 86400000),
           })),
         });
@@ -334,10 +366,10 @@ export class RecommendationsService {
     }
     return {
       data,
-      personalized: personalized && usedSignals > 0,
+      personalized: personalized && (usedSignals > 0 || mlUsed || v3Used),
       enabled: current?.recommendationsEnabled ?? false,
-      modelVersion: VERSION,
-      method: 'Chấm điểm có giải thích; không phải mô hình học máy đã huấn luyện',
+      modelVersion: version,
+      method: v3Used ? (mlUsed ? 'Hybrid V3: SVD + Content-based' : 'Content-based V3 (chưa có điểm SVD phù hợp hoặc alpha = 0)') : mlUsed ? 'Hybrid: Matrix Factorization (SVD) + chấm điểm theo nội dung' : 'Chấm điểm có giải thích (dự phòng, chưa sử dụng mô hình ML)',
       candidateCount: candidates.length,
       signalCount: usedSignals,
       note: 'Giá cơ bản tham khảo cho một đêm. Chọn ngày lưu trú để kiểm tra giá và phòng thực tế.',

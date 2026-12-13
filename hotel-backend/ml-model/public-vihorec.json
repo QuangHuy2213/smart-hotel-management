@@ -1,0 +1,253 @@
+{
+  "source": "public",
+  "dataset": "ViHoRec",
+  "schemaVersion": 1,
+  "status": "ok",
+  "createdAt": "2026-12-13T03:56:10.064236+00:00",
+  "datasetUrl": "https://huggingface.co/datasets/MinhDS/ViHoRec",
+  "fileSha256": {
+    "interactions": "f63dba2c8e6e23302f1bd16e501d37bc5e1e2fec6f3117f0ab90263ffce7b086",
+    "hotels": "75431a485a2ad2f8a19406aa30ed807ea1b140c20bd19113ab1b343b3632bd08",
+    "users": "01e3702b6fe84435c78eba1fed1064289ce1b922bf3960b0e7bdbd56801af56c"
+  },
+  "totalEvents": 18267,
+  "users": 6832,
+  "hotels": 560,
+  "uniquePairs": 16387,
+  "duplicateRowsRemoved": 0,
+  "sourceCounts": {
+    "ivivu": 4399,
+    "traveloka": 6273,
+    "booking": 7595
+  },
+  "locations": 9,
+  "dateRange": [
+    "2011-10-15",
+    "2023-12-09"
+  ],
+  "trainEvents": 12791,
+  "validationEvents": 2738,
+  "testEvents": 2738,
+  "trainThrough": "2022-07-15",
+  "validationThrough": "2023-03-01",
+  "k": 5,
+  "ratingThreshold": 8.0,
+  "minimumEvaluatedUsers": 10,
+  "metrics": {
+    "popularity": {
+      "precision": 0.015789473684210534,
+      "recall": 0.04572036150983518,
+      "ndcg": 0.02908195920553037,
+      "hitRate": 0.07894736842105263,
+      "coverage": 0.02697495183044316
+    },
+    "content": {
+      "precision": 0.01770334928229666,
+      "recall": 0.04913135110503532,
+      "ndcg": 0.033373912695503986,
+      "hitRate": 0.08373205741626795,
+      "coverage": 0.1252408477842004
+    },
+    "svd": {
+      "precision": 0.016746411483253596,
+      "recall": 0.03429976456292245,
+      "ndcg": 0.026481258533587296,
+      "hitRate": 0.07894736842105263,
+      "coverage": 0.7475915221579962
+    },
+    "hybrid": {
+      "precision": 0.016746411483253596,
+      "recall": 0.03429976456292245,
+      "ndcg": 0.026481258533587296,
+      "hitRate": 0.07894736842105263,
+      "coverage": 0.7475915221579962
+    }
+  },
+  "libraries": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1"
+  },
+  "seed": 42,
+  "protocol": "Global chronological 70/15/15 (nearest day boundaries); latest rating per pair, same-day mean; positive rating >= 8/10; candidates have positive training history; exclude all previously reviewed items and cold users/items; content = location cosine; SVD = normalized item latent cosine; tune dimensions and alpha on validation NDCG@5, refit train+validation, test once; equal scores ordered by hotel ID; macro averages; Precision denominator fixed K; coverage among warm candidate hotels. All results are ViHoRec offline, not Voynesta serving performance.",
+  "validation": {
+    "usersWithProfile": 3670,
+    "candidateHotels": 497,
+    "evaluatedUsers": 361,
+    "targetPairs": 753,
+    "excluded": {
+      "coldUserPairs": 310,
+      "seenPairs": 155,
+      "coldItemPairs": 22
+    }
+  },
+  "test": {
+    "usersWithProfile": 3961,
+    "candidateHotels": 519,
+    "evaluatedUsers": 418,
+    "targetPairs": 756,
+    "excluded": {
+      "seenPairs": 208,
+      "coldUserPairs": 273,
+      "coldItemPairs": 18
+    }
+  },
+  "bestSvd": {
+    "dimensions": 8,
+    "ndcg": 0.03658907086941424
+  },
+  "bestHybrid": {
+    "dimensions": 8,
+    "alpha": 1.0,
+    "ndcg": 0.03658907086941424
+  },
+  "svdTrials": [
+    {
+      "dimensions": 2,
+      "ndcg": 0.019391784496129178
+    },
+    {
+      "dimensions": 4,
+      "ndcg": 0.02562043940056276
+    },
+    {
+      "dimensions": 8,
+      "ndcg": 0.03658907086941424
+    },
+    {
+      "dimensions": 16,
+      "ndcg": 0.027790047159119754
+    },
+    {
+      "dimensions": 32,
+      "ndcg": 0.017285350839191173
+    }
+  ],
+  "hybridTrials": [
+    {
+      "dimensions": 2,
+      "alpha": 0.0,
+      "ndcg": 0.02783657191905876
+    },
+    {
+      "dimensions": 2,
+      "alpha": 0.25,
+      "ndcg": 0.033111769183644134
+    },
+    {
+      "dimensions": 2,
+      "alpha": 0.5,
+      "ndcg": 0.033111769183644134
+    },
+    {
+      "dimensions": 2,
+      "alpha": 0.75,
+      "ndcg": 0.033111769183644134
+    },
+    {
+      "dimensions": 2,
+      "alpha": 1.0,
+      "ndcg": 0.019391784496129178
+    },
+    {
+      "dimensions": 4,
+      "alpha": 0.0,
+      "ndcg": 0.02783657191905876
+    },
+    {
+      "dimensions": 4,
+      "alpha": 0.25,
+      "ndcg": 0.03010653985574824
+    },
+    {
+      "dimensions": 4,
+      "alpha": 0.5,
+      "ndcg": 0.03010653985574824
+    },
+    {
+      "dimensions": 4,
+      "alpha": 0.75,
+      "ndcg": 0.029497984325644756
+    },
+    {
+      "dimensions": 4,
+      "alpha": 1.0,
+      "ndcg": 0.02562043940056276
+    },
+    {
+      "dimensions": 8,
+      "alpha": 0.0,
+      "ndcg": 0.02783657191905876
+    },
+    {
+      "dimensions": 8,
+      "alpha": 0.25,
+      "ndcg": 0.03306730420978466
+    },
+    {
+      "dimensions": 8,
+      "alpha": 0.5,
+      "ndcg": 0.03187268102603879
+    },
+    {
+      "dimensions": 8,
+      "alpha": 0.75,
+      "ndcg": 0.03149996390026955
+    },
+    {
+      "dimensions": 8,
+      "alpha": 1.0,
+      "ndcg": 0.03658907086941424
+    },
+    {
+      "dimensions": 16,
+      "alpha": 0.0,
+      "ndcg": 0.02783657191905876
+    },
+    {
+      "dimensions": 16,
+      "alpha": 0.25,
+      "ndcg": 0.025373411918725646
+    },
+    {
+      "dimensions": 16,
+      "alpha": 0.5,
+      "ndcg": 0.024655363324243198
+    },
+    {
+      "dimensions": 16,
+      "alpha": 0.75,
+      "ndcg": 0.022834649543948576
+    },
+    {
+      "dimensions": 16,
+      "alpha": 1.0,
+      "ndcg": 0.027790047159119754
+    },
+    {
+      "dimensions": 32,
+      "alpha": 0.0,
+      "ndcg": 0.02783657191905876
+    },
+    {
+      "dimensions": 32,
+      "alpha": 0.25,
+      "ndcg": 0.02314077757116856
+    },
+    {
+      "dimensions": 32,
+      "alpha": 0.5,
+      "ndcg": 0.02367343985219144
+    },
+    {
+      "dimensions": 32,
+      "alpha": 0.75,
+      "ndcg": 0.02357970656224504
+    },
+    {
+      "dimensions": 32,
+      "alpha": 1.0,
+      "ndcg": 0.017285350839191173
+    }
+  ]
+}

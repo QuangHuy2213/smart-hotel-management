@@ -889,46 +889,46 @@
 }
 
 /* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-rooms ===== */
-.pms-hotel-partner .pms-rooms .admin-rooms-heading{background:linear-gradient(112deg,#fff 55%,#e6f7f4)}
-.pms-hotel-partner .pms-rooms .admin-rooms-panel{min-width:0;border:1px solid #dce8ed;border-radius:13px;background:#fff;padding:17px;margin-bottom:13px}
-.pms-hotel-partner .pms-rooms .room-board-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.pms-hotel-partner .pms-rooms .room-board-summary>*{min-width:0;background:#fff;border:1px solid #dce8ed;border-radius:12px;padding:14px}
-.pms-hotel-partner .pms-rooms .room-board-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.pms-hotel-partner .pms-rooms .room-board-filters{display:flex;flex-wrap:wrap;gap:9px;align-items:end}
-.pms-hotel-partner .pms-rooms .room-board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:start}
-.pms-hotel-partner .pms-rooms .room-board-card{min-width:0;border:1px solid #dce8ed;border-radius:12px;background:#fff;overflow:hidden}
-.pms-hotel-partner .pms-rooms .room-board-card:hover{border-color:#8ed1c7}
-.pms-hotel-partner .pms-rooms .room-board-table-wrap{max-width:100%;overflow:auto;border:1px solid #dce8ed;border-radius:12px}
-.pms-hotel-partner .pms-rooms .room-board-table{min-width:870px;width:100%}
-.pms-hotel-partner .pms-rooms .room-inspection{max-height:85vh;overflow:auto}
-@media(max-width:960px){.pms-hotel-partner .pms-rooms .room-board-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .admin-rooms-heading{background:linear-gradient(112deg,#fff 55%,#e6f7f4)}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .admin-rooms-panel{min-width:0;border:1px solid #dce8ed;border-radius:13px;background:#fff;padding:17px;margin-bottom:13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .room-board-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .room-board-summary>*{min-width:0;background:#fff;border:1px solid #dce8ed;border-radius:12px;padding:14px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .room-board-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .room-board-filters{display:flex;flex-wrap:wrap;gap:9px;align-items:end}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .room-board-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:start}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .room-board-card{min-width:0;border:1px solid #dce8ed;border-radius:12px;background:#fff;overflow:hidden}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .room-board-card:hover{border-color:#8ed1c7}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .room-board-table-wrap{max-width:100%;overflow:auto;border:1px solid #dce8ed;border-radius:12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .room-board-table{min-width:870px;width:100%}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .room-inspection{max-height:85vh;overflow:auto}
+@media(max-width:960px){:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .room-board-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Phòng: biểu mẫu tạo / sửa và trạng thái phòng. */
-.pms-hotel-partner .pms-rooms .admin-rooms-form-grid {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .admin-rooms-form-grid {
   column-gap: 17px;
   row-gap: 15px;
 }
-.pms-hotel-partner .pms-rooms .admin-rooms-form-grid label {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .admin-rooms-form-grid label {
   font-size: 13px;
   font-weight: 600;
   color: #496775;
 }
-.pms-hotel-partner .pms-rooms .admin-rooms-form-actions {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .admin-rooms-form-actions {
   gap: 10px;
   padding-top: 14px;
   border-top: 1px solid #e4eef0;
 }
-.pms-hotel-partner .pms-rooms .admin-rooms-panel h2 {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-rooms .admin-rooms-panel h2 {
   font-size: 19px;
   font-weight: 700;
 }
 
 /* Dialog tạo phòng mới: các trường không bị dồn thành một cột dài. */
-body:has(.pms-hotel-partner) .sh-popup-dialog:has(.room-board-create) {
+body:has(:is(.pms-hotel-partner, .pms-platform-admin)) .sh-popup-dialog:has(.room-board-create) {
   width: min(760px, calc(100vw - 24px));
 }
 
-body:has(.pms-hotel-partner) .sh-popup-dialog .room-board-create {
+body:has(:is(.pms-hotel-partner, .pms-platform-admin)) .sh-popup-dialog .room-board-create {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: 16px;
@@ -936,7 +936,7 @@ body:has(.pms-hotel-partner) .sh-popup-dialog .room-board-create {
   align-items: start;
 }
 
-body:has(.pms-hotel-partner) .sh-popup-dialog .room-board-create > :is(
+body:has(:is(.pms-hotel-partner, .pms-platform-admin)) .sh-popup-dialog .room-board-create > :is(
   .room-profile-fields,
   .room-inspection-preview,
   .sh-popup-actions
@@ -944,7 +944,7 @@ body:has(.pms-hotel-partner) .sh-popup-dialog .room-board-create > :is(
   grid-column: 1 / -1;
 }
 
-body:has(.pms-hotel-partner) .sh-popup-dialog .room-board-create > label {
+body:has(:is(.pms-hotel-partner, .pms-platform-admin)) .sh-popup-dialog .room-board-create > label {
   display: grid;
   gap: 7px;
   font-size: 13px;
@@ -952,7 +952,7 @@ body:has(.pms-hotel-partner) .sh-popup-dialog .room-board-create > label {
 }
 
 @media (max-width: 620px) {
-  body:has(.pms-hotel-partner) .sh-popup-dialog .room-board-create {
+  body:has(:is(.pms-hotel-partner, .pms-platform-admin)) .sh-popup-dialog .room-board-create {
     grid-template-columns: minmax(0, 1fr);
   }
 }

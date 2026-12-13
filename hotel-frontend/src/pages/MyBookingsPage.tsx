@@ -1,5 +1,6 @@
 import BookingRepresentativesDialog from '../components/BookingRepresentativesDialog';
-import { usePopupMessage } from '../components/RealtimeToast';
+import { notifyPopup, usePopupMessage } from '../components/RealtimeToast';
+import '../components/SearchableHotelSelect.css';
 import BookingChangeDialog from '../components/BookingChangeDialog';
 import { useLocation } from 'react-router-dom';
 import BookingProductUsagePanel from '../admin/components/BookingProductUsagePanel';
@@ -204,7 +205,6 @@ export default function MyBookingsPage() {
           <div>
             <Link to="/">← Quay lại trang chủ</Link>
 
-            <span className="voy-eyebrow">VOYNESTA · HÀNH TRÌNH CỦA BẠN</span>
             <h1>Đơn đặt phòng của tôi</h1>
 
             <p>Thông tin lưu trú, người nhận phòng và các dịch vụ trong cùng một hành trình.</p>
@@ -295,6 +295,10 @@ export default function MyBookingsPage() {
                 key={booking.id}>
                 <header className="voy-trip-card-top">
                   <div><span className="booking-code">#{booking.code}</span>
+                    <button type="button" className="booking-copy-code" onClick={async () => {
+                      try { await navigator.clipboard.writeText(booking.code); notifyPopup('Đã sao chép mã đặt phòng.', { kind: 'success' }); }
+                      catch { notifyPopup('Không thể sao chép tự động. Hãy bôi đen và sao chép mã đặt phòng.', { kind: 'warning' }); }
+                    }}>Sao chép mã</button>
                     <span className={`booking-status booking-status-${booking.status.toLowerCase()}`}>
                       {statusLabels[booking.status]}</span>
                     {booking.latestPayment && <span className="voy-payment-badge">

@@ -4722,3 +4722,99 @@ body:has(.pms-hotel-partner)
     min-height: 38px;
   }
 }
+
+/* Chi tiết lưu trú — bố cục thống nhất với chi tiết đặt phòng. */
+.sh-popup-dialog:has(> .sh-popup-body > .voy-stay-detail) {
+  width: min(1400px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  height: min(900px, calc(100dvh - 32px));
+  max-height: calc(100dvh - 32px);
+  border: 1px solid #dce7e8;
+  border-radius: 16px;
+  background: #f3f7f8;
+}
+.sh-popup-dialog:has(> .sh-popup-body > .voy-stay-detail) > .sh-popup-heading,
+body:has(.pms-hotel-partner) .sh-popup-dialog:has(> .sh-popup-body > .voy-stay-detail) > .sh-popup-heading {
+  padding: 14px 22px;
+  background: linear-gradient(110deg,#fff,#edf7f5);
+  border-bottom: 1px solid #dce7e8;
+}
+.sh-popup-dialog:has(> .sh-popup-body > .voy-stay-detail) > .sh-popup-heading h2,
+body:has(.pms-hotel-partner) .sh-popup-dialog:has(> .sh-popup-body > .voy-stay-detail) > .sh-popup-heading h2 {
+  margin: 0; font-size: 20px; font-weight: 700; line-height: 1.4; color: #163e4d;
+}
+.fd-stay-dialog.voy-stay-detail { background: #f3f7f8; color: #294956; font-size: 14px; }
+.voy-stay-detail > .fd-stay-scroll { padding: 16px; }
+.voy-stay-detail .fd-stay-heading {
+  position: static; padding: 14px 16px; margin: 0 0 12px;
+  background: #fff; border: 1px solid #dce7e8; border-radius: 12px;
+}
+.voy-stay-detail .fd-stay-heading h2 { margin: 0 0 4px; color: #163e4d; font-size: 19px; font-weight: 700; }
+.voy-stay-detail .fd-stay-heading p { color: #425f6c; font-size: 13px; margin: 0 0 3px; }
+.voy-stay-detail .voy-stay-checklist {
+  position: static; padding: 0; margin: 0 0 14px; gap: 10px;
+  background: transparent; border: 0;
+}
+.voy-stay-detail .voy-stay-checklist article { padding: 12px 14px; border-color: #dce7e8; }
+.voy-stay-detail .voy-stay-checklist span { font-size: 13px; font-weight: 600; color: #526974; letter-spacing: 0; }
+.voy-stay-detail .voy-stay-checklist strong { font-size: 15px; font-weight: 700; color: #163e4d; }
+.voy-stay-detail .voy-stay-checklist small { font-size: 12px; color: #526974; }
+.voy-stay-detail .fd-stay-scroll > .fd-dialog-body {
+  grid-template-columns: minmax(0,1fr) minmax(245px,290px);
+  padding: 0; gap: 14px; overflow: visible; height: auto; max-height: none;
+}
+.voy-stay-detail .fd-dialog-main { background: transparent; }
+.voy-stay-detail .fd-stay-tabs { gap: 6px; margin-bottom: 12px; padding: 7px; background: #fff; border: 1px solid #dce7e8; border-radius: 10px; }
+.voy-stay-detail .fd-stay-tabs button { flex: 1 1 auto; min-height: 36px; padding: 8px 10px; border-radius: 7px; font-size: 13px; font-weight: 600; color: #385766; }
+.voy-stay-detail .fd-stay-tabs button.active { background: #e4f3ef; color: #006f65; }
+.voy-stay-detail .fd-products-tab { padding: 0; min-width: 0; }
+.voy-stay-detail .fd-form-section,
+.voy-stay-detail .fd-products-tab .admin-booking-products { padding: 16px; border: 1px solid #dce7e8; border-radius: 12px; background: #fff; color: #294956; margin: 0 0 12px; }
+.voy-stay-detail .fd-products-tab .admin-booking-products-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0 0 16px; }
+.voy-stay-detail .fd-products-tab .admin-booking-products-heading h3 { font-size: 17px; font-weight: 700; line-height: 1.45; margin: 0 0 4px; color: #163e4d; }
+.voy-stay-detail .fd-products-tab .admin-booking-products-heading p { color: #526974; font-size: 13px; margin: 0; }
+.voy-stay-detail .fd-products-tab .admin-booking-products-form { display: grid; grid-template-columns: minmax(0,1fr) 100px auto; align-items: end; gap: 10px; margin-bottom: 14px; }
+.voy-stay-detail .fd-products-tab .admin-booking-products-form label { display: grid; gap: 6px; font-size: 13px; color: #385766; }
+.voy-stay-detail .fd-products-tab .admin-booking-products-form input,
+.voy-stay-detail .fd-products-tab .admin-booking-products-form select { width: 100%; height: 42px; padding: 8px 10px; font: inherit; color: #294956; border: 1px solid #d6e2e4; border-radius: 8px; background: #fff; }
+.voy-stay-detail .fd-products-tab .admin-booking-table-scroll { overflow-x: auto; border: 1px solid #e0e8e9; border-radius: 10px; }
+.voy-stay-detail .fd-products-tab .admin-booking-products-table { width: 100%; min-width: 550px; border-collapse: collapse; }
+.voy-stay-detail .fd-products-tab .admin-booking-products-table th,
+.voy-stay-detail .fd-products-tab .admin-booking-products-table td { text-align: left; font-size: 13px; color: #294956; padding: 12px 10px; border-bottom: 1px solid #e7eeee; vertical-align: middle; }
+.voy-stay-detail .fd-products-tab .admin-booking-products-table th { background: #eaf3f4; font-weight: 650; white-space: nowrap; }
+.voy-stay-detail .fd-products-tab .admin-booking-products-table tbody tr:last-child td { border-bottom: 0; }
+.voy-stay-detail .fd-products-tab .admin-booking-products-table td strong { color: #163e4d; }
+.voy-stay-detail .fd-products-tab .usage-totals .admin-booking-products-total { padding: 12px; font-size: 13px; }
+.voy-stay-detail .fd-products-tab .usage-totals strong { font-size: 17px; }
+.voy-stay-detail .fd-products-tab .admin-booking-hint { font-size: 12px; color: #526974; line-height: 1.6; }
+.voy-stay-detail .fd-room-lines th { color: #294956; background: #eaf3f4; font-size: 13px; }
+.voy-stay-detail .fd-room-lines td, .voy-stay-detail .fd-room-lines td b { color: #294956; font-size: 13px; }
+.voy-stay-detail .fd-room-lines td small { color: #526974; font-size: 12px; }
+.voy-stay-detail .fd-stay-scroll .fd-payment-summary { position: static; padding: 16px; margin: 0; border-color: #dce7e8; color: #294956; }
+.voy-stay-detail .fd-payment-summary > h3 { margin: 0 0 10px; font-size: 17px; font-weight: 700; color: #163e4d; }
+.voy-stay-detail .fd-summary-line, .voy-stay-detail .fd-summary-line b { font-size: 13px; color: #294956; line-height: 1.5; }
+.voy-stay-detail .fd-summary-line { padding: 9px 0; }
+.voy-stay-detail .fd-grand-total { background: #e6f4ef; border: 1px solid #cce6dd; color: #006b61; padding: 14px; margin: 12px 0; border-radius: 10px; gap: 4px; }
+.voy-stay-detail .fd-grand-total > span { color: #20665d; font-size: 13px; }
+.voy-stay-detail .fd-grand-total strong { color: #006b61; font-size: 24px; padding: 0; letter-spacing: 0; }
+.voy-stay-detail .fd-payment-summary .fd-outline,
+.voy-stay-detail .fd-payment-summary .fd-invoice-link,
+.voy-stay-detail .fd-payment-summary .fd-primary { width: 100%; margin-top: 8px; text-align: center; justify-content: center; }
+.voy-stay-detail .fd-summary-note { color: #526974; font-size: 12px; margin: 12px 0 0; line-height: 1.6; }
+.voy-stay-detail .fd-product-payment-pending { margin: 12px 0; padding: 12px; border: 1px solid #e8d7ac; border-radius: 9px; background: #fff8e9; color: #765212; font-size: 13px; }
+.voy-stay-detail .fd-product-payment-pending p { margin: 6px 0; color: inherit; line-height: 1.5; }
+.voy-stay-detail > .fd-dialog-footer { background: #fff; padding: 12px 20px; border-color: #dce7e8; }
+.voy-stay-detail > .fd-dialog-footer > span { color: #425f6c; font-size: 13px; }
+.voy-stay-detail > .fd-dialog-footer button { font-size: 13px; border-radius: 8px; }
+.voy-stay-detail > .fd-dialog-footer .fd-primary { background: #007e74; color: #fff; }
+@media (max-width: 1050px) {
+  .voy-stay-detail .fd-stay-scroll > .fd-dialog-body { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 760px) {
+  .sh-popup-dialog:has(> .sh-popup-body > .voy-stay-detail) { width: calc(100vw - 16px); max-width: calc(100vw - 16px); height: calc(100dvh - 16px); max-height: calc(100dvh - 16px); }
+  .voy-stay-detail > .fd-stay-scroll { padding: 10px; }
+  .voy-stay-detail .voy-stay-checklist { grid-template-columns: 1fr; }
+  .voy-stay-detail .fd-products-tab .admin-booking-products-form { grid-template-columns: minmax(0,1fr) 90px; }
+  .voy-stay-detail .fd-products-tab .admin-booking-products-form > button { grid-column: 1 / -1; }
+  .voy-stay-detail > .fd-dialog-footer { padding: 10px 12px; }
+}

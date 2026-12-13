@@ -1,3 +1,5 @@
+import { useBusinessHotels } from '../../components/BusinessShared';
+import SearchableHotelSelect from '../../components/SearchableHotelSelect';
 import RoomProfileFields, { useRoomProfile } from '../components/RoomProfileFields';
 import { managementPath } from '../../services/management-navigation';
 import {
@@ -15,7 +17,7 @@ import {
 } from '../services/admin.service';
 import { BED_TYPE_LABELS } from '../services/room-type-admin.service';
 import {
-  getAdminHotels, type AdminHotel, type AdminHotelListResponse,
+  type AdminHotel,
 } from '../services/hotel-admin.service';
 import {
   changeAdminRoomStatus, createAdminRoom, deactivateAdminRoom,
@@ -59,12 +61,7 @@ export default function RoomsPage() {
 }
 
 function RoomInventory({ canOperate }: { canOperate: boolean }) {
-  const [hotels, setHotels] = useState<AdminHotelListResponse | null>(null);
-  const [hotelPage, setHotelPage] = useState(1);
-  const [hotelSearch, setHotelSearch] = useState('');
-  const [hotelInput, setHotelInput] = useState('');
-  const [hotelLoading, setHotelLoading] = useState(true);
-  const [hotelRetry, setHotelRetry] = useState(0);
+  const { hotels, loading: hotelLoading } = useBusinessHotels();
   const [hotel, setHotel] = useState<AdminHotel | null>(null);
   const [rooms, setRooms] = useState<AdminRoom[]>([]);
   const [roomTypes, setRoomTypes] = useState<AdminRoomType[]>([]);
@@ -98,27 +95,8 @@ function RoomInventory({ canOperate }: { canOperate: boolean }) {
   }, []);
 
   useEffect(() => {
-    const controller = new AbortController();
-    setHotelLoading(true);
-    void getAdminHotels({
-      page: hotelPage, limit: 20, search: hotelSearch || undefined,
-    }, controller.signal).then((result) => {
-      if (controller.signal.aborted) return;
-      setHotels(result);
-      setHotel((current) => current ?? result.data[0] ?? null);
-      if (result.meta.totalPages > 0 && hotelPage > result.meta.totalPages) {
-        setHotelPage(result.meta.totalPages);
-      }
-    }).catch((error: unknown) => {
-      if (!controller.signal.aborted) {
-        setHotels(null);
-        notifyPopup(getAdminApiError(error), { kind: 'error' });
-      }
-    }).finally(() => {
-      if (!controller.signal.aborted) setHotelLoading(false);
-    });
-    return () => controller.abort();
-  }, [hotelPage, hotelSearch, hotelRetry]);
+    if (!hotelLoading) setHotel((current) => current ?? hotels[0] ?? null);
+  }, [hotels, hotelLoading]);
 
   useEffect(() => {
     if (!hotel) return;
@@ -188,7 +166,7 @@ function RoomInventory({ canOperate }: { canOperate: boolean }) {
 
   function chooseHotel(id: string) {
     if (busy) return;
-    const next = hotels?.data.find((item) => item.id === id);
+    const next = hotels.find((item) => item.id === id);
     if (!next) return;
     setHotel(next);
     setRooms([]);
@@ -290,34 +268,16 @@ function RoomInventory({ canOperate }: { canOperate: boolean }) {
         <Link className="room-board-link" to={managementPath('bookings')}>Quản lý đặt phòng →</Link>
       </header>
       <section className="admin-rooms-panel room-board-selector">
-        <form onSubmit={(event) => {
-          event.preventDefault(); setHotelPage(1);
-          setHotelSearch(hotelInput.trim()); setHotelRetry((value) => value + 1);
-        }}>
-          <label><span>Tìm khách sạn</span>
-            <input type="search" value={hotelInput} disabled={busy}
-              placeholder="Tên khách sạn..."
-              onChange={(event) => setHotelInput(event.target.value)} /></label>
-          <button type="submit" disabled={busy || hotelLoading}>Tìm</button>
-        </form>
         <label><span>Khách sạn đang xem</span>
-          <select value={hotel?.id ?? ''} disabled={hotelLoading || busy}
+          <SearchableHotelSelect value={hotel?.id ?? ''} disabled={hotelLoading || busy}
             onChange={(event) => chooseHotel(event.target.value)}>
             <option value="">Chọn khách sạn</option>
-            {hotel && !hotels?.data.some((item) => item.id === hotel.id) &&
+            {hotel && !hotels.some((item) => item.id === hotel.id) &&
               <option value={hotel.id}>{hotel.name}</option>}
-            {hotels?.data.map((item) =>
+            {hotels.map((item) =>
               <option key={item.id} value={item.id}>{item.name}</option>)}
-          </select>
+          </SearchableHotelSelect>
         </label>
-        <div className="room-board-hotel-pages">
-          <button type="button" disabled={busy || hotelLoading || hotelPage === 1}
-            onClick={() => setHotelPage((value) => value - 1)}>←</button>
-          <span>{hotelPage} / {hotels?.meta.totalPages || 1}</span>
-          <button type="button" disabled={busy || hotelLoading || !hotels ||
-            hotelPage >= hotels.meta.totalPages}
-            onClick={() => setHotelPage((value) => value + 1)}>→</button>
-        </div>
       </section>
       {!hotel && !hotelLoading && <div className="room-board-empty">
         <h2>Chưa có khách sạn để hiển thị</h2>

@@ -1,3 +1,4 @@
+import { smtpRecipientAllowed } from '../mail/smtp-policy.js';
 import {
   BadRequestException,
   ConflictException,
@@ -372,7 +373,7 @@ export class SecurityService implements OnApplicationBootstrap, OnModuleDestroy 
               continue;
             }
           }
-          if (mode !== 'smtp') {
+          if (mode !== 'smtp' || !smtpRecipientAllowed(this.config.get<string>('MAIL_SMTP_ALLOWED_RECIPIENTS', ''), user.email)) {
             await this.prisma.accountAction.updateMany({
               where: { id: row.id, claimToken: claim, usedAt: null },
               data: { deliveryState: 'PREVIEW', claimToken: null, lockedUntil: null },

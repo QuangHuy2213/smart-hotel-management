@@ -147,7 +147,7 @@ export function LoginPage() {
 
   return <AuthLayout>
     <p className="guest-auth-eyebrow">CHÀO MỪNG TRỞ LẠI</p>
-    <h1>Đăng nhập VOYNESTA</h1>
+    <h1>Đăng nhập</h1>
     <p className="guest-auth-intro">Tiếp tục hành trình của bạn hoặc mở không gian
       làm việc đã được cấp quyền.</p>
     <div className="guest-auth-info"><span>⌁</span><p>Một tài khoản, đúng không gian.
@@ -170,7 +170,7 @@ export function LoginPage() {
           : isLoading ? 'Đang đăng nhập…' : 'Đăng nhập →'}
       </button>
     </form>
-    <div className="guest-auth-divider"><span>ĐỒNG HÀNH CÙNG VOYNESTA</span></div>
+    
     <p className="guest-auth-bottom">Chưa có tài khoản? <Link to="/register"
       state={{ from: navigationState?.from }}>Đăng ký tài khoản mới</Link></p>
     <p className="guest-auth-bottom">

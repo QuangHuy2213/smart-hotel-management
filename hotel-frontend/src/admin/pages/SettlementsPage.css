@@ -28,30 +28,59 @@
 }
 
 /* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-settlements ===== */
-.pms-hotel-partner .pms-settlements .finance-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 15px}
-.pms-hotel-partner .pms-settlements .finance-cards>*{min-width:0;padding:17px;border:1px solid #dce8ed;background:#fff;border-radius:12px;box-shadow:0 4px 17px #173b4b08}
-.pms-hotel-partner .pms-settlements .finance-filters{display:flex;flex-wrap:wrap;align-items:end;gap:11px;padding:14px;background:#fff;border:1px solid #dce8ed;border-radius:12px}
-.pms-hotel-partner .pms-settlements .settlement-ready{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:15px;border:1px solid #c8e8e0;background:#edf9f5;border-radius:12px}
-.pms-hotel-partner .pms-settlements .finance-table-wrap{max-width:100%;overflow:auto;background:#fff;border:1px solid #dce8ed;border-radius:12px}
-.pms-hotel-partner .pms-settlements .finance-table{min-width:870px;width:100%}
-.pms-hotel-partner .pms-settlements .settlement-detail{background:#fff;border:1px solid #dce8ed;border-radius:13px;padding:19px;margin-top:15px}
-.pms-hotel-partner .pms-settlements .finance-primary{background:#007e77;color:#fff;border-color:#007e77}
-@media(max-width:900px){.pms-hotel-partner .pms-settlements .finance-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .finance-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 15px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .finance-cards>*{min-width:0;padding:17px;border:1px solid #dce8ed;background:#fff;border-radius:12px;box-shadow:0 4px 17px #173b4b08}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .finance-filters{display:flex;flex-wrap:wrap;align-items:end;gap:11px;padding:14px;background:#fff;border:1px solid #dce8ed;border-radius:12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .settlement-ready{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:15px;border:1px solid #c8e8e0;background:#edf9f5;border-radius:12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .finance-table-wrap{max-width:100%;overflow:auto;background:#fff;border:1px solid #dce8ed;border-radius:12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .finance-table{min-width:870px;width:100%}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .settlement-detail{background:#fff;border:1px solid #dce8ed;border-radius:13px;padding:19px;margin-top:15px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .finance-primary{background:#007e77;color:#fff;border-color:#007e77}
+@media(max-width:900px){:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .finance-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Đối soát: số tiền nổi bật, diễn giải nhẹ nhàng. */
-.pms-hotel-partner .pms-settlements .settlement-detail {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .settlement-detail {
   color: #294b59;
   border-color: #deeaeb;
   border-radius: 16px;
   padding: 22px;
   line-height: 1.65;
 }
-.pms-hotel-partner .pms-settlements .settlement-detail :is(strong,b) {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .settlement-detail :is(strong,b) {
   font-weight: 700;
 }
-.pms-hotel-partner .pms-settlements .settlement-ready {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-settlements .settlement-ready {
   background: #edf8f5;
   border: 1px solid #d3e9e4;
   border-radius: 12px;
   color: #315a61;
+}
+/* One settlement popup, shared by ADMIN and STAFF. The component is portaled. */
+body .sh-popup-dialog:has(.settlement-popup) {width:min(1060px,calc(100vw - 32px));max-width:1060px;}
+body .sh-popup-dialog:has(.settlement-popup) .sh-popup-body {padding:20px;background:#f4f8f8;}
+body .sh-popup-dialog .settlement-popup {display:grid;gap:15px;min-width:0;color:#173b49;}
+body .sh-popup-dialog .settlement-popup .settlement-detail {display:grid;gap:16px;min-width:0;margin:0;padding:0;border:0;background:transparent;box-shadow:none;}
+.settlement-popup .settlement-overview {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid #dce8e7;border-radius:13px;padding:20px;}
+.settlement-popup .settlement-overview h3 {font-size:20px;color:#173b49;margin:5px 0 8px;overflow-wrap:anywhere;}
+.settlement-popup .settlement-overview :is(p,small,span) {font-size:13px;color:#526d78;line-height:1.6;}
+.settlement-popup .settlement-overview-amount {display:grid;gap:6px;justify-items:start;padding:15px;background:#e9f5f1;border-radius:10px;min-width:0;}
+.settlement-popup .settlement-overview-amount strong {font-size:clamp(24px,3vw,30px);line-height:1.2;color:#00796e;overflow-wrap:anywhere;}
+.settlement-popup .settlement-state {display:inline-block;padding:4px 9px;border-radius:999px;background:#fef2d8;color:#86580e;font-size:12px;font-weight:600;}
+.settlement-popup .settlement-state[data-state="PAID"] {background:#d9f2e6;color:#146b4d;}
+.settlement-popup .settlement-state[data-state="DISPUTED"] {background:#fce8e6;color:#a63d37;}
+.settlement-popup .settlement-state[data-state="AWAITING_CONFIRMATION"] {background:#e8f0fb;color:#375d96;}
+.settlement-popup .settlement-section-title {font-size:16px;font-weight:700;color:#173b49;margin:0;}
+.settlement-popup .finance-filters {min-width:0;align-items:end;padding:15px;border:1px solid #dce8e7;border-radius:12px;background:#fff;}
+.settlement-popup .finance-filters label {min-width:min(100%,145px);}
+.settlement-popup .finance-table-wrap {max-width:100%;min-width:0;overflow:auto;border:1px solid #dce8e7;border-radius:12px;background:#fff;}
+.settlement-popup .finance-table {min-width:670px;}
+.settlement-popup .finance-table th {background:#eaf3f3;color:#325560;}
+.settlement-popup .finance-table td {color:#294b59;}
+body .sh-popup-dialog .settlement-popup button {min-height:40px;border-radius:9px;}
+body .sh-popup-dialog .settlement-popup .finance-primary {background:#087f76;color:white;border-color:#087f76;}
+.settlement-popup .settlement-popup-footer {display:flex;justify-content:flex-end;padding-top:12px;border-top:1px solid #dce8e7;}
+@media(max-width:640px) {
+  body .sh-popup-dialog:has(.settlement-popup) {width:calc(100vw - 16px);}
+  body .sh-popup-dialog:has(.settlement-popup) .sh-popup-body {padding:12px;}
+  .settlement-popup .settlement-overview {grid-template-columns:1fr;padding:14px;}
 }

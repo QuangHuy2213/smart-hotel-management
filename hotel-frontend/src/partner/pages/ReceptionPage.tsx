@@ -1,3 +1,4 @@
+import SearchableHotelSelect from '../../components/SearchableHotelSelect';
 import BookingRepresentativesDialog from '../../components/BookingRepresentativesDialog';
 import {
   useCallback,
@@ -181,7 +182,7 @@ export default function ReceptionPage() {
   }, [hotelId, date, reload, userId, view]);
 
   useEffect(() => {
-    setFloor('ALL'); setTypeId('ALL'); setSelectedStay(null);
+    setFloor('ALL'); setTypeId('ALL'); setPolicyOpen(false);
     setCashbookOpen(false);
     setBookingOpen(false); setSelectedRoom(null);
   }, [hotelId]);
@@ -195,13 +196,41 @@ export default function ReceptionPage() {
       setBookingOpen(true); setSelectedRoom(null);
       next.delete('create'); changed = true;
     }
-    const bookingId = params.get('bookingId');
-    if (bookingId) {
-      setSelectedStay(bookingId);
-      next.delete('bookingId'); changed = true;
-    }
     if (changed) setParams(next, { replace: true });
   }, [hotelId, params, setParams, view]);
+
+  const requestedBookingId = params.get('bookingId');
+  const requestedHotelId = params.get('hotelId');
+  useEffect(() => {
+    if (!requestedBookingId || !hotels.length) return;
+    const controller = new AbortController();
+    void getFrontDeskStay(requestedBookingId, controller.signal)
+      .then((stay) => {
+        if (controller.signal.aborted) return;
+        if (!hotels.some((hotel) => hotel.id === stay.hotelId)) {
+          throw new Error('Bạn không có quyền quản lý khách sạn của đơn này.');
+        }
+        setHotelId(stay.hotelId);
+        setDate(vietnamInput(new Date(stay.arrivalAt)).slice(0, 10));
+        setSelectedStay(stay.id);
+        setReload((value) => value + 1);
+      })
+      .catch((error: unknown) => { if (!controller.signal.aborted) notifyPopup(getAdminApiError(error), { kind: 'error' }); })
+      .finally(() => {
+        if (!controller.signal.aborted) setParams((current) => {
+          const next = new URLSearchParams(current); next.delete('bookingId'); next.delete('hotelId'); return next;
+        }, { replace: true });
+      });
+    return () => controller.abort();
+  }, [requestedBookingId, hotels, setParams]);
+
+  useEffect(() => {
+    if (!requestedHotelId || requestedBookingId || !hotels.length) return;
+    if (hotels.some((hotel) => hotel.id === requestedHotelId)) {
+      setSelectedStay(null); setHotelId(requestedHotelId);
+    }
+    setParams((current) => { const next = new URLSearchParams(current); next.delete('hotelId'); return next; }, { replace: true });
+  }, [requestedHotelId, requestedBookingId, hotels, setParams]);
 
   useEffect(() => {
     if (!hotelId) return;
@@ -258,12 +287,15 @@ export default function ReceptionPage() {
   return <main className="fd-page pms-page pms-reception">
     <header className="fd-hero">
       <div className="fd-hero-copy">
-        <span className="fd-eyebrow">VOYNESTA · FRONT DESK</span>
+        
         <h1>Lễ tân & sơ đồ phòng</h1>
         <p>Đặt tại quầy, nhận khách và thanh toán trong một không gian làm việc.</p>
       </div>
       <div className="fd-hero-actions">
         <span className="fd-live"><i /> {TIME_ZONE}</span>
+        <button type="button" className="partner-quick-lookup" disabled={Boolean(requestedBookingId)} onClick={() => setLookupOpen(true)}>
+          Tra cứu mã booking / QR
+        </button>
         <details className="management-tools-menu"
           onClick={(event) => {
             if (event.target instanceof Element &&
@@ -271,8 +303,6 @@ export default function ReceptionPage() {
           }}>
           <summary>Công cụ khác ···</summary>
         <div className="fd-hero-tools">
-          <button type="button" className="fd-policy-trigger" onClick={() => setLookupOpen(true)}>
-            ▦ Tra cứu QR / mã booking</button>
           <button type="button" className="fd-policy-trigger" disabled={!hotelId}
             onClick={() => setCashbookOpen(true)}>▤ Sổ thu / hoàn tiền</button>
           <button type="button" className="fd-policy-trigger" disabled={!hotelId}
@@ -289,10 +319,10 @@ export default function ReceptionPage() {
 
     <section className="fd-toolbar" aria-label="Bộ lọc sơ đồ phòng">
       <label className="fd-hotel-select">Khách sạn
-        <select value={hotelId} onChange={(event) => setHotelId(event.target.value)}>
+        <SearchableHotelSelect value={hotelId} disabled={Boolean(requestedBookingId)} onChange={(event) => { setSelectedStay(null); setHotelId(event.target.value); }}>
           {!hotels.length && <option value="">Chưa có khách sạn được cấp quyền</option>}
           {hotels.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-        </select>
+        </SearchableHotelSelect>
       </label>
       {view !== 'LIST' && <label>Ngày xem<input type="date" value={date}
         onChange={(event) => { if (event.target.value) setDate(event.target.value); }} /></label>}
@@ -456,7 +486,9 @@ export default function ReceptionPage() {
       onClose={() => setCashbookOpen(false)}
       onOpen={(id) => { setCashbookOpen(false); setSelectedStay(id); }} />}
     {lookupOpen && <StaffBookingLookupDialog onClose={() => setLookupOpen(false)}
-      onOpen={(id) => { setLookupOpen(false); setSelectedStay(id); }} />}
+      onOpen={(id) => { setLookupOpen(false); setParams((current) => {
+        const next = new URLSearchParams(current); next.delete('hotelId'); next.set('bookingId', id); return next;
+      }); }} />}
     {selectedStay && <StayDialog key={selectedStay} id={selectedStay}
       onClose={() => setSelectedStay(null)}
       onChanged={() => setReload((value) => value + 1)} />}
@@ -571,7 +603,7 @@ function CashbookDialog({ hotelId, hotelName, onClose, onOpen }: {
   return <PopupDialog title="Sổ thu / hoàn tiền" onClose={onClose}>
     <div className="fd-cashbook">
       <header className="fd-cashbook-heading">
-        <div><span className="fd-eyebrow">THU TIỀN & ĐỐI CHIẾU</span>
+        <div>
           <h2>{hotelName}</h2><p>Khoản thu và khoản hoàn đã thành công, theo giờ Việt Nam.</p>
         </div>
         <div><button type="button" className="fd-outline" disabled={loading}
@@ -800,7 +832,7 @@ function DeskReservationList({ hotelId, hotelName, reload, onOpen }: {
 
   return <section className="fd-reservation-list" aria-label="Danh sách booking lễ tân">
     <header className="fd-list-heading">
-      <div><span className="fd-eyebrow">ĐẶT PHÒNG & LỊCH SỬ</span>
+      <div>
         <h2>{hotelName || 'Danh sách booking'}</h2>
         <p>Tra cứu booking, khoản còn thu và tạm ứng của booking đã hủy.</p>
       </div>
@@ -1253,7 +1285,6 @@ function QuickBookingDialog({
             </section>
           </div>
           <aside className="fd-payment-summary voy-desk-summary">
-            <span className="fd-eyebrow">TẠM TÍNH TẠI QUẦY</span>
             <h3>{selections.length} phòng · {quote
               ? `${quote.billedUnits} ${STAY_UNIT_LABELS[unit].toLowerCase()}` : 'Chưa tính giá'}</h3>
             <div className="fd-summary-line"><span>Tổng tiền phòng</span><b>{quote ? money(quote.subtotal) : '—'}</b></div>
@@ -1350,6 +1381,20 @@ function StayDialog({ id, onClose, onChanged }: {
   const pendingCash = stay?.payments.find((payment) =>
     payment.purpose === 'ROOM_BOOKING' && payment.method === 'CASH' && payment.status === 'PENDING');
   const pending = stay?.payments.some((payment) => payment.status === 'PENDING');
+  const pendingProductVnpay = stay?.payments.find((payment) =>
+    payment.purpose === 'PRODUCT_USAGE' && payment.method === 'VNPAY' && payment.status === 'PENDING');
+  const groupedProducts = useMemo(() => {
+    const groups = new Map<string, FrontDeskStay['products'][number]>();
+    for (const row of stay?.products ?? []) {
+      const key = JSON.stringify([row.name, row.unit, row.unitPrice]);
+      const previous = groups.get(key);
+      if (previous) {
+        previous.quantity += row.quantity;
+        previous.amount = String(Number(previous.amount) + Number(row.amount));
+      } else groups.set(key, { ...row });
+    }
+    return [...groups.values()];
+  }, [stay?.products]);
 
   return <PopupDialog title={stay ? `Chi tiết lưu trú · ${stay.code}` : 'Chi tiết lưu trú'}
     onClose={onClose}
@@ -1360,11 +1405,12 @@ function StayDialog({ id, onClose, onChanged }: {
       {!stay ? <div className="fd-empty"><p>Chưa tải được booking.</p>
         <button className="fd-button" type="button" onClick={refresh} disabled={loading}>Thử lại</button></div>
         : <>
+          <div className="fd-stay-scroll" tabIndex={0} role="region" aria-label="Thông tin lưu trú có thể cuộn">
           <div className="fd-stay-heading">
             <div className="fd-customer-avatar">{stay.guest.name.charAt(0).toUpperCase()}</div>
-            <div><span className="voy-eyebrow">QUYẾT TOÁN CHI TIẾT · {stay.code}</span><h2>{stay.guest.name}</h2>
-              <p>{stay.guest.phone || 'Chưa có điện thoại'} · {stay.guest.email || 'Chưa có email'}</p>
-              <span>{stay.origin === 'FRONT_DESK' ? 'Đặt tại quầy' : 'Đặt trên website'} · {stay.sourceChannel}</span>
+            <div><h2>{stay.guest.name}</h2>
+              <p>{[stay.guest.phone, stay.guest.email].filter(Boolean).join(' · ') || 'Chưa có thông tin liên hệ'}</p>
+              <span>{stay.origin === 'FRONT_DESK' ? 'Đặt tại quầy' : 'Đặt trên website'}</span>
             </div>
             <div className="fd-stay-heading-right">
               <span className={`fd-stay-badge fd-stay-badge--${stay.status.toLowerCase()}`}>
@@ -1372,14 +1418,13 @@ function StayDialog({ id, onClose, onChanged }: {
               <button className="fd-text-button" type="button" disabled={locked} onClick={refresh}>↻ Cập nhật</button>
             </div>
           </div>
-          {['CONFIRMED', 'CHECKED_IN'].includes(stay.status) && <div className="voy-stay-checklist">
-            <article><span>01 · KHÁCH NHẬN PHÒNG</span><strong>{stay.guest.name}</strong>
-              <small>Cập nhật thông tin từng khách trong mục khách lưu trú.</small></article>
-            <article><span>02 · PHÒNG ĐƯỢC GÁN</span><strong>{stay.rooms.map((room) => room.number).join(', ') || 'Chưa gán phòng'}</strong>
-              <small>{stay.rooms.length} phòng trong đơn đặt phòng này.</small></article>
-            <article><span>03 · THANH TOÁN</span><strong>{money(stay.totals.due)}</strong>
-              <small>Số còn phải thu theo dữ liệu đã ghi nhận.</small></article>
-          </div>}
+          <div className="voy-stay-checklist">
+            <article><span>Phòng được gán</span><strong>{stay.rooms.map((room) => room.number).join(', ') || 'Chưa gán phòng'}</strong>
+              <small>{stay.rooms.length} phòng · {stay.adults} người lớn · {stay.children} trẻ em</small></article>
+            <article><span>Nhận phòng</span><strong>{displayStayTime(stay.arrivalAt)}</strong>
+              <small>{stay.billedUnits} {STAY_UNIT_LABELS[stay.pricingUnit].toLowerCase()}</small></article>
+            <article><span>Trả phòng dự kiến</span><strong>{displayStayTime(stay.departureAt)}</strong></article>
+          </div>
           {direct && stay.status === 'CANCELLED' &&
             <section className="fd-cancelled-banner">
               <strong>Booking đã hủy · Lịch phòng đã được giải phóng</strong>
@@ -1388,15 +1433,8 @@ function StayDialog({ id, onClose, onChanged }: {
                 ? 'Tạm ứng còn chờ hoàn: ' + money(stay.totals.credit)
                 : 'Không còn tạm ứng tiền phòng cần hoàn.'}</span>
             </section>}
-          <div className="fd-dialog-body" tabIndex={0} role="region"
-            aria-label="Thông tin lưu trú có thể cuộn">
+          <div className="fd-dialog-body">
             <div className="fd-dialog-main">
-              <div className="fd-stay-dates">
-                <div><span>NHẬN PHÒNG</span><b>{displayStayTime(stay.arrivalAt)}</b></div>
-                <div className="fd-stay-duration"><span>THỜI LƯỢNG TÍNH GIÁ</span>
-                  <b>{stay.billedUnits} {STAY_UNIT_LABELS[stay.pricingUnit].toLowerCase()}</b></div>
-                <div><span>TRẢ PHÒNG DỰ KIẾN</span><b>{displayStayTime(stay.departureAt)}</b></div>
-              </div>
               <div className="fd-stay-tabs" role="tablist" aria-label="Thông tin booking">
                 {([['ROOMS', 'Phòng & chi phí'], ['PRODUCTS', 'Sản phẩm / dịch vụ'],
                 ['CHARGES', 'Phụ thu'], ['PAYMENTS', 'Thu / hoàn tiền'], ['HISTORY', 'Nhật ký']
@@ -1426,7 +1464,7 @@ function StayDialog({ id, onClose, onChanged }: {
                       <td>{row.quantity} {row.unit}</td><td>{money(row.unitPrice)}</td>
                       <td><b>{money(row.amount)}</b></td>
                     </tr>)}
-                    {stay.products.map((row) => <tr key={row.id}>
+                    {groupedProducts.map((row) => <tr key={row.id}>
                       <td><b>{row.name}</b><small>Dịch vụ phát sinh</small></td>
                       <td>{row.quantity} {row.unit}</td><td>{money(row.unitPrice)}</td><td><b>{money(row.amount)}</b></td>
                     </tr>)}
@@ -1540,8 +1578,7 @@ function StayDialog({ id, onClose, onChanged }: {
               </section>}
             </div>
             <aside className="fd-payment-summary">
-              <span className="fd-eyebrow">PHIẾU QUYẾT TOÁN LƯU TRÚ</span>
-              <h3>{stay.code}</h3>
+              <h3>Tổng thanh toán</h3>
               <div className="fd-summary-line"><span>{stay.status === 'CANCELLED'
                 ? 'Giá phòng trước khi hủy' : 'Tiền phòng'}</span>
                 <b>{money(stay.totals.subtotal)}</b></div>
@@ -1556,6 +1593,12 @@ function StayDialog({ id, onClose, onChanged }: {
                 <div className="fd-summary-line"><span>Đã hoàn cho khách</span>
                   <b>{money(stay.totals.refunded)}</b></div>}
               <div className="fd-grand-total"><span>Còn phải thu</span><strong>{money(stay.totals.due)}</strong></div>
+              {pendingProductVnpay && <div className="fd-product-payment-pending" role="status">
+                <strong>Đang chờ xác nhận VNPay</strong>
+                <p>Tiền sản phẩm: {money(pendingProductVnpay.amount)}. Không thu tiền mặt trùng giao dịch.</p>
+                <button type="button" className="fd-outline" disabled={locked}
+                  onClick={() => setTab('PRODUCTS')}>Xem và kiểm tra giao dịch</button>
+              </div>}
               {direct && stay.status === 'CANCELLED' && Number(stay.totals.credit) > 0 &&
                 <div className="fd-refund-summary">
                   <span>Cần hoàn tạm ứng</span><strong>{money(stay.totals.credit)}</strong>
@@ -1596,9 +1639,13 @@ function StayDialog({ id, onClose, onChanged }: {
                 Hóa đơn điện tử thuế cần tích hợp nhà cung cấp riêng.</p>
             </aside>
           </div>
+          </div>
           <footer className="fd-dialog-footer">
-            <span>{stay.status === 'CHECKED_IN' ? 'Thu đủ tiền trước khi hoàn tất trả phòng.'
-              : 'Thông tin và tiền được lưu trực tiếp vào booking.'}</span>
+            <span role="status">{stay.status === 'CHECKED_IN'
+              ? pending ? 'Cần xác nhận giao dịch đang chờ trước khi trả phòng.'
+                : Number(stay.totals.due) > 0 ? `Còn phải thu ${money(stay.totals.due)} trước khi trả phòng.`
+                  : 'Đã thu đủ tiền. Có thể hoàn tất trả phòng.'
+              : 'Thông tin thanh toán được lưu theo đơn đặt phòng.'}</span>
             <div>
               <button className="fd-button" type="button" disabled={busy || childBusy} onClick={onClose}>Đóng</button>
               {stay.status === 'CONFIRMED' && <button type="button" className="fd-primary"

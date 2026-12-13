@@ -1,3 +1,5 @@
+import { useAuthStore } from '../../stores/auth.store';
+import SearchableHotelSelect from '../../components/SearchableHotelSelect';
 import PmsHighlights from '../components/PmsHighlights';
 import '../../styles/business-suite.css';
 import './ProductsPage.css';
@@ -11,8 +13,14 @@ import { formatBookingMoney, getAdminApiError } from '../../admin/services/admin
 import { confirmPopup, notifyPopup, PopupDialog } from '../../components/RealtimeToast';
 
 export default function ProductsPage() {
+  const actorId = useAuthStore((state) => state.user?.id);
   const [hotels, setHotels] = useState<AdminHotel[]>([]);
   const [hotelId, setHotelId] = useState('');
+  useEffect(() => {
+    if (actorId && hotelId && hotels.some((hotel) => hotel.id === hotelId)) {
+      localStorage.setItem(`front-desk-hotel:${actorId}`, hotelId);
+    }
+  }, [actorId, hotelId, hotels]);
   const [list, setList] = useState<HotelProductList | null>(null);
   const [page, setPage] = useState(1);
   const [keyword, setKeyword] = useState('');
@@ -30,12 +38,12 @@ export default function ProductsPage() {
       for (let page = 2; page <= first.meta.totalPages; page++) {
         rows.push(...(await getAdminHotels({ page, limit: 50 }, controller.signal)).data);
       }
-      if (!controller.signal.aborted) { setHotels(rows); setHotelId(rows[0]?.id ?? ''); }
+      if (!controller.signal.aborted) { setHotels(rows); setHotelId(rows.find((hotel) => hotel.id === localStorage.getItem(`front-desk-hotel:${actorId}`))?.id ?? rows[0]?.id ?? ''); }
     })().catch((caught: unknown) => {
       if (!controller.signal.aborted) notifyPopup(getAdminApiError(caught), { kind: 'error' });
     });
     return () => controller.abort();
-  }, []);
+  }, [actorId]);
   useEffect(() => {
     if (!hotelId) return;
     const controller = new AbortController(); setLoading(true); setList(null);
@@ -64,10 +72,10 @@ export default function ProductsPage() {
     <form className="hotel-work-toolbar" onSubmit={(event) => {
       event.preventDefault(); setPage(1); setSearch(keyword.trim()); setReload((value) => value + 1);
     }}>
-      <label>Khách sạn<select value={hotelId} disabled={busy}
+      <label>Khách sạn<SearchableHotelSelect value={hotelId} disabled={busy}
         onChange={(event) => { setHotelId(event.target.value); setPage(1); setFormOpen(false); }}>
         {hotels.map((hotel) => <option key={hotel.id} value={hotel.id}>{hotel.name}</option>)}
-      </select></label>
+      </SearchableHotelSelect></label>
       <label>Tìm sản phẩm<input value={keyword} placeholder="Tên hoặc mã vạch"
         onChange={(event) => setKeyword(event.target.value)} /></label>
       <button type="submit" disabled={busy}>Tìm kiếm</button>

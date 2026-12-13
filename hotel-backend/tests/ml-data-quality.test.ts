@@ -1,0 +1,13 @@
+import { strict as assert } from 'node:assert';
+import { test } from 'node:test';
+import { analyzeMlData, type MlQualityEvent } from '../src/business/ml-data-quality.js';
+const e=(user:string,hotel:string,type:string,at:number):MlQualityEvent=>({user,hotel,type,at});
+const catalog=new Set(['a','b','c','d','e']);
+test('empty data never ready',()=>{const a=analyzeMlData([],catalog);assert.equal(a.ready,false);assert.equal(a.validation.users,0);assert.equal(a.test.users,0);});
+test('equal timestamps remain in one partition',()=>{const a=analyzeMlData(Array.from({length:20},()=>e('u','a','VIEW',1000)),catalog);assert.equal(a.trainEvents,0);assert.equal(a.validation.events,0);assert.equal(a.test.events,20);});
+test('favorite then unfavorite removes favorite-only positive pair',()=>{const a=analyzeMlData([e('u','a','FAVORITE',1),e('u','a','UNFAVORITE',2),e('u','b','BOOKING',3),e('u','b','UNFAVORITE',4)],catalog);assert.equal(a.positivePairs,1);});
+test('warm user new positive target; view alone not target',()=>{const a=analyzeMlData([e('u','a','VIEW',0),e('u','a','VIEW',1),e('u','a','VIEW',2),e('u','a','VIEW',3),e('u','a','VIEW',4),e('u','a','VIEW',5),e('u','a','VIEW',6),e('u','b','FAVORITE',7),e('u','c','VIEW',8),e('u','d','BOOKING',9)],catalog);assert.equal(a.validation.users,1);assert.equal(a.validation.targetPairs,1);assert.equal(a.test.users,1);assert.equal(a.test.targetPairs,1);});
+test('seen, outside catalog, and cold user exclusions',()=>{const a=analyzeMlData([e('u','a','VIEW',0),e('u','a','VIEW',1),e('u','a','VIEW',2),e('u','a','VIEW',3),e('u','a','VIEW',4),e('u','a','VIEW',5),e('u','a','VIEW',6),e('u','a','BOOKING',7),e('u','x','REVIEW',7),e('v','b','BOOKING',7),e('u','d','VIEW',9),e('u','d','VIEW',9)],catalog);assert.equal(a.validation.seenPairs,1);assert.equal(a.validation.outsideCatalogPairs,1);assert.equal(a.validation.coldUsers,1);assert.equal(a.validation.users,0);});
+test('positive pair after un-favorite still counts if browsing exists',()=>{const a=analyzeMlData([e('u','a','VIEW',1),e('u','a','FAVORITE',2),e('u','a','UNFAVORITE',3)],catalog);assert.equal(a.positivePairs,1);});
+test('all thresholds can pass without training any model',()=>{const events:MlQualityEvent[]=[];for(let u=0;u<20;u++){for(let j=0;j<7;j++)events.push(e(String(u),['a','b','c'][j%3],'VIEW',j));events.push(e(String(u),'d','FAVORITE',8));events.push(e(String(u),'e','BOOKING',9));} for(let u=0;u<10;u++){events.push(e(String(u),'d','FAVORITE',8));events.push(e(String(u),'e','BOOKING',9));}
+const a=analyzeMlData(events,catalog);assert.equal(a.ready,true);assert.equal(a.validation.users,20);assert.equal(a.test.users,20);});

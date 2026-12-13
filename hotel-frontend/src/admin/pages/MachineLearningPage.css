@@ -1,0 +1,23 @@
+/* Page-specific styles: do not change Admin dashboard or partner layout. */
+.admin-ml-page { width:100%; max-width:none; min-width:0; display:grid; gap:16px; box-sizing:border-box; }
+.admin-ml-page .admin-ml-page-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:24px; border:1px solid #d6e5e3; border-radius:15px; background:linear-gradient(110deg,#fff 40%,#edf7f5); }
+.admin-ml-page .admin-ml-page-heading h1 { margin:0 0 8px; font-size:clamp(23px,2.1vw,30px); line-height:1.25; color:#173b49; font-weight:700; }
+.admin-ml-page .admin-ml-page-heading p { margin:0; color:#526a75; font-size:14px; line-height:1.6; }
+.admin-ml-page .admin-ml-back { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; padding:10px 15px; border:1px solid #cddedc; border-radius:9px; background:white; color:#087e74; text-decoration:none; font-size:14px; font-weight:600; }
+.admin-ml-page .ml-dashboard { margin:0; min-width:0; width:100%; box-sizing:border-box; }
+.admin-ml-page .ml-heading { margin-bottom:10px; }
+.admin-ml-page .ml-tabs { gap:8px; margin-bottom:6px; }
+.admin-ml-page .ml-tabs button { flex:0 1 auto; min-height:42px; }
+.admin-ml-page .ml-tabs button[aria-pressed=true] { background:#087e74; color:#fff; border-color:#087e74; }
+.admin-ml-page .mlq-panel .ml-table-wrap { max-width:100%; border:1px solid #e0eaea; border-radius:10px; }
+.admin-ml-page .mlq-panel table th,.admin-ml-page .mlq-panel table td { vertical-align:middle; }
+.admin-ml-page .mlq-panel table th { text-align:left; }
+.admin-ml-page .mlq-panel table td { text-align:left; }
+.admin-ml-page .mlq-panel .mlq-checks>div { align-items:center; }
+.admin-ml-page .mlq-panel .mlq-pager { margin-top:16px; }
+.admin-ml-page :is(button,a,input,select,summary):focus-visible { outline:2px solid #087e74; outline-offset:3px; }
+@media(max-width:700px) {
+ .admin-ml-page .admin-ml-page-heading { align-items:flex-start; flex-direction:column; padding:18px; }
+ .admin-ml-page .ml-tabs button { flex:1 1 140px; font-size:13px; }
+ .admin-ml-page .mlq-checks>div { flex-wrap:wrap; }
+}

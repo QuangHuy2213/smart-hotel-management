@@ -1,0 +1,7 @@
+
+.vn-date-field{position:relative;display:flex;align-items:center;min-width:0;width:100%;font-variant-numeric:tabular-nums}
+.vn-date-field>input[type=text]{width:100%;padding-right:42px!important;min-width:0;box-sizing:border-box}
+.vn-date-field>input[aria-invalid=true]{border-color:#bc5757!important}
+.vn-date-field .vn-date-picker-slot{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:32px;height:32px;display:grid;place-items:center}
+.vn-date-field .vn-date-picker-slot>button{display:grid;place-items:center;padding:0!important;width:30px;min-width:0!important;height:30px;min-height:0!important;border:0!important;background:transparent!important;color:#315665!important;box-shadow:none!important;border-radius:6px;cursor:pointer}
+.vn-date-field .vn-date-native{position:absolute!important;bottom:0;left:0;width:1px!important;height:1px!important;min-height:0!important;opacity:0;padding:0!important;border:0!important;pointer-events:none}

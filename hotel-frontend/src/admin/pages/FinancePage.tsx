@@ -2,9 +2,9 @@ import { notifyPopup, usePopupMessage } from '../../components/RealtimeToast';
 import { type FormEvent, useEffect, useState } from 'react';
 import { useAuthStore } from '../../stores/auth.store';
 import { getAdminApiError } from '../services/admin.service';
-import { getAdminHotels, type AdminHotel } from '../services/hotel-admin.service';
 import {
   BusinessMetric,
+  BusinessHotelSelect,
   BusinessRangeFields,
   businessTime,
 } from '../../components/BusinessShared';
@@ -141,14 +141,11 @@ function StayStatisticsView({ isAdmin }: { isAdmin: boolean }) {
   const busy = loading || exporting;
 
   return (
-    <main className="biz-page" aria-busy={loading}>
+    <main className="biz-page finance-stay-statistics" aria-busy={loading}>
       <header className="biz-heading">
         <div>
-          <p className="biz-eyebrow">
-            {isAdmin ? 'HIỆU QUẢ KHAI THÁC NỀN TẢNG' : 'HIỆU QUẢ KHÁCH SẠN'}
-          </p>
           <h1>Thống kê phòng</h1>
-          <p>Đêm phòng sử dụng, công suất và giá phòng bình quân theo kỳ.</p>
+          <p>{isAdmin ? 'Theo dõi công suất và giá phòng bình quân toàn nền tảng.' : 'Đêm phòng sử dụng, công suất và giá phòng bình quân theo kỳ.'}</p>
         </div>
         <div className="biz-actions biz-no-print">
           <button
@@ -311,7 +308,7 @@ export default function FinancePage() {
     return <p role="alert">Bạn không có quyền đọc báo cáo quản lý.</p>;
   }
   return (
-    <div className="finance-workspace biz-print-report">
+    <div className="finance-workspace finance-shared-workspace biz-print-report">
       <nav className="finance-view-tabs" aria-label="Loại báo cáo">
         <button
           type="button"
@@ -367,10 +364,6 @@ function FinanceView({ isAdmin }: { isAdmin: boolean }) {
   const [report, setReport] = useState<FinanceReport | null>(null);
   const [loading, setLoading] = useState(true);
   const [, setError] = usePopupMessage('error');
-  const [hotels, setHotels] = useState<AdminHotel[]>([]);
-  const [hotelSearch, setHotelSearch] = useState('');
-  const [, setHotelError] = usePopupMessage('error');
-  const [selectedHotelName, setSelectedHotelName] = useState('');
 
   useEffect(() => {
     const controller = new AbortController();
@@ -396,28 +389,6 @@ function FinanceView({ isAdmin }: { isAdmin: boolean }) {
     return () => controller.abort();
   }, [filters, page, reload]);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => {
-      void getAdminHotels(
-        { page: 1, limit: 50, search: hotelSearch.trim() || undefined },
-        controller.signal,
-      )
-        .then((value) => {
-          if (!controller.signal.aborted) {
-            setHotels(value.data);
-            setHotelError('');
-          }
-        })
-        .catch((caught: unknown) => {
-          if (!controller.signal.aborted) setHotelError(getAdminApiError(caught));
-        });
-    }, 250);
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-    };
-  }, [hotelSearch, reload]);
 
   function startLoad() {
     setReport(null);
@@ -464,9 +435,8 @@ function FinanceView({ isAdmin }: { isAdmin: boolean }) {
     <main className="finance-page">
       <header className="finance-heading">
         <div>
-          <p>{isAdmin ? 'GIÁM SÁT NỀN TẢNG' : 'KHÁCH SẠN ĐƯỢC CẤP QUYỀN'}</p>
           <h1>Hoa hồng & khoản thu</h1>
-          <span>Tiền thực thu và hoa hồng đã ghi nhận, theo giờ Việt Nam.</span>
+          <span>{isAdmin ? 'Tiền thực thu và hoa hồng trên toàn nền tảng, theo giờ Việt Nam.' : 'Tiền thực thu và hoa hồng của khách sạn được cấp quyền, theo giờ Việt Nam.'}</span>
         </div>
         <button type="button" onClick={refresh} disabled={loading}>
           Làm mới
@@ -494,38 +464,8 @@ function FinanceView({ isAdmin }: { isAdmin: boolean }) {
             onChange={(event) => setDraft({ ...draft, to: event.target.value })}
           />
         </label>
-        <label>
-          Tìm khách sạn
-          <input
-            value={hotelSearch}
-            placeholder="Nhập tên khách sạn"
-            onChange={(event) => setHotelSearch(event.target.value)}
-          />
-        </label>
-        <label>
-          Khách sạn
-          <select
-            value={draft.hotelId}
-            disabled={loading}
-            onChange={(event) => {
-              setSelectedHotelName(
-                hotels.find((item) => item.id === event.target.value)?.name ??
-                  'Khách sạn đã chọn',
-              );
-              setDraft({ ...draft, hotelId: event.target.value });
-            }}
-          >
-            <option value="">Tất cả trong phạm vi quyền</option>
-            {draft.hotelId && !hotels.some((item) => item.id === draft.hotelId) && (
-              <option value={draft.hotelId}>{selectedHotelName}</option>
-            )}
-            {hotels.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <BusinessHotelSelect value={draft.hotelId} disabled={loading}
+          onChange={(hotelId) => setDraft((current) => ({ ...current, hotelId }))} />
         <label>
           Phương thức
           <select
@@ -672,9 +612,6 @@ function BusinessReportView({ isAdmin }: { isAdmin: boolean }) {
   const [reload, setReload] = useState(0);
   const [report, setReport] = useState<BusinessReport | null>(null);
   const [loading, setLoading] = useState(true);
-  const [hotelSearch, setHotelSearch] = useState('');
-  const [hotels, setHotels] = useState<AdminHotel[]>([]);
-  const [selectedHotelName, setSelectedHotelName] = useState('');
   const [group, setGroup] = useState<'DAY' | 'MONTH'>('DAY');
   const [table, setTable] = useState<'period' | 'hotels' | 'products'>('period');
 
@@ -699,26 +636,6 @@ function BusinessReportView({ isAdmin }: { isAdmin: boolean }) {
     return () => controller.abort();
   }, [filters, reload]);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => {
-      void getAdminHotels(
-        { page: 1, limit: 50, search: hotelSearch.trim() || undefined },
-        controller.signal,
-      )
-        .then((value) => {
-          if (!controller.signal.aborted) setHotels(value.data);
-        })
-        .catch((error: unknown) => {
-          if (!controller.signal.aborted)
-            notifyPopup(getAdminApiError(error), { kind: 'error' });
-        });
-    }, 250);
-    return () => {
-      controller.abort();
-      window.clearTimeout(timer);
-    };
-  }, [hotelSearch]);
 
   function apply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -810,15 +727,11 @@ function BusinessReportView({ isAdmin }: { isAdmin: boolean }) {
     <main className="finance-page business-report-page" aria-busy={loading}>
       <header className="finance-heading business-hero">
         <div>
-          <p>
-            {isAdmin
-              ? 'VOYNESTA / GIÁM SÁT KINH DOANH'
-              : 'HOTEL PARTNER / BÁO CÁO KINH DOANH'}
-          </p>
+          
           <h1>
             Doanh thu & hoa hồng
           </h1>
-          <span>Tiền thực thu, lịch phòng và sản phẩm trong cùng kỳ báo cáo.</span>
+          <span>{isAdmin ? 'Theo dõi doanh thu toàn hệ thống, lịch phòng và sản phẩm trong cùng kỳ báo cáo.' : 'Tiền thực thu, lịch phòng và sản phẩm trong cùng kỳ báo cáo.'}</span>
         </div>
         <div className="business-actions finance-no-print">
           <button
@@ -860,39 +773,8 @@ function BusinessReportView({ isAdmin }: { isAdmin: boolean }) {
             onChange={(event) => setDraft({ ...draft, to: event.target.value })}
           />
         </label>
-        <label>
-          Tìm khách sạn
-          <input
-            value={hotelSearch}
-            maxLength={100}
-            placeholder="Tìm theo tên"
-            onChange={(event) => setHotelSearch(event.target.value)}
-          />
-        </label>
-        <label>
-          Khách sạn
-          <select
-            value={draft.hotelId}
-            disabled={loading}
-            onChange={(event) => {
-              setSelectedHotelName(
-                hotels.find((hotel) => hotel.id === event.target.value)?.name ??
-                  'Khách sạn đã chọn',
-              );
-              setDraft({ ...draft, hotelId: event.target.value });
-            }}
-          >
-            <option value="">Tất cả trong phạm vi quyền</option>
-            {draft.hotelId && !hotels.some((hotel) => hotel.id === draft.hotelId) && (
-              <option value={draft.hotelId}>{selectedHotelName}</option>
-            )}
-            {hotels.map((hotel) => (
-              <option key={hotel.id} value={hotel.id}>
-                {hotel.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <BusinessHotelSelect value={draft.hotelId} disabled={loading}
+          onChange={(hotelId) => setDraft((current) => ({ ...current, hotelId }))} />
         <button type="submit" className="finance-primary" disabled={loading}>
           Xem báo cáo
         </button>

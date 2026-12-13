@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import SearchableHotelSelect from '../../components/SearchableHotelSelect';
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -75,6 +76,11 @@ export default function RoomOperationsPage() {
   const actorId = useAuthStore((state) => state.user?.id);
   const [hotels, setHotels] = useState<AdminHotel[]>([]);
   const [hotelId, setHotelId] = useState("");
+  useEffect(() => {
+    if (actorId && hotelId && hotels.some((hotel) => hotel.id === hotelId)) {
+      localStorage.setItem(`front-desk-hotel:${actorId}`, hotelId);
+    }
+  }, [actorId, hotelId, hotels]);
   const [options, setOptions] = useState<TaskOptions | null>(null);
   const [data, setData] = useState<TaskList | null>(null);
   const [loading, setLoading] = useState(false);
@@ -95,6 +101,7 @@ export default function RoomOperationsPage() {
   const [detailLoading, setDetailLoading] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [busy, setBusy] = useState(false);
+  const quickLock = useRef(false);
   const [reasonAction, setReasonAction] = useState<"CANCEL" | "REOPEN" | "">("");
   const [reason, setReason] = useState("");
 
@@ -110,7 +117,7 @@ export default function RoomOperationsPage() {
       }
       if (!controller.signal.aborted) {
         setHotels(rows);
-        setHotelId(rows[0]?.id ?? "");
+        setHotelId(rows.find((hotel) => hotel.id === localStorage.getItem(`front-desk-hotel:${actorId}`))?.id ?? rows[0]?.id ?? '');
       }
     })().catch((error: unknown) => {
       if (!controller.signal.aborted)
@@ -225,6 +232,10 @@ export default function RoomOperationsPage() {
   const dirty = Boolean(
     task && draft && JSON.stringify(draftOf(task)) !== JSON.stringify(draft),
   );
+  const checklistDone = task?.checklist.filter((item) =>
+    draft?.checklist?.find((row) => row.key === item.key)?.done ?? item.done,
+  ).length ?? 0;
+  const checklistReady = Boolean(task?.checklist.length && checklistDone === task.checklist.length);
   const room = options?.rooms.find((item) => item.id === values.roomId);
   const summary = data?.summary;
   const metrics = [
@@ -309,6 +320,64 @@ export default function RoomOperationsPage() {
       setBusy(false);
     }
   }
+  async function quickAction(item: RoomTask, action: "START" | "APPROVE") {
+    if (busy || loading || quickLock.current || detailId || creating) return;
+    if (action === "START" && item.status !== "OPEN") return;
+    if (action === "APPROVE" && (item.status !== "REVIEW" || !item.checklist.length ||
+      !item.checklist.every((row) => row.done))) return;
+    quickLock.current = true;
+    setBusy(true);
+    try {
+      if (action === "APPROVE" && !(await confirmPopup(
+        `Xác nhận bạn đã trực tiếp kiểm tra phòng ${item.room.roomNumber} và công việc đạt yêu cầu? ` +
+        (item.kind === "MAINTENANCE" ? "Phòng khóa có thể chuyển sang chờ dọn." : "Phòng chỉ mở lại nếu đủ điều kiện."),
+        { confirmLabel: "Kiểm tra đạt" },
+      ))) return;
+      const result = await actOnRoomTask(item.id, item.revision, action);
+      notifyPopup(result.message, { kind: "success" });
+      if (action === "START") setDetailId(item.id);
+    } catch (error) {
+      notifyPopup(getAdminApiError(error), { kind: "error" });
+    } finally {
+      refresh();
+      quickLock.current = false;
+      setBusy(false);
+    }
+  }
+
+  async function saveAndSubmit() {
+    if (!task || !draft || task.status !== "IN_PROGRESS" || busy || quickLock.current || !checklistReady) return;
+    quickLock.current = true;
+    setBusy(true);
+    let saved = false;
+    try {
+      if (!(await confirmPopup("Xác nhận đã thực hiện đầy đủ checklist và gửi phòng để kiểm tra?", {
+        confirmLabel: "Gửi kiểm tra",
+      }))) return;
+      let revision = task.revision;
+      if (dirty) {
+        const updated = await updateRoomTask(task.id, {
+          ...draft, revision, dueAt: asIso(draft.dueAt),
+        });
+        revision = updated.task.revision;
+        saved = true;
+        setDetail((current) => current ? { ...current, task: updated.task } : current);
+        setDraft(draftOf(updated.task));
+      }
+      const result = await actOnRoomTask(task.id, revision, "SUBMIT");
+      setDetail((current) => current ? { ...current, task: result.task } : current);
+      setDraft(draftOf(result.task));
+      notifyPopup(result.message, { kind: "success" });
+      setDetailId("");
+    } catch (error) {
+      notifyPopup((saved ? "Đã lưu checklist, chưa gửi kiểm tra. " : "") + getAdminApiError(error), { kind: "error" });
+    } finally {
+      refresh();
+      quickLock.current = false;
+      setBusy(false);
+    }
+  }
+
   async function act(action: TaskAction) {
     if (!task || busy) return;
     if (dirty) {
@@ -357,7 +426,7 @@ export default function RoomOperationsPage() {
     <main className="ops-page pms-page pms-operations">
       <header className="ops-hero">
         <div>
-          <p>VOYNESTA / VẬN HÀNH</p>
+          
           <h1>Buồng phòng & bảo trì</h1>
           <span>Giao việc rõ ràng. Kiểm tra phòng trước khi đón khách tiếp theo.</span>
         </div>
@@ -382,7 +451,7 @@ export default function RoomOperationsPage() {
       <div className="ops-hotel-bar">
         <label>
           Khách sạn
-          <select
+          <SearchableHotelSelect
             value={hotelId}
             disabled={busy}
             onChange={(event) => {
@@ -397,7 +466,7 @@ export default function RoomOperationsPage() {
                 {hotel.name}
               </option>
             ))}
-          </select>
+          </SearchableHotelSelect>
         </label>
         <Link to="/partner/rooms">← Sơ đồ phòng lễ tân</Link>
         <small>Tự làm mới mỗi 30 giây khi trang đang mở.</small>
@@ -546,11 +615,9 @@ export default function RoomOperationsPage() {
             {data.data.map((item) => {
               const done = item.checklist.filter((row) => row.done).length;
               return (
-                <button
-                  type="button"
+                <article
                   key={item.id}
-                  className={`ops-card ${overdue(item) ? "is-overdue" : ""}`}
-                  onClick={() => setDetailId(item.id)}
+                  className={`ops-card ops-fast-card ${overdue(item) ? "is-overdue" : ""}`}
                 >
                   <div className="ops-card-top">
                     <span className="ops-room-number">{item.room.roomNumber}</span>
@@ -593,9 +660,18 @@ export default function RoomOperationsPage() {
                     <span>
                       {item.blocksRoom ? "◉ Có khóa phòng" : "○ Không khóa phòng"}
                     </span>
-                    <b>Xem chi tiết →</b>
                   </div>
-                </button>
+                  <div className="ops-fast-actions">
+                    {item.status === "OPEN" && <button type="button" disabled={busy || loading}
+                      onClick={() => void quickAction(item, "START")}>Bắt đầu</button>}
+                    {item.status === "IN_PROGRESS" && <button type="button" disabled={busy || loading}
+                      onClick={() => setDetailId(item.id)}>Tiếp tục checklist</button>}
+                    {item.status === "REVIEW" && <button type="button" disabled={busy || loading || !item.checklist.length || done !== item.checklist.length}
+                      onClick={() => void quickAction(item, "APPROVE")}>✓ Kiểm tra đạt</button>}
+                    <button type="button" className="ops-secondary" disabled={busy}
+                      onClick={() => setDetailId(item.id)}>Xem chi tiết</button>
+                  </div>
+                </article>
               );
             })}
           </div>
@@ -816,7 +892,9 @@ export default function RoomOperationsPage() {
                 </span>
               </div>
               <fieldset disabled={busy || closed} className="ops-fieldset">
-                <div className="ops-form-grid">
+                <details className="ops-edit-details">
+                  <summary>Thông tin công việc & phân công</summary>
+                  <div className="ops-form-grid">
                   <label className="ops-full">
                     Tiêu đề
                     <input
@@ -888,8 +966,17 @@ export default function RoomOperationsPage() {
                       }
                     />
                   </label>
+                  </div>
+                </details>
+                {task.status === "OPEN" && <div className="ops-start-strip">
+                  <span>Bắt đầu công việc để đánh dấu checklist.</span>
+                  <button type="button" disabled={busy || dirty} onClick={() => void act("START")}>Bắt đầu</button>
+                </div>}
+                <div className="ops-checklist-heading">
+                  <h3>Checklist thực hiện</h3>
+                  <strong>{checklistDone}/{task.checklist.length}</strong>
                 </div>
-                <h3>Checklist thực hiện</h3>
+                <div className="ops-progress ops-fast-progress"><span style={{ width: `${task.checklist.length ? checklistDone / task.checklist.length * 100 : 0}%` }} /></div>
                 <div className="ops-checklist">
                   {task.checklist.map((item) => (
                     <label key={item.key}>
@@ -928,22 +1015,13 @@ export default function RoomOperationsPage() {
               {!closed && (
                 <>
                   <div className="ops-dialog-actions">
-                    {task.status === "OPEN" && (
-                      <button
-                        type="button"
-                        disabled={busy || dirty}
-                        onClick={() => void act("START")}
-                      >
-                        Bắt đầu
-                      </button>
-                    )}
                     {task.status === "IN_PROGRESS" && (
                       <button
                         type="button"
-                        disabled={busy || dirty}
-                        onClick={() => void act("SUBMIT")}
+                        disabled={busy || !checklistReady}
+                        onClick={() => void saveAndSubmit()}
                       >
-                        Gửi kiểm tra
+                        Lưu & gửi kiểm tra
                       </button>
                     )}
                     {task.status === "REVIEW" && (
@@ -976,8 +1054,7 @@ export default function RoomOperationsPage() {
                   </div>
                   {dirty && (
                     <p className="ops-help">
-                      Có thay đổi chưa lưu. Lưu trước khi gửi kiểm tra hoặc chuyển trạng
-                      thái.
+                      {task.status === "IN_PROGRESS" ? "Bạn có thể lưu tiến độ hoặc dùng Lưu & gửi kiểm tra khi đủ checklist." : "Có thay đổi chưa lưu. Hãy lưu trước khi chuyển trạng thái."}
                     </p>
                   )}
                   {reasonAction && (

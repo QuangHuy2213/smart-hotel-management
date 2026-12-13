@@ -3,7 +3,7 @@ import PmsHighlights from '../partner/components/PmsHighlights';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useAuthStore } from '../stores/auth.store';
 import { BusinessHeading, BusinessHotelSelect } from '../components/BusinessShared';
-import { notifyPopup } from '../components/RealtimeToast';
+import { notifyPopup, PopupDialog } from '../components/RealtimeToast';
 import { getAdminApiError } from '../admin/services/admin.service';
 import { getLoyaltyPolicy, saveLoyaltyPolicy } from '../services/business.service';
 export default function LoyaltyProgramPage() {
@@ -15,6 +15,7 @@ export default function LoyaltyProgramPage() {
   const [loading, setLoading] = useState(false),
     [busy, setBusy] = useState(false),
     [loaded, setLoaded] = useState(false);
+  const [policyOpen, setPolicyOpen] = useState(false);
   const lock = useRef(false);
   useEffect(() => {
     if (!hotelId) {
@@ -58,34 +59,8 @@ export default function LoyaltyProgramPage() {
       setBusy(false);
     }
   }
-  return (
-    <main className="biz-page pms-page pms-loyalty">
-      <BusinessHeading
-        eyebrow="VOYNESTA REWARDS · KHÁCH SẠN"
-        title="Chương trình đổi điểm"
-        description="Khách sạn chủ động tham gia và giới hạn mức giảm cho mã đổi điểm được tạo mới."
-      />
-      <div className="biz-filters">
-        <BusinessHotelSelect
-          value={hotelId}
-          onChange={setHotelId}
-          all={false}
-          disabled={busy}
-        />
-      </div>
-      {hotelId && loaded && <PmsHighlights busy={loading} label="Chính sách điểm thưởng" items={[
-        { label: 'Tham gia chương trình', value: enabled ? 'Đang bật' : 'Tạm ngưng', detail: 'Cấu hình khách sạn' },
-        { label: 'Giảm tối đa tiền phòng', value: `${percent}%`, detail: 'Mã phát hành mới', tone: 'blue' },
-      ]} />}
-      {!hotelId ? (
-        <div className="biz-empty">Chọn khách sạn để xem chính sách.</div>
-      ) : loading ? (
-        <div className="biz-empty" role="status">
-          Đang tải chính sách…
-        </div>
-      ) : (
-        loaded && (
-          <section className="biz-panel">
+  const policyPanel = (
+    <section className="biz-panel">
             <form
               className="biz-panel-body biz-dialog-form"
               onSubmit={(e) => void save(e)}
@@ -133,6 +108,38 @@ export default function LoyaltyProgramPage() {
                 </p>
               )}
             </form>
+          </section>
+  );
+  return (
+    <main className="biz-page pms-page pms-loyalty">
+      <BusinessHeading
+        title="Chương trình đổi điểm"
+        description="Khách sạn chủ động tham gia và giới hạn mức giảm cho mã đổi điểm được tạo mới."
+      />
+      <div className="biz-filters">
+        <BusinessHotelSelect
+          value={hotelId}
+          onChange={(id) => { setPolicyOpen(false); setHotelId(id); }}
+          all={false}
+          disabled={busy}
+        />
+      </div>
+      {hotelId && loaded && <PmsHighlights busy={loading} label="Chính sách điểm thưởng" items={[
+        { label: 'Tham gia chương trình', value: enabled ? 'Đang bật' : 'Tạm ngưng', detail: 'Cấu hình khách sạn' },
+        { label: 'Giảm tối đa tiền phòng', value: `${percent}%`, detail: 'Mã phát hành mới', tone: 'blue' },
+      ]} />}
+      {!hotelId ? (
+        <div className="biz-empty">Chọn khách sạn để xem chính sách.</div>
+      ) : loading ? (
+        <div className="biz-empty" role="status">
+          Đang tải chính sách…
+        </div>
+      ) : (
+        loaded && (
+          staff ? policyPanel : <section className="biz-panel admin-policy-summary">
+            <div className="biz-panel-body"><h2>Chi tiết chính sách</h2><p>ADMIN giám sát; khách sạn tự cập nhật chính sách.</p>
+              <button type="button" className="biz-button" onClick={() => setPolicyOpen(true)}>Xem chính sách →</button></div>
+            {policyOpen && <PopupDialog title="Chính sách chương trình đổi điểm" onClose={() => setPolicyOpen(false)}>{policyPanel}</PopupDialog>}
           </section>
         )
       )}

@@ -1,3 +1,4 @@
+import { vietnamTime } from '../components/vietnam-date';
 import http from '../api/http';
 import { assertStaffAccess } from '../admin/services/management-access';
 export type VoucherType = 'PERCENT' | 'FIXED';
@@ -95,7 +96,7 @@ export function voucherMoney(value: string) {
   );
 }
 export function voucherTime(value: string) {
-  return new Date(value).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+  return vietnamTime(value);
 }
 export function voucherDateInput(value: string) {
   const date = new Date(value);

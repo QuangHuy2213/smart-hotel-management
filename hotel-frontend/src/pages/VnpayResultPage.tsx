@@ -517,7 +517,7 @@ export default function VnpayResultPage() {
         <span className="voy-payment-result-icon" aria-hidden="true">
           {stage === 'success' ? '✓' : ['failed', 'invalid', 'inconsistent'].includes(stage) ? '!' : '…'}
         </span>
-        <div><span className="voy-payment-eyebrow">VOYNESTA · KẾT QUẢ GIAO DỊCH</span>
+        <div>
           <h1>{title}</h1><p>{message}</p></div>
         {bookingCode && <div className="voy-payment-code"><span>MÃ ĐẶT PHÒNG</span>
           <strong>{bookingCode}</strong></div>}

@@ -18,6 +18,7 @@ import {
 } from "../services/discovery.service";
 import { trackHotelSearch } from "../services/recommendation-tracking.service";
 import "../components/HotelDiscovery.css";
+import "../styles/customer-page-heading.css";
 
 const day = (offset = 0) =>
   new Date(Date.now() + 7 * 3600000 + offset * 86400000).toISOString().slice(0, 10);
@@ -329,9 +330,13 @@ export default function ExplorePage() {
 
   return (
     <main className={`hd-explore hd-explore--${viewMode.toLowerCase()}`}>
-      <header className="hd-hero">
+      <nav className="voy-breadcrumb vn-page-breadcrumb" aria-label="Đường dẫn">
+        <Link to="/">Trang chủ</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Khám phá bản đồ</span>
+      </nav>
+      <header className="hd-hero vn-page-heading">
         <div>
-          <span>VOYNESTA · KHÁM PHÁ ĐIỂM ĐẾN</span>
           <h1>Tìm khách sạn cho kỳ nghỉ của bạn</h1>
           <p>Chọn vị trí, xem phòng còn trống và tìm khoảng cách đến nơi bạn muốn đến.</p>
         </div>
@@ -709,7 +714,7 @@ export default function ExplorePage() {
                       loading="lazy"
                     />
                   ) : (
-                    <span>VOYNESTA</span>
+                    <span>Chưa có ảnh</span>
                   )}
                   <FavoriteButton hotelId={row.id} />
                 </div>
@@ -722,7 +727,7 @@ export default function ExplorePage() {
                   {row.reviewCount > 0 && (
                     <div className="hd-rating">
                       <b>{Number(row.rating).toFixed(1)}</b>
-                      {row.reviewCount} đánh giá trên VOYNESTA
+                      {row.reviewCount} đánh giá
                     </div>
                   )}
                   {row.distanceMeters !== null && (
@@ -870,7 +875,7 @@ export default function ExplorePage() {
                     ],
                     ["Hạng sao", ...compared.map((r) => r.starRating + " sao")],
                     [
-                      "Đánh giá VOYNESTA",
+                      "Đánh giá khách hàng",
                       ...compared.map((r) =>
                         r.reviewCount
                           ? r.rating + "/5 · " + r.reviewCount + " lượt"

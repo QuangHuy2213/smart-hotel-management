@@ -305,15 +305,17 @@ export default function HotelReviews({ hotelId, onReviewCreated }: HotelReviewsP
         </div>
 
         <div className="hotel-reviews__summary">
-          <strong>
-            {response ? Number(response.hotel.averageRating).toFixed(1) : '—'}
-          </strong>
-
-          <RatingStars
-            rating={response ? Math.round(Number(response.hotel.averageRating)) : 0}
-          />
-
-          <small>{response?.hotel.reviewCount ?? 0} đánh giá</small>
+          {response && response.hotel.reviewCount > 0 ? (
+            <>
+              <strong>{Number(response.hotel.averageRating).toFixed(1)}<span> / 5</span></strong>
+              <RatingStars rating={Math.round(Number(response.hotel.averageRating))} />
+              <small>{response.hotel.reviewCount} đánh giá</small>
+            </>
+          ) : (
+            <small className="hotel-reviews__empty-summary">
+              {response ? 'Chưa có đánh giá' : loading ? 'Đang tải đánh giá…' : 'Chưa tải được đánh giá'}
+            </small>
+          )}
         </div>
       </div>
 
@@ -465,7 +467,7 @@ export default function HotelReviews({ hotelId, onReviewCreated }: HotelReviewsP
       {loading && <div className="hotel-reviews__state">Đang tải đánh giá...</div>}
 
       {!loading && !error && reviews.length === 0 && (
-        <div className="hotel-reviews__state">Chưa có đánh giá phù hợp.</div>
+        <div className="hotel-reviews__state">{response?.hotel.reviewCount === 0 ? 'Khách sạn chưa có đánh giá từ khách lưu trú.' : 'Chưa có đánh giá phù hợp.'}</div>
       )}
 
       {!loading && reviews.length > 0 && (

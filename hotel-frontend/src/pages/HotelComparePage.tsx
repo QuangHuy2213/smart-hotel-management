@@ -13,6 +13,7 @@ import {
 import { getHotelDetail } from '../services/hotel.service';
 import type { HotelDetail } from '../types/hotel.types';
 import '../styles/guest-experience.css';
+import '../styles/customer-page-heading.css';
 
 interface CompareEntry {
   hotel: HotelDetail;
@@ -221,10 +222,13 @@ export default function HotelComparePage() {
   ];
   return (
     <main className="gx-page gx-page--customer gx-compare-page voy-customer-page voy-compare-page">
-      <nav className="voy-breadcrumb" aria-label="Đường dẫn"><Link to="/">Trang chủ</Link><span aria-hidden="true">/</span><span aria-current="page">So sánh khách sạn</span></nav>
-      <header className="gx-heading">
+      <nav className="voy-breadcrumb vn-page-breadcrumb" aria-label="Đường dẫn">
+        <Link to="/">Trang chủ</Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">So sánh khách sạn</span>
+      </nav>
+      <header className="gx-heading vn-page-heading">
         <div>
-          <p className="gx-eyebrow">VOYNESTA · CHỌN ĐÚNG NƠI LƯU TRÚ</p>
           <h1>So sánh khách sạn</h1>
           <p>
             Đặt cạnh nhau tối đa 4 khách sạn theo giá, vị trí, tiện ích và điều kiện lưu

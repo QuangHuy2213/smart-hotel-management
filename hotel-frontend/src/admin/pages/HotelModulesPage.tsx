@@ -1,3 +1,5 @@
+import { useBusinessHotels } from '../../components/BusinessShared';
+import SearchableHotelSelect from '../../components/SearchableHotelSelect';
 import { managementPath } from '../../services/management-navigation';
 import { confirmPopup, usePopupMessage } from '../../components/RealtimeToast';
 import PmsHighlights from '../../partner/components/PmsHighlights';
@@ -6,11 +8,9 @@ import { Link } from 'react-router-dom';
 import { useAuthStore } from '../../stores/auth.store';
 import { getAdminApiError } from '../services/admin.service';
 import {
-  getAdminHotels,
   getHotelModules,
   toggleHotelModule,
   HOTEL_MODULE_LABELS,
-  type AdminHotel,
   type HotelModuleCode,
   type HotelModuleList,
 } from '../services/hotel-admin.service';
@@ -26,45 +26,16 @@ export default function HotelModulesPage() {
 }
 
 function ModuleView({ canOperate }: { canOperate: boolean }) {
-  const [input, setInput] = useState('');
-  const [search, setSearch] = useState('');
-  const [page, setPage] = useState(1);
-  const [pages, setPages] = useState(1);
-  const [hotels, setHotels] = useState<AdminHotel[]>([]);
   const [hotelId, setHotelId] = useState('');
   const [hotelName, setHotelName] = useState('');
   const [list, setList] = useState<HotelModuleList | null>(null);
   const [reload, setReload] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const { hotels, loading, error: hotelError } = useBusinessHotels(reload);
   const [moduleLoading, setModuleLoading] = useState(false);
   const [working, setWorking] = useState<HotelModuleCode | null>(null);
-  const [hotelError, setHotelError] = usePopupMessage('error');
   const [, setError] = usePopupMessage('error');
   const [, setNotice] = usePopupMessage('success');
 
-  useEffect(() => {
-    const controller = new AbortController();
-    setLoading(true);
-    setHotelError('');
-    setHotels([]);
-    void getAdminHotels({
-      page, limit: 20, search: search || undefined,
-    }, controller.signal)
-      .then((result) => {
-        if (controller.signal.aborted) return;
-        setHotels(result.data);
-        const last = Math.max(1, result.meta.totalPages);
-        setPages(last);
-        if (page > last) setPage(last);
-      })
-      .catch((e: unknown) => {
-        if (!controller.signal.aborted) setHotelError(getAdminApiError(e));
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
-      });
-    return () => controller.abort();
-  }, [page, search, reload]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -118,19 +89,9 @@ function ModuleView({ canOperate }: { canOperate: boolean }) {
           setReload((value) => value + 1);
         }}>Làm mới</button>
       </header>
-      <form className="finance-filters" onSubmit={(e) => {
-        e.preventDefault();
-        setPage(1);
-        setSearch(input.trim());
-        setReload((value) => value + 1);
-      }}>
-        <label>Tìm khách sạn
-          <input maxLength={180} value={input} disabled={Boolean(working)}
-            onChange={(e) => setInput(e.target.value)} />
-        </label>
-        <button type="submit" disabled={Boolean(working) || loading}>Tìm kiếm</button>
+      <div className="finance-filters">
         <label>Khách sạn
-          <select value={hotelId} disabled={Boolean(working) || loading} onChange={(e) => {
+          <SearchableHotelSelect value={hotelId} disabled={Boolean(working) || loading} onChange={(e) => {
             setHotelId(e.target.value);
             setHotelName(hotels.find((hotel) => hotel.id === e.target.value)?.name ?? '');
             setNotice('');
@@ -140,15 +101,10 @@ function ModuleView({ canOperate }: { canOperate: boolean }) {
               <option value={hotelId}>{hotelName || 'Khách sạn đã chọn'}</option>
             )}
             {hotels.map((hotel) => <option key={hotel.id} value={hotel.id}>{hotel.name}</option>)}
-          </select>
+          </SearchableHotelSelect>
         </label>
-      </form>
+      </div>
       
-      <nav className="finance-pagination" aria-label="Phân trang chọn khách sạn">
-        <button disabled={loading || Boolean(working) || page <= 1} onClick={() => setPage(page - 1)}>Trang trước</button>
-        <span>Trang {page} / {pages}</span>
-        <button disabled={loading || Boolean(working) || page >= pages} onClick={() => setPage(page + 1)}>Trang sau</button>
-      </nav>
       {current && <PmsHighlights busy={moduleLoading} label="Trạng thái tiện ích" items={[
         { label: 'Tiện ích có cấu hình', value: current.data.length, detail: current.hotel.name },
         { label: 'Đã bật', value: current.data.filter(x => x.isEnabled).length, detail: 'Theo dữ liệu khách sạn', tone: 'blue' },

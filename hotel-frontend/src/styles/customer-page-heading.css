@@ -1,0 +1,127 @@
+/* Shared heading — only Explore, Recommendations and Compare. */
+body .vn-page-breadcrumb.voy-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: none;
+  margin: 0 0 14px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #718693;
+}
+body .vn-page-breadcrumb.voy-breadcrumb a,
+body .vn-page-breadcrumb.voy-breadcrumb [aria-current='page'] {
+  color: #007873;
+  font-size: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+body .vn-page-breadcrumb.voy-breadcrumb a:hover {
+  text-decoration: underline;
+}
+body .vn-page-breadcrumb.voy-breadcrumb a:focus-visible {
+  outline: 2px solid #007873;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+body .vn-page-breadcrumb.voy-breadcrumb > [aria-hidden='true'] {
+  color: #718693;
+  font-weight: 400;
+}
+
+/* Specific selectors also override the original page-specific heading rules. */
+body .hd-explore > .hd-hero.vn-page-heading,
+body .biz-page > .biz-heading.vn-page-heading,
+body .gx-page.voy-customer-page > .gx-heading.vn-page-heading {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  padding: 24px 30px;
+  margin: 0 0 18px;
+  min-height: 0;
+  border: 1px solid #c9e4e2;
+  border-radius: 21px;
+  background: radial-gradient(circle at 92% 8%, #bcece7, transparent 48%),
+              linear-gradient(115deg, #ffffff, #e9f9f8);
+  color: #102f3e;
+  box-shadow: 0 10px 28px #0d485c08;
+}
+body .hd-explore > .hd-hero.vn-page-heading > div:first-child,
+body .biz-page > .biz-heading.vn-page-heading > div:first-child,
+body .gx-page.voy-customer-page > .gx-heading.vn-page-heading > div:first-child {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+body .hd-explore > .hd-hero.vn-page-heading h1,
+body .biz-page > .biz-heading.vn-page-heading h1,
+body .gx-page.voy-customer-page > .gx-heading.vn-page-heading h1 {
+  margin: 0 0 8px;
+  font-size: clamp(23px, 2.5vw, 34px);
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  color: #102f3e;
+  overflow-wrap: anywhere;
+}
+body .hd-explore > .hd-hero.vn-page-heading > div > p,
+body .biz-page > .biz-heading.vn-page-heading > div > p,
+body .gx-page.voy-customer-page > .gx-heading.vn-page-heading > div > p:last-child {
+  margin: 0;
+  max-width: 760px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #526b78;
+  opacity: 1;
+}
+body .hd-explore > .hd-hero.vn-page-heading > .hd-button-white,
+body .biz-page > .biz-heading.vn-page-heading .biz-actions button,
+body .gx-page.voy-customer-page > .gx-heading.vn-page-heading > .gx-link-button {
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 10px 15px;
+  border: 1px solid #cfe2e6;
+  border-radius: 11px;
+  background: #fff;
+  color: #174d58;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: normal;
+  text-align: center;
+}
+body .hd-explore > .hd-hero.vn-page-heading > .hd-button-white:hover:not(:disabled),
+body .biz-page > .biz-heading.vn-page-heading .biz-actions button:hover:not(:disabled),
+body .gx-page.voy-customer-page > .gx-heading.vn-page-heading > .gx-link-button:hover {
+  background: #f0faf7;
+  border-color: #8ccbc2;
+  color: #006d68;
+}
+body .biz-page > .biz-heading.vn-page-heading .biz-actions {
+  flex: 0 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 760px) {
+  body .hd-explore > .hd-hero.vn-page-heading,
+  body .biz-page > .biz-heading.vn-page-heading,
+  body .gx-page.voy-customer-page > .gx-heading.vn-page-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 19px 17px;
+    border-radius: 16px;
+    gap: 14px;
+  }
+  body .hd-explore > .hd-hero.vn-page-heading > div:first-child,
+  body .biz-page > .biz-heading.vn-page-heading > div:first-child,
+  body .gx-page.voy-customer-page > .gx-heading.vn-page-heading > div:first-child {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+  body .vn-page-breadcrumb.voy-breadcrumb { font-size: 12px; margin-bottom: 12px; }
+}

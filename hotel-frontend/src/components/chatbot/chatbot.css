@@ -1,0 +1,303 @@
+
+/* Khung Chatbox */
+.vn-chat-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: inherit;
+  color: #133b42;
+  line-height: 1.45;
+}
+
+.vn-chat-widget * {
+  box-sizing: border-box;
+}
+
+/* Nút mở Chatbox */
+.vn-chat-launch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 40px;
+  background: #087d80;
+  color: #fff;
+  padding: 12px 17px;
+  box-shadow: 0 5px 22px #073e483d;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.vn-chat-launch > span:first-child {
+  font-size: 23px;
+  line-height: 1;
+}
+
+/* Cửa sổ trò chuyện */
+.vn-chat-panel {
+  width: min(390px, calc(100vw - 32px));
+  height: min(620px, calc(100dvh - 110px));
+  min-height: 200px;
+  background: #fff;
+  border: 1px solid #dce9e8;
+  border-radius: 18px;
+  box-shadow: 0 12px 45px #153b4540;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+/* Header */
+.vn-chat-header {
+  background: #073e48;
+  color: #fff;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.vn-chat-mark {
+  background: #16878b;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  flex: none;
+}
+
+.vn-chat-heading {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 14px;
+}
+
+.vn-chat-heading span {
+  font-size: 11px;
+  color: #c6e8e5;
+}
+
+.vn-chat-header button {
+  background: transparent;
+  color: #fff;
+  border: 0;
+  font-size: 23px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+}
+
+/* Danh sách tin nhắn */
+.vn-chat-messages {
+  flex: 1;
+  overflow: auto;
+  padding: 14px;
+  background: #f8fbfa;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+.vn-chat-turn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  max-width: 94%;
+  flex-shrink: 0;
+}
+
+.vn-chat-user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.vn-chat-speaker {
+  font-size: 11px;
+  color: #527276;
+}
+
+.vn-chat-bubble {
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: #e7f1ef;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.vn-chat-user .vn-chat-bubble {
+  background: #087d80;
+  color: #fff;
+}
+
+.vn-chat-criteria {
+  font-size: 11px;
+  color: #547073;
+  overflow-wrap: anywhere;
+}
+
+/* Thẻ khách sạn */
+.vn-chat-hotel {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  width: 100%;
+  border: 1px solid #dce9e8;
+  border-radius: 11px;
+  background: #fff;
+  padding: 9px;
+  text-decoration: none;
+  color: #133b42;
+  font-size: 12px;
+}
+
+.vn-chat-hotel img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 7px;
+  flex: none;
+}
+
+.vn-chat-hotel div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vn-chat-hotel small {
+  font-size: 11px;
+  color: #597074;
+}
+
+.vn-chat-price,
+.vn-chat-detail,
+.vn-chat-action {
+  color: #087d80;
+  font-weight: 700;
+}
+
+.vn-chat-action {
+  font-size: 12px;
+  text-decoration: none;
+}
+
+/* Câu hỏi gợi ý */
+.vn-chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px 12px 0;
+  flex: none;
+}
+
+.vn-chat-suggestions button {
+  font: inherit;
+  font-size: 11px;
+  background: #fff;
+  border: 1px solid #bcdbd6;
+  color: #08676c;
+  border-radius: 20px;
+  padding: 6px 9px;
+  cursor: pointer;
+}
+
+/* Form nhập câu hỏi */
+.vn-chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 4px;
+  flex: none;
+}
+
+.vn-chat-form input {
+  min-width: 0;
+  flex: 1;
+  background: #fff;
+  border: 1px solid #cadcda;
+  border-radius: 24px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: #133b42;
+}
+
+.vn-chat-form button {
+  border: 0;
+  background: #087d80;
+  color: #fff;
+  font-size: 17px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.vn-chat-form button:disabled,
+.vn-chat-suggestions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Ghi chú */
+.vn-chat-note {
+  padding: 5px 12px 10px;
+  color: #617679;
+  font-size: 10px;
+  text-align: center;
+  flex: none;
+}
+
+/* Chưa đăng nhập */
+.vn-chat-guest {
+  padding: 14px;
+  font-size: 13px;
+  display: grid;
+  gap: 8px;
+}
+
+.vn-chat-guest a {
+  color: #087d80;
+  font-weight: 700;
+}
+
+/* Focus bàn phím */
+.vn-chat-widget :is(button, a, input):focus-visible {
+  outline: 2px solid #119a9e;
+  outline-offset: 2px;
+}
+
+/* Responsive điện thoại */
+@media (max-width: 520px) {
+  .vn-chat-widget {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .vn-chat-panel {
+    width: calc(100vw - 24px);
+    height: min(590px, calc(100dvh - 88px));
+  }
+
+  .vn-chat-launch {
+    padding: 12px 14px;
+  }
+}

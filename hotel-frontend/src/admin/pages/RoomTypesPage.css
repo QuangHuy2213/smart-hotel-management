@@ -977,41 +977,41 @@
 }
 
 /* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-roomtypes ===== */
-.pms-hotel-partner .pms-roomtypes .admin-rt-heading{background:linear-gradient(112deg,#fff 60%,#e5f7f4)}
-.pms-hotel-partner .pms-roomtypes .admin-rt-panel{border:1px solid #dce8ed;border-radius:13px;background:#fff;min-width:0}
-.pms-hotel-partner .pms-roomtypes .admin-rt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.pms-hotel-partner .pms-roomtypes .admin-rt-stats>*{min-width:0;border:1px solid #dce8ed;border-radius:12px;background:#fff;padding:15px}
-.pms-hotel-partner .pms-roomtypes .admin-rt-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:13px;background:#fff;border:1px solid #dce8ed;border-radius:12px}
-.pms-hotel-partner .pms-roomtypes .voy-inventory-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:13px}
-.pms-hotel-partner .pms-roomtypes .voy-inventory-card{border:1px solid #dce8ed;background:#fff;border-radius:13px;min-width:0;overflow:hidden;box-shadow:0 5px 18px #163c4b08}
-.pms-hotel-partner .pms-roomtypes .voy-inventory-photo{height:135px;object-fit:cover;width:100%}
-.pms-hotel-partner .pms-roomtypes .voy-inventory-card-body{padding:13px}
-.pms-hotel-partner .pms-roomtypes .night-rate-panel{background:#fff;border:1px solid #dce8ed;border-radius:13px;padding:15px;margin-top:15px}
-.pms-hotel-partner .pms-roomtypes .night-rate-grid{max-width:100%;overflow:auto}
-.pms-hotel-partner .pms-roomtypes .night-rate-primary{background:#007c76;color:#fff;border-color:#007c76}
-@media(max-width:940px){.pms-hotel-partner .pms-roomtypes .admin-rt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .admin-rt-heading{background:linear-gradient(112deg,#fff 60%,#e5f7f4)}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .admin-rt-panel{border:1px solid #dce8ed;border-radius:13px;background:#fff;min-width:0}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .admin-rt-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .admin-rt-stats>*{min-width:0;border:1px solid #dce8ed;border-radius:12px;background:#fff;padding:15px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .admin-rt-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:13px;background:#fff;border:1px solid #dce8ed;border-radius:12px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .voy-inventory-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .voy-inventory-card{border:1px solid #dce8ed;background:#fff;border-radius:13px;min-width:0;overflow:hidden;box-shadow:0 5px 18px #163c4b08}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .voy-inventory-photo{height:135px;object-fit:cover;width:100%}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .voy-inventory-card-body{padding:13px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .night-rate-panel{background:#fff;border:1px solid #dce8ed;border-radius:13px;padding:15px;margin-top:15px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .night-rate-grid{max-width:100%;overflow:auto}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .night-rate-primary{background:#007c76;color:#fff;border-color:#007c76}
+@media(max-width:940px){:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .admin-rt-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Hạng phòng: khung chỉnh sửa giá, cơ sở vật chất. */
-.pms-hotel-partner .pms-roomtypes .admin-rt-form-heading h2 {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .admin-rt-form-heading h2 {
   font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-.pms-hotel-partner .pms-roomtypes .admin-rt-form-panel {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .admin-rt-form-panel {
   border-radius: 17px;
   border-color: #dce8ea;
   background: #fff;
 }
-.pms-hotel-partner .pms-roomtypes .admin-rt-form-grid {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .admin-rt-form-grid {
   column-gap: 17px;
   row-gap: 15px;
 }
-.pms-hotel-partner .pms-roomtypes .admin-rt-form label {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .admin-rt-form label {
   font-size: 13px;
   font-weight: 600;
   color: #496876;
 }
-.pms-hotel-partner .pms-roomtypes .admin-rt-form-actions {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-roomtypes .admin-rt-form-actions {
   padding-top: 16px;
   border-top: 1px solid #e6eef0;
 }

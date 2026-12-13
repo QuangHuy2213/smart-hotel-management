@@ -123,7 +123,14 @@ export async function notificationScope(
       });
     }
   }
-  return { userId, OR: personal };
+  return {
+    userId,
+    OR: personal,
+    // Hide historical operational notices mistakenly sent to customers.
+    ...(user.role === UserRole.CUSTOMER
+      ? { NOT: { title: 'Có yêu cầu dịch vụ mới' } }
+      : {}),
+  };
 }
 
 // ID ổn định theo người nhận + kênh + nghiệp vụ + tài nguyên.
@@ -161,15 +168,17 @@ export async function canonicalEventPayload(
   }
 > {
   let bookingId = typeof input.bookingId === 'string' ? input.bookingId : null;
+  let paymentContext: EventPayload = {};
   if (typeof input.paymentId === 'string') {
     const payment = await client.payment.findUnique({
       where: { id: input.paymentId },
-      select: { bookingId: true },
+      select: { bookingId: true, purpose: true },
     });
     if (!payment || (bookingId && bookingId !== payment.bookingId)) {
       throw new Error('Payment không thuộc booking của event');
     }
     bookingId = payment.bookingId;
+    paymentContext = { purpose: payment.purpose };
   }
   if (!bookingId) throw new Error('Event thiếu booking/payment hợp lệ');
   const booking = await client.booking.findUnique({
@@ -310,6 +319,9 @@ export async function canonicalEventPayload(
     const entityId = cancellation?.id ?? service!.id;
     const entityType = cancellation ? 'BookingCancellation' : 'BookingServiceRequest';
     let auditId = '';
+    let serviceEventState: string | undefined;
+    let serviceActorId: string | null | undefined;
+    let experienceActorId: string | null | undefined;
     if (input.changeEventId !== undefined) {
       if (
         typeof input.changeEventId !== 'string' ||
@@ -318,10 +330,18 @@ export async function canonicalEventPayload(
         throw new Error('Thiếu mốc lịch sử yêu cầu');
       const audit = await client.auditLog.findFirst({
         where: { id: BigInt(input.changeEventId), entityId, entityType },
-        select: { id: true, afterData: true },
+        select: { id: true, afterData: true, actorId: true },
       });
       if (!audit) throw new Error('Lịch sử thay đổi không khớp yêu cầu');
       auditId = String(audit.id);
+      experienceActorId = audit.actorId;
+      if (service) {
+        serviceActorId = audit.actorId;
+        const snapshot = audit.afterData;
+        if (snapshot && typeof snapshot === 'object' && !Array.isArray(snapshot) && typeof snapshot.state === 'string') {
+          serviceEventState = snapshot.state;
+        }
+      }
     }
     experienceContext = {
       ...(cancellation
@@ -330,15 +350,18 @@ export async function canonicalEventPayload(
       ...(service
         ? {
             serviceRequestId: service.id,
-            serviceState: service.state,
+            serviceState: serviceEventState ?? service.state,
+            ...(serviceActorId !== undefined ? { serviceActorId } : {}),
             serviceName: service.productName,
           }
         : {}),
       ...(auditId ? { changeEventId: auditId } : {}),
+      ...(experienceActorId !== undefined ? { experienceActorId } : {}),
     };
   }
   return {
     ...input,
+    ...paymentContext,
     ...transferContext,
     ...changeContext,
     ...supportContext,

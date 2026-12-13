@@ -108,7 +108,6 @@ export default function LoyaltyPage() {
   return (
     <main className="biz-page voy-loyalty-page">
       <BusinessHeading
-        eyebrow="VOYNESTA REWARDS"
         title="Chuyến đi thêm giá trị"
         description="Tích điểm từ kỳ lưu trú hoàn thành, đổi thành ưu đãi riêng cho chuyến đi tiếp theo."
       >

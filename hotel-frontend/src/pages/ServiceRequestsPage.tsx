@@ -22,6 +22,7 @@ import { useAuthStore } from '../stores/auth.store';
 import type { CustomerBooking } from '../types/booking.types';
 import '../styles/guest-experience.css';
 import './ServiceRequestsPage.css';
+import '../styles/customer-page-heading.css';
 
 const transitions: Record<ServiceState, ServiceState[]> = {
   REQUESTED: ['ACCEPTED', 'REJECTED'],
@@ -35,6 +36,7 @@ export default function ServiceRequestsPage() {
   const user = useAuthStore((s) => s.user);
   const customer = user?.role === 'CUSTOMER';
   const staff = user?.role === 'STAFF';
+  const admin = user?.role === 'ADMIN';
   const actorKey = `${user?.id}:${user?.role}`;
   const location = useLocation();
   const [bookingId, setBookingId] = useState(
@@ -51,6 +53,7 @@ export default function ServiceRequestsPage() {
   const [page, setPage] = useState(1);
   const [reload, setReload] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [detailId, setDetailId] = useState<string | null>(null);
   const lock = useRef(false);
   const [product, setProduct] = useState<ServiceProduct | null>(null);
   const [quantity, setQuantity] = useState('1');
@@ -195,11 +198,80 @@ export default function ServiceRequestsPage() {
         : undefined,
     );
   }
+  const selectedDetail = admin && detailId ? response?.data.find(row => row.id === detailId) : undefined;
+  function renderDetails(row: ServiceRequest) {
+    return <>
+                <p className="gx-note">
+                  {row.quantity} {row.unit} × {money(row.unitPrice)} · Yêu cầu lúc{' '}
+                  {time(row.createdAt)}
+                </p>
+                {row.note && (
+                  <p className="gx-note">
+                    <strong>Khách nhắn:</strong> {row.note}
+                  </p>
+                )}
+                {row.decisionReason && (
+                  <p className="gx-note">
+                    <strong>Khách sạn:</strong> {row.decisionReason}
+                  </p>
+                )}
+                {row.state === 'COMPLETED' && (
+                  <p className="gx-info">
+                    {row.usage?.voidedAt
+                      ? 'Dịch vụ đã phục vụ; dòng chi phí sau đó được khách sạn hủy.'
+                      : 'Đã ghi nhận vào hóa đơn.'}{' '}
+                    <Link to={`/invoices/${encodeURIComponent(row.bookingId)}`}>
+                      Xem chi phí →
+                    </Link>
+                  </p>
+                )}
+                <div className="gx-actions">
+                  {customer && row.state === 'REQUESTED' && (
+                    <button
+                      disabled={busy}
+                      onClick={() => {
+                        setDecision({ row, state: 'CANCELLED' });
+                        setDecisionReason('Tôi không còn cần dịch vụ này.');
+                      }}
+                    >
+                      Rút yêu cầu
+                    </button>
+                  )}
+                  {staff &&
+                    transitions[row.state].map((next) => (
+                      <button
+                        key={next}
+                        className={
+                          ['ACCEPTED', 'IN_PROGRESS', 'COMPLETED'].includes(next)
+                            ? 'gx-primary'
+                            : ''
+                        }
+                        disabled={busy}
+                        onClick={() => {
+                          setDecision({ row, state: next });
+                          setDecisionReason(
+                            next === 'ACCEPTED'
+                              ? 'Khách sạn đã tiếp nhận yêu cầu.'
+                              : next === 'IN_PROGRESS'
+                                ? 'Khách sạn đang phục vụ dịch vụ.'
+                                : next === 'COMPLETED'
+                                  ? 'Dịch vụ đã được phục vụ đầy đủ.'
+                                  : '',
+                          );
+                        }}
+                      >
+                        {SERVICE_LABELS[next]}
+                      </button>
+                    ))}
+                </div>
+    </>;
+  }
+
   return (
-    <main className={`gx-page pms-page pms-services ${customer ? 'gx-page--customer' : ''}`}>
-      <header className="gx-heading">
+    <main className={`gx-page pms-page pms-services voy-services-page ${customer ? 'gx-page--customer' : ''}`}>
+      {customer && <nav className="voy-breadcrumb vn-page-breadcrumb" aria-label="Đường dẫn"><Link to="/">Trang chủ</Link><span aria-hidden="true">/</span><span aria-current="page">Dịch vụ lưu trú</span></nav>}
+      <header className={`gx-heading${customer ? ' vn-page-heading' : ''}`}>
         <div>
-          <p className="gx-eyebrow">VOYNESTA · DỊCH VỤ LƯU TRÚ</p>
           <h1>
             {customer
               ? 'Thêm tiện nghi cho kỳ nghỉ'
@@ -220,7 +292,7 @@ export default function ServiceRequestsPage() {
           {customer && <Link to="/my-bookings">Đơn đặt phòng của tôi →</Link>}
         </div>
       </header>
-      {staff && <PmsHighlights busy={loading} label="Tình hình yêu cầu dịch vụ"
+      {(staff || admin) && <PmsHighlights busy={loading} label="Tình hình yêu cầu dịch vụ"
         items={[
           { label: 'Yêu cầu khớp bộ lọc', value: response?.meta.total ?? '—', detail: 'Tổng từ API' },
           { label: 'Đang chờ tiếp nhận', value: response?.data.filter(r => r.state === 'REQUESTED').length ?? '—', detail: 'Trong trang hiện tại', tone: 'amber' },
@@ -362,69 +434,8 @@ export default function ServiceRequestsPage() {
                   </div>
                   <strong className="gx-price">{money(row.amount)}</strong>
                 </header>
-                <p className="gx-note">
-                  {row.quantity} {row.unit} × {money(row.unitPrice)} · Yêu cầu lúc{' '}
-                  {time(row.createdAt)}
-                </p>
-                {row.note && (
-                  <p className="gx-note">
-                    <strong>Khách nhắn:</strong> {row.note}
-                  </p>
-                )}
-                {row.decisionReason && (
-                  <p className="gx-note">
-                    <strong>Khách sạn:</strong> {row.decisionReason}
-                  </p>
-                )}
-                {row.state === 'COMPLETED' && (
-                  <p className="gx-info">
-                    {row.usage?.voidedAt
-                      ? 'Dịch vụ đã phục vụ; dòng chi phí sau đó được khách sạn hủy.'
-                      : 'Đã ghi nhận vào hóa đơn.'}{' '}
-                    <Link to={`/invoices/${encodeURIComponent(row.bookingId)}`}>
-                      Xem chi phí →
-                    </Link>
-                  </p>
-                )}
-                <div className="gx-actions">
-                  {customer && row.state === 'REQUESTED' && (
-                    <button
-                      disabled={busy}
-                      onClick={() => {
-                        setDecision({ row, state: 'CANCELLED' });
-                        setDecisionReason('Tôi không còn cần dịch vụ này.');
-                      }}
-                    >
-                      Rút yêu cầu
-                    </button>
-                  )}
-                  {staff &&
-                    transitions[row.state].map((next) => (
-                      <button
-                        key={next}
-                        className={
-                          ['ACCEPTED', 'IN_PROGRESS', 'COMPLETED'].includes(next)
-                            ? 'gx-primary'
-                            : ''
-                        }
-                        disabled={busy}
-                        onClick={() => {
-                          setDecision({ row, state: next });
-                          setDecisionReason(
-                            next === 'ACCEPTED'
-                              ? 'Khách sạn đã tiếp nhận yêu cầu.'
-                              : next === 'IN_PROGRESS'
-                                ? 'Khách sạn đang phục vụ dịch vụ.'
-                                : next === 'COMPLETED'
-                                  ? 'Dịch vụ đã được phục vụ đầy đủ.'
-                                  : '',
-                          );
-                        }}
-                      >
-                        {SERVICE_LABELS[next]}
-                      </button>
-                    ))}
-                </div>
+              {admin ? <><p className="gx-note">{row.quantity} {row.unit} × {money(row.unitPrice)} · {time(row.createdAt)}</p><div className="gx-actions"><button type="button" disabled={busy}
+                onClick={() => setDetailId(row.id)}>Xem chi tiết →</button></div></> : renderDetails(row)}
               </article>
             ))}
           </div>
@@ -449,6 +460,16 @@ export default function ServiceRequestsPage() {
           </nav>
         )}
       </section>
+      {selectedDetail && (
+        <PopupDialog title={`Chi tiết yêu cầu dịch vụ · ${selectedDetail.productName}`} busy={busy} onClose={() => setDetailId(null)}>
+          <div className="admin-gx-detail gx-card">
+            <h3>{selectedDetail.booking.hotel.name} · {selectedDetail.booking.code}</h3>
+            <p>{selectedDetail.booking.guestName} · {SERVICE_LABELS[selectedDetail.state]}</p>
+            {renderDetails(selectedDetail)}
+          </div>
+        </PopupDialog>
+      )}
+
       {product && (
         <PopupDialog
           title={`Yêu cầu ${product.name}`}

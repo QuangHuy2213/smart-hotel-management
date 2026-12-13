@@ -10,6 +10,9 @@ import {
   NotificationType,
   OutboxStatus,
   PaymentMethod,
+  PaymentPurpose,
+  UserRole,
+  UserStatus,
   PaymentStatus,
   Prisma,
 } from '../generated/prisma/client.js';
@@ -264,8 +267,13 @@ export class OutboxWorkerService implements OnApplicationBootstrap, OnModuleDest
               ? { changeRequestId: payload.changeRequestId }
               : {}),
           };
+          // Booking owner must still be an active CUSTOMER; role may have changed.
+          const customer = payload.userId
+            ? await tx.user.findUnique({ where: { id: payload.userId }, select: { role: true, status: true } })
+            : null;
           const customerNotification =
-            payload.userId &&
+            payload.userId && customer?.role === UserRole.CUSTOMER &&
+            customer.status === UserStatus.ACTIVE &&
             !(event.eventType.startsWith('support.') && payload.supportSender === 'USER')
               ? await this.resolveCustomerNotification(
                   tx,
@@ -284,6 +292,9 @@ export class OutboxWorkerService implements OnApplicationBootstrap, OnModuleDest
           };
           for (const userId of recipients) {
             if (userId === payload.userId) continue;
+            // Do not send a bell notification back to the person who just updated the request.
+            if ((event.eventType.startsWith('service.') || event.eventType.startsWith('cancellation.')) &&
+              userId === payload.experienceActorId) continue;
             if (
               event.eventType.startsWith('support.') &&
               userId === payload.supportActorId
@@ -348,6 +359,7 @@ export class OutboxWorkerService implements OnApplicationBootstrap, OnModuleDest
       return notification;
     }
     const description = this.describeCustomerEvent(event.eventType, payload);
+    if (!description) return null;
     const kind = event.eventType;
     const resourceId = this.notificationResource(kind, payload);
     const stored = await this.storeNotification(
@@ -525,6 +537,9 @@ export class OutboxWorkerService implements OnApplicationBootstrap, OnModuleDest
     type: string,
     payload: EventPayload,
   ): EventDescription[] {
+    // The approval event already announces the cancellation. Keep the generic
+    // booking.cancelled event for mail/domain refresh but do not create a second bell entry.
+    if (type === 'booking.cancelled' && typeof payload.cancellationId === 'string') return [];
     const experience = this.describeExperience(type, payload);
     if (experience) return [experience];
     const support = this.describeSupport(type, payload);
@@ -616,8 +631,8 @@ export class OutboxWorkerService implements OnApplicationBootstrap, OnModuleDest
                   : 'Thanh toán thành công',
             body:
               method === PaymentMethod.CASH
-                ? `Đã xác nhận thu tiền mặt cho đơn${code}.`
-                : `Thanh toán cho đơn${code} đã thành công.`,
+                ? `Đã xác nhận thu tiền mặt (${payload.purpose === PaymentPurpose.PRODUCT_USAGE ? 'sản phẩm / dịch vụ' : payload.purpose === PaymentPurpose.STAY_CHARGE ? 'phụ thu' : 'tiền phòng'}) cho đơn${code}.`
+                : `Thanh toán ${payload.purpose === PaymentPurpose.PRODUCT_USAGE ? 'tiền sản phẩm / dịch vụ' : payload.purpose === PaymentPurpose.STAY_CHARGE ? 'phụ thu' : 'tiền phòng'} cho đơn${code} đã thành công.`,
           },
         ];
       default:
@@ -627,7 +642,25 @@ export class OutboxWorkerService implements OnApplicationBootstrap, OnModuleDest
   /* =========================================
      CUSTOMER NOTIFICATION CONTENT
      ========================================= */
-  private describeCustomerEvent(type: string, payload: EventPayload): EventDescription {
+  private describeCustomerEvent(type: string, payload: EventPayload): EventDescription | null {
+    if (type === 'booking.cancelled' && typeof payload.cancellationId === 'string') return null;
+    if (['service.requested', 'cancellation.requested', 'cancellation.withdrawn',
+      'booking.change_requested', 'booking.change_cancelled'].includes(type)) return null;
+    if (type === 'service.updated') {
+      // Do not notify customers about their own cancellation request.
+      if (payload.serviceActorId && payload.serviceActorId === payload.userId) return null;
+      const labels: Record<string, string> = {
+        ACCEPTED: 'Yêu cầu dịch vụ đã được tiếp nhận',
+        IN_PROGRESS: 'Khách sạn đang phục vụ dịch vụ',
+        COMPLETED: 'Dịch vụ đã hoàn thành',
+        REJECTED: 'Yêu cầu dịch vụ bị từ chối',
+        CANCELLED: 'Yêu cầu dịch vụ đã được hủy',
+      };
+      const title = labels[String(payload.serviceState ?? '')];
+      if (!title) return null;
+      return { type: NotificationType.BOOKING, title,
+        body: `${String(payload.serviceName ?? 'Dịch vụ')} · Đơn ${String(payload.bookingCode ?? '')}.` };
+    }
     const experience = this.describeExperience(type, payload);
     if (experience) return experience;
     const support = this.describeSupport(type, payload);
@@ -658,7 +691,7 @@ export class OutboxWorkerService implements OnApplicationBootstrap, OnModuleDest
         return {
           type: NotificationType.PAYMENT,
           title: 'Thanh toán thành công',
-          body: `Thanh toán cho đơn đặt phòng${code} đã thành công.`,
+          body: `Thanh toán ${payload.purpose === PaymentPurpose.PRODUCT_USAGE ? 'tiền sản phẩm / dịch vụ' : payload.purpose === PaymentPurpose.STAY_CHARGE ? 'phụ thu lưu trú' : 'tiền phòng'} cho đơn${code} đã thành công.`,
         };
       /*
        * Hai sự kiện sau sử dụng
@@ -707,7 +740,7 @@ export class OutboxWorkerService implements OnApplicationBootstrap, OnModuleDest
       ],
       'service.updated': [
         'Dịch vụ lưu trú đã cập nhật',
-        `${String(payload.serviceName ?? 'Dịch vụ')} · booking ${code}: ${String(payload.serviceState ?? '')}.`,
+        `${String(payload.serviceName ?? 'Dịch vụ')} · booking ${code}: ${({ REQUESTED: 'Chờ tiếp nhận', ACCEPTED: 'Đã tiếp nhận', IN_PROGRESS: 'Đang phục vụ', COMPLETED: 'Đã hoàn thành', REJECTED: 'Đã từ chối', CANCELLED: 'Đã hủy' } as Record<string, string>)[String(payload.serviceState)] ?? 'Đã cập nhật'}.`,
       ],
     };
     const entry = descriptions[type];
@@ -833,6 +866,8 @@ export class OutboxWorkerService implements OnApplicationBootstrap, OnModuleDest
     payload: EventPayload,
   ): Promise<void> {
     switch (type) {
+      case 'service.requested':
+        return;
       case 'booking.confirmed':
         await this.realtime.emitBookingConfirmed(userId, payload);
         break;

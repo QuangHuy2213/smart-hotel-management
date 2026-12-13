@@ -165,10 +165,10 @@ function PartnerView() {
   const license = safeUrl(detail?.businessLicenseUrl ?? null);
 
   return (
-    <main className="finance-page voy-partners-page">
+    <main className="finance-page voy-partners-page pms-page">
       <header className="finance-heading">
         <div>
-          <span className="voy-eyebrow">VOYNESTA · MẠNG LƯỚI ĐỐI TÁC</span>
+          
           <h1>Quản lý đối tác & thỏa thuận hợp tác</h1>
           <span>Duyệt hồ sơ và quản lý tỷ lệ hoa hồng.</span>
         </div>

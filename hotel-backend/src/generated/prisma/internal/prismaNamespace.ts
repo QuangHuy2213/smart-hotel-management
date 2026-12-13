@@ -443,7 +443,8 @@ export const ModelName = {
   AccountAction: 'AccountAction',
   TeamInvitation: 'TeamInvitation',
   LoyaltyLedger: 'LoyaltyLedger',
-  LoyaltyRedemption: 'LoyaltyRedemption'
+  LoyaltyRedemption: 'LoyaltyRedemption',
+  Destination: 'Destination'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -459,7 +460,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "partner" | "partnerMember" | "hotelStaff" | "province" | "district" | "hotel" | "hotelModule" | "hotelProduct" | "hotelImage" | "amenity" | "hotelAmenity" | "roomType" | "roomTypeImage" | "roomTypeAmenity" | "room" | "roomTask" | "booking" | "bookingProductUsage" | "bookingCharge" | "bookingDetail" | "payment" | "refund" | "platformCommission" | "hotelSettlement" | "settlementPayment" | "review" | "favorite" | "userInteraction" | "recommendation" | "modelRun" | "notification" | "chatConversation" | "chatMessage" | "outboxEvent" | "auditLog" | "hotelVoucher" | "roomTypeNightRate" | "bookingChangeRequest" | "bookingCancellation" | "bookingServiceRequest" | "savedTraveller" | "emailDelivery" | "accountAction" | "teamInvitation" | "loyaltyLedger" | "loyaltyRedemption"
+    modelProps: "user" | "partner" | "partnerMember" | "hotelStaff" | "province" | "district" | "hotel" | "hotelModule" | "hotelProduct" | "hotelImage" | "amenity" | "hotelAmenity" | "roomType" | "roomTypeImage" | "roomTypeAmenity" | "room" | "roomTask" | "booking" | "bookingProductUsage" | "bookingCharge" | "bookingDetail" | "payment" | "refund" | "platformCommission" | "hotelSettlement" | "settlementPayment" | "review" | "favorite" | "userInteraction" | "recommendation" | "modelRun" | "notification" | "chatConversation" | "chatMessage" | "outboxEvent" | "auditLog" | "hotelVoucher" | "roomTypeNightRate" | "bookingChangeRequest" | "bookingCancellation" | "bookingServiceRequest" | "savedTraveller" | "emailDelivery" | "accountAction" | "teamInvitation" | "loyaltyLedger" | "loyaltyRedemption" | "destination"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3941,6 +3942,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Destination: {
+      payload: Prisma.$DestinationPayload<ExtArgs>
+      fields: Prisma.DestinationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DestinationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DestinationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DestinationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DestinationPayload>
+        }
+        findFirst: {
+          args: Prisma.DestinationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DestinationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DestinationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DestinationPayload>
+        }
+        findMany: {
+          args: Prisma.DestinationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DestinationPayload>[]
+        }
+        create: {
+          args: Prisma.DestinationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DestinationPayload>
+        }
+        createMany: {
+          args: Prisma.DestinationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DestinationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DestinationPayload>[]
+        }
+        delete: {
+          args: Prisma.DestinationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DestinationPayload>
+        }
+        update: {
+          args: Prisma.DestinationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DestinationPayload>
+        }
+        deleteMany: {
+          args: Prisma.DestinationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DestinationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DestinationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DestinationPayload>[]
+        }
+        upsert: {
+          args: Prisma.DestinationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DestinationPayload>
+        }
+        aggregate: {
+          args: Prisma.DestinationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDestination>
+        }
+        groupBy: {
+          args: Prisma.DestinationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DestinationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DestinationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DestinationCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4882,6 +4957,27 @@ export const LoyaltyRedemptionScalarFieldEnum = {
 export type LoyaltyRedemptionScalarFieldEnum = (typeof LoyaltyRedemptionScalarFieldEnum)[keyof typeof LoyaltyRedemptionScalarFieldEnum]
 
 
+export const DestinationScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  name: 'name',
+  provinceCode: 'provinceCode',
+  districtCode: 'districtCode',
+  category: 'category',
+  imageUrl: 'imageUrl',
+  summary: 'summary',
+  description: 'description',
+  status: 'status',
+  featured: 'featured',
+  sortOrder: 'sortOrder',
+  revision: 'revision',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type DestinationScalarFieldEnum = (typeof DestinationScalarFieldEnum)[keyof typeof DestinationScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5812,6 +5908,7 @@ export type GlobalOmitConfig = {
   teamInvitation?: Prisma.TeamInvitationOmit
   loyaltyLedger?: Prisma.LoyaltyLedgerOmit
   loyaltyRedemption?: Prisma.LoyaltyRedemptionOmit
+  destination?: Prisma.DestinationOmit
 }
 
 /* Types for Logging */

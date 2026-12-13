@@ -40,6 +40,7 @@ export default function CancellationsPage() {
   const [reload, setReload] = useState(0);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [detailId, setDetailId] = useState<string | null>(null);
   const lock = useRef(false);
   const [createOpen, setCreateOpen] = useState(false);
   const [bookingId, setBookingId] = useState(selectedBooking);
@@ -226,107 +227,9 @@ export default function CancellationsPage() {
         : 'Ghi nhận giao dịch hoàn chưa thành công?',
     );
   }
-  return (
-    <main className={`gx-page pms-page pms-cancellations ${customer ? 'gx-page--customer' : ''}`}>
-      <header className="gx-heading">
-        <div>
-          <p className="gx-eyebrow">
-            VOYNESTA · {customer ? 'CHUYẾN ĐI CỦA BẠN' : 'HỦY PHÒNG & HOÀN TIỀN'}
-          </p>
-          <h1>
-            {customer
-              ? 'Hủy phòng & tiền hoàn'
-              : admin
-                ? 'Giám sát hủy phòng và hoàn tiền'
-                : 'Xử lý yêu cầu hủy phòng'}
-          </h1>
-          <p>
-            {customer
-              ? 'Xem điều kiện hủy và theo dõi từng bước xử lý khoản tiền của bạn.'
-              : 'Booking chỉ bị hủy khi STAFF duyệt. Tiền hoàn được ghi nhận theo giao dịch thực tế.'}
-          </p>
-        </div>
-        <div className="gx-actions">
-          <button disabled={busy || loading} onClick={() => setReload((v) => v + 1)}>
-            ↻ Làm mới
-          </button>
-          {customer && (
-            <button className="gx-primary" disabled={busy} onClick={openCreate}>
-              Gửi yêu cầu hủy
-            </button>
-          )}
-        </div>
-      </header>
-      {staff && <PmsHighlights busy={loading} label="Tình hình yêu cầu hủy"
-        items={[
-          { label: 'Yêu cầu khớp bộ lọc', value: response?.meta.total ?? '—', detail: 'Tổng từ API' },
-          { label: 'Chờ phê duyệt', value: response?.data.filter(r => r.state === 'REQUESTED').length ?? '—', detail: 'Trong trang hiện tại', tone: 'amber' },
-          { label: 'Đã phê duyệt', value: response?.data.filter(r => r.state === 'APPROVED').length ?? '—', detail: 'Trong trang hiện tại', tone: 'blue' },
-          { label: 'Đã từ chối', value: response?.data.filter(r => r.state === 'REJECTED').length ?? '—', detail: 'Trong trang hiện tại', tone: 'red' },
-        ]} />}
-      <div className="gx-toolbar">
-        <label>
-          Trạng thái
-          <select
-            value={state}
-            disabled={busy}
-            onChange={(e) => {
-              setState(e.target.value as CancellationState | '');
-              setPage(1);
-            }}
-          >
-            <option value="">Tất cả yêu cầu</option>
-            {Object.entries(CANCELLATION_LABELS).map(([key, label]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-        {customer && <Link to="/my-bookings">← Đơn đặt phòng của tôi</Link>}
-        {selectedBooking && <Link to={location.pathname}>Xem tất cả đơn</Link>}
-      </div>
-      {loading ? (
-        <div className="gx-empty" role="status">
-          Đang tải yêu cầu...
-        </div>
-      ) : !response ? (
-        <div className="gx-empty">Chưa lấy được dữ liệu. Nhấn Làm mới để thử lại.</div>
-      ) : !response.data.length ? (
-        <div className="gx-empty">
-          <span className="gx-empty-symbol">↶</span>
-          <h2>Chưa có yêu cầu phù hợp</h2>
-          <p>
-            {customer
-              ? 'Bạn có thể xem điều kiện và số tiền dự kiến trước khi gửi yêu cầu hủy.'
-              : 'Các yêu cầu trong phạm vi quyền sẽ xuất hiện tại đây.'}
-          </p>
-          {customer && (
-            <button className="gx-primary" onClick={openCreate}>
-              Xem điều kiện hủy phòng
-            </button>
-          )}
-        </div>
-      ) : (
-        <section className="gx-list">
-          {response.data.map((row) => (
-            <article className="gx-card" key={row.id}>
-              <header className="gx-card-heading">
-                <div>
-                  <span className={`gx-badge gx-badge--${row.state.toLowerCase()}`}>
-                    {CANCELLATION_LABELS[row.state]}
-                  </span>
-                  <h2>{row.booking.hotel.name}</h2>
-                  <p>
-                    {row.booking.code}
-                    {!customer ? ` · ${row.booking.guestName}` : ''} ·{' '}
-                    {time(row.createdAt)}
-                  </p>
-                </div>
-                <Link to={`/invoices/${encodeURIComponent(row.bookingId)}`}>
-                  Xem chứng từ →
-                </Link>
-              </header>
+  const selectedDetail = admin && detailId ? response?.data.find(row => row.id === detailId) : undefined;
+  function renderDetails(row: CancellationRequest) {
+    return <>
               <dl className="gx-money-grid">
                 <div>
                   <dt>Đã thanh toán khi gửi</dt>
@@ -447,6 +350,7 @@ export default function CancellationsPage() {
                             <button
                               disabled={busy}
                               onClick={() => {
+                                setDetailId(null);
                                 setTransfer(refund);
                                 setChannel(
                                   refund.payment.method === 'VNPAY' ? 'VNPAY' : 'CASH',
@@ -464,6 +368,110 @@ export default function CancellationsPage() {
                   ))}
                 </div>
               )}
+    </>;
+  }
+
+  return (
+    <main className={`gx-page pms-page pms-cancellations ${customer ? 'gx-page--customer' : ''}`}>
+      <header className="gx-heading">
+        <div>
+          
+          <h1>
+            {customer
+              ? 'Hủy phòng & tiền hoàn'
+              : admin
+                ? 'Giám sát hủy phòng và hoàn tiền'
+                : 'Xử lý yêu cầu hủy phòng'}
+          </h1>
+          <p>
+            {customer
+              ? 'Xem điều kiện hủy và theo dõi từng bước xử lý khoản tiền của bạn.'
+              : 'Booking chỉ bị hủy khi STAFF duyệt. Tiền hoàn được ghi nhận theo giao dịch thực tế.'}
+          </p>
+        </div>
+        <div className="gx-actions">
+          <button disabled={busy || loading} onClick={() => setReload((v) => v + 1)}>
+            ↻ Làm mới
+          </button>
+          {customer && (
+            <button className="gx-primary" disabled={busy} onClick={openCreate}>
+              Gửi yêu cầu hủy
+            </button>
+          )}
+        </div>
+      </header>
+      {(staff || admin) && <PmsHighlights busy={loading} label="Tình hình yêu cầu hủy"
+        items={[
+          { label: 'Yêu cầu khớp bộ lọc', value: response?.meta.total ?? '—', detail: 'Tổng từ API' },
+          { label: 'Chờ phê duyệt', value: response?.data.filter(r => r.state === 'REQUESTED').length ?? '—', detail: 'Trong trang hiện tại', tone: 'amber' },
+          { label: 'Đã phê duyệt', value: response?.data.filter(r => r.state === 'APPROVED').length ?? '—', detail: 'Trong trang hiện tại', tone: 'blue' },
+          { label: 'Đã từ chối', value: response?.data.filter(r => r.state === 'REJECTED').length ?? '—', detail: 'Trong trang hiện tại', tone: 'red' },
+        ]} />}
+      <div className="gx-toolbar">
+        <label>
+          Trạng thái
+          <select
+            value={state}
+            disabled={busy}
+            onChange={(e) => {
+              setState(e.target.value as CancellationState | '');
+              setPage(1);
+            }}
+          >
+            <option value="">Tất cả yêu cầu</option>
+            {Object.entries(CANCELLATION_LABELS).map(([key, label]) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        {customer && <Link to="/my-bookings">← Đơn đặt phòng của tôi</Link>}
+        {selectedBooking && <Link to={location.pathname}>Xem tất cả đơn</Link>}
+      </div>
+      {loading ? (
+        <div className="gx-empty" role="status">
+          Đang tải yêu cầu...
+        </div>
+      ) : !response ? (
+        <div className="gx-empty">Chưa lấy được dữ liệu. Nhấn Làm mới để thử lại.</div>
+      ) : !response.data.length ? (
+        <div className="gx-empty">
+          <span className="gx-empty-symbol">↶</span>
+          <h2>Chưa có yêu cầu phù hợp</h2>
+          <p>
+            {customer
+              ? 'Bạn có thể xem điều kiện và số tiền dự kiến trước khi gửi yêu cầu hủy.'
+              : 'Các yêu cầu trong phạm vi quyền sẽ xuất hiện tại đây.'}
+          </p>
+          {customer && (
+            <button className="gx-primary" onClick={openCreate}>
+              Xem điều kiện hủy phòng
+            </button>
+          )}
+        </div>
+      ) : (
+        <section className="gx-list">
+          {response.data.map((row) => (
+            <article className="gx-card" key={row.id}>
+              <header className="gx-card-heading">
+                <div>
+                  <span className={`gx-badge gx-badge--${row.state.toLowerCase()}`}>
+                    {CANCELLATION_LABELS[row.state]}
+                  </span>
+                  <h2>{row.booking.hotel.name}</h2>
+                  <p>
+                    {row.booking.code}
+                    {!customer ? ` · ${row.booking.guestName}` : ''} ·{' '}
+                    {time(row.createdAt)}
+                  </p>
+                </div>
+                <Link to={`/invoices/${encodeURIComponent(row.bookingId)}`}>
+                  Xem chứng từ →
+                </Link>
+              </header>
+              {admin ? <><dl className="gx-money-grid"><div><dt>Dự kiến hoàn</dt><dd>{money(row.quotedRefundAmount)}</dd></div><div><dt>Đã hoàn thực tế</dt><dd>{money(row.refunds.filter(r => r.status === 'SUCCESS').reduce((sum, r) => sum + Number(r.amount), 0))}</dd></div></dl><div className="gx-actions"><button type="button" disabled={busy}
+                onClick={() => setDetailId(row.id)}>Xem chi tiết →</button></div></> : renderDetails(row)}
             </article>
           ))}
         </section>
@@ -486,6 +494,16 @@ export default function CancellationsPage() {
             Sau
           </button>
         </nav>
+      )}
+
+      {selectedDetail && !transfer && (
+        <PopupDialog title={`Chi tiết hủy phòng · ${selectedDetail.booking.code}`} busy={busy} onClose={() => setDetailId(null)}>
+          <div className="admin-gx-detail gx-card">
+            <h3>{selectedDetail.booking.hotel.name} · {selectedDetail.booking.code}</h3>
+            <p>{selectedDetail.booking.guestName} · {CANCELLATION_LABELS[selectedDetail.state]}</p>
+            {renderDetails(selectedDetail)}
+          </div>
+        </PopupDialog>
       )}
 
       {createOpen && customer && (

@@ -41,31 +41,31 @@
 }
 
 /* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-modules ===== */
-.pms-hotel-partner .pms-modules .finance-heading{background:linear-gradient(110deg,#fff 50%,#e6f7f4)}
-.pms-hotel-partner .pms-modules .finance-filters{display:flex;align-items:end;flex-wrap:wrap;gap:11px;padding:14px;border:1px solid #dce8ed;border-radius:12px;background:#fff}
-.pms-hotel-partner .pms-modules .hotel-module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:13px;margin-top:15px}
-.pms-hotel-partner .pms-modules .hotel-module-card{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:13px;padding:17px;background:#fff;border:1px solid #dce8ed;border-radius:13px;box-shadow:0 4px 15px #173b4b08}
-.pms-hotel-partner .pms-modules .hotel-module-card strong{font-size:14px;color:#153746}
-.pms-hotel-partner .pms-modules .hotel-module-card p{color:#66808a;line-height:1.6}
-.pms-hotel-partner .pms-modules .hotel-module-card button{min-height:36px;border-radius:8px}
-.pms-hotel-partner .pms-modules .hotel-module-card button:focus-visible{outline:3px solid #8ad1c5}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .finance-heading{background:linear-gradient(110deg,#fff 50%,#e6f7f4)}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .finance-filters{display:flex;align-items:end;flex-wrap:wrap;gap:11px;padding:14px;border:1px solid #dce8ed;border-radius:12px;background:#fff}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .hotel-module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:13px;margin-top:15px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .hotel-module-card{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:13px;padding:17px;background:#fff;border:1px solid #dce8ed;border-radius:13px;box-shadow:0 4px 15px #173b4b08}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .hotel-module-card strong{font-size:14px;color:#153746}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .hotel-module-card p{color:#66808a;line-height:1.6}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .hotel-module-card button{min-height:36px;border-radius:8px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .hotel-module-card button:focus-visible{outline:3px solid #8ad1c5}
 
 /* Tiện ích: toggle và thẻ bật / tắt rõ, mềm mại. */
-.pms-hotel-partner .pms-modules .hotel-module-card {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .hotel-module-card {
   border-radius: 15px;
   padding: 20px;
   line-height: 1.65;
 }
-.pms-hotel-partner .pms-modules .hotel-module-card h3 {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .hotel-module-card h3 {
   font-size: 17px;
   font-weight: 700;
 }
-.pms-hotel-partner .pms-modules .hotel-module-card :is(p,small) {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .hotel-module-card :is(p,small) {
   font-size: 12.5px;
   font-weight: 450;
 }
-.pms-hotel-partner .pms-modules .hotel-module-on,
-.pms-hotel-partner .pms-modules .hotel-module-off {
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .hotel-module-on,
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-modules .hotel-module-off {
   font-size: 12px;
   font-weight: 700;
 }

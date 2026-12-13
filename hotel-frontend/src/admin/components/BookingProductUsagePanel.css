@@ -1,0 +1,14 @@
+/* Shared product usage panel — customer and staff */
+.usage-panel .admin-booking-product-name {display:grid; gap:4px;}
+.usage-panel .admin-booking-product-name small, .usage-detail-row small {color:#526a75; font-size:12px;display:block;}
+.usage-panel .usage-state {display:inline-block; border-radius:999px;padding:5px 9px;background:#edf2f5;color:#465b66;font-size:12px;font-weight:600;}
+.usage-panel .usage-state[data-state="SUCCESS"] {background:#e5f5ed;color:#136447;}
+.usage-panel .usage-state[data-state="PENDING"] {background:#fff2d7;color:#875809;}
+.usage-panel .usage-state[data-state="voided"] {background:#f2eeee;color:#784747;}
+.usage-panel .usage-detail summary {cursor:pointer;color:#007e74;font-weight:600;}
+.usage-panel .usage-detail-row {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e0e8e8;}
+.usage-panel .usage-totals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0;}
+.usage-panel .usage-totals .admin-booking-products-total {display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;margin:0;padding:14px;border:1px solid #dce8e8;background:#f4f8fa;border-radius:10px;color:#204653;}
+.usage-panel .usage-totals .admin-booking-products-total:last-child {background:#e9f6f2;border-color:#c6e5db;color:#006b61;}
+.usage-panel .usage-totals strong {font-size:18px;color:inherit;}
+@media(max-width:640px){.usage-panel .usage-totals{grid-template-columns:1fr;gap:8px;}.usage-panel .usage-totals .admin-booking-products-total{flex-direction:row;justify-content:space-between;align-items:center;}.usage-panel .usage-detail-row{flex-wrap:wrap;}}

@@ -1,3 +1,4 @@
+import SearchableHotelSelect from '../../components/SearchableHotelSelect';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuthStore } from '../../stores/auth.store';
@@ -24,6 +25,11 @@ export default function PartnerDashboardPage() {
   const user = useAuthStore((state) => state.user);
   const [hotels, setHotels] = useState<AdminHotel[]>([]);
   const [hotelId, setHotelId] = useState('');
+  useEffect(() => {
+    if (user?.id && hotelId && hotels.some((hotel) => hotel.id === hotelId)) {
+      localStorage.setItem(`front-desk-hotel:${user?.id}`, hotelId);
+    }
+  }, [user?.id, hotelId, hotels]);
   const [loadingHotels, setLoadingHotels] = useState(true);
   const [hotelFailed, setHotelFailed] = useState(false);
   const [hotelRetry, setHotelRetry] = useState(0);
@@ -50,7 +56,7 @@ export default function PartnerDashboardPage() {
       if (controller.signal.aborted) return;
       setHotels(rows);
       setHotelId((current) => rows.some((hotel) => hotel.id === current)
-        ? current : rows[0]?.id ?? '');
+        ? current : rows.find((hotel) => hotel.id === localStorage.getItem(`front-desk-hotel:${user?.id}`))?.id ?? rows[0]?.id ?? '');
     })().catch((caught: unknown) => {
       if (controller.signal.aborted) return;
       setHotelFailed(true);
@@ -59,7 +65,7 @@ export default function PartnerDashboardPage() {
       if (!controller.signal.aborted) setLoadingHotels(false);
     });
     return () => controller.abort();
-  }, [hotelRetry]);
+  }, [hotelRetry, user?.id]);
 
   useEffect(() => {
     if (!hotelId) return;
@@ -147,13 +153,13 @@ export default function PartnerDashboardPage() {
         <>
           <div className="hotel-work-toolbar">
             <label>Khách sạn đang xem
-              <select value={hotelId} onChange={(event) => setHotelId(event.target.value)}>
+              <SearchableHotelSelect value={hotelId} onChange={(event) => setHotelId(event.target.value)}>
                 {hotels.map((hotel) => (
                   <option key={hotel.id} value={hotel.id}>{hotel.name}</option>
                 ))}
-              </select>
+              </SearchableHotelSelect>
             </label>
-            <Link to="/partner/rooms" className="partner-dashboard-primary">
+            <Link to={`/partner/rooms?hotelId=${encodeURIComponent(hotelId)}`} className="partner-dashboard-primary">
               Mở màn hình lễ tân →
             </Link>
           </div>

@@ -25,6 +25,7 @@ import { FinanceModule } from './finance/finance.module.js';
 import { SettlementsModule } from './settlements/settlements.module.js';
 import { DiscoveryModule } from './discovery/discovery.module.js';
 import { RoomOperationsModule } from './room-operations/room-operations.module.js';
+import { ChatbotModule } from './chatbot/chatbot.module.js'
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -54,6 +55,7 @@ import { RoomOperationsModule } from './room-operations/room-operations.module.j
     DiscoveryModule,
     VouchersModule,
     RoomOperationsModule,
+    ChatbotModule,
   ],
   controllers: [AppController],
 })

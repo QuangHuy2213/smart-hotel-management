@@ -252,3 +252,8 @@ export type LoyaltyLedger = Prisma.LoyaltyLedgerModel
  * 
  */
 export type LoyaltyRedemption = Prisma.LoyaltyRedemptionModel
+/**
+ * Model Destination
+ * 
+ */
+export type Destination = Prisma.DestinationModel

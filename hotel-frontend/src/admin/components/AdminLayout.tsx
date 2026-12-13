@@ -7,6 +7,9 @@ import { useAuthStore } from '../../stores/auth.store';
 import { confirmPopup } from '../../components/RealtimeToast';
 import NotificationsBell from './NotificationsBell';
 import './AdminLayout.css';
+import '../../partner/components/PartnerLayout.css';
+import '../../partner/components/PmsUnified.css';
+import './AdminUnified.css';
 
 interface MenuItem {
   path: string;
@@ -22,8 +25,10 @@ interface MenuGroup {
 
 const primary: MenuItem[] = [
   { path: 'dashboard', label: 'Tổng quan', icon: 'grid' },
+  { path: 'machine-learning', label: 'Machine Learning', icon: 'ml' },
   { path: 'partners', label: 'Đối tác', icon: 'users' },
   { path: 'hotels', label: 'Khách sạn', icon: 'hotel' },
+  { path: 'destinations', label: 'Điểm đến', icon: 'pin' },
   { path: 'bookings', label: 'Đặt phòng', icon: 'calendar' },
 ];
 
@@ -52,7 +57,6 @@ const groups: MenuGroup[] = [
     items: [
       { path: 'users', label: 'Tài khoản người dùng', icon: 'users' },
       { path: 'team', label: 'Giám sát nhân sự', icon: 'users' },
-      { path: 'destinations', label: 'Điểm đến & trung tâm', icon: 'pin' },
       { path: 'vouchers', label: 'Khuyến mãi khách sạn', icon: 'tag' },
       { path: 'loyalty-program', label: 'Chương trình đổi điểm', icon: 'bag' },
       { path: 'audit', label: 'Nhật ký hoạt động', icon: 'history' },
@@ -61,6 +65,7 @@ const groups: MenuGroup[] = [
 ];
 
 const iconPaths: Record<string, string> = {
+  ml: 'M8 8h8v8H8z M4 4h16v16H4z M9 2v2 M15 2v2 M9 20v2 M15 20v2 M2 9h2 M2 15h2 M20 9h2 M20 15h2',
   grid: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   hotel: 'M5 21V3h14v18 M3 21h18 M9 7h1 M14 7h1 M9 11h1 M14 11h1 M10 21v-5h4v5',
   calendar: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2 M7 3v4 M17 3v4 M3 11h18',
@@ -138,7 +143,7 @@ export default function AdminLayout() {
   }, [sidebarOpen]);
 
   async function signOut() {
-    if (!await confirmPopup('Bạn muốn đăng xuất khỏi VOYNESTA?', {
+    if (!await confirmPopup('Bạn muốn đăng xuất?', {
       title: 'Đăng xuất', confirmLabel: 'Đăng xuất',
     })) return;
     logout();
@@ -159,7 +164,7 @@ export default function AdminLayout() {
   if (user?.role !== 'ADMIN') return null;
 
   return (
-    <div className="admin-layout management-clean">
+    <div className="admin-layout management-clean pms-platform-admin admin-design-v2">
       {sidebarOpen && <button type="button" className="admin-sidebar-overlay"
         aria-label="Đóng menu" onClick={() => setSidebarOpen(false)} />}
       <aside id="admin-sidebar" className={`admin-sidebar${sidebarOpen

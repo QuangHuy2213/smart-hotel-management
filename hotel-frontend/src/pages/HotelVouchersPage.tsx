@@ -1,3 +1,5 @@
+import VietnamDateField from '../components/VietnamDateField';
+import SearchableHotelSelect from '../components/SearchableHotelSelect';
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useAuthStore } from '../stores/auth.store';
@@ -270,7 +272,7 @@ export default function HotelVouchersPage() {
     <main className="hv-page pms-page pms-vouchers">
       <header className="hv-hero">
         <div>
-          <p>VOYNESTA / ƯU ĐÃI ĐẶT PHÒNG</p>
+          
           <h1>
             {isStaff ? 'Khuyến mãi & mã giảm giá' : 'Giám sát khuyến mãi khách sạn'}
           </h1>
@@ -310,7 +312,7 @@ export default function HotelVouchersPage() {
       >
         <label>
           Khách sạn
-          <select
+          <SearchableHotelSelect
             value={hotelId}
             disabled={busy}
             onChange={(event) => {
@@ -327,7 +329,7 @@ export default function HotelVouchersPage() {
                 {hotel.name}
               </option>
             ))}
-          </select>
+          </SearchableHotelSelect>
         </label>
         <label>
           Trạng thái
@@ -434,7 +436,7 @@ export default function HotelVouchersPage() {
                     Sao chép
                   </button>
                 </div>
-                <dl>
+                <dl className="hv-terms">
                   <div>
                     <dt>Tiền phòng tối thiểu</dt>
                     <dd>{voucherMoney(row.minSubtotal)}</dd>
@@ -633,24 +635,20 @@ export default function HotelVouchersPage() {
               </label>
               <label>
                 Bắt đầu
-                <input
-                  type="datetime-local"
+                <VietnamDateField
+                  withTime
                   value={values.startsAt}
                   disabled={busy}
-                  onChange={(event) =>
-                    setValues({ ...values, startsAt: event.target.value })
-                  }
+                  onChange={(startsAt) => setValues(old => ({ ...old, startsAt }))}
                 />
               </label>
               <label>
                 Kết thúc
-                <input
-                  type="datetime-local"
+                <VietnamDateField
+                  withTime
                   value={values.endsAt}
                   disabled={busy}
-                  onChange={(event) =>
-                    setValues({ ...values, endsAt: event.target.value })
-                  }
+                  onChange={(endsAt) => setValues(old => ({ ...old, endsAt }))}
                 />
               </label>
               <label>
