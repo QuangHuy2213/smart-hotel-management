@@ -257,3 +257,8 @@ export type LoyaltyRedemption = Prisma.LoyaltyRedemptionModel
  * 
  */
 export type Destination = Prisma.DestinationModel
+/**
+ * Model MlCloudState
+ * 
+ */
+export type MlCloudState = Prisma.MlCloudStateModel

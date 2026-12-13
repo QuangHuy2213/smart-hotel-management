@@ -1789,3 +1789,13 @@ model Destination {
   @@index([provinceCode, districtCode])
   @@map("destinations")
 }
+
+// Durable ML cloud state. Private table; worker updates using revision CAS.
+model MlCloudState {
+  id        Int      @id
+  revision  Int      @default(0)
+  state     Json     @db.JsonB
+  updatedAt DateTime @default(now()) @map("updated_at") @db.Timestamptz(6)
+
+  @@map("ml_cloud_state")
+}

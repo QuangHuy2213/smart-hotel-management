@@ -98,7 +98,8 @@ export const ModelName = {
   TeamInvitation: 'TeamInvitation',
   LoyaltyLedger: 'LoyaltyLedger',
   LoyaltyRedemption: 'LoyaltyRedemption',
-  Destination: 'Destination'
+  Destination: 'Destination',
+  MlCloudState: 'MlCloudState'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1038,6 +1039,16 @@ export const DestinationScalarFieldEnum = {
 } as const
 
 export type DestinationScalarFieldEnum = (typeof DestinationScalarFieldEnum)[keyof typeof DestinationScalarFieldEnum]
+
+
+export const MlCloudStateScalarFieldEnum = {
+  id: 'id',
+  revision: 'revision',
+  state: 'state',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MlCloudStateScalarFieldEnum = (typeof MlCloudStateScalarFieldEnum)[keyof typeof MlCloudStateScalarFieldEnum]
 
 
 export const SortOrder = {

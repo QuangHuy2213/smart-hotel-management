@@ -9,6 +9,7 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { queryMlQuality } from './ml-quality-query.js';
 import { loadRankingModel } from './ml-ranking.js';
 import { managementStatus, startMlJob, finalReport, matchReport } from './ml-management.js';
+import { MlCloudBridge, cloudMode } from './ml-cloud.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import type { AuthenticatedUser } from '../auth/interfaces/auth-user.interface.js';
 import { RecommendationsService } from './recommendations.service.js';
@@ -66,29 +67,33 @@ export class MachineLearningDashboardController {
   private readonly logger = new Logger(MachineLearningDashboardController.name);
   private cached?: { expires: number; value: Awaited<ReturnType<typeof queryMlQuality>> };
   private pending?: ReturnType<typeof queryMlQuality>;
-  constructor(private readonly prisma: PrismaService, private readonly recommendations: RecommendationsService) {}
+  private readonly cloud: MlCloudBridge;
+  constructor(private readonly prisma: PrismaService, private readonly recommendations: RecommendationsService) { this.cloud=new MlCloudBridge(prisma); }
+  onModuleInit() { this.cloud.start(); }
+  onModuleDestroy() { this.cloud.stop(); }
 
   @Get('management')
   @Header('Cache-Control','no-store')
-  management() { return managementStatus(); }
+  management() { return cloudMode()?this.cloud.status():managementStatus(); }
 
   @Post('jobs')
   @Header('Cache-Control','no-store')
   job(@CurrentUser() actor: AuthenticatedUser, @Body() body: {action?: unknown; target?: unknown}) {
-    return startMlJob(body?.action, body?.target, actor.id);
+    return cloudMode()?this.cloud.submit(body?.action,body?.target):startMlJob(body?.action, body?.target, actor.id);
   }
 
   @Get('final-benchmark')
   @Header('Cache-Control','no-store')
-  finalBenchmark() { return {report:finalReport()}; }
+  async finalBenchmark() { if(cloudMode())await this.cloud.sync(); return {report:finalReport()}; }
 
   @Get('catalog-match')
   @Header('Cache-Control','no-store')
-  catalogMatch() { return {report:matchReport()}; }
+  async catalogMatch() { if(cloudMode())await this.cloud.sync(); return {report:matchReport()}; }
 
   @Post('preview')
   @Header('Cache-Control','no-store')
   async preview(@Body() body: {customerId?: unknown}) {
+    if(cloudMode())await this.cloud.sync();
     // Only explicitly consented test accounts, configured by the operator. No arbitrary customer lookup.
     const id=body?.customerId;
     if (id===null) return this.recommendations.list(null,{limit:10},true);
@@ -120,7 +125,8 @@ export class MachineLearningDashboardController {
 
   @Get('history')
   @Header('Cache-Control', 'no-store')
-  history() {
+  async history() {
+    if(cloudMode())await this.cloud.sync();
     const folder = resolve(dirname(resolve(process.env.ML_MODEL_PATH || 'ml-model/model.json')), 'history-v3');
     let files: string[];
     try { files = readdirSync(folder).filter(name => /^evaluation-v3-\d{8}T\d{12}Z\.json$/.test(name)).sort().reverse().slice(0, 30); }
@@ -137,7 +143,8 @@ export class MachineLearningDashboardController {
 
   @Get('public-benchmark')
   @Header('Cache-Control', 'no-store')
-  publicBenchmark() {
+  async publicBenchmark() {
+    if(cloudMode())await this.cloud.sync();
     // Independent research report: never read or load an external ranking model.
     const raw = readReport(resolve('ml-model/public-vihorec.json'));
     if (!raw || raw.source !== 'public' || raw.dataset !== 'ViHoRec' || raw.schemaVersion !== 1 || !['ok','insufficient'].includes(String(raw.status))) return { report: null };
@@ -169,7 +176,8 @@ export class MachineLearningDashboardController {
 
   @Get('status')
   @Header('Cache-Control', 'no-store')
-  status() {
+  async status() {
+    if(cloudMode())await this.cloud.sync();
     const path = resolve(process.env.ML_MODEL_PATH || 'ml-model/model.json');
     const model = loadRankingModel();
     const raw = readReport(resolve(dirname(path), 'evaluation.json'));

@@ -11,11 +11,7 @@ let cached: Model | null | undefined;
 
 export function resetRankingModelCache(): void { cached = undefined; }
 
-export function loadRankingModel(): Model | null {
-  if (process.env.ML_ENABLED !== 'true') return null;
-  if (cached !== undefined) return cached;
-  try {
-    const raw = JSON.parse(readFileSync(resolve(process.env.ML_MODEL_PATH || 'ml-model/model.json'), 'utf8'));
+export function parseRankingModel(raw: Record<string, any>): Model {
     const isV3 = raw.schemaVersion === 3;
     if ((!isV3 && raw.schemaVersion !== 1) || raw.source !== 'database' || raw.algorithm !== 'implicit-svd' ||
         typeof raw.version !== 'string' || !(isV3 ? /^hybrid-svd-v3-[a-f0-9]{12}$/ : /^hybrid-svd-v1-[a-f0-9]{12}$/).test(raw.version) ||
@@ -39,7 +35,17 @@ export function loadRankingModel(): Model | null {
       })) throw new Error('Invalid catalog');
       v3 = { alpha: raw.alpha, catalog: raw.catalog };
     }
-    cached = { version: raw.version, dimensions: raw.dimensions, items: raw.items, v3 };
+    return { version: raw.version, dimensions: raw.dimensions, items: raw.items, v3 };
+
+}
+
+export function loadRankingModel(): Model | null {
+  if (process.env.ML_ENABLED !== 'true') return null;
+  if (cached !== undefined) return cached;
+  try {
+    const raw = JSON.parse(readFileSync(resolve(process.env.ML_MODEL_PATH || 'ml-model/model.json'), 'utf8'));
+    cached = parseRankingModel(raw);
+    const entries = Object.entries(cached.items);
     logger.log(`Loaded ${cached.version}: ${entries.length} hotels`);
     return cached;
   } catch {

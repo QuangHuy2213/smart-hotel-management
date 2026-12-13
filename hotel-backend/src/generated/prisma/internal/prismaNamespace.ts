@@ -444,7 +444,8 @@ export const ModelName = {
   TeamInvitation: 'TeamInvitation',
   LoyaltyLedger: 'LoyaltyLedger',
   LoyaltyRedemption: 'LoyaltyRedemption',
-  Destination: 'Destination'
+  Destination: 'Destination',
+  MlCloudState: 'MlCloudState'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -460,7 +461,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "partner" | "partnerMember" | "hotelStaff" | "province" | "district" | "hotel" | "hotelModule" | "hotelProduct" | "hotelImage" | "amenity" | "hotelAmenity" | "roomType" | "roomTypeImage" | "roomTypeAmenity" | "room" | "roomTask" | "booking" | "bookingProductUsage" | "bookingCharge" | "bookingDetail" | "payment" | "refund" | "platformCommission" | "hotelSettlement" | "settlementPayment" | "review" | "favorite" | "userInteraction" | "recommendation" | "modelRun" | "notification" | "chatConversation" | "chatMessage" | "outboxEvent" | "auditLog" | "hotelVoucher" | "roomTypeNightRate" | "bookingChangeRequest" | "bookingCancellation" | "bookingServiceRequest" | "savedTraveller" | "emailDelivery" | "accountAction" | "teamInvitation" | "loyaltyLedger" | "loyaltyRedemption" | "destination"
+    modelProps: "user" | "partner" | "partnerMember" | "hotelStaff" | "province" | "district" | "hotel" | "hotelModule" | "hotelProduct" | "hotelImage" | "amenity" | "hotelAmenity" | "roomType" | "roomTypeImage" | "roomTypeAmenity" | "room" | "roomTask" | "booking" | "bookingProductUsage" | "bookingCharge" | "bookingDetail" | "payment" | "refund" | "platformCommission" | "hotelSettlement" | "settlementPayment" | "review" | "favorite" | "userInteraction" | "recommendation" | "modelRun" | "notification" | "chatConversation" | "chatMessage" | "outboxEvent" | "auditLog" | "hotelVoucher" | "roomTypeNightRate" | "bookingChangeRequest" | "bookingCancellation" | "bookingServiceRequest" | "savedTraveller" | "emailDelivery" | "accountAction" | "teamInvitation" | "loyaltyLedger" | "loyaltyRedemption" | "destination" | "mlCloudState"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -4016,6 +4017,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    MlCloudState: {
+      payload: Prisma.$MlCloudStatePayload<ExtArgs>
+      fields: Prisma.MlCloudStateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.MlCloudStateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MlCloudStatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.MlCloudStateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MlCloudStatePayload>
+        }
+        findFirst: {
+          args: Prisma.MlCloudStateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MlCloudStatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.MlCloudStateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MlCloudStatePayload>
+        }
+        findMany: {
+          args: Prisma.MlCloudStateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MlCloudStatePayload>[]
+        }
+        create: {
+          args: Prisma.MlCloudStateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MlCloudStatePayload>
+        }
+        createMany: {
+          args: Prisma.MlCloudStateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.MlCloudStateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MlCloudStatePayload>[]
+        }
+        delete: {
+          args: Prisma.MlCloudStateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MlCloudStatePayload>
+        }
+        update: {
+          args: Prisma.MlCloudStateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MlCloudStatePayload>
+        }
+        deleteMany: {
+          args: Prisma.MlCloudStateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.MlCloudStateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.MlCloudStateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MlCloudStatePayload>[]
+        }
+        upsert: {
+          args: Prisma.MlCloudStateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$MlCloudStatePayload>
+        }
+        aggregate: {
+          args: Prisma.MlCloudStateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMlCloudState>
+        }
+        groupBy: {
+          args: Prisma.MlCloudStateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MlCloudStateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.MlCloudStateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.MlCloudStateCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -4978,6 +5053,16 @@ export const DestinationScalarFieldEnum = {
 export type DestinationScalarFieldEnum = (typeof DestinationScalarFieldEnum)[keyof typeof DestinationScalarFieldEnum]
 
 
+export const MlCloudStateScalarFieldEnum = {
+  id: 'id',
+  revision: 'revision',
+  state: 'state',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MlCloudStateScalarFieldEnum = (typeof MlCloudStateScalarFieldEnum)[keyof typeof MlCloudStateScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -5909,6 +5994,7 @@ export type GlobalOmitConfig = {
   loyaltyLedger?: Prisma.LoyaltyLedgerOmit
   loyaltyRedemption?: Prisma.LoyaltyRedemptionOmit
   destination?: Prisma.DestinationOmit
+  mlCloudState?: Prisma.MlCloudStateOmit
 }
 
 /* Types for Logging */
