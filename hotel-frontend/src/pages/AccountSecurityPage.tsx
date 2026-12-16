@@ -98,7 +98,7 @@ export default function AccountSecurityPage() {
             ? 'Nhập email đã đăng ký. Chúng tôi sẽ gửi liên kết để bạn tự đặt lại mật khẩu.'
             : mode === 'reset'
               ? 'Đặt mật khẩu mới bằng liên kết được gửi đến email của bạn.'
-              : 'Xác nhận địa chỉ email để nhận lời mời nhân viên và bảo vệ tài khoản.'}
+              : 'Xác nhận địa chỉ email để bảo vệ tài khoản.'}
         </p>
         <ol className="guest-auth-steps">
           <li className={mode === 'forgot' ? 'active' : ''}>1 · Yêu cầu liên kết</li>
@@ -188,9 +188,6 @@ export default function AccountSecurityPage() {
             <>
               <Link className="biz-link" to="/account">
                 Tài khoản
-              </Link>
-              <Link className="biz-link" to="/team-invitations">
-                Lời mời nhân viên
               </Link>
             </>
           )}

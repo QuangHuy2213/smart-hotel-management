@@ -1,154 +1,90 @@
 /**
- * VOYNESTA: Chỉ cập nhật mô tả của 5 khách sạn OSM dùng trình diễn.
- * Sử dụng Prisma 7 generator ở src/generated/prisma, PrismaPg adapter.
- *
- * Từ hotel-backend:
- *   npx tsx tools/cleanup_demo_hotel_text.ts            # xem trước (không ghi)
- *   $env:VOYNESTA_DESCRIPTION_UPDATE='YES'
- *   npx tsx tools/cleanup_demo_hotel_text.ts --apply    # ghi sau khi đã sao lưu
- *   Remove-Item Env:\VOYNESTA_DESCRIPTION_UPDATE
- *
- * Các ảnh/giá/phòng vẫn là dữ liệu mô phỏng. Hãy giữ ghi chú nguồn
- * dữ liệu/ảnh ở khu vực thích hợp khi trình diễn hoặc công bố.
+ * VOYNESTA — Rút gọn mô tả các khách sạn OSM đã nhập.
+ * Xem trước mặc định. Chỉ cập nhật trường description, không thay đổi trạng thái.
+ * Giữ mô tả đã viết tay; chỉ dọn các khối cảnh báo cũ do công cụ import/8/9 tạo.
  */
 import 'dotenv/config';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 
-const TARGETS = [
-  {
-    cityKey: 'hcm',
-    name: 'CHOWA HOME by DNM Hospitality',
-    description: 'Không gian lưu trú hiện đại, phù hợp cho chuyến đi công tác và nghỉ ngơi ngắn ngày tại TP.HCM.',
-  },
-  {
-    cityKey: 'hanoi',
-    name: 'Conifer Boutique Hotel',
-    description: 'Khách sạn boutique ấm cúng giữa trung tâm Hà Nội, thuận tiện khám phá phố cổ và các điểm tham quan nổi bật.',
-  },
-  {
-    cityKey: 'danang',
-    name: 'Sontra Sea Hotel',
-    description: 'Điểm dừng chân gần biển tại Đà Nẵng, phù hợp cho kỳ nghỉ thư giãn với không gian thoáng đãng và tiện nghi.',
-  },
-  {
-    cityKey: 'dalat',
-    name: 'LeCloud Đà lạt Hotel',
-    description: 'Khách sạn mang phong cách nhẹ nhàng tại Đà Lạt, thích hợp cho chuyến nghỉ dưỡng và khám phá thành phố sương mù.',
-  },
-  {
-    cityKey: 'nhatrang',
-    name: 'Ha Van Hotel Nha Trang',
-    description: 'Khách sạn thuận tiện tại Nha Trang, phù hợp cho du khách muốn kết hợp nghỉ dưỡng và khám phá thành phố biển.',
-  },
-] as const;
-
-async function main() {
-  const args = process.argv.slice(2);
-  if (args.some(arg => arg !== '--apply') || args.filter(arg => arg === '--apply').length > 1) {
-    throw new Error('Cú pháp: npx tsx tools/cleanup_demo_hotel_text.ts [--apply]');
-  }
-  const apply = args.includes('--apply');
-  if (apply && process.env.NODE_ENV === 'production') {
-    throw new Error('Không chạy trên NODE_ENV=production. Chỉ sử dụng database demo nội bộ.');
-  }
-  if (apply && process.env.VOYNESTA_DESCRIPTION_UPDATE !== 'YES') {
-    throw new Error('Chưa cho phép ghi. Cần VOYNESTA_DESCRIPTION_UPDATE=YES cùng --apply.');
-  }
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) throw new Error('Thiếu DATABASE_URL trong hotel-backend/.env');
-
-  const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
-  try {
-    await prisma.$connect();
-
-    const updates: Array<{
-      id: string; slug: string; name: string; status: string;
-      oldDescription: string | null; newDescription: string;
-    }> = [];
-
-    // Tìm theo cả tên chính xác + tiền tố slug OSM theo địa điểm, không đụng khách sạn khác.
-    for (const target of TARGETS) {
-      const found = await prisma.hotel.findMany({
-        where: {
-          name: target.name,
-          slug: { startsWith: `vn-osm-${target.cityKey}-` },
-        },
-        select: { id: true, slug: true, name: true, description: true, status: true },
-        take: 3,
-      });
-      if (found.length !== 1) {
-        throw new Error(`${target.name}: cần đúng 1 khách sạn OSM, tìm thấy ${found.length}; dừng, chưa ghi gì.`);
-      }
-      const hotel = found[0];
-      // Chỉ sửa mô tả gốc của pipeline hoặc mô tả đã sửa bằng chính tool này.
-      // Tránh ghi đè nếu người quản trị đã biên tập một mô tả riêng.
-      const sourceDescription = hotel.description ?? '';
-      const importedDescription = sourceDescription.includes('[DỮ LIỆU THAM KHẢO / DEMO')
-        && sourceDescription.includes('OpenStreetMap');
-      if (!importedDescription && sourceDescription !== target.description) {
-        throw new Error(`${hotel.name}: mô tả đã được chỉnh ngoài pipeline, không tự ghi đè. Dừng an toàn.`);
-      }
-      updates.push({
-        id: hotel.id, slug: hotel.slug, name: hotel.name, status: hotel.status,
-        oldDescription: hotel.description,
-        newDescription: target.description,
-      });
-    }
-
-    console.log(`\nVOYNESTA | ${apply ? 'GHI DATABASE' : 'XEM TRƯỚC (KHÔNG GHI)'} | Chỉ sửa mô tả 5 khách sạn`);
-    console.table(updates.map(x => ({
-      hotel: x.name, status: x.status,
-      action: x.oldDescription === x.newDescription ? 'ĐÃ ĐÚNG - BỎ QUA' : 'THAY MÔ TẢ',
-    })));
-    const changed = updates.filter(x => x.oldDescription !== x.newDescription);
-    console.log(`Cần cập nhật: ${changed.length}/5. Không thay đổi ảnh, phòng, giá, trạng thái hoặc STAFF.`);
-    if (!apply) {
-      console.log('CHƯA GHI SUPABASE. Sau khi kiểm tra: VOYNESTA_DESCRIPTION_UPDATE=YES + --apply');
-      return;
-    }
-    if (!changed.length) {
-      console.log('[OK] Mô tả của cả 5 khách sạn đã đúng, không cần ghi lại.');
-      return;
-    }
-
-    // Sao lưu nguyên bản ngay trước khi ghi để có thể khôi phục nếu cần.
-    const backupDir = resolve('data', 'imports', 'vietnam', 'prepared', 'description_backups');
-    mkdirSync(backupDir, { recursive: true });
-    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const backupPath = resolve(backupDir, `VOYNESTA_MO_TA_TRUOC_CAP_NHAT_${timestamp}.json`);
-    writeFileSync(backupPath, JSON.stringify({
-      savedAt: new Date().toISOString(),
-      source: 'cleanup_demo_hotel_text.ts',
-      hotels: updates.map(({ id, slug, name, status, oldDescription, newDescription }) => ({
-        id, slug, name, status, oldDescription, newDescription,
-      })),
-    }, null, 2), { encoding: 'utf8', flag: 'wx' });
-    console.log(`[ĐÃ SAO LƯU] ${backupPath}`);
-
-    // Transaction: chỉ cập nhật khi mô tả chưa bị thay đổi kể từ lần xem trước.
-    await prisma.$transaction(async (tx) => {
-      for (const x of changed) {
-        const result = await tx.hotel.updateMany({
-          where: { id: x.id, description: x.oldDescription },
-          data: { description: x.newDescription },
-        });
-        if (result.count !== 1) {
-          throw new Error(`${x.name}: mô tả đã thay đổi đồng thời; hủy toàn bộ giao dịch.`);
-        }
-      }
-    }, { timeout: 30000 });
-
-    console.log(`[HOÀN TẤT] Đã thay mô tả ${changed.length}/5 khách sạn trong Supabase.`);
-    console.log('Ảnh và giá phòng vẫn là dữ liệu minh họa; giữ thông tin nguồn ở khu vực thích hợp.');
-  } finally {
-    await prisma.$disconnect();
-  }
+const DEMO_NOTICE = '[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]';
+const IMPORT_NOTICE = '[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]';
+const SHORT_NOTICE = 'Dữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels.';
+const CITY_TEXT: Record<string, string> = {
+  hcm: 'TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố',
+  hanoi: 'Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô',
+  danang: 'Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển',
+  dalat: 'Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên',
+  nhatrang: 'Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển',
+  phuquoc: 'Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo',
+  hue: 'Huế, phù hợp làm điểm tham khảo cho hành trình khám phá cố đô',
+  hoian: 'Hội An, phù hợp làm điểm tham khảo cho hành trình khám phá phố cổ',
+};
+function shortDescription(name: string, city: string, original: string | null): string {
+  const text = (original || '').split(/\r?\n/).filter(line => {
+    const t = line.trim();
+    return t !== DEMO_NOTICE && t !== IMPORT_NOTICE && t !== SHORT_NOTICE &&
+      t !== 'Ảnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.' &&
+      t !== 'Nguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.' &&
+      !/^Nguồn OpenStreetMap contributors \(ODbL\): https:\/\/www\.openstreetmap\.org\/(?:node|way|relation)\/\d+$/.test(t) &&
+      t !== 'Nguồn OpenStreetMap contributors (ODbL):' &&
+      t !== 'Địa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.';
+  }).join('\n').trim();
+  const intro = text || `${name} nằm tại ${CITY_TEXT[city] || 'Việt Nam, phù hợp làm điểm tham khảo khi lên kế hoạch du lịch'}.`;
+  return `${intro}\n\n${SHORT_NOTICE}`;
 }
 
-main().catch(err => {
-  console.error('[DỪNG]', err instanceof Error ? err.message : err);
-  process.exitCode = 1;
-});
+type Row = {osm_key:string; city_key:string; name:string};
+async function main(){
+  const args=process.argv.slice(2);
+  if(args.length>1||args.some(a=>a!=='--apply'))throw new Error('Chỉ hỗ trợ --apply.');
+  const apply=args.includes('--apply');
+  if(apply&&(process.env.NODE_ENV==='production'||process.env.VOYNESTA_DESCRIPTION_UPDATE!=='YES'))
+    throw new Error('Chỉ ghi trên database demo với VOYNESTA_DESCRIPTION_UPDATE=YES.');
+  const url=process.env.DATABASE_URL;
+  if(!url)throw new Error('Thiếu DATABASE_URL trong hotel-backend/.env');
+  const root=resolve('data/imports/vietnam/prepared');
+  const ready=JSON.parse(readFileSync(resolve(root,'VOYNESTA_VIETNAM_READY.json'),'utf8').replace(/^\uFEFF/,'')) as {records:Row[]};
+  if(!Array.isArray(ready.records)||ready.records.length>120)throw new Error('READY sai định dạng.');
+  const candidates=new Map<string,Row>();
+  for(const row of ready.records){
+    if(!row.name?.trim()||!Object.prototype.hasOwnProperty.call(CITY_TEXT,row.city_key)||
+       !/^(node|way|relation)\/\d+$/.test(row.osm_key))throw new Error('Bản ghi READY không hợp lệ.');
+    const slug=`vn-osm-${row.city_key}-${row.osm_key.replace('/','-')}`;
+    if(candidates.has(slug))throw new Error('Trùng slug trong READY: '+slug);
+    candidates.set(slug,row);
+  }
+  const db=new PrismaClient({adapter:new PrismaPg({connectionString:url})});
+  try{
+    const hotels=await db.hotel.findMany({where:{slug:{in:[...candidates.keys()]}},
+      select:{id:true,slug:true,name:true,status:true,description:true}});
+    const changes=hotels.flatMap(h=>{
+      const row=candidates.get(h.slug)!;
+      if(h.name!==row.name.trim().slice(0,180))return [];
+      const old=h.description||'';
+      if(!old.includes(DEMO_NOTICE)&&!old.includes(IMPORT_NOTICE))return [];
+      const next=shortDescription(h.name,row.city_key,h.description);
+      return next===h.description?[]:[{...h,next}];
+    });
+    console.table(changes.map(h=>({hotel:h.name,status:h.status,description:h.next.split('\n')[0]})));
+    console.log(`Khớp DB: ${hotels.length}; cần sửa: ${changes.length}; giữ nguyên: ${hotels.length-changes.length}.`);
+    if(!apply){console.log('XEM TRƯỚC - chưa ghi DB.');return;}
+    if(!changes.length){console.log('Không có mô tả cần sửa.');return;}
+    const dir=resolve(root,'description-backups');
+    mkdirSync(dir,{recursive:true});
+    const backup=resolve(dir,`hotel-description-${new Date().toISOString().replace(/[:.]/g,'-')}.json`);
+    writeFileSync(backup,JSON.stringify(changes,null,2),{encoding:'utf8',flag:'wx'});
+    console.log('Sao lưu mô tả:',backup);
+    let count=0, skipped=0;
+    for(const h of changes){
+      const r=await db.hotel.updateMany({where:{id:h.id,slug:h.slug,name:h.name,status:h.status,description:h.description},data:{description:h.next}});
+      if(r.count===1)count++;
+      else{skipped++;console.warn('Bỏ qua do dữ liệu đã thay đổi:',h.name);}
+    }
+    console.log(`Đã cập nhật ${count}; bỏ qua ${skipped}. Không đổi trạng thái khách sạn.`);
+    if(skipped)process.exitCode=1;
+  }finally{await db.$disconnect();}
+}
+main().catch(e=>{console.error('[LOI]',e instanceof Error?e.message:String(e));process.exitCode=1;});

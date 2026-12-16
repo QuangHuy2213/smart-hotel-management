@@ -1,0 +1,214 @@
+/* Voynesta — customer hotel catalog. Scoped to the four catalog views.
+   No admin/staff, map-popup, checkout or detail page changes. */
+.voy-card-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:20px; }
+.voy-sort-link { display:inline-flex; align-items:center; gap:7px; padding:9px 12px;
+  border:1px solid #d7e5e8; border-radius:9px; background:#fff; color:#234b55;
+  font-size:13px; font-weight:650; text-decoration:none; white-space:nowrap; }
+.voy-sort-link svg { width:16px; height:16px; }
+.voy-sort-link:hover { border-color:#88b8b3; color:#087e79; }
+.voy-hotel-results .sh-list-actions { flex-wrap:wrap; gap:10px; }
+.voy-hotel-results .sh-hotel-tabs { gap:8px; }
+.voy-hotel-results .sh-advanced-filters { margin-bottom:18px; }
+.home-stitch .voy-hotel-results .sh-hotel-grid:not(.sh-hotel-grid--list) {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; align-items:stretch;
+}
+.home-stitch .voy-hotel-results .sh-hotel-card {
+  display:flex; flex-direction:column; min-width:0; min-height:0; height:100%;
+  background:#fff; border:1px solid #dfe8ea; border-radius:15px; overflow:hidden;
+  box-shadow:0 3px 12px #173e4809; transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.home-stitch .voy-hotel-results .sh-hotel-card:hover { border-color:#93c2bd; box-shadow:0 9px 22px #173e4815; transform:translateY(-2px); }
+.home-stitch .voy-hotel-results .sh-hotel-image {
+  position:relative; width:100%; height:auto; min-height:0; max-height:none; aspect-ratio:16/10;
+  flex-shrink:0; overflow:hidden; border-radius:0; background:#eaf2f3;
+}
+.home-stitch .voy-hotel-results .sh-hotel-image > a { display:block; width:100%; height:100%; position:relative; }
+.home-stitch .voy-hotel-results .sh-hotel-image img { width:100%; height:100%; object-fit:cover; transition:transform .35s ease; }
+.home-stitch .voy-hotel-results .sh-hotel-card:hover .sh-hotel-image img { transform:scale(1.035); }
+.home-stitch .voy-hotel-results .sh-hotel-body {
+  display:flex; flex-direction:column; flex:1; min-width:0; padding:14px; gap:7px;
+}
+.home-stitch .voy-hotel-results .sh-hotel-stars { font-size:12px; letter-spacing:.05em; color:#087c78; }
+.home-stitch .voy-hotel-results .sh-hotel-body h3 {
+  margin:0; font-size:17px; line-height:1.4; min-height:2.8em; height:auto; white-space:normal;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+}
+.home-stitch .voy-hotel-results .sh-hotel-body h3 a { display:inline; white-space:normal; overflow-wrap:anywhere; }
+.home-stitch .voy-hotel-results .sh-hotel-location {
+  display:flex; align-items:flex-start; gap:5px; margin:0; min-width:0; color:#536971;
+  font-size:12px; line-height:1.5; white-space:normal; min-height:1.5em;
+}
+.home-stitch .voy-hotel-results .sh-hotel-location svg { flex-shrink:0; width:15px; height:15px; margin-top:2px; }
+.home-stitch .voy-hotel-results .sh-hotel-location span {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+}
+.home-stitch .voy-hotel-results .sh-hotel-description {
+  margin:0 0 5px; min-height:2.9em; font-size:12px; line-height:1.45;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; color:#526972;
+}
+.home-stitch .voy-hotel-results .sh-hotel-price {
+  display:block; margin-top:auto; padding:11px 0 0; border-top:1px solid #e7edef; min-height:0;
+}
+.home-stitch .voy-hotel-results .sh-hotel-price > div { display:flex; flex-direction:column; gap:3px; }
+.home-stitch .voy-hotel-results .sh-hotel-price small { font-size:11px; line-height:1.4; color:#536971; }
+.home-stitch .voy-hotel-results .sh-hotel-price strong { color:#087c78; font-size:22px; line-height:1.2; font-weight:750; }
+.home-stitch .voy-hotel-results .voy-card-actions { display:flex; align-items:stretch; gap:7px; margin-top:4px; }
+.home-stitch .voy-hotel-results .voy-card-actions > a { flex:1; min-width:0; min-height:40px; padding:9px 10px;
+  font-size:12px; display:flex; justify-content:center; align-items:center; border-radius:8px; white-space:nowrap; }
+.home-stitch .voy-hotel-results .voy-card-compare { display:flex; flex:0 0 auto; }
+.home-stitch .voy-hotel-results .voy-card-compare button {
+  margin:0; min-width:0; width:auto; max-width:100%; min-height:40px; padding:7px 9px;
+  font-size:11px; font-weight:650; border-radius:8px; white-space:normal;
+}
+.home-stitch .voy-hotel-results .sh-hotel-grid--list { display:grid; grid-template-columns:1fr; gap:14px; }
+.home-stitch .voy-hotel-results .sh-hotel-grid--list .sh-hotel-card {
+  display:grid; grid-template-columns:minmax(180px,32%) minmax(0,1fr); min-height:0;
+}
+.home-stitch .voy-hotel-results .sh-hotel-grid--list .sh-hotel-image {
+  height:100%; min-height:205px; aspect-ratio:auto;
+}
+.home-stitch .voy-hotel-results .sh-hotel-grid--list .sh-hotel-body { padding:16px 20px; }
+.home-stitch .voy-hotel-results .sh-hotel-grid--list .sh-hotel-body h3,
+.home-stitch .voy-hotel-results .sh-hotel-grid--list .sh-hotel-description { min-height:0; }
+.home-stitch .voy-hotel-results .sh-hotel-grid--list .voy-card-actions { align-self:flex-end; min-width:220px; }
+.voy-hotel-results .sh-pagination { margin-top:24px; }
+.voy-hotel-results .voy-results-more { display:flex; justify-content:center; margin:22px 0 10px; }
+.voy-hotel-results .voy-results-more a { padding:12px 18px; border-radius:10px; font-size:13px; }
+.voy-hotel-results .sh-footnote { font-size:12px; }
+
+/* Discovery: retain search, sort, filters, comparison and map behavior. */
+.voy-explore-cards .voy-discovery-results { display:contents; }
+.voy-explore-cards .hd-hotel-card {
+  border-radius:14px; border-color:#dfe8ea; transition:border-color .2s,box-shadow .2s;
+}
+.voy-explore-cards .hd-hotel-card:hover { border-color:#96c4bf; box-shadow:0 7px 18px #173e4812; }
+.voy-explore-cards .hd-hotel-image { overflow:hidden; }
+.voy-explore-cards .hd-hotel-image img { transition:transform .35s ease; }
+.voy-explore-cards .hd-hotel-card:hover .hd-hotel-image img { transform:scale(1.035); }
+.voy-explore-cards .hd-hotel-copy h3 {
+  color:#123c4a; font-size:17px; line-height:1.4; display:-webkit-box; -webkit-box-orient:vertical;
+  -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere;
+}
+.voy-explore-cards .hd-hotel-copy p,
+.voy-explore-cards .hd-hotel-copy > small { color:#536971; }
+.voy-explore-cards .hd-hotel-price .hd-button { border-radius:8px; min-height:38px; }
+.voy-explore-cards .hd-result-view { display:flex; flex-wrap:wrap; gap:7px; }
+.voy-explore-cards .hd-result-view button { border-radius:8px; padding:8px 12px; }
+.voy-explore-cards.hd-explore--grid { max-width:1380px; padding-inline:clamp(16px,2.3vw,32px); }
+.voy-explore-cards.hd-explore--grid .hd-workspace {
+  display:grid; grid-template-columns:224px minmax(0,1fr); gap:18px; align-items:start;
+}
+.voy-explore-cards.hd-explore--grid .hd-map-column { display:none; }
+.voy-explore-cards.hd-explore--grid .hd-results { min-width:0; }
+.voy-explore-cards.hd-explore--grid .voy-discovery-results {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:stretch;
+}
+.voy-explore-cards.hd-explore--grid .hd-hotel-card {
+  display:flex; flex-direction:column; min-width:0; margin:0; padding:0; gap:0; overflow:hidden; height:100%;
+  background:#fff; box-shadow:0 3px 12px #173e4809;
+}
+.voy-explore-cards.hd-explore--grid .hd-hotel-image {
+  width:100%; min-height:0; height:auto; aspect-ratio:16/10; border-radius:0; flex-shrink:0;
+}
+.voy-explore-cards.hd-explore--grid .hd-hotel-image > span { min-height:0; position:absolute; inset:0; }
+.voy-explore-cards.hd-explore--grid .hd-hotel-copy { padding:12px 13px 7px; flex:1; }
+.voy-explore-cards.hd-explore--grid .hd-hotel-copy h3 { min-height:2.8em; margin:5px 0 7px; }
+.voy-explore-cards.hd-explore--grid .hd-hotel-copy p {
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+}
+.voy-explore-cards.hd-explore--grid .hd-hotel-price {
+  grid-column:auto; display:flex; flex-direction:column; align-items:stretch; gap:5px;
+  padding:12px 13px; margin-top:auto; border-top:1px solid #e7edef; background:#fff; min-width:0; border-radius:0;
+}
+.voy-explore-cards.hd-explore--grid .hd-hotel-price > strong { color:#087c78; font-size:20px; line-height:1.2; }
+.voy-explore-cards.hd-explore--grid .hd-hotel-price .hd-button { width:100%; justify-content:center; }
+.voy-explore-cards.hd-explore--grid .hd-hotel-price .hd-check { align-self:center; margin:2px 0 0; }
+
+/* Favorites and ML cards share scale, color and image treatment. */
+body .voy-favorites-page .favorites-grid {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; align-items:stretch;
+}
+body .voy-favorites-page .favorites-card,
+body .voy-recommend-cards .biz-hotel-card {
+  display:flex; flex-direction:column; height:100%; min-width:0;
+  border:1px solid #dfe8ea; border-radius:15px; background:#fff; overflow:hidden;
+  box-shadow:0 3px 12px #173e4809; transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+body .voy-favorites-page .favorites-card:hover,
+body .voy-recommend-cards .biz-hotel-card:hover {
+  border-color:#96c4bf; box-shadow:0 9px 22px #173e4815; transform:translateY(-2px);
+}
+body .voy-favorites-page .favorites-card__image,
+body .voy-recommend-cards .biz-hotel-image {
+  position:relative; display:block; height:auto; min-height:0; aspect-ratio:16/10;
+  flex-shrink:0; overflow:hidden; background:#eaf2f3; border-radius:0;
+}
+body .voy-favorites-page .favorites-card__image img,
+body .voy-recommend-cards .biz-hotel-image img {
+  width:100%; height:100%; object-fit:cover; transition:transform .35s ease;
+}
+body .voy-favorites-page .favorites-card:hover img,
+body .voy-recommend-cards .biz-hotel-card:hover img { transform:scale(1.035); }
+body .voy-favorites-page .favorites-card__body,
+body .voy-recommend-cards .biz-hotel-body {
+  display:flex; flex-direction:column; flex:1; min-width:0; padding:14px; gap:7px;
+}
+body .voy-favorites-page .favorites-card__body h2,
+body .voy-recommend-cards .biz-hotel-body h2 {
+  font-size:17px; line-height:1.4; margin:0; min-height:2.8em; color:#123c4a;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; overflow-wrap:anywhere;
+}
+body .voy-favorites-page .favorites-card__body h2 a,
+body .voy-recommend-cards .biz-hotel-body h2 a { color:inherit; text-decoration:none; }
+body .voy-favorites-page .favorites-card__location,
+body .voy-favorites-page .favorites-card__address,
+body .voy-recommend-cards .voy-rec-address {
+  font-size:12px; line-height:1.5; margin:0; color:#536971;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+}
+body .voy-favorites-page .favorites-card__footer,
+body .voy-recommend-cards .biz-hotel-footer {
+  margin-top:auto; padding-top:12px; border-top:1px solid #e7edef; gap:9px; flex-wrap:wrap;
+}
+body .voy-favorites-page .favorites-card__footer strong,
+body .voy-recommend-cards .biz-hotel-footer strong { color:#087c78; font-size:20px; line-height:1.25; }
+body .voy-favorites-page .favorites-card__footer button,
+body .voy-recommend-cards .biz-hotel-footer a { border-radius:8px; min-height:38px; }
+body .voy-recommend-cards .biz-recommend-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.voy-recommend-cards .voy-rec-stars { font-size:12px; color:#087c78; letter-spacing:.05em; }
+.voy-recommend-cards .biz-reasons { margin:0 0 5px; display:flex; flex-wrap:wrap; gap:5px; }
+.voy-recommend-cards .biz-reasons span { font-size:11px; line-height:1.4; overflow-wrap:anywhere; }
+@media (max-width:1100px) {
+  .home-stitch .voy-hotel-results .sh-hotel-grid:not(.sh-hotel-grid--list),
+  body .voy-favorites-page .favorites-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .voy-explore-cards.hd-explore--grid .hd-workspace { grid-template-columns:196px minmax(0,1fr); }
+  .voy-explore-cards.hd-explore--grid .voy-discovery-results { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:800px) {
+  .home-stitch .voy-hotel-results .sh-hotel-grid:not(.sh-hotel-grid--list),
+  body .voy-favorites-page .favorites-grid,
+  body .voy-recommend-cards .biz-recommend-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .voy-explore-cards.hd-explore--grid .hd-workspace { grid-template-columns:minmax(0,1fr); }
+  .home-stitch .voy-hotel-results .sh-hotel-grid--list .sh-hotel-card { grid-template-columns: minmax(130px,35%) minmax(0,1fr); }
+}
+@media (max-width:520px) {
+  .home-stitch .voy-hotel-results .sh-hotel-grid:not(.sh-hotel-grid--list),
+  body .voy-favorites-page .favorites-grid,
+  body .voy-recommend-cards .biz-recommend-grid,
+  .voy-explore-cards.hd-explore--grid .voy-discovery-results { grid-template-columns:minmax(0,1fr); }
+  .home-stitch .voy-hotel-results .sh-hotel-grid--list .sh-hotel-card { display:flex; flex-direction:column; }
+  .home-stitch .voy-hotel-results .sh-hotel-grid--list .sh-hotel-image { aspect-ratio:16/10; height:auto; min-height:0; }
+  .home-stitch .voy-hotel-results .sh-hotel-grid--list .voy-card-actions { align-self:stretch; min-width:0; }
+  .home-stitch .voy-hotel-results .sh-hotel-body h3,
+  body .voy-favorites-page .favorites-card__body h2,
+  body .voy-recommend-cards .biz-hotel-body h2 { min-height:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .voy-hotel-results .sh-hotel-card,.voy-hotel-results .sh-hotel-image img,
+  .voy-explore-cards .hd-hotel-card,.voy-explore-cards .hd-hotel-image img,
+  .voy-favorites-page .favorites-card,.voy-favorites-page .favorites-card__image img,
+  .voy-recommend-cards .biz-hotel-card,.voy-recommend-cards .biz-hotel-image img { transition:none!important; transform:none!important; }
+}
+
+/* A single disclosure per catalog, not repeated on cards. */
+.voy-catalog-note { margin: 6px 0 12px; font-size: 12px; line-height: 1.5; color: #536971; }

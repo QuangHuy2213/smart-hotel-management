@@ -368,3 +368,22 @@
     padding: 8px 10px;
   }
 }
+
+body .sh-popup-dialog:has(.voy-partner-detail){width:min(900px,calc(100vw - 24px))}
+.voy-partner-detail{color:#203e4b;display:grid;gap:12px}
+.voy-partner-detail .partner-profile-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.voy-partner-detail .partner-profile-summary>div{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid #dce8eb;background:#f6fafb;border-radius:10px;min-width:0}
+.partner-profile-summary strong{font-size:17px;color:#164c50;overflow-wrap:anywhere}.partner-profile-summary :is(span,small){font-size:12px;color:#435e6c}
+.voy-partner-detail h3{margin:4px 0 0;color:#203e4b;font-size:15px;font-weight:700}
+.voy-partner-detail .partner-info{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:12px 16px;background:#fff;border:1px solid #dce8eb;border-radius:10px;font-size:13px}
+.voy-partner-detail .partner-info p{margin:0;padding:7px 0;border-bottom:1px solid #edf2f5;overflow-wrap:anywhere;color:#344f5d}
+.voy-partner-detail .finance-filters{margin:0;padding:12px;gap:10px;align-items:end;background:#f5f8f9;color:#243f4a}
+.voy-partner-detail .partner-decision{border:1px solid #ecd4d0;border-radius:10px;padding:10px 12px}
+.partner-decision summary{cursor:pointer;color:#a33126;font-size:13px;font-weight:650}
+.voy-partner-detail .partner-items{list-style:none;padding:0;margin:0;border:1px solid #dce8eb;border-radius:10px;overflow:hidden}
+.voy-partner-detail .partner-items li{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #edf2f5;font-size:12px;color:#344f5d;overflow-wrap:anywhere}
+.voy-partner-detail .partner-items li:last-child{border-bottom:0}.voy-partner-detail .partner-items li small{display:block;color:#536e79}
+.voy-partners-page .finance-table td,.voy-partners-page .finance-table th{font-size:12px;color:#334f60;padding:12px 14px}
+.voy-partners-page .finance-table td small,.voy-partners-page .finance-heading>div>span:not(.voy-eyebrow){color:#526a79;font-size:12px}
+@media(max-width:600px){.voy-partner-detail .partner-profile-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.voy-partner-detail .partner-info{grid-template-columns:1fr}}
+

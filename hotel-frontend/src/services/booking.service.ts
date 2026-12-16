@@ -268,6 +268,7 @@ export async function getBookingSupport(
     page: number;
     bookingId?: string;
     state?: SupportState;
+    view?: 'ACTIVE' | 'HISTORY';
     category?: SupportCategory;
     priority?: SupportPriority;
     search?: string;

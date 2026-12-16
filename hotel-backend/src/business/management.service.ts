@@ -11,7 +11,6 @@ import { RoomInventoryAccessService } from '../hotel-access/room-inventory-acces
 import { HotelAccessService } from '../hotel-access/hotel-access.service.js';
 import { writeBookingTransaction } from '../hotel-access/hotel-booking-policy.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import { SecurityService } from '../auth/security.service.js';
 import {
   assertBusinessActor,
   businessAudit,
@@ -46,7 +45,6 @@ export class ManagementService {
     private readonly prisma: PrismaService,
     private readonly access: RoomInventoryAccessService,
     private readonly hotelAccess: HotelAccessService,
-    private readonly security: SecurityService,
   ) {}
   async users(
     actor: AuthenticatedUser,
@@ -161,13 +159,6 @@ export class ManagementService {
             },
           },
         });
-        const invitations = hotel.partnerId
-          ? await tx.teamInvitation.findMany({
-              where: { partnerId: hotel.partnerId, hotelIds: { has: hotelId } },
-              orderBy: { createdAt: 'desc' },
-              take: 50,
-            })
-          : [];
         const memberships = hotel.partnerId
           ? await tx.partnerMember.findMany({
               where: {
@@ -184,209 +175,65 @@ export class ManagementService {
             membershipActive:
               memberships.find((m) => m.userId === x.userId)?.isActive ?? false,
           })),
-          invitations: invitations.map(({ invitedById: _id, ...x }) => ({
-            ...x,
-            state:
-              x.state === 'PENDING' && x.expiresAt <= new Date() ? 'EXPIRED' : x.state,
-          })),
         };
       },
       { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead, timeout: 15000 },
     );
   }
-  async invite(
-    actor: AuthenticatedUser,
-    input: { hotelId: string; email: string; position: string },
-  ) {
+  async userRole(actor: AuthenticatedUser, id: string, role: UserRole, reason: string) {
+    if (id === actor.id || !([UserRole.CUSTOMER, UserRole.STAFF] as UserRole[]).includes(role))
+      throw new BadRequestException('Chỉ được đổi vai trò Khách hàng và Nhân viên của tài khoản khác');
     return writeBookingTransaction(this.prisma, async (tx) => {
-      await this.hotelAccess.assertCanOperateHotel(actor, input.hotelId, tx);
-      const hotel = await tx.hotel.findUniqueOrThrow({ where: { id: input.hotelId } });
-      if (!hotel.partnerId) throw new ConflictException('Khách sạn chưa thuộc Partner');
-      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${hotel.partnerId}))`;
-      const email = input.email.trim().toLowerCase();
-      const recipient = await tx.user.findUnique({ where: { email } });
-      if (
-        !recipient ||
-        recipient.status !== UserStatus.ACTIVE ||
-        recipient.role === UserRole.ADMIN
-      )
-        throw new BadRequestException(
-          'Nhập email tài khoản CUSTOMER/STAFF đã đăng ký và đang hoạt động',
-        );
-      if (recipient.id === actor.id)
-        throw new BadRequestException('Bạn đã có quyền tại khách sạn này');
-      const assignment = await tx.hotelStaff.findUnique({
-        where: { hotelId_userId: { hotelId: hotel.id, userId: recipient.id } },
+      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext('smart-hotel-account-status'))`;
+      await assertBusinessActor(tx, actor, [UserRole.ADMIN]);
+      await tx.$queryRaw`SELECT id FROM users WHERE id=${id}::uuid FOR UPDATE`;
+      const user = await tx.user.findUnique({ where: { id } });
+      if (!user) throw new NotFoundException('Không tìm thấy tài khoản');
+      if (user.role === UserRole.ADMIN)
+        throw new ForbiddenException('Không thay đổi vai trò quản trị viên');
+      if (user.role === role) return { message: 'Tài khoản đã có vai trò này' };
+      if (role === UserRole.CUSTOMER) {
+        await tx.hotelStaff.updateMany({ where: { userId: id }, data: { isActive: false } });
+        await tx.partnerMember.updateMany({ where: { userId: id }, data: { isActive: false } });
+      }
+      await tx.user.update({ where: { id }, data: { role, tokenVersion: { increment: 1 } } });
+      await tx.accountAction.updateMany({
+        where: { userId: id, usedAt: null },
+        data: { usedAt: new Date(), tokenCiphertext: null, deliveryState: 'CANCELLED' },
       });
-      const member = await tx.partnerMember.findUnique({
-        where: { partnerId_userId: { partnerId: hotel.partnerId, userId: recipient.id } },
-      });
-      if (assignment?.isActive && member?.isActive)
-        throw new ConflictException('Người này đã có phân công đang hoạt động');
-      const pending = await tx.teamInvitation.findFirst({
-        where: {
-          partnerId: hotel.partnerId,
-          recipientId: recipient.id,
-          state: 'PENDING',
-          hotelIds: { has: hotel.id },
-          expiresAt: { gt: new Date() },
-        },
-      });
-      if (pending) return { message: 'Lời mời cho khách sạn này đang chờ phản hồi' };
-      const count = await tx.teamInvitation.count({
-        where: {
-          invitedById: actor.id,
-          createdAt: { gte: new Date(Date.now() - 3600000) },
-        },
-      });
-      if (count >= 20) throw new ConflictException('Tối đa 20 lời mời mỗi giờ');
-      const invitation = await tx.teamInvitation.create({
-        data: {
-          partnerId: hotel.partnerId,
-          recipientId: recipient.id,
-          email,
-          invitedById: actor.id,
-          hotelIds: [hotel.id],
-          position: input.position.trim(),
-          expiresAt: new Date(Date.now() + 7 * 86400000),
-        },
-      });
-      await this.security.createAction(tx, recipient, 'TEAM_INVITE', invitation.id);
-      await businessAudit(
-        tx,
-        actor.id,
-        'TEAM_INVITED',
-        'TeamInvitation',
-        invitation.id,
-        hotel.id,
-        null,
-        { recipientId: recipient.id, position: input.position.trim() },
-      );
-      return {
-        message:
-          'Đã tạo lời mời và xếp hàng email thông báo. Người nhận cần xác thực email trước khi chấp nhận.',
-      };
+      await businessAudit(tx, actor.id, 'USER_ROLE_CHANGED', 'User', id, null,
+        { role: user.role }, { role, reason: reason.trim(), sessionsRevoked: true });
+      return { message: role === UserRole.STAFF
+        ? 'Đã cấp vai trò nhân viên. Hãy phân công khách sạn tại Giám sát nhân sự.'
+        : 'Đã chuyển thành khách hàng và thu hồi quyền khách sạn.' };
     });
   }
-  async invitations(actor: AuthenticatedUser) {
-    return this.prisma.$transaction(
-      async (tx) => {
-        const user = await assertBusinessActor(tx, actor, [
-          UserRole.CUSTOMER,
-          UserRole.STAFF,
-        ]);
-        const rows = await tx.teamInvitation.findMany({
-          where: {
-            recipientId: user.id,
-            email: user.email,
-            state: 'PENDING',
-            expiresAt: { gt: new Date() },
-          },
-          orderBy: { createdAt: 'desc' },
-          take: 50,
-        });
-        const hotels = await tx.hotel.findMany({
-          where: { id: { in: rows.flatMap((x) => x.hotelIds) } },
-          select: { id: true, name: true, partnerId: true },
-        });
-        return {
-          emailVerified: !!user.emailVerifiedAt,
-          data: rows.map((x) => ({
-            ...x,
-            hotels: hotels
-              .filter((h) => x.hotelIds.includes(h.id))
-              .map(({ id, name }) => ({ id, name })),
-          })),
-        };
-      },
-      { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead, timeout: 15000 },
-    );
-  }
-  async decideInvitation(
-    actor: AuthenticatedUser,
-    id: string,
-    action: 'ACCEPT' | 'REJECT' | 'REVOKE',
-  ) {
+
+  async assignStaff(actor: AuthenticatedUser, input: { hotelId: string; email: string; position: string }) {
     return writeBookingTransaction(this.prisma, async (tx) => {
-      const user = await assertBusinessActor(tx, actor, [
-        UserRole.CUSTOMER,
-        UserRole.STAFF,
-      ]);
-      const row = await tx.teamInvitation.findUnique({ where: { id } });
-      if (!row) throw new NotFoundException('Không tìm thấy lời mời');
-      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${row.partnerId}))`;
-      await tx.$queryRaw`SELECT id FROM team_invitations WHERE id=${id}::uuid FOR UPDATE`;
-      const invitation = await tx.teamInvitation.findUniqueOrThrow({ where: { id } });
-      if (action === 'REVOKE')
-        for (const hotelId of row.hotelIds)
-          await this.hotelAccess.assertCanOperateHotel(actor, hotelId, tx);
-      else if (row.recipientId !== user.id || row.email !== user.email)
-        throw new NotFoundException('Không tìm thấy lời mời');
-      if (invitation.state !== 'PENDING')
-        return { message: 'Lời mời đã được xử lý', requiresLogin: false };
-      if (action === 'ACCEPT') {
-        if (!user.emailVerifiedAt)
-          throw new ConflictException('Xác thực email tài khoản trước khi nhận lời mời');
-        if (invitation.expiresAt <= new Date())
-          throw new ConflictException('Lời mời đã hết hạn');
-        const issuer = await tx.user.findUnique({
-          where: { id: invitation.invitedById },
-          select: { id: true, email: true, fullName: true, role: true },
-        });
-        if (!issuer) throw new ConflictException('Người mời không còn hiệu lực');
-        for (const hotelId of invitation.hotelIds) {
-          await this.hotelAccess.assertCanOperateHotel(issuer, hotelId, tx);
-          const hotel = await tx.hotel.findUnique({ where: { id: hotelId } });
-          if (hotel?.partnerId !== invitation.partnerId)
-            throw new ConflictException('Khách sạn đã thay đổi Partner');
-        }
-        await tx.$queryRaw`SELECT id FROM users WHERE id=${user.id}::uuid FOR UPDATE`;
-        await tx.partnerMember.upsert({
-          where: { partnerId_userId: { partnerId: row.partnerId, userId: user.id } },
-          create: {
-            partnerId: row.partnerId,
-            userId: user.id,
-            role: 'STAFF',
-            isActive: true,
-          },
-          update: { role: 'STAFF', isActive: true },
-        });
-        for (const hotelId of row.hotelIds)
-          await tx.hotelStaff.upsert({
-            where: { hotelId_userId: { hotelId, userId: user.id } },
-            create: { hotelId, userId: user.id, position: row.position, isActive: true },
-            update: { isActive: true, position: row.position },
-          });
-        if (user.role === UserRole.CUSTOMER)
-          await tx.user.update({
-            where: { id: user.id },
-            data: { role: UserRole.STAFF, tokenVersion: { increment: 1 } },
-          });
-      }
-      const state =
-        action === 'ACCEPT' ? 'ACCEPTED' : action === 'REJECT' ? 'REJECTED' : 'REVOKED';
-      await tx.teamInvitation.update({
-        where: { id },
-        data: { state, revision: { increment: 1 }, decidedAt: new Date() },
+      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext('smart-hotel-account-status'))`;
+      await assertBusinessActor(tx, actor, [UserRole.ADMIN]);
+      const hotel = await tx.hotel.findUniqueOrThrow({ where: { id: input.hotelId },
+        select: { id: true, partnerId: true, partner: { select: { status: true } } } });
+      if (!hotel.partnerId || hotel.partner?.status !== 'APPROVED')
+        throw new ConflictException('Khách sạn phải thuộc đối tác đã duyệt');
+      await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${hotel.partnerId}))`;
+      const recipient = await tx.user.findUnique({ where: { email: input.email.trim().toLowerCase() } });
+      if (!recipient || recipient.role !== UserRole.STAFF || recipient.status !== UserStatus.ACTIVE)
+        throw new BadRequestException('Chọn email của tài khoản nhân viên đang hoạt động. Đổi vai trò trước nếu cần.');
+      await tx.partnerMember.upsert({
+        where: { partnerId_userId: { partnerId: hotel.partnerId, userId: recipient.id } },
+        create: { partnerId: hotel.partnerId, userId: recipient.id, role: 'STAFF', isActive: true },
+        update: { isActive: true },
       });
-      for (const hotelId of row.hotelIds)
-        await businessAudit(
-          tx,
-          actor.id,
-          `TEAM_INVITATION_${state}`,
-          'TeamInvitation',
-          id,
-          hotelId,
-          { state: 'PENDING' },
-          { state, recipientId: row.recipientId },
-        );
-      return {
-        message:
-          action === 'ACCEPT'
-            ? 'Đã nhận lời mời và cấp quyền STAFF cho khách sạn'
-            : 'Đã cập nhật lời mời',
-        requiresLogin: action === 'ACCEPT' && user.role === UserRole.CUSTOMER,
-      };
+      const assignment = await tx.hotelStaff.upsert({
+        where: { hotelId_userId: { hotelId: hotel.id, userId: recipient.id } },
+        create: { hotelId: hotel.id, userId: recipient.id, position: input.position.trim(), isActive: true },
+        update: { position: input.position.trim(), isActive: true },
+      });
+      await businessAudit(tx, actor.id, 'HOTEL_ASSIGNMENT_GRANTED', 'HotelStaff', assignment.id, hotel.id,
+        null, { userId: recipient.id, position: input.position.trim(), isActive: true });
+      return { message: 'Đã phân công nhân viên trực tiếp vào khách sạn' };
     });
   }
   async revokeAssignment(
@@ -401,7 +248,8 @@ export class ManagementService {
       );
     return writeBookingTransaction(this.prisma, async (tx) => {
       await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${hotelId}))`;
-      await this.hotelAccess.assertCanOperateHotel(actor, hotelId, tx);
+      if (actor.role === UserRole.ADMIN) await assertBusinessActor(tx, actor, [UserRole.ADMIN]);
+      else await this.hotelAccess.assertCanOperateHotel(actor, hotelId, tx);
       const hotel = await tx.hotel.findUniqueOrThrow({ where: { id: hotelId } });
       const assignment = await tx.hotelStaff.findUnique({
         where: { hotelId_userId: { hotelId, userId } },
@@ -455,7 +303,8 @@ export class ManagementService {
     if (userId === actor.id)
       throw new BadRequestException('Không thu hồi thành viên của chính mình');
     return writeBookingTransaction(this.prisma, async (tx) => {
-      await this.hotelAccess.assertCanOperateHotel(actor, hotelId, tx);
+      if (actor.role === UserRole.ADMIN) await assertBusinessActor(tx, actor, [UserRole.ADMIN]);
+      else await this.hotelAccess.assertCanOperateHotel(actor, hotelId, tx);
       const hotel = await tx.hotel.findUniqueOrThrow({ where: { id: hotelId } });
       if (!hotel.partnerId) throw new ConflictException('Khách sạn chưa thuộc Partner');
       await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${hotel.partnerId}))`;
@@ -469,7 +318,7 @@ export class ManagementService {
         where: { userId, isActive: true, hotelId: { in: ids } },
         select: { hotelId: true },
       });
-      if (assigned.some((x) => !own?.includes(x.hotelId)))
+      if (own !== null && assigned.some((x) => !own.includes(x.hotelId)))
         throw new ForbiddenException(
           'Bạn phải có quyền ở tất cả khách sạn đang phân công cho thành viên này',
         );

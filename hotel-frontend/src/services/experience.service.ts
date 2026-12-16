@@ -266,7 +266,7 @@ export interface ServiceRequest {
   booking: ExperienceBooking;
 }
 export async function getServiceRequests(
-  params: { page?: number; bookingId?: string; state?: ServiceState },
+  params: { page?: number; bookingId?: string; state?: ServiceState; view?: "ACTIVE" | "HISTORY" },
   signal?: AbortSignal,
 ) {
   return (

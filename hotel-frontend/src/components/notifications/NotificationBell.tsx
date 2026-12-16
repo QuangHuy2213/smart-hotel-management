@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { managementPath } from '../../services/management-navigation';
 import { useAuthStore } from '../../stores/auth.store';
-import { usePopupFeedback } from '../RealtimeToast';
+import { confirmPopup, usePopupFeedback } from '../RealtimeToast';
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
@@ -12,6 +12,7 @@ import {
   getUnreadCount,
   markAllNotificationsRead,
   markNotificationRead,
+  removeNotification,
 } from '../../services/notification.service';
 
 import type { HotelNotification } from '../../services/notification.service';
@@ -423,6 +424,21 @@ export default function NotificationBell({
     }
   }
 
+  async function handleRemove(id?: string) {
+    if (!accessToken || isUpdating) return;
+    if (!(await confirmPopup(id ? 'Xóa thông báo này?' : 'Xóa tất cả thông báo của bạn?', { confirmLabel: 'Xóa' }))) return;
+    const token = accessToken;
+    setIsUpdating(true);
+    setError(null);
+    try {
+      await removeNotification({ token, apiBaseUrl }, id);
+      if (currentTokenRef.current !== token) return;
+      await Promise.all([refreshNotifications(), refreshUnreadCount()]);
+    } catch (err) {
+      if (currentTokenRef.current === token) setError(getErrorMessage(err));
+    } finally { setIsUpdating(false); }
+  }
+
   // Chưa đăng nhập thì không hiển thị chuông.
   if (!accessToken) {
     return null;
@@ -489,6 +505,9 @@ export default function NotificationBell({
             >
               Đọc tất cả
             </button>
+            <button type="button" className="hotel-notification__mark-all hn-delete"
+              disabled={isUpdating || isLoading || total === 0}
+              onClick={() => void handleRemove()}>Xóa tất cả</button>
           </div>
 
           <div className="hotel-notification__list">
@@ -506,8 +525,8 @@ export default function NotificationBell({
 
             {!isLoading &&
               notifications.map((notification) => (
+                <div key={notification.id} className="hn-item-row">
                 <button
-                  key={notification.id}
                   type="button"
                   className={
                     'hotel-notification__item' +
@@ -544,6 +563,9 @@ export default function NotificationBell({
                     />
                   )}
                 </button>
+                <button type="button" className="hn-delete hn-delete-one" aria-label={`Xóa ${notification.title}`}
+                  disabled={isUpdating} onClick={() => void handleRemove(notification.id)}>Xóa</button>
+                </div>
               ))}
           </div>
 

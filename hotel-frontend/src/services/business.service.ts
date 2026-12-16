@@ -197,18 +197,8 @@ export const changeManagedUserStatus = async (
       { status, reason },
     )
   ).data;
-export interface TeamInvitation {
-  id: string;
-  partnerId: string;
-  recipientId: string;
-  email: string;
-  position: string;
-  state: string;
-  hotelIds: string[];
-  expiresAt: string;
-  createdAt: string;
-  hotels?: { id: string; name: string }[];
-}
+export const changeManagedUserRole = async (id: string, role: 'CUSTOMER' | 'STAFF', reason: string) =>
+  (await http.patch<{ message: string }>(`/management/users/${encodeURIComponent(id)}/role`, { role, reason })).data;
 export interface HotelTeam {
   hotel: { id: string; name: string; partnerId: string | null };
   data: {
@@ -220,32 +210,11 @@ export interface HotelTeam {
     createdAt: string;
     user: { id: string; email: string; fullName: string; role: string; status: string };
   }[];
-  invitations: TeamInvitation[];
 }
 export const getHotelTeam = async (hotelId: string, signal?: AbortSignal) =>
   (await http.get<HotelTeam>('/team', { params: { hotelId }, signal })).data;
-export const inviteTeamMember = async (input: {
-  hotelId: string;
-  email: string;
-  position: string;
-}) => (await http.post<{ message: string }>('/team/invitations', input)).data;
-export const getMyTeamInvitations = async (signal?: AbortSignal) =>
-  (
-    await http.get<{ emailVerified: boolean; data: TeamInvitation[] }>(
-      '/team/invitations/mine',
-      { signal },
-    )
-  ).data;
-export const decideTeamInvitation = async (
-  id: string,
-  action: 'ACCEPT' | 'REJECT' | 'REVOKE',
-) =>
-  (
-    await http.patch<{ message: string; requiresLogin: boolean }>(
-      `/team/invitations/${encodeURIComponent(id)}`,
-      { action },
-    )
-  ).data;
+export const assignHotelStaff = async (input: { hotelId: string; email: string; position: string }) =>
+  (await http.post<{ message: string }>('/team/assignments', input)).data;
 export const revokeTeamAccess = async (
   kind: 'assignments' | 'memberships',
   values: { hotelId: string; userId: string; reason: string },

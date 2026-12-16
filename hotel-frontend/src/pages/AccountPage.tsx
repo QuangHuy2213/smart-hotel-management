@@ -193,11 +193,6 @@ export default function AccountPage() {
                 Ví điểm thưởng
               </Link>
             )}
-            {(customer || actor?.role === 'STAFF') && (
-              <Link to="/team-invitations" className="biz-link">
-                Lời mời nhân viên
-              </Link>
-            )}
           </div>
           <nav aria-label="Mục tài khoản">
             <button

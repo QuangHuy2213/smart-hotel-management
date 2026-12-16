@@ -255,12 +255,7 @@ export default function SiteHeader({ socket }: SiteHeaderProps) {
                 </div>
                 <NavLink to="/account">Hồ sơ & bảo mật</NavLink>
                 {isCustomer && <NavLink to="/my-rewards">Ví điểm thưởng</NavLink>}
-                {(isCustomer || isStaff) && (
-                  <>
-                    <NavLink to="/team-invitations">Lời mời nhân viên</NavLink>
-                    <NavLink to="/partner-application">Hồ sơ đối tác</NavLink>
-                  </>
-                )}
+                {isStaff && <NavLink to="/partner-application">Hồ sơ đối tác</NavLink>}
                 {isManagement && <NavLink to={managementPath()}>Mở khu vực quản lý</NavLink>}
                 <button type="button" onClick={() => void logout()}>
                   Đăng xuất

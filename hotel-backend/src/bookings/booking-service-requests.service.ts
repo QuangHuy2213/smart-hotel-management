@@ -124,7 +124,11 @@ export class BookingServiceRequestsService {
               ...(query.hotelId ? { hotelId: query.hotelId } : {}),
             },
           },
-          ...(query.state ? { state: query.state } : {}),
+          ...(query.state ? { state: query.state } : query.view === 'ACTIVE'
+            ? { state: { in: [ServiceRequestState.REQUESTED, ServiceRequestState.ACCEPTED, ServiceRequestState.IN_PROGRESS] } }
+            : query.view === 'HISTORY'
+              ? { state: { in: [ServiceRequestState.COMPLETED, ServiceRequestState.REJECTED, ServiceRequestState.CANCELLED] } }
+              : {}),
         };
         const data = await tx.bookingServiceRequest.findMany({
           where,

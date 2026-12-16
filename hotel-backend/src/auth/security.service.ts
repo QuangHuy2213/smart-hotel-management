@@ -91,12 +91,11 @@ export class SecurityService implements OnApplicationBootstrap, OnModuleDestroy 
       id: string;
       tokenVersion: number;
     },
-    purpose: 'RESET_PASSWORD' | 'VERIFY_EMAIL' | 'TEAM_INVITE',
+    purpose: 'RESET_PASSWORD' | 'VERIFY_EMAIL',
     contextId?: string,
   ) {
     const token = randomBytes(32).toString('base64url');
-    if (purpose !== 'TEAM_INVITE')
-      await tx.accountAction.updateMany({
+    await tx.accountAction.updateMany({
         where: { userId: user.id, purpose, usedAt: null },
         data: { usedAt: new Date(), tokenCiphertext: null, deliveryState: 'CANCELLED' },
       });
@@ -348,30 +347,12 @@ export class SecurityService implements OnApplicationBootstrap, OnModuleDestroy 
           if (fresh.usedAt || !fresh.tokenCiphertext || fresh.expiresAt <= new Date())
             throw new Error('Liên kết đã hết hiệu lực');
           if (row.purpose === 'TEAM_INVITE') {
-            const invitation = row.contextId
-              ? await this.prisma.teamInvitation.findUnique({
-                  where: { id: row.contextId },
-                })
-              : null;
-            if (
-              !invitation ||
-              invitation.state !== 'PENDING' ||
-              invitation.expiresAt <= new Date() ||
-              invitation.recipientId !== user.id ||
-              invitation.email !== user.email
-            ) {
-              await this.prisma.accountAction.updateMany({
-                where: { id: row.id, claimToken: claim },
-                data: {
-                  deliveryState: 'CANCELLED',
-                  usedAt: new Date(),
-                  tokenCiphertext: null,
-                  claimToken: null,
-                  lockedUntil: null,
-                },
-              });
-              continue;
-            }
+            await this.prisma.accountAction.updateMany({
+              where: { id: row.id, claimToken: claim },
+              data: { deliveryState: 'CANCELLED', usedAt: new Date(), tokenCiphertext: null,
+                claimToken: null, lockedUntil: null },
+            });
+            continue;
           }
           if (mode !== 'smtp' || !smtpRecipientAllowed(this.config.get<string>('MAIL_SMTP_ALLOWED_RECIPIENTS', ''), user.email)) {
             await this.prisma.accountAction.updateMany({
@@ -382,16 +363,11 @@ export class SecurityService implements OnApplicationBootstrap, OnModuleDestroy 
           }
           const path =
             row.purpose === 'RESET_PASSWORD' ? '/reset-password' : '/verify-email';
-          const link =
-            row.purpose === 'TEAM_INVITE'
-              ? `${this.appUrl()}/team-invitations`
-              : `${this.appUrl()}${path}#token=${this.unseal(fresh.tokenCiphertext)}`;
+          const link = `${this.appUrl()}${path}#token=${this.unseal(fresh.tokenCiphertext)}`;
           const subject =
             row.purpose === 'RESET_PASSWORD'
               ? 'Đặt lại mật khẩu VOYNESTA'
-              : row.purpose === 'VERIFY_EMAIL'
-                ? 'Xác thực email VOYNESTA'
-                : 'Lời mời tham gia khách sạn';
+              : 'Xác thực email VOYNESTA';
           const port = Number(this.config.get('SMTP_PORT', '587'));
           const transport = nodemailer.createTransport({
             host: this.config.getOrThrow<string>('SMTP_HOST'),
@@ -415,7 +391,7 @@ export class SecurityService implements OnApplicationBootstrap, OnModuleDestroy 
               subject,
               messageId: `<account-${row.id}@smart-hotel.local>`,
               text: `${subject}\n${link}\nBỏ qua nếu bạn không yêu cầu.`,
-              html: `<div style="font:15px Arial;max-width:560px;margin:auto;padding:30px;border:1px solid #dbeafe;border-radius:20px"><h2 style="color:#1d4ed8">${subject}</h2><p>Xin chào ${escape(user.fullName)}.</p><a href="${escape(link)}" style="display:inline-block;background:#2563eb;color:white;padding:14px 22px;border-radius:12px">${row.purpose === 'TEAM_INVITE' ? 'Xem lời mời' : 'Tiếp tục'}</a><p>Liên kết bảo mật chỉ sử dụng một lần. Nếu không yêu cầu, bạn có thể bỏ qua email.</p></div>`,
+              html: `<div style="font:15px Arial;max-width:560px;margin:auto;padding:30px;border:1px solid #dbeafe;border-radius:20px"><h2 style="color:#1d4ed8">${subject}</h2><p>Xin chào ${escape(user.fullName)}.</p><a href="${escape(link)}" style="display:inline-block;background:#2563eb;color:white;padding:14px 22px;border-radius:12px">Tiếp tục</a><p>Liên kết bảo mật chỉ sử dụng một lần. Nếu không yêu cầu, bạn có thể bỏ qua email.</p></div>`,
             });
           } finally {
             transport.close();

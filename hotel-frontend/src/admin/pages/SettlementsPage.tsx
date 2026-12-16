@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/auth.store';
 import { getAdminApiError } from '../services/admin.service';
-import { BusinessHotelSelect } from '../../components/BusinessShared';
+import { BusinessHeading, BusinessHotelSelect } from '../../components/BusinessShared';
 import {
   formatFinanceMoney,
   vietnamMonthToDate,
@@ -438,7 +438,7 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
               <button disabled={working}>Báo cần kiểm tra</button>
             </form>
           )}
-          <h3 className="settlement-section-title">Chi tiết hoa hồng</h3>
+          <h3 className="settlement-section-title">Chi tiết đối soát</h3>
           <div className="finance-table-wrap">
             <table className="finance-table">
               <thead>
@@ -484,15 +484,12 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
 
   return (
     <main className={`finance-page pms-page pms-settlements st-workspace ${isAdmin ? 'st-admin' : 'st-staff'}`}>
-      <header className="st-header">
-        <div><span className="st-eyebrow">{isAdmin ? 'QUẢN TRỊ TÀI CHÍNH' : 'TÀI CHÍNH KHÁCH SẠN'}</span>
-          <h1>{isAdmin ? 'Quản lý đối soát' : 'Công nợ của khách sạn'}</h1>
-          <p>{isAdmin ? 'Lập phiếu, kiểm soát hoa hồng và chi trả cho đối tác.' : 'Thanh toán hoa hồng, nhận doanh thu và theo dõi phiếu của bạn.'}</p></div>
-        <div className="st-header-actions"><button disabled={working || loading} onClick={() => setReload(v => v + 1)}>Làm mới</button>
-          <button className="finance-primary" disabled={working} onClick={openDraft}>{isAdmin ? '+ Lập phiếu đối soát' : 'Tính khoản chưa lập phiếu'}</button></div>
-      </header>
+      <BusinessHeading title={isAdmin ? 'Quản lý đối soát' : 'Công nợ khách sạn'}
+        description={isAdmin ? 'Lập phiếu, theo dõi hoa hồng và chi trả đối tác.' : 'Thanh toán hoa hồng và xác nhận doanh thu nhận được.'}>
+        <button disabled={working || loading} onClick={() => setReload(v => v + 1)}>Làm mới</button>
+        <button className="finance-primary" disabled={working} onClick={openDraft}>{isAdmin ? '+ Lập phiếu đối soát' : 'Tính khoản chưa lập phiếu'}</button>
+      </BusinessHeading>
       <SettlementMetrics summary={summary} admin={isAdmin} onFilter={filter} />
-      {!isAdmin && <section className="st-staff-guide"><div><strong>Thanh toán hoa hồng</strong><p>Chọn phiếu phải trả, kiểm tra số tiền và thanh toán bằng VNPay.</p></div><div><strong>Nhận doanh thu</strong><p>Cập nhật tài khoản ngân hàng, sau đó xác nhận khi đã thực nhận tiền.</p></div></section>}
       <section className="st-list-panel">
         <div className="st-list-heading"><div><h2>{isAdmin ? 'Danh sách phiếu' : 'Phiếu đối soát của tôi'}</h2><p>{loading ? 'Đang tải…' : `${total} phiếu theo bộ lọc`}</p></div><button onClick={() => {setHotelFilter(''); setSummary(null); filter('', ''); setReload(v => v + 1);}} disabled={working}>Xóa bộ lọc</button></div>
         <div className="st-filter-bar finance-filters">

@@ -26,6 +26,7 @@ export class CancellationQueryDto extends ExperienceQueryDto {
 }
 export class ServiceRequestQueryDto extends ExperienceQueryDto {
   @IsOptional() @IsEnum(ServiceRequestState) state?: ServiceRequestState;
+  @IsOptional() @IsIn(['ACTIVE', 'HISTORY']) view?: 'ACTIVE' | 'HISTORY';
 }
 export class CancellationRequestDto {
   @IsUUID('4') requestId!: string;

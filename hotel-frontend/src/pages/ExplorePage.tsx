@@ -19,6 +19,7 @@ import {
 import { trackHotelSearch } from "../services/recommendation-tracking.service";
 import "../components/HotelDiscovery.css";
 import "../styles/customer-page-heading.css";
+import "../styles/hotel-cards.css";
 
 const day = (offset = 0) =>
   new Date(Date.now() + 7 * 3600000 + offset * 86400000).toISOString().slice(0, 10);
@@ -41,7 +42,12 @@ interface Filters {
 
 export default function ExplorePage() {
   const [params] = useSearchParams();
-  const [viewMode, setViewMode] = useState<'LIST' | 'MAP'>('LIST');
+  const [viewMode, setViewMode] = useState<'LIST' | 'MAP' | 'GRID'>('LIST');
+  function countParam(name: string, fallback: number, min: number, max: number) {
+    const value = params.get(name);
+    const parsed = value === null || value.trim() === "" ? NaN : Number(value);
+    return Number.isInteger(parsed) && parsed >= min && parsed <= max ? String(parsed) : String(fallback);
+  }
   const initial: Filters = {
     checkIn: /^\d{4}-\d{2}-\d{2}$/.test(params.get("checkIn") ?? "")
       ? params.get("checkIn")!
@@ -49,12 +55,12 @@ export default function ExplorePage() {
     checkOut: /^\d{4}-\d{2}-\d{2}$/.test(params.get("checkOut") ?? "")
       ? params.get("checkOut")!
       : day(1),
-    adults: "2",
-    children: "0",
-    roomCount: "1",
+    adults: countParam("adults", 2, 1, 20),
+    children: countParam("children", 0, 0, 20),
+    roomCount: countParam("roomCount", 1, 1, 10),
     search: params.get("search") ?? "",
     province: params.get("provinceCode") ?? "",
-    stars: "",
+    stars: /^[1-5]$/.test(params.get("starRating") ?? "") ? params.get("starRating")! : "",
     rating: "",
     min: "",
     max: "",
@@ -65,11 +71,12 @@ export default function ExplorePage() {
   const [query, setQuery] = useState<DiscoveryQuery>({
     checkIn: initial.checkIn,
     checkOut: initial.checkOut,
-    adults: 2,
-    children: 0,
-    roomCount: 1,
+    adults: Number(initial.adults),
+    children: Number(initial.children),
+    roomCount: Number(initial.roomCount),
     search: initial.search || undefined,
     provinceCode: initial.province || undefined,
+    starRating: initial.stars ? Number(initial.stars) : undefined,
     sort: "RECOMMENDED",
     page: 1,
     limit: 12,
@@ -329,7 +336,7 @@ export default function ExplorePage() {
   }
 
   return (
-    <main className={`hd-explore hd-explore--${viewMode.toLowerCase()}`}>
+    <main className={`hd-explore voy-explore-cards hd-explore--${viewMode.toLowerCase()}`}>
       <nav className="voy-breadcrumb vn-page-breadcrumb" aria-label="Đường dẫn">
         <Link to="/">Trang chủ</Link>
         <span aria-hidden="true">/</span>
@@ -635,6 +642,8 @@ export default function ExplorePage() {
 
         <section className="hd-results">
           <div className="hd-result-view" aria-label="Chế độ xem khách sạn">
+            <button type="button" aria-pressed={viewMode === 'GRID'}
+              onClick={() => setViewMode('GRID')}>▦ Lưới</button>
             <button type="button" aria-pressed={viewMode === 'LIST'}
               onClick={() => setViewMode('LIST')}>▤ Danh sách</button>
             <button type="button" aria-pressed={viewMode === 'MAP'}
@@ -678,6 +687,7 @@ export default function ExplorePage() {
               <option value="DISTANCE">Gần điểm đã chọn</option>
             </select>
           </div>
+          <p className="voy-catalog-note">Ảnh, giá và phòng minh họa phục vụ đồ án; không nhận đặt phòng thật.</p>
           {loading ? (
             <div className="hd-empty" role="status">
               Đang tìm phòng còn trống...
@@ -699,7 +709,7 @@ export default function ExplorePage() {
               <p>Thử đổi ngày, mở rộng bán kính hoặc bớt điều kiện lọc.</p>
             </div>
           ) : (
-            rows.map((row) => (
+            <div className="voy-discovery-results">{rows.map((row) => (
               <article
                 key={row.id}
                 id={"explore-" + row.id}
@@ -719,7 +729,9 @@ export default function ExplorePage() {
                   <FavoriteButton hotelId={row.id} />
                 </div>
                 <div className="hd-hotel-copy">
-                  <span className="hd-stars">{"★".repeat(row.starRating)}</span>
+                  <div className="voy-card-meta">
+                    <span className="hd-stars">{row.starRating > 0 ? "★".repeat(Math.min(row.starRating, 5)) : "Khách sạn"}</span>
+                  </div>
                   <Link to={detailUrl(row)}>
                     <h3>{row.name}</h3>
                   </Link>
@@ -769,7 +781,7 @@ export default function ExplorePage() {
                   </label>
                 </div>
               </article>
-            ))
+            ))}</div>
           )}
           {report && (
             <footer className="hd-pager">

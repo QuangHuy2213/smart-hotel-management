@@ -160,7 +160,11 @@ export class BookingSupportService {
             }
             : {}),
         };
-        const where = { ...base, ...(query.state ? { supportState: query.state } : {}) };
+        const where: Prisma.ChatConversationWhereInput = { ...base, ...(query.state
+          ? { supportState: query.state }
+          : query.view === 'ACTIVE'
+            ? { supportState: { in: [SupportState.OPEN, SupportState.IN_PROGRESS, SupportState.RESOLVED] } }
+            : query.view === 'HISTORY' ? { supportState: SupportState.CLOSED } : {}) };
         const total = await tx.chatConversation.count({ where });
         const rows = await tx.chatConversation.findMany({
           where,

@@ -265,3 +265,9 @@ export async function markAllNotificationsRead():
     '/notifications/read-all',
   );
 }
+export async function deleteNotification(id: string): Promise<void> {
+  await http.delete(`/notifications/${encodeURIComponent(id)}`);
+}
+export async function deleteAllNotifications(): Promise<void> {
+  await http.delete('/notifications/all');
+}

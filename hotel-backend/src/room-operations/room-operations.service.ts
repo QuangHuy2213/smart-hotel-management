@@ -32,25 +32,6 @@ export const ACTIVE_ROOM_TASKS: RoomTaskStatus[] = [
   RoomTaskStatus.IN_PROGRESS,
   RoomTaskStatus.REVIEW,
 ];
-const CHECKLISTS: Record<RoomTaskKind, [string, string][]> = {
-  CLEANING: [
-    ["TRASH", "Thu gom rác và đồ bỏ quên"],
-    ["LINEN", "Thay hoặc kiểm tra chăn, ga, gối"],
-    ["BATHROOM", "Vệ sinh phòng tắm và nhà vệ sinh"],
-    ["SURFACES", "Lau bề mặt, sàn và kiểm tra mùi"],
-    ["AMENITIES", "Bổ sung vật dụng và kiểm tra minibar"],
-    ["SAFETY", "Kiểm tra điện, nước, khóa cửa"],
-  ],
-  MAINTENANCE: [
-    ["DIAGNOSIS", "Xác định nguyên nhân sự cố"],
-    ["REPAIR", "Hoàn thành sửa chữa hoặc thay thế"],
-    ["SAFETY", "Kiểm tra an toàn sau sửa chữa"],
-    ["FUNCTION", "Chạy thử và xác nhận hoạt động"],
-  ],
-};
-function checklist(kind: RoomTaskKind) {
-  return CHECKLISTS[kind].map(([key, label]) => ({ key, label, done: false }));
-}
 const userSelect = { id: true, fullName: true } satisfies Prisma.UserSelect;
 const taskInclude = {
   room: {
@@ -82,6 +63,7 @@ async function audit(
     data: {
       actorId,
       entityType: "RoomTask",
+      hotelId: task.hotelId,
       entityId: task.id,
       action,
       ...(before && { beforeData: snapshot(before) }),
@@ -120,7 +102,7 @@ export async function ensureCleaningTasks(
           data: {
             blocksRoom: true,
             status: RoomTaskStatus.OPEN,
-            checklist: checklist(RoomTaskKind.CLEANING),
+            checklist: [],
             startedAt: null,
             submittedAt: null,
             revision: { increment: 1 },
@@ -143,7 +125,7 @@ export async function ensureCleaningTasks(
         createdById: actorId,
         sourceKey,
         blocksRoom: true,
-        checklist: checklist(RoomTaskKind.CLEANING),
+        checklist: [],
       },
     });
     await audit(tx, actorId, "ROOM_TASK_AUTO_CREATED", task);
@@ -359,7 +341,7 @@ export class RoomOperationsService {
           createdById: actor.id,
           assigneeId: dto.assigneeId ?? null,
           dueAt: this.date(dto.dueAt),
-          checklist: checklist(dto.kind),
+          checklist: [],
         },
         include: taskInclude,
       });
@@ -386,23 +368,6 @@ export class RoomOperationsService {
           "Công việc đã kết thúc; tạo công việc mới để tiếp tục",
         );
       await this.assignee(dto.assigneeId, task.hotelId, tx);
-      let updatedChecklist: Prisma.InputJsonArray | undefined;
-      if (dto.checklist !== undefined) {
-        if (task.status !== RoomTaskStatus.IN_PROGRESS)
-          throw new ConflictException("Chỉ đánh dấu checklist khi đang thực hiện");
-        const keys = CHECKLISTS[task.kind].map(([key]) => key);
-        if (
-          dto.checklist.length !== keys.length ||
-          new Set(dto.checklist.map((row) => row.key)).size !== keys.length ||
-          keys.some((key) => !dto.checklist?.some((row) => row.key === key))
-        )
-          throw new BadRequestException("Checklist không khớp danh mục của công việc");
-        updatedChecklist = CHECKLISTS[task.kind].map(([key, label]) => ({
-          key,
-          label,
-          done: dto.checklist!.find((row) => row.key === key)!.done,
-        }));
-      }
       if (dto.title !== undefined && dto.title.trim().length < 2)
         throw new BadRequestException("Tiêu đề phải có ít nhất 2 ký tự");
       const next = await tx.roomTask.update({
@@ -414,7 +379,6 @@ export class RoomOperationsService {
           ...(dto.priority !== undefined && { priority: dto.priority }),
           ...(dto.assigneeId !== undefined && { assigneeId: dto.assigneeId }),
           ...(dto.dueAt !== undefined && { dueAt: this.date(dto.dueAt) }),
-          ...(updatedChecklist !== undefined && { checklist: updatedChecklist }),
         },
         include: taskInclude,
       });
@@ -432,38 +396,18 @@ export class RoomOperationsService {
       this.assertRevision(task, dto.revision);
       const transitions: Record<RoomTaskActionDto["action"], RoomTaskStatus[]> = {
         START: [RoomTaskStatus.OPEN],
-        SUBMIT: [RoomTaskStatus.IN_PROGRESS],
-        APPROVE: [RoomTaskStatus.REVIEW],
-        REOPEN: [RoomTaskStatus.REVIEW],
+        COMPLETE: ACTIVE_ROOM_TASKS,
         CANCEL: ACTIVE_ROOM_TASKS,
       };
       if (!transitions[dto.action].includes(task.status))
         throw new ConflictException(
           "Trạng thái công việc đã thay đổi hoặc thao tác không hợp lệ",
         );
-      if (["REOPEN", "CANCEL"].includes(dto.action) && (dto.note?.trim().length ?? 0) < 3)
+      if (dto.action === "CANCEL" && (dto.note?.trim().length ?? 0) < 3)
         throw new BadRequestException("Nhập lý do ít nhất 3 ký tự");
-      if (dto.action === "SUBMIT") {
-        const items = Array.isArray(task.checklist) ? task.checklist : [];
-        if (
-          !items.length ||
-          items.some(
-            (item) =>
-              !item ||
-              typeof item !== "object" ||
-              Array.isArray(item) ||
-              item.done !== true,
-          )
-        )
-          throw new ConflictException(
-            "Hãy hoàn thành và lưu tất cả mục checklist trước khi gửi kiểm tra",
-          );
-      }
       const status = {
         START: RoomTaskStatus.IN_PROGRESS,
-        SUBMIT: RoomTaskStatus.REVIEW,
-        APPROVE: RoomTaskStatus.COMPLETED,
-        REOPEN: RoomTaskStatus.IN_PROGRESS,
+        COMPLETE: RoomTaskStatus.COMPLETED,
         CANCEL: RoomTaskStatus.CANCELLED,
       }[dto.action];
       const next = await tx.roomTask.update({
@@ -472,16 +416,15 @@ export class RoomOperationsService {
           status,
           revision: { increment: 1 },
           ...(dto.action === "START" && { startedAt: new Date() }),
-          ...(dto.action === "SUBMIT" && { submittedAt: new Date() }),
-          ...(dto.action === "REOPEN" && { submittedAt: null }),
-          ...(dto.action === "APPROVE" && {
+          ...(dto.action === "COMPLETE" && {
+            startedAt: task.startedAt ?? new Date(),
             completedAt: new Date(),
             completedById: actor.id,
           }),
         },
       });
-      let message = "Đã cập nhật tiến độ công việc";
-      if (dto.action === "APPROVE" && task.blocksRoom) {
+      let message = dto.action === "COMPLETE" ? "Đã hoàn thành công việc" : "Đã cập nhật tiến độ công việc";
+      if (dto.action === "COMPLETE" && task.blocksRoom) {
         const room = await this.access.room(actor, task.roomId, tx);
         await this.assertVacant(room, tx);
         const activeMaintenance = await tx.roomTask.count({
@@ -509,7 +452,7 @@ export class RoomOperationsService {
             [room.id],
             `maintenance:${id}`,
           );
-          message = "Đã nghiệm thu bảo trì; phòng chuyển chờ dọn và có công việc vệ sinh";
+          message = "Đã hoàn thành bảo trì; phòng chuyển chờ dọn và có công việc vệ sinh";
         } else if (
           task.kind === RoomTaskKind.CLEANING &&
           room.isActive &&
@@ -526,7 +469,7 @@ export class RoomOperationsService {
             where: { id: room.id },
             data: { status: RoomStatus.AVAILABLE },
           });
-          message = "Đã kiểm tra hoàn tất; phòng sẵn sàng nhận khách";
+          message = "Đã hoàn thành dọn phòng; phòng sẵn sàng nhận khách";
         } else {
           message =
             "Đã hoàn tất công việc; giữ trạng thái phòng do còn việc khác hoặc phòng không ở trạng thái được phép mở";
@@ -542,6 +485,20 @@ export class RoomOperationsService {
           include: taskInclude,
         }),
       };
+    });
+  }
+
+  async remove(actor: AuthenticatedUser, id: string) {
+    this.access.assertStaff(actor);
+    return this.write(async (tx) => {
+      let task = await this.scopedTask(actor, id, tx);
+      await this.lockRoom(task.roomId, tx);
+      task = await this.scopedTask(actor, id, tx);
+      if (task.status !== RoomTaskStatus.CANCELLED || task.sourceKey || task.blocksRoom)
+        throw new ConflictException("Chỉ xóa việc thủ công đã hủy và không khóa phòng");
+      await audit(tx, actor.id, "ROOM_TASK_DELETED", task, task, "Xóa công việc đã hủy");
+      await tx.roomTask.delete({ where: { id, revision: task.revision } });
+      return { message: "Đã xóa công việc đã hủy" };
     });
   }
 

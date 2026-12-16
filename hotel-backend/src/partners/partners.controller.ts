@@ -16,7 +16,7 @@ export class PartnersController {
   constructor(private readonly partners: PartnersService) {}
 
   @Post('applications')
-  @Roles(UserRole.CUSTOMER, UserRole.STAFF)
+  @Roles(UserRole.STAFF)
   apply(@CurrentUser() user: AuthenticatedUser, @Body() dto: PartnerApplicationDto) {
     return this.partners.apply(user, dto);
   }
@@ -70,7 +70,7 @@ export class PartnersController {
   }
 
   @Patch(':id/application')
-  @Roles(UserRole.CUSTOMER, UserRole.STAFF)
+  @Roles(UserRole.STAFF)
   resubmit(@CurrentUser() user: AuthenticatedUser, @Param('id', new ParseUUIDPipe({ version: '4' })) id: string, @Body() dto: PartnerApplicationDto) {
     return this.partners.resubmit(user, id, dto);
   }

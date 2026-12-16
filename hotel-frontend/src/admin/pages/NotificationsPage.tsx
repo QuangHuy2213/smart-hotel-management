@@ -14,6 +14,8 @@ import {
   getNotificationUnreadCount,
   markNotificationRead,
   markAllNotificationsRead,
+  deleteNotification,
+  deleteAllNotifications,
   type AdminNotification,
   type NotificationListResponse,
 } from '../services/notification-admin.service';
@@ -344,6 +346,22 @@ export default function NotificationsPage() {
      DERIVED VALUES
      ========================================= */
 
+  async function remove(id?: string) {
+    if (isBusy) return;
+    if (!(await confirmPopup(id ? 'Xóa thông báo này?' : 'Xóa tất cả thông báo bạn có quyền xem?', { confirmLabel: 'Xóa' }))) return;
+    setBusyId(id ?? 'all');
+    try {
+      if (id) await deleteNotification(id);
+      else await deleteAllNotifications();
+      setSelected(null);
+      setNotice('Đã xóa thông báo.');
+      if (!id) setPage(1);
+      refresh();
+    } catch (caught: unknown) {
+      setActionError(getAdminApiError(caught));
+    } finally { setBusyId(null); }
+  }
+
   const totalPages = list?.meta.totalPages ?? 0;
 
   const experienceKind =
@@ -467,6 +485,8 @@ export default function NotificationsPage() {
             >
               {markingAll ? 'Đang xử lý...' : 'Đánh dấu tất cả đã đọc'}
             </button>
+            <button type="button" className="admin-notifications-button notification-delete"
+              disabled={isBusy || loading} onClick={() => void remove()}>Xóa tất cả</button>
           </div>
 
           {/* SUCCESS */}
@@ -536,6 +556,8 @@ export default function NotificationsPage() {
                     >
                       Chi tiết
                     </button>
+                    <button type="button" className="admin-notifications-button notification-delete"
+                      disabled={isBusy} onClick={() => void remove(notification.id)}>Xóa</button>
 
                     {!notification.readAt && (
                       <button

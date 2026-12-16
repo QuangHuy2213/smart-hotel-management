@@ -25,8 +25,9 @@ import {
 } from '../stores/auth.store';
 
 import './MyFavoritesPage.css';
+import '../styles/hotel-cards.css';
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 12;
 
 function formatCurrency(
   amount: string | null,
@@ -319,6 +320,7 @@ export default function MyFavoritesPage() {
           </div>
         </div>
 
+        <p className="voy-catalog-note">Ảnh, giá và phòng minh họa phục vụ đồ án; không nhận đặt phòng thật.</p>
         {loading && (
           <div
             className="favorites-loading"
@@ -410,7 +412,7 @@ export default function MyFavoritesPage() {
                           : '♥'}
                       </button>
 
-                      {hotel.starRating !== null && (
+                      {hotel.starRating !== null && hotel.starRating > 0 && (
                         <span className="favorites-card__stars">
                           ★{' '}
                           {hotel.starRating}
@@ -431,8 +433,8 @@ export default function MyFavoritesPage() {
                           'Việt Nam'}
                       </p>
 
-                      <h2>
-                        {hotel.name}
+                      <h2 title={hotel.name}>
+                        <Link to={`/hotels/${hotel.slug}`}>{hotel.name}</Link>
                       </h2>
 
                       {hotel.addressLine && (
@@ -443,7 +445,7 @@ export default function MyFavoritesPage() {
                         </p>
                       )}
 
-                      {hotel.averageRating !== null && (
+                      {hotel.averageRating !== null && (hotel.reviewCount ?? 0) > 0 && (
                         <div className="favorites-card__rating">
                           <strong>
                             {hotel.averageRating
@@ -483,7 +485,7 @@ export default function MyFavoritesPage() {
                             )
                           }
                         >
-                          Xem chi tiết
+                          Xem phòng
                         </button>
                       </div>
                     </div>

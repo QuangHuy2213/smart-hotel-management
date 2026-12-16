@@ -1,6 +1,7 @@
 
 import {
   Controller,
+  Delete,
   Get,
   Param,
   ParseUUIDPipe,
@@ -48,6 +49,19 @@ export class NotificationsController {
     return this.notifications.markAllRead(
       user.id,
     );
+  }
+
+  @Delete('all')
+  removeAll(@CurrentUser() user: AuthenticatedUser) {
+    return this.notifications.removeMine(user.id);
+  }
+
+  @Delete(':id')
+  removeOne(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  ) {
+    return this.notifications.removeMine(user.id, id);
   }
 
   @Patch(':id/read')

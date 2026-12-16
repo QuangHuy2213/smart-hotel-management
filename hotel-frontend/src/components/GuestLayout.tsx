@@ -89,9 +89,7 @@ export function CustomerFooter() {
         <Link to="/my-bookings">Đơn đặt phòng của tôi</Link>
         <Link to="/my-rewards">Điểm thưởng & ưu đãi</Link></div>
       <div><h3>DÀNH CHO ĐỐI TÁC</h3>
-        <Link to="/partner-application">Đăng ký hợp tác</Link>
-        <Link to="/partner">Cổng quản lý khách sạn</Link>
-        <Link to="/team-invitations">Lời mời tham gia khách sạn</Link></div>
+        <Link to="/partner">Cổng quản lý khách sạn</Link></div>
       <div><h3>THANH TOÁN & HỖ TRỢ</h3>
         <div className="guest-payment-tags"><span>VNPay</span>
           <span>Tiền mặt tại khách sạn</span></div>

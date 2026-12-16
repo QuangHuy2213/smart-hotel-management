@@ -498,3 +498,4 @@
     grid-template-columns: 1fr;
   }
 }
+.admin-notifications-button.notification-delete{color:#b42318;background:#fff;border-color:#e8b4ae}.admin-notifications-button.notification-delete:hover:not(:disabled){background:#fff1ef}

@@ -1,0 +1,794 @@
+[
+  {
+    "id": "68aa5ec1-a3e1-4c04-b3ed-a61956349f75",
+    "slug": "vn-osm-hcm-way-741084351",
+    "name": "Hilton Saigon",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/741084351\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Hilton Saigon nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "4ce1ae98-dd56-4714-8639-6554c93651fc",
+    "slug": "vn-osm-hcm-way-440707744",
+    "name": "Saigon Hanoi Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/440707744\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Saigon Hanoi Hotel nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "bff82186-40dd-432f-88c8-76c2a51297fa",
+    "slug": "vn-osm-hcm-way-264548275",
+    "name": "Victory Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/264548275\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Victory Hotel nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "b19830fe-fe1e-4031-8675-6665fdafc128",
+    "slug": "vn-osm-hcm-node-8363996572",
+    "name": "Khách Sạn Hải Vân",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/8363996572\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách Sạn Hải Vân nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "5bc7956c-4cc7-4fec-89b1-02f2f18cc531",
+    "slug": "vn-osm-hcm-node-13206822602",
+    "name": "AN CHI HOTEL",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/13206822602\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "AN CHI HOTEL nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "576b0c5c-df43-4679-a23b-9e49b0d8feb2",
+    "slug": "vn-osm-hcm-node-13504181620",
+    "name": "DNM Hospitality",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/13504181620\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "DNM Hospitality nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "444388b3-c9ca-4e9d-bae7-d62577e49ee0",
+    "slug": "vn-osm-hcm-node-4121579923",
+    "name": "Khách Sạn Eden Garden 2",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4121579923\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách Sạn Eden Garden 2 nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "d566286f-c3fe-4a3a-9558-d13a96245c55",
+    "slug": "vn-osm-hcm-node-4601742491",
+    "name": "Khách Sạn Green Suites",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4601742491\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách Sạn Green Suites nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "37c2826c-b24f-46e2-a70e-b21dd539a36d",
+    "slug": "vn-osm-hanoi-way-37933051",
+    "name": "Hilton Hanoi Opera",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/37933051\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Hilton Hanoi Opera nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "221ede12-8dc7-4cf2-b5fa-dd0aa124d080",
+    "slug": "vn-osm-hanoi-way-321329256",
+    "name": "InterContinental Hanoi Westlake",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/321329256\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "InterContinental Hanoi Westlake nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "73939567-67fd-4966-bdc2-f9dd5aa64841",
+    "slug": "vn-osm-hanoi-way-1235776391",
+    "name": "A25 Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1235776391\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "A25 Hotel nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "de03c0d3-e4a2-472b-89b5-cfe033ceaffc",
+    "slug": "vn-osm-hanoi-relation-21802493",
+    "name": "Capella Hanoi",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/relation/21802493\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Capella Hanoi nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "9cf64eb0-6875-40a5-b21e-4c38fff7369a",
+    "slug": "vn-osm-hanoi-node-1491593858",
+    "name": "Especen Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/1491593858\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Especen Hotel nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "124381cd-942b-40ed-8401-377ae95f9a19",
+    "slug": "vn-osm-hanoi-way-1247039155",
+    "name": "Khách sạn Hà Nội Daewoo",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1247039155\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Hà Nội Daewoo nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "0f2e8852-8100-41ee-953d-2498c682e8ad",
+    "slug": "vn-osm-hanoi-way-1253517128",
+    "name": "Khách sạn Midori Boutique Hanoi",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1253517128\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Midori Boutique Hanoi nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "5b43292c-f472-4b5e-a775-b7769d5c065b",
+    "slug": "vn-osm-hanoi-way-200543135",
+    "name": "Pullman Hanoi",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/200543135\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Pullman Hanoi nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "0da7755f-3c7a-4d9a-bf5c-7aa7cd262520",
+    "slug": "vn-osm-danang-way-693392824",
+    "name": "Four Points by Sheraton Danang",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/693392824\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Four Points by Sheraton Danang nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "489a5d7d-fd67-438b-a2d2-7dbf0f0be6fd",
+    "slug": "vn-osm-danang-way-164333086",
+    "name": "Hyatt Regency Danang Resort and Spa",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/164333086\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Hyatt Regency Danang Resort and Spa nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "28083bbe-5229-4201-8967-880d4d28138e",
+    "slug": "vn-osm-danang-way-1473534994",
+    "name": "Khách sạn Wyndham Soleil Đà Nẵng",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1473534994\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Wyndham Soleil Đà Nẵng nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "444e0681-5eb3-4e2e-87ed-dff1b40145d2",
+    "slug": "vn-osm-danang-way-655921406",
+    "name": "Hilton Da Nang",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/655921406\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Hilton Da Nang nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "e205ed6e-9773-437c-83e1-a54ed6572455",
+    "slug": "vn-osm-danang-node-4759000238",
+    "name": "Dan Oasis Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4759000238\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Dan Oasis Hotel nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "f523b054-c234-4057-b11b-f78c6be53be5",
+    "slug": "vn-osm-danang-node-12830575034",
+    "name": "Alani Da Nang Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/12830575034\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Alani Da Nang Hotel nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "e5fb0a16-3d0f-458e-9f60-4a0df64f0de7",
+    "slug": "vn-osm-danang-node-12121684001",
+    "name": "Alibaba",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/12121684001\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Alibaba nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "ced48139-8b07-4209-b99a-33907e197965",
+    "slug": "vn-osm-danang-node-12410940702",
+    "name": "Century Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/12410940702\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Century Hotel nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "65606d58-b773-4cef-821b-0d4c1064be20",
+    "slug": "vn-osm-danang-node-12817099303",
+    "name": "Nghe Home - Homestay Da Nang",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/12817099303\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Nghe Home - Homestay Da Nang nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "d99bad28-731f-4aa2-af4d-6d6399b22347",
+    "slug": "vn-osm-dalat-node-1152347479",
+    "name": "Khách sạn Mường Thanh Holiday Đà Lạt",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/1152347479\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Mường Thanh Holiday Đà Lạt nằm tại Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "32e5830c-5fe6-4951-9f84-f8972afb96ef",
+    "slug": "vn-osm-dalat-node-13125055601",
+    "name": "Homestay Đà Lạt - The November Stay",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/13125055601\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Homestay Đà Lạt - The November Stay nằm tại Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "40cce5ee-9dcd-419c-b6fd-cd20f3a87af1",
+    "slug": "vn-osm-dalat-node-5447660821",
+    "name": "Khách sạn Ladalat",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/5447660821\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Ladalat nằm tại Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "5d7cebd6-4803-4270-8d8a-9442359d3599",
+    "slug": "vn-osm-dalat-node-3759974845",
+    "name": "Etape Dalat",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/3759974845\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Etape Dalat nằm tại Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "393c77cd-6678-4138-b30d-80cd999e6005",
+    "slug": "vn-osm-dalat-way-971572456",
+    "name": "Khôi Nguyên Homestay Đà Lạt - K&N homestay",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/971572456\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khôi Nguyên Homestay Đà Lạt - K&N homestay nằm tại Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "7d6b719c-85e3-48ae-8ed5-f485a0742060",
+    "slug": "vn-osm-nhatrang-way-776834858",
+    "name": "Navy Nha Trang",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/776834858\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Navy Nha Trang nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "38348384-c38b-4707-9c1f-e15b94c66168",
+    "slug": "vn-osm-nhatrang-way-206245067",
+    "name": "Sheraton Nha Trang Hotel & Spa",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/206245067\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Sheraton Nha Trang Hotel & Spa nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "b2b29662-42b0-4c99-9d79-7a91f62479b9",
+    "slug": "vn-osm-nhatrang-node-4055841687",
+    "name": "Prime",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4055841687\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Prime nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "ebac40a2-3ea8-4ea4-a785-af330591cd19",
+    "slug": "vn-osm-hue-node-4511359692",
+    "name": "Khách sạn Nhà hàng tiệc cưới Trúc Xanh",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4511359692\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Nhà hàng tiệc cưới Trúc Xanh nằm tại Huế, phù hợp làm điểm tham khảo cho hành trình khám phá cố đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "6ada7af4-d0ba-4476-9442-4f52fa151128",
+    "slug": "vn-osm-nhatrang-way-267171701",
+    "name": "InterContinental Nha Trang",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/267171701\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "InterContinental Nha Trang nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "445bf64b-21ca-40d6-b8f0-7bbade1e729f",
+    "slug": "vn-osm-nhatrang-node-2574087800",
+    "name": "Sun City",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/2574087800\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Sun City nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "1b3fce32-b835-4bf3-a40a-e5d079a2c764",
+    "slug": "vn-osm-nhatrang-node-13976707801",
+    "name": "Sunrise Nha Trang Beach Hotel & Spa",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/13976707801\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Sunrise Nha Trang Beach Hotel & Spa nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "47ed4ff1-2bc4-4e19-af88-3db4add1de62",
+    "slug": "vn-osm-nhatrang-way-442904754",
+    "name": "Happy Light",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/442904754\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Happy Light nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "00c3a10a-8c2f-4221-b971-83491687acef",
+    "slug": "vn-osm-nhatrang-node-12730813276",
+    "name": "Larosa 2 hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/12730813276\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Larosa 2 hotel nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "abb0004f-841f-4f7d-9a21-84e758bab73c",
+    "slug": "vn-osm-phuquoc-node-12581499561",
+    "name": "Home Coffee shop Ty Uyen",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/12581499561\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Home Coffee shop Ty Uyen nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "12949850-e813-460c-abee-9d4365c68f32",
+    "slug": "vn-osm-phuquoc-node-4810010494",
+    "name": "Trung Huynh Bungalow",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4810010494\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Trung Huynh Bungalow nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "cd24cac5-adbe-453c-a39a-1639abb9d5af",
+    "slug": "vn-osm-phuquoc-node-4804053422",
+    "name": "Nha Nghi Thao van",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4804053422\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Nha Nghi Thao van nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "f45aada7-e15f-4f26-83bc-8718f88da994",
+    "slug": "vn-osm-phuquoc-node-5424811051",
+    "name": "Boulevard Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/5424811051\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Boulevard Hotel nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "5990fe08-43a4-4cf9-863b-ed79445df065",
+    "slug": "vn-osm-hue-way-240266283",
+    "name": "La Résidence",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/240266283\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "La Résidence nằm tại Huế, phù hợp làm điểm tham khảo cho hành trình khám phá cố đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "d20806ea-6ca9-4a85-a9b5-9148e2104707",
+    "slug": "vn-osm-phuquoc-way-1266043525",
+    "name": "SOHO INN",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1266043525\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "SOHO INN nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "68ae15b5-70bb-434d-98a1-644ae5f2e73c",
+    "slug": "vn-osm-hue-way-239566031",
+    "name": "Hotel Saigon Morin",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/239566031\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Hotel Saigon Morin nằm tại Huế, phù hợp làm điểm tham khảo cho hành trình khám phá cố đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "b5e4844c-0b36-4cf2-8e3a-180fd12adab2",
+    "slug": "vn-osm-phuquoc-node-11373456236",
+    "name": "Bon Bon Bungalow Phu Quoc",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/11373456236\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Bon Bon Bungalow Phu Quoc nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "c0de5e1a-aa3e-44ff-b9e4-6451b8040cba",
+    "slug": "vn-osm-phuquoc-node-12073653650",
+    "name": "Rosetta Hotel Phu Quoc",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/12073653650\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Rosetta Hotel Phu Quoc nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "c727920b-93d2-4ed9-94cb-1038402026fc",
+    "slug": "vn-osm-hue-way-240131252",
+    "name": "Khách sạn Indochine Palace",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/240131252\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Indochine Palace nằm tại Huế, phù hợp làm điểm tham khảo cho hành trình khám phá cố đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "acf78878-9d2a-4fe7-b7b2-69653fbae1bd",
+    "slug": "vn-osm-hue-node-6315935944",
+    "name": "Hong Thien Ruby Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/6315935944\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Hong Thien Ruby Hotel nằm tại Huế, phù hợp làm điểm tham khảo cho hành trình khám phá cố đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "ef0914c3-4c50-4a4f-924f-3354e49c12c6",
+    "slug": "vn-osm-hoian-way-1090142456",
+    "name": "Laluna Hoi An Riverside Hotel & Spa",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1090142456\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Laluna Hoi An Riverside Hotel & Spa nằm tại Hội An, phù hợp làm điểm tham khảo cho hành trình khám phá phố cổ.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "1924bc32-db80-4c15-a554-49105fc28bf4",
+    "slug": "vn-osm-hoian-way-563637023",
+    "name": "River Suites Hoi An",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/563637023\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "River Suites Hoi An nằm tại Hội An, phù hợp làm điểm tham khảo cho hành trình khám phá phố cổ.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "d6c270bf-2511-4373-8086-622892d3a1b8",
+    "slug": "vn-osm-hoian-node-11492007470",
+    "name": "Lantana Riverside Hotel Hoi An",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/11492007470\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Lantana Riverside Hotel Hoi An nằm tại Hội An, phù hợp làm điểm tham khảo cho hành trình khám phá phố cổ.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "a8628420-d276-41db-bf72-c268ddfa0ad5",
+    "slug": "vn-osm-hcm-way-39598474",
+    "name": "Khách sạn Rex Sài Gòn",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/39598474\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Rex Sài Gòn nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "d5ff1af4-1096-4ecb-8b3b-fb10849af4bb",
+    "slug": "vn-osm-hcm-way-493567433",
+    "name": "Hotel L'Odeon",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/493567433\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Hotel L'Odeon nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "91d69986-795d-4279-aafb-002c7fbd9fcc",
+    "slug": "vn-osm-hoian-way-565185092",
+    "name": "Yzistel Hoi An",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/565185092\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Yzistel Hoi An nằm tại Hội An, phù hợp làm điểm tham khảo cho hành trình khám phá phố cổ.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "ebab0433-1065-4db9-b6b2-76a99916fb01",
+    "slug": "vn-osm-hcm-way-289968621",
+    "name": "Khách sạn Nikko Saigon",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/289968621\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Nikko Saigon nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "28d1f6b7-b1a5-4658-84ac-376496a25c69",
+    "slug": "vn-osm-hcm-node-4254655893",
+    "name": "Khách Sạn Lê Duy",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4254655893\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách Sạn Lê Duy nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "2a5a2cfd-dbbb-4262-9c50-4dab5a1d6973",
+    "slug": "vn-osm-hanoi-node-12277048825",
+    "name": "InterContinental Hanoi Landmark72",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/12277048825\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "InterContinental Hanoi Landmark72 nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "46be789f-eff8-4fc7-830b-326f1444984f",
+    "slug": "vn-osm-hanoi-way-451544215",
+    "name": "Hilton Garden Inn Hanoi",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/451544215\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Hilton Garden Inn Hanoi nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "8e68a504-4f8a-461d-b710-736861651527",
+    "slug": "vn-osm-hanoi-node-9980248117",
+    "name": "Khách sạn Grand Plaza Hanoi",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/9980248117\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Grand Plaza Hanoi nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "474e6bc5-c0f7-479a-8e07-2ae11988b9cc",
+    "slug": "vn-osm-hanoi-way-231049358",
+    "name": "The Hanoi Club Hotel & Residences",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/231049358\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "The Hanoi Club Hotel & Residences nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "a7543636-dbbf-43bc-b124-61e0b007fc5d",
+    "slug": "vn-osm-danang-way-316236720",
+    "name": "Tru by Hilton Da Nang City Centre",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/316236720\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Tru by Hilton Da Nang City Centre nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "68c09657-76f7-4e48-a060-4456e532b7d5",
+    "slug": "vn-osm-danang-way-630836302",
+    "name": "Yarra Ocean Suites Danang",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/630836302\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Yarra Ocean Suites Danang nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "9f220b5b-5ac4-4736-b968-87b76b1a4809",
+    "slug": "vn-osm-danang-way-485212452",
+    "name": "Furama Resort",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/485212452\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Furama Resort nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "27262678-5e1c-4069-803a-41279fd50e81",
+    "slug": "vn-osm-danang-way-1314768595",
+    "name": "Golden Lotus Grand",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1314768595\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Golden Lotus Grand nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "08a76a40-cb23-46f2-870c-4e4fdc15ae2e",
+    "slug": "vn-osm-danang-node-13020264601",
+    "name": "Avenis",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/13020264601\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Avenis nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "b556e833-349c-44ff-a9f9-1615594f690a",
+    "slug": "vn-osm-dalat-way-407699702",
+    "name": "Dalat Palace Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/407699702\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Dalat Palace Hotel nằm tại Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "9d987e53-503f-4571-954e-d37e2b4ed276",
+    "slug": "vn-osm-dalat-node-9391972636",
+    "name": "Hè Maison Home & Cafe",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/9391972636\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Hè Maison Home & Cafe nằm tại Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "7fee9f34-044a-47b3-b826-7fa3ad2f7192",
+    "slug": "vn-osm-dalat-way-1308553136",
+    "name": "New Century Dalat Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1308553136\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "New Century Dalat Hotel nằm tại Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "bda65370-d52c-4b15-ac39-821209ae736b",
+    "slug": "vn-osm-dalat-node-1981034409",
+    "name": "Dreams Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/1981034409\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Dreams Hotel nằm tại Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "4d001224-e125-4b39-9dd7-58e6e6573bfa",
+    "slug": "vn-osm-nhatrang-node-5060154558",
+    "name": "Sunny Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/5060154558\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Sunny Hotel nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "66cd6ce4-79cb-409e-bde0-11eee5637531",
+    "slug": "vn-osm-nhatrang-node-4763438521",
+    "name": "Nha trang Paradise",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4763438521\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Nha trang Paradise nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "fd83ed4b-643f-4402-8c48-91fd9502a9c0",
+    "slug": "vn-osm-nhatrang-node-13513534001",
+    "name": "PANAMA HOTEL",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/13513534001\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "PANAMA HOTEL nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "09aa42fc-194f-4f7b-bd30-3e588b7843f6",
+    "slug": "vn-osm-nhatrang-way-790446299",
+    "name": "Queen Ann Hotel Nha Trang",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/790446299\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Queen Ann Hotel Nha Trang nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "7e2f874c-fe51-4181-881c-d4075d8ac061",
+    "slug": "vn-osm-nhatrang-node-3093676888",
+    "name": "VDB Nha Trang Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/3093676888\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "VDB Nha Trang Hotel nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "d2cb3d76-a9ad-48d8-b8c6-943603d233a5",
+    "slug": "vn-osm-hue-way-1280445132",
+    "name": "Senna Hue Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1280445132\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Senna Hue Hotel nằm tại Huế, phù hợp làm điểm tham khảo cho hành trình khám phá cố đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "3d190b41-656e-4320-bc7c-d9a7ee2e8120",
+    "slug": "vn-osm-hcm-node-4214941891",
+    "name": "Khách Sạn Sunrise Central",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4214941891\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách Sạn Sunrise Central nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "bc636eef-24ea-4f2d-89b4-1073ed4fc659",
+    "slug": "vn-osm-hcm-node-14089176592",
+    "name": "Babylon Garden Serviced Apartment",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/14089176592\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Babylon Garden Serviced Apartment nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "af0a528f-5c7d-4bca-8822-bce0777822b0",
+    "slug": "vn-osm-hcm-node-13504330100",
+    "name": "GO VILLA by DNM Hospitality",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/13504330100\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "GO VILLA by DNM Hospitality nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "4716b043-23a1-4a30-adec-19f13fc20f0a",
+    "slug": "vn-osm-hcm-node-12692795748",
+    "name": "Hotel Indigo Saigon The City",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/12692795748\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Hotel Indigo Saigon The City nằm tại TP. Hồ Chí Minh, phù hợp làm điểm tham khảo khi khám phá thành phố.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "416c747c-08f7-44a3-b663-ad1c35d8739b",
+    "slug": "vn-osm-hue-node-5380958122",
+    "name": "Home Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/5380958122\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Home Hotel nằm tại Huế, phù hợp làm điểm tham khảo cho hành trình khám phá cố đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "f672f6d9-75ce-43f0-bfe4-42a8eb8f9041",
+    "slug": "vn-osm-hoian-node-7866791124",
+    "name": "Hoi An Heart Lodge",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/7866791124\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Hoi An Heart Lodge nằm tại Hội An, phù hợp làm điểm tham khảo cho hành trình khám phá phố cổ.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "925e57e6-a593-44ab-be9a-d4cf91286f6c",
+    "slug": "vn-osm-hanoi-way-1205265959",
+    "name": "A25 Hotel & Spa",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1205265959\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "A25 Hotel & Spa nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "e10a6e12-6eef-4762-a397-b2d49a8abe48",
+    "slug": "vn-osm-hanoi-way-196084599",
+    "name": "Khách sạn Fraser Suites Hà Nội",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/196084599\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Fraser Suites Hà Nội nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "cabbdeea-1922-44e7-a50e-804ba38fc2a4",
+    "slug": "vn-osm-hanoi-way-1246805133",
+    "name": "Nesta Boutique Hotel Hanoi",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1246805133\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Nesta Boutique Hotel Hanoi nằm tại Hà Nội, phù hợp làm điểm tham khảo khi khám phá thủ đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "1b13c241-9d41-4092-b9f2-012dd4c0cc49",
+    "slug": "vn-osm-danang-node-9243903065",
+    "name": "Aria Đà Nẵng",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/9243903065\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Aria Đà Nẵng nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "8dae183a-6d51-42c2-970b-a51b252cd593",
+    "slug": "vn-osm-danang-way-486214075",
+    "name": "Furama Villas",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/486214075\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Furama Villas nằm tại Đà Nẵng, phù hợp làm điểm tham khảo khi khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "6f0a9b74-3048-4445-ba40-86b16106ff99",
+    "slug": "vn-osm-dalat-node-7941511094",
+    "name": "Biệt Thự Lê Hoàng",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/7941511094\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Biệt Thự Lê Hoàng nằm tại Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "62559ef1-d5fa-480d-8bfa-97012fb0ddeb",
+    "slug": "vn-osm-dalat-node-6278073886",
+    "name": "Khách sạn Chuông",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/6278073886\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Chuông nằm tại Đà Lạt, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố cao nguyên.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "caf2125a-5e5a-4a14-8f6f-38391efd8ac7",
+    "slug": "vn-osm-nhatrang-node-13161510818",
+    "name": "Scenia Bay Nha Trang Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/13161510818\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Scenia Bay Nha Trang Hotel nằm tại Nha Trang, phù hợp làm điểm tham khảo cho hành trình khám phá thành phố biển.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "92602a3d-90cb-42c3-af7c-da4dd653167e",
+    "slug": "vn-osm-phuquoc-node-11499885685",
+    "name": "La Festa Phu Quoc, Curio Collection by Hilton",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/11499885685\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "La Festa Phu Quoc, Curio Collection by Hilton nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "ff64fd10-228b-440b-8b5e-aff90b7d85a6",
+    "slug": "vn-osm-phuquoc-node-4661428020",
+    "name": "Khách sạn Alanis Phú Quốc",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4661428020\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Khách sạn Alanis Phú Quốc nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "e0acf302-0c6f-4a4e-95b3-1d0c0c7fcc13",
+    "slug": "vn-osm-phuquoc-node-6991517685",
+    "name": "An Nhien Retreat",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/6991517685\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "An Nhien Retreat nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "97370a6b-2a29-4883-8b64-e1696fa8ca75",
+    "slug": "vn-osm-phuquoc-node-4223453789",
+    "name": "Lien Hiep Thanh Resort",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/4223453789\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Lien Hiep Thanh Resort nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "316e1757-2f08-413a-9a53-2fed40fa3c57",
+    "slug": "vn-osm-phuquoc-node-3561662109",
+    "name": "Saigon - Phu Quoc Resort & Spa",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/node/3561662109\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Saigon - Phu Quoc Resort & Spa nằm tại Phú Quốc, phù hợp làm điểm tham khảo khi lên kế hoạch khám phá đảo.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "9753b36d-6ce8-46e0-97f6-d6b731f2b43b",
+    "slug": "vn-osm-hue-way-251616147",
+    "name": "Silk Path Grand Hue Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/251616147\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Silk Path Grand Hue Hotel nằm tại Huế, phù hợp làm điểm tham khảo cho hành trình khám phá cố đô.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "ab505b37-678e-471b-96e7-e2e0aae26904",
+    "slug": "vn-osm-hoian-way-513708544",
+    "name": "RMH Le Belhamy Beach Resort",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/513708544\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "RMH Le Belhamy Beach Resort nằm tại Hội An, phù hợp làm điểm tham khảo cho hành trình khám phá phố cổ.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  },
+  {
+    "id": "bec830eb-cac7-4c80-8207-8bc1464109af",
+    "slug": "vn-osm-hoian-way-1090142465",
+    "name": "Thanh Binh Riverside Hotel",
+    "status": "ACTIVE",
+    "description": "[DEMO ĐỒ ÁN — KHÔNG NHẬN ĐẶT PHÒNG THẬT]\nẢnh minh họa, hạng phòng, giá và tình trạng còn phòng được giả lập để kiểm thử; không phải dịch vụ thực tế hoặc đối tác đã xác minh.\nNguồn tên/vị trí: © OpenStreetMap contributors (ODbL). Ảnh minh họa: Pexels.\n\n[DỮ LIỆU THAM KHẢO / DEMO — CHƯA XÁC MINH ĐỐI TÁC]\nNguồn OpenStreetMap contributors (ODbL): https://www.openstreetmap.org/way/1090142465\nĐịa chỉ/điện thoại/sao có thể lỗi thời. Không có phòng, giá và tình trạng nhận đặt phòng thật.",
+    "next": "Thanh Binh Riverside Hotel nằm tại Hội An, phù hợp làm điểm tham khảo cho hành trình khám phá phố cổ.\n\nDữ liệu và ảnh minh họa phục vụ đồ án; không nhận đặt phòng thật. Nguồn: © OpenStreetMap contributors (ODbL), Pexels."
+  }
+]

@@ -98,12 +98,13 @@ class StatusDto {
 class HotelQueryDto {
   @IsUUID('4') hotelId!: string;
 }
-class InviteDto extends HotelQueryDto {
+class AssignStaffDto extends HotelQueryDto {
   @IsEmail() @MaxLength(255) email!: string;
   @Transform(trim) @IsString() @MinLength(2) @MaxLength(100) position!: string;
 }
-class InvitationDecisionDto {
-  @IsIn(['ACCEPT', 'REJECT', 'REVOKE']) action!: 'ACCEPT' | 'REJECT' | 'REVOKE';
+class RoleDto {
+  @IsIn([UserRole.CUSTOMER, UserRole.STAFF]) role!: UserRole;
+  @Transform(trim) @IsString() @MinLength(10) @MaxLength(500) reason!: string;
 }
 class RevokeDto extends HotelQueryDto {
   @IsUUID('4') userId!: string;
@@ -224,6 +225,13 @@ export class UsersController {
   ) {
     return this.service.userStatus(actor, id, dto.status, dto.reason);
   }
+  @Patch(':id/role') changeRole(
+    @CurrentUser() actor: AuthenticatedUser,
+    @Param('id', uuid) id: string,
+    @Body() dto: RoleDto,
+  ) {
+    return this.service.userRole(actor, id, dto.role, dto.reason);
+  }
 }
 @Controller('team')
 @UseGuards(JwtAuthGuard, RolesGuard)
@@ -234,32 +242,18 @@ export class TeamController {
   list(@CurrentUser() actor: AuthenticatedUser, @Query() query: HotelQueryDto) {
     return this.service.team(actor, query.hotelId);
   }
-  @Get('invitations/mine')
-  @Roles(UserRole.CUSTOMER, UserRole.STAFF)
-  mine(@CurrentUser() actor: AuthenticatedUser) {
-    return this.service.invitations(actor);
-  }
-  @Post('invitations')
-  @Roles(UserRole.STAFF)
-  invite(@CurrentUser() actor: AuthenticatedUser, @Body() dto: InviteDto) {
-    return this.service.invite(actor, dto);
-  }
-  @Patch('invitations/:id')
-  @Roles(UserRole.CUSTOMER, UserRole.STAFF)
-  decide(
-    @CurrentUser() actor: AuthenticatedUser,
-    @Param('id', uuid) id: string,
-    @Body() dto: InvitationDecisionDto,
-  ) {
-    return this.service.decideInvitation(actor, id, dto.action);
+  @Post('assignments')
+  @Roles(UserRole.ADMIN)
+  assign(@CurrentUser() actor: AuthenticatedUser, @Body() dto: AssignStaffDto) {
+    return this.service.assignStaff(actor, dto);
   }
   @Patch('assignments/revoke')
-  @Roles(UserRole.STAFF)
+  @Roles(UserRole.ADMIN, UserRole.STAFF)
   revoke(@CurrentUser() actor: AuthenticatedUser, @Body() dto: RevokeDto) {
     return this.service.revokeAssignment(actor, dto.hotelId, dto.userId, dto.reason);
   }
   @Patch('memberships/revoke')
-  @Roles(UserRole.STAFF)
+  @Roles(UserRole.ADMIN, UserRole.STAFF)
   revokeMember(@CurrentUser() actor: AuthenticatedUser, @Body() dto: RevokeDto) {
     return this.service.revokeMember(actor, dto.hotelId, dto.userId, dto.reason);
   }

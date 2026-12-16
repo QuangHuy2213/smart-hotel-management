@@ -110,6 +110,12 @@ export class VouchersController {
   ) {
     return this.service.update(actor, id, dto);
   }
+  @Delete(':id/permanent')
+  @Roles(UserRole.STAFF)
+  remove(@CurrentUser() actor: AuthenticatedUser,
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string) {
+    return this.service.remove(actor, id);
+  }
   @Delete(':id')
   @Roles(UserRole.STAFF)
   disable(

@@ -4,7 +4,7 @@ import { assertStaffAccess } from "../../admin/services/management-access";
 export type TaskKind = "CLEANING" | "MAINTENANCE";
 export type TaskStatus = "OPEN" | "IN_PROGRESS" | "REVIEW" | "COMPLETED" | "CANCELLED";
 export type TaskPriority = "LOW" | "NORMAL" | "HIGH" | "URGENT";
-export type TaskAction = "START" | "SUBMIT" | "APPROVE" | "REOPEN" | "CANCEL";
+export type TaskAction = "START" | "COMPLETE" | "CANCEL";
 export interface StaffOption {
   id: string;
   fullName: string;
@@ -27,6 +27,7 @@ export interface RoomTask {
   title: string;
   description: string;
   blocksRoom: boolean;
+  sourceKey?: string | null;
   checklist: { key: string; label: string; done: boolean }[];
   assigneeId: string | null;
   dueAt: string | null;
@@ -95,7 +96,6 @@ export interface UpdateTask {
   priority: TaskPriority;
   assigneeId: string | null;
   dueAt: string | null;
-  checklist?: { key: string; done: boolean }[];
 }
 const base = "/management/room-operations";
 export async function getTaskOptions(hotelId: string, signal?: AbortSignal) {
@@ -143,7 +143,7 @@ export const TASK_KINDS: Record<TaskKind, string> = {
 export const TASK_STATUSES: Record<TaskStatus, string> = {
   OPEN: "Chờ xử lý",
   IN_PROGRESS: "Đang thực hiện",
-  REVIEW: "Chờ kiểm tra",
+  REVIEW: "Chờ hoàn tất",
   COMPLETED: "Hoàn tất",
   CANCELLED: "Đã hủy",
 };
@@ -155,13 +155,15 @@ export const TASK_PRIORITIES: Record<TaskPriority, string> = {
 };
 export const TASK_ACTIONS: Record<TaskAction, string> = {
   START: "Bắt đầu",
-  SUBMIT: "Gửi kiểm tra",
-  APPROVE: "Kiểm tra đạt",
-  REOPEN: "Yêu cầu làm lại",
+  COMPLETE: "Hoàn thành",
   CANCEL: "Hủy công việc",
 };
 export const TASK_HISTORY_LABELS: Record<string, string> = {
   ROOM_TASK_CREATED: "Tạo công việc",
+  ROOM_TASK_DELETED: "Xóa công việc đã hủy",
+  ROOM_TASK_SUBMIT: "Gửi kiểm tra (cũ)",
+  ROOM_TASK_APPROVE: "Hoàn thành (cũ)",
+  ROOM_TASK_REOPEN: "Mở lại (cũ)",
   ROOM_TASK_AUTO_CREATED: "Tự động tạo việc dọn",
   ROOM_TASK_UPDATED: "Cập nhật nội dung / giao việc",
   ROOM_TASK_LINKED: "Chuyển việc dọn sang khóa phòng sau trả phòng",
@@ -194,4 +196,8 @@ export function dateInput(value: string | null) {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60000)
     .toISOString()
     .slice(0, 16);
+}
+export async function deleteRoomTask(id: string) {
+  assertStaffAccess();
+  return (await http.delete<{ message: string }>(`/management/room-operations/${encodeURIComponent(id)}`)).data;
 }

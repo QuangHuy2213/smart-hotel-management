@@ -10,6 +10,7 @@ import { getAdminApiError } from '../admin/services/admin.service';
 import { useAuthStore } from '../stores/auth.store';
 import { businessMoney } from './BusinessShared';
 import '../styles/customer-page-heading.css';
+import '../styles/hotel-cards.css';
 import { notifyPopup } from './RealtimeToast';
 export default function RecommendedHotels({ compact = false }: { compact?: boolean }) {
   const user = useAuthStore((s) => s.user);
@@ -80,7 +81,7 @@ export default function RecommendedHotels({ compact = false }: { compact?: boole
   }
   if (compact && !loading && !data?.data.length) return null;
   return (
-    <section className={`biz-page ${compact ? 'biz-recommend-home' : ''}`}>
+    <section className={`biz-page voy-recommend-cards ${compact ? 'biz-recommend-home' : ''}`}>
       {!compact && (
         <nav className="voy-breadcrumb vn-page-breadcrumb" aria-label="Đường dẫn">
           <Link to="/">Trang chủ</Link>
@@ -116,6 +117,7 @@ export default function RecommendedHotels({ compact = false }: { compact?: boole
           )}
         </div>
       </header>
+      <p className="voy-catalog-note">Ảnh, giá và phòng minh họa phục vụ đồ án; không nhận đặt phòng thật.</p>
       {!compact && (
         <form className="biz-filters" onSubmit={submit}>
           <label>
@@ -177,20 +179,18 @@ export default function RecommendedHotels({ compact = false }: { compact?: boole
                 {hotel.thumbnailUrl && (
                   <img src={hotel.thumbnailUrl} alt={hotel.name} loading="lazy" />
                 )}
-                <span className="biz-badge">
-                  {hotel.reviewCount
-                    ? `★ ${Number(hotel.averageRating).toFixed(1)} · ${hotel.reviewCount} đánh giá`
-                    : 'Lựa chọn mới'}
-                </span>
+                {hotel.reviewCount > 0 && <span className="biz-badge">
+                  ★ {Number(hotel.averageRating).toFixed(1)} · {hotel.reviewCount} đánh giá
+                </span>}
               </Link>
               <div className="biz-hotel-body">
-                <p>
-                  {hotel.provinceName} · {'★'.repeat(hotel.starRating)}
-                </p>
+                <div className="voy-card-meta">
+                  <span className="voy-rec-stars">{hotel.starRating > 0 ? '★'.repeat(Math.min(5, hotel.starRating)) : 'Khách sạn'}</span>
+                </div>
                 <h2>
                   <Link to={`/hotels/${hotel.slug}`}>{hotel.name}</Link>
                 </h2>
-                <p>{hotel.addressLine}</p>
+                <p className="voy-rec-address">{hotel.addressLine || hotel.provinceName}</p>
                 <div className="biz-reasons">
                   {hotel.reasons.map((reason) => (
                     <span key={reason}>✓ {reason}</span>

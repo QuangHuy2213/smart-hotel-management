@@ -64,6 +64,18 @@ export class NotificationsService {
     });
   }
 
+  async removeMine(userId: string, id?: string) {
+    return this.prisma.$transaction(async (tx) => {
+      const scope = await notificationScope(tx, userId);
+      const result = await tx.notification.deleteMany({
+        where: { ...scope, ...(id ? { id } : {}) },
+      });
+      if (id && result.count === 0)
+        throw new NotFoundException('Không tìm thấy thông báo');
+      return { message: 'Đã xóa thông báo', deletedCount: result.count };
+    });
+  }
+
   async markAllRead(userId: string) {
     const result = await this.prisma.$transaction(async (tx) => {
       const scope = await notificationScope(tx, userId);

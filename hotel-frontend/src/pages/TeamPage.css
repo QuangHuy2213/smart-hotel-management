@@ -2,7 +2,7 @@
 
 /* ===== VOYNESTA 2026 — HOTEL STAFF PMS / pms-team ===== */
 :is(.pms-hotel-partner, .pms-platform-admin) .pms-team .biz-filters{display:flex;flex-wrap:wrap;gap:11px;align-items:end}
-:is(.pms-hotel-partner, .pms-platform-admin) .pms-team .pms-team-workspace{display:grid;grid-template-columns:minmax(0,1fr)minmax(260px,340px);align-items:start;gap:14px}
+:is(.pms-hotel-partner, .pms-platform-admin) .pms-team .pms-team-workspace{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:14px}
 :is(.pms-hotel-partner, .pms-platform-admin) .pms-team .pms-team-workspace>.biz-panel{min-width:0;margin:0;border:1px solid #dce8ed;background:#fff;border-radius:13px}
 :is(.pms-hotel-partner, .pms-platform-admin) .pms-team .biz-panel-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:16px}
 :is(.pms-hotel-partner, .pms-platform-admin) .pms-team .biz-table-wrap{max-width:100%;overflow:auto}

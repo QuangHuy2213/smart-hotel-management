@@ -142,7 +142,7 @@ export default function BookingSupportPage() {
   const actorKey = `${user?.id}:${user?.role}`;
   const bookingFilter = new URLSearchParams(location.search).get('bookingId') || '';
   const [list, setList] = useState<SupportList | null>(null);
-  const [state, setState] = useState<SupportState | ''>('');
+  const [state, setState] = useState<SupportState | 'ACTIVE' | 'HISTORY' | ''>(() => !customer && !admin && !bookingFilter && !new URLSearchParams(location.search).get('ticketId') ? 'ACTIVE' : '');
   const [category, setCategory] = useState<SupportCategory | ''>('');
   const [priorityFilter, setPriorityFilter] = useState<SupportPriority | ''>('');
   const [searchInput, setSearchInput] = useState('');
@@ -210,7 +210,8 @@ export default function BookingSupportPage() {
       {
         page,
         bookingId: bookingFilter || undefined,
-        state: state || undefined,
+        state: state !== 'ACTIVE' && state !== 'HISTORY' ? state || undefined : undefined,
+        view: state === 'ACTIVE' || state === 'HISTORY' ? state : undefined,
         category: category || undefined,
         priority: priorityFilter || undefined,
         search: search || undefined,
@@ -504,7 +505,7 @@ export default function BookingSupportPage() {
   }
 
   const hasFilters = Boolean(state || search || category || priorityFilter);
-  const customerStateLabel = state ? CUSTOMER_STATES[state] : 'Tất cả yêu cầu';
+  const customerStateLabel = state === 'ACTIVE' ? 'Đang hỗ trợ' : state === 'HISTORY' ? 'Lịch sử đã kết thúc' : state ? CUSTOMER_STATES[state] : 'Tất cả yêu cầu';
   const threadContent = (
     <section
       className={customer ? 'bsp-thread bsp-customer-conversation' : 'bsp-thread'}
@@ -906,11 +907,13 @@ export default function BookingSupportPage() {
                 value={state}
                 disabled={busy}
                 onChange={(e) => {
-                  setState(e.target.value as SupportState | '');
+                  setState(e.target.value as SupportState | 'ACTIVE' | 'HISTORY' | '');
                   setPage(1);
                 }}
               >
                 <option value="">Tất cả trạng thái</option>
+                <option value="ACTIVE">Đang hỗ trợ / chờ kết thúc</option>
+                <option value="HISTORY">Lịch sử đã kết thúc</option>
                 {Object.entries(STATES).map(([key, label]) => (
                   <option key={key} value={key}>
                     {label}

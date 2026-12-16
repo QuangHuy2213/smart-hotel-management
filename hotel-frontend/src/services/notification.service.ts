@@ -52,7 +52,7 @@ function normalizeBaseUrl(
 async function request<T>(
   path: string,
   options: RequestOptions,
-  method: 'GET' | 'PATCH' = 'GET',
+  method: 'GET' | 'PATCH' | 'DELETE' = 'GET',
 ): Promise<T> {
   const response = await fetch(
     `${normalizeBaseUrl(options.apiBaseUrl)}${path}`,
@@ -154,4 +154,8 @@ export function markAllNotificationsRead(
     options,
     'PATCH',
   );
+}
+
+export function removeNotification(options: RequestOptions, id?: string): Promise<{message: string; deletedCount: number}> {
+  return request(id ? `/notifications/${encodeURIComponent(id)}` : '/notifications/all', options, 'DELETE');
 }

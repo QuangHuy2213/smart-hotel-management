@@ -2297,3 +2297,39 @@ body:has(.voy-customer-page) .guest-site-footer-bottom {
   border-color: #d4e6eb;
   color: #728b99;
 }
+/* Readable typography: light surfaces and the dark authentication panel. */
+body .guest-auth-story > p,
+body .guest-auth-story .guest-auth-story-benefits small,
+body .guest-auth-story .guest-auth-story-note small {
+  color: #e0edf3 !important;
+  opacity: 1 !important;
+}
+body .guest-auth-story .guest-auth-story-benefits b,
+body .guest-auth-story .guest-auth-story-note strong {
+  color: #fff !important;
+}
+body .guest-auth-story .guest-auth-story-benefits article {
+  background: rgba(9, 43, 58, .82);
+  border: 1px solid rgba(219, 238, 244, .24);
+}
+body :is(.guest-auth-intro, .guest-auth-info p, .guest-auth-info small,
+  .guest-auth-form label, .guest-auth-bottom, .guest-auth-fineprint, .guest-auth-footer) {
+  color: #344c5d !important;
+  opacity: 1;
+}
+body .guest-auth-form input::placeholder { color: #526574 !important; opacity: 1; }
+body .guest-auth-form-panel input { color: #163748; }
+body .guest-auth-bottom a, body .guest-auth-label-row > a { color: #006c65 !important; }
+body .admin-layout :is(.biz-muted, .biz-note, .biz-table td small, .biz-filters label,
+  .business-hero p, .pms-highlight-detail) { color: #405767; opacity: 1; }
+body .voy-customer-page :is(.gx-note, .voy-guide-strip p) { color: #405767; }
+body .voy-users-page .biz-table td { padding: 12px 16px; vertical-align: middle; }
+body .voy-users-page .biz-table th { color: #284b58; background: #e7f1f2; font-weight: 700; }
+body .voy-users-page .biz-table tbody tr:hover { background: #f5faf9; }
+body .voy-users-page .biz-table td strong { display: block; font-weight: 700; color: #143a49; }
+body .voy-users-page .biz-table td small { color: #455d69; }
+body .voy-users-page .voy-user-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+body .voy-users-page .voy-user-actions button { white-space: nowrap; padding: 7px 10px; min-height: 34px; font-size: 12px; }
+body .voy-users-page .biz-badge--green { color: #166343; background: #e0f3e9; }
+body .voy-users-page .biz-badge--red { color: #9b2929; background: #fce7e7; }
+body .voy-users-page .biz-badge--amber { color: #805414; background: #fff2d6; }

@@ -9,6 +9,7 @@ import { confirmPopup, notifyPopup, PopupDialog } from '../components/RealtimeTo
 import {
   createVoucher,
   disableVoucher,
+  deleteVoucher,
   listVouchers,
   updateVoucher,
   voucherDateInput,
@@ -161,6 +162,17 @@ export default function HotelVouchersPage() {
     } finally {
       setBusy(false);
     }
+  }
+  async function remove(row: HotelVoucher) {
+    if (busy || !(await confirmPopup(`Xóa mã ${row.code}? Chỉ mã chưa liên kết đặt phòng hoặc đổi điểm mới được xóa.`, { confirmLabel: 'Xóa' }))) return;
+    setBusy(true);
+    try {
+      const result = await deleteVoucher(row.id);
+      notifyPopup(result.message, { kind: 'success' });
+      setReload(v => v + 1);
+    } catch (error) {
+      notifyPopup(getAdminApiError(error), { kind: 'error' });
+    } finally { setBusy(false); }
   }
   async function copy(code: string) {
     try {
@@ -492,8 +504,9 @@ export default function HotelVouchersPage() {
                       disabled={busy || !row.isActive}
                       onClick={() => void pause(row)}
                     >
-                      Tạm ngưng
-                    </button>
+                       Tạm ngưng
+                     </button>
+                     <button type="button" className="hv-danger" disabled={busy || row.usedCount > 0 || row.reservedCount > 0} onClick={() => void remove(row)}>Xóa</button>
                   </footer>
                 )}
               </article>

@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Param,
   ParseUUIDPipe,
@@ -11,9 +12,6 @@ import {
 } from "@nestjs/common";
 import { Type } from "class-transformer";
 import {
-  ArrayMaxSize,
-  ArrayMinSize,
-  IsArray,
   IsBoolean,
   IsEnum,
   IsISO8601,
@@ -28,7 +26,6 @@ import {
   Min,
   MinLength,
   ValidateIf,
-  ValidateNested,
 } from "class-validator";
 import { CurrentUser } from "../auth/decorators/current-user.decorator.js";
 import { Roles } from "../auth/decorators/roles.decorator.js";
@@ -70,11 +67,6 @@ export class CreateRoomTaskDto {
   @IsOptional() @IsISO8601({ strict: true }) dueAt?: string | null;
 }
 
-export class TaskChecklistDto {
-  @IsString() @MaxLength(50) key!: string;
-  @IsBoolean() done!: boolean;
-}
-
 export class UpdateRoomTaskDto {
   @IsInt() @Min(0) revision!: number;
   @ValidateIf((_object, value) => value !== undefined)
@@ -92,19 +84,13 @@ export class UpdateRoomTaskDto {
   priority?: RoomTaskPriority;
   @IsOptional() @IsUUID("4") assigneeId?: string | null;
   @IsOptional() @IsISO8601({ strict: true }) dueAt?: string | null;
-  @ValidateIf((_object, value) => value !== undefined)
-  @IsArray()
-  @ArrayMinSize(1)
-  @ArrayMaxSize(20)
-  @ValidateNested({ each: true })
-  @Type(() => TaskChecklistDto)
-  checklist?: TaskChecklistDto[];
+
 }
 
 export class RoomTaskActionDto {
   @IsInt() @Min(0) revision!: number;
-  @IsIn(["START", "SUBMIT", "APPROVE", "REOPEN", "CANCEL"])
-  action!: "START" | "SUBMIT" | "APPROVE" | "REOPEN" | "CANCEL";
+  @IsIn(["START", "COMPLETE", "CANCEL"])
+  action!: "START" | "COMPLETE" | "CANCEL";
   @IsOptional() @IsString() @MaxLength(1000) note?: string;
 }
 
@@ -140,6 +126,11 @@ export class RoomOperationsController {
     @Body() dto: UpdateRoomTaskDto,
   ) {
     return this.service.update(actor, id, dto);
+  }
+  @Delete(":id")
+  remove(@CurrentUser() actor: AuthenticatedUser,
+    @Param("id", new ParseUUIDPipe({ version: "4" })) id: string) {
+    return this.service.remove(actor, id);
   }
   @Post(":id/actions")
   action(

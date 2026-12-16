@@ -9,6 +9,7 @@ import { notifyPopup, PopupDialog } from '../components/RealtimeToast';
 import { getAdminApiError } from '../admin/services/admin.service';
 import {
   changeManagedUserStatus,
+  changeManagedUserRole,
   getManagedUsers,
   type AccountRole,
   type AccountStatus,
@@ -20,6 +21,7 @@ const labels: Record<AccountStatus, string> = {
   INACTIVE: 'Ngừng hoạt động',
   BANNED: 'Đã khóa',
 };
+const roleLabels: Record<AccountRole, string> = { CUSTOMER: 'Khách hàng', STAFF: 'Nhân viên', ADMIN: 'Quản trị viên' };
 export default function UserManagementPage() {
   const actor = useAuthStore((s) => s.user);
   const [page, setPage] = useState(1),
@@ -36,6 +38,8 @@ export default function UserManagementPage() {
     [target, setTarget] = useState<ManagedUser | null>(null);
   const [status, setStatus] = useState<AccountStatus>('BANNED'),
     [reason, setReason] = useState('');
+  const [mode, setMode] = useState<'status' | 'role'>('status');
+  const [role, setRole] = useState<'CUSTOMER' | 'STAFF'>('STAFF');
   const lock = useRef(false);
   useEffect(() => {
     const controller = new AbortController();
@@ -68,7 +72,7 @@ export default function UserManagementPage() {
     lock.current = true;
     setBusy(true);
     try {
-      const result = await changeManagedUserStatus(target.id, status, reason.trim());
+      const result = mode === 'role' ? await changeManagedUserRole(target.id, role, reason.trim()) : await changeManagedUserStatus(target.id, status, reason.trim());
       notifyPopup(result.message, { kind: 'success' });
       setTarget(null);
       setReload((v) => v + 1);
@@ -80,9 +84,9 @@ export default function UserManagementPage() {
     }
   }
   return (
-    <main className="biz-page">
+    <main className="biz-page voy-users-page">
       <BusinessHeading
-        eyebrow="VOYNESTA · ADMIN"
+        eyebrow="QUẢN LÝ NỀN TẢNG"
         title="Tài khoản người dùng"
         description="Tìm tài khoản, theo dõi trạng thái và quản lý quyền truy cập nền tảng."
       >
@@ -160,7 +164,7 @@ export default function UserManagementPage() {
                   <th>Người dùng</th>
                   <th>Vai trò</th>
                   <th>Trạng thái</th>
-                  <th>Email</th>
+                  <th>Xác thực email</th>
                   <th>Hoạt động</th>
                   <th>Thao tác</th>
                 </tr>
@@ -174,7 +178,7 @@ export default function UserManagementPage() {
                       <small>{user.phone || 'Chưa có điện thoại'}</small>
                     </td>
                     <td>
-                      <span className="biz-badge">{user.role}</span>
+                      <span className="biz-badge">{roleLabels[user.role]}</span>
                     </td>
                     <td>
                       <span
@@ -187,23 +191,31 @@ export default function UserManagementPage() {
                     <td>
                       <small>Đăng nhập: {businessTime(user.lastLoginAt)}</small>
                       <small>
-                        {user._count.bookings} booking · {user._count.partnerMemberships}{' '}
-                        membership
+                        {user._count.bookings} đặt phòng · {user._count.partnerMemberships}{' '}
+                        đối tác
                       </small>
                     </td>
                     <td>
                       {user.id === actor?.id ? (
                         <span className="biz-badge">Tài khoản của bạn</span>
                       ) : (
+                        <div className="biz-actions voy-user-actions">
+                        {user.role !== 'ADMIN' && <button type="button" onClick={() => {
+                          setMode('role'); setRole(user.role === 'STAFF' ? 'CUSTOMER' : 'STAFF');
+                          setReason(''); setTarget(user);
+                        }}>Đổi vai trò</button>}
                         <button
+                          className={user.status === 'ACTIVE' ? 'biz-danger' : ''}
                           onClick={() => {
+                            setMode('status');
                             setTarget(user);
                             setReason('');
                             setStatus(user.status === 'ACTIVE' ? 'BANNED' : 'ACTIVE');
                           }}
                         >
-                          Đổi trạng thái
+                          {user.status === 'ACTIVE' ? 'Khóa tài khoản' : 'Mở khóa'}
                         </button>
+                        </div>
                       )}
                     </td>
                   </tr>
@@ -220,7 +232,7 @@ export default function UserManagementPage() {
       </section>
       {target && (
         <PopupDialog
-          title="Cập nhật trạng thái tài khoản"
+          title={mode === "role" ? "Đổi vai trò tài khoản" : "Cập nhật trạng thái tài khoản"}
           busy={busy}
           onClose={() => setTarget(null)}
         >
@@ -229,7 +241,13 @@ export default function UserManagementPage() {
               <p>
                 {target.fullName} · {target.email}
               </p>
-              <label>
+              {mode === 'role' ? <label>
+                Vai trò mới
+                <select value={role} disabled={busy} onChange={(e) => setRole(e.target.value as 'CUSTOMER' | 'STAFF')}>
+                  <option value="CUSTOMER">Khách hàng</option>
+                  <option value="STAFF">Nhân viên khách sạn</option>
+                </select>
+              </label> : <label>
                 Trạng thái mới
                 <select
                   value={status}
@@ -242,7 +260,8 @@ export default function UserManagementPage() {
                     </option>
                   ))}
                 </select>
-              </label>
+              </label>}
+              {mode === 'role' && <p className="biz-note">{role === 'CUSTOMER' ? 'Các quyền thành viên và phân công khách sạn cũ sẽ bị thu hồi.' : 'Sau khi đổi vai trò, vào Giám sát nhân sự để phân công khách sạn.'}</p>}
               <label>
                 Lý do
                 <textarea

@@ -22,6 +22,7 @@ import type { HotelSummary, PaginationMeta } from '../types/hotel.types';
 import './HomePage.css';
 import './DestinationHome.css';
 import './HomeTripDate.css';
+import '../styles/hotel-cards.css';
 
 /* ==================== TYPES ==================== */
 
@@ -42,7 +43,7 @@ interface UrlState {
   page: number;
 }
 
-const PAGE_SIZE = 4;
+const PAGE_SIZE = 8;
 
 const INITIAL_FILTERS: HotelFilters = {
   search: '',
@@ -759,6 +760,14 @@ export function HomePage() {
     navigate(`/explore?${params}`);
   }
 
+  function exploreResultsLink(): string {
+    const params = tripParams();
+    if (appliedFilters.provinceCode) params.set('provinceCode', appliedFilters.provinceCode);
+    if (appliedFilters.search) params.set('search', appliedFilters.search);
+    if (appliedFilters.starRating !== '') params.set('starRating', String(appliedFilters.starRating));
+    return `/explore?${params}`;
+  }
+
   function hotelLink(hotel: HotelSummary): string {
     return `/hotels/${encodeURIComponent(hotel.slug)}?${tripParams()}#availability-search`;
   }
@@ -908,14 +917,17 @@ export function HomePage() {
           </section>
         )}
 
-        <section id="hotel-results" className="sh-shell sh-section"
+        <section id="hotel-results" className="sh-shell sh-section voy-hotel-results"
           aria-labelledby="hotels-heading">
           <div className="sh-section-heading">
             <div><span className="sh-eyebrow"><HomeIcon name="building" /> NƠI Ở CHO HÀNH TRÌNH CỦA BẠN</span>
-              <h2 id="hotels-heading">{hasActiveFilters ? 'Kết quả theo lựa chọn của bạn' : 'Khách Sạn Nổi Bật Dành Cho Bạn'}</h2>
+              <h2 id="hotels-heading">{hasActiveFilters ? 'Kết quả theo lựa chọn của bạn' : 'Khách sạn nổi bật dành cho bạn'}</h2>
               <p>{isLoading ? 'Đang tải những lựa chọn mới…' : `${meta.total.toLocaleString('vi-VN')} khách sạn trong kết quả hiện tại.`}</p>
             </div>
             <div className="sh-list-actions">
+              <Link to={exploreResultsLink()} className="voy-sort-link" title="Sắp xếp theo giá, đánh giá và tìm phòng theo ngày">
+                <HomeIcon name="filter" /> Lọc &amp; sắp xếp
+              </Link>
               <Link to="/recommendations" className="sh-text-link">Gợi ý cho tôi <HomeIcon name="arrow" /></Link>
               <div className="sh-view-switch" aria-label="Cách hiển thị khách sạn">
                 <button type="button" aria-label="Hiển thị dạng lưới"
@@ -925,6 +937,7 @@ export function HomePage() {
               </div>
             </div>
           </div>
+          <p className="voy-catalog-note">Ảnh, giá và phòng minh họa phục vụ đồ án; không nhận đặt phòng thật.</p>
           <div className="sh-hotel-tabs" aria-label="Chọn nhanh hạng khách sạn">
             <button type="button" aria-pressed={!hasActiveFilters} onClick={resetFilters}>Tất cả nơi ở</button>
             {[5, 4].map((rating) => <button type="button" key={rating}
@@ -972,7 +985,7 @@ export function HomePage() {
 
           {isLoading ? (
             <div className="sh-hotel-grid" role="status" aria-label="Đang tải khách sạn">
-              {[1, 2, 3, 4].map((value) => <div key={value} className="sh-skeleton"><div /><span /><span /><span /></div>)}
+              {Array.from({ length: PAGE_SIZE }, (_, i) => i + 1).map((value) => <div key={value} className="sh-skeleton"><div /><span /><span /><span /></div>)}
             </div>
           ) : error ? (
             <div className="sh-empty"><HomeIcon name="building" /><h3>Chưa tải được khách sạn</h3>
@@ -994,23 +1007,28 @@ export function HomePage() {
                         alt={hotel.thumbnail.altText || hotel.name} loading="lazy"
                         onError={(event) => { event.currentTarget.style.opacity = '0'; }} />}
                     </Link>
-                    <span className="sh-hotel-ribbon">{hotel.starRating ? `${hotel.starRating} sao · Khách sạn` : 'Khám phá nơi ở'}</span>
                     <FavoriteButton hotelId={hotel.id} />
                     {hotel.reviewCount > 0 && <span className="sh-rating"><strong>{Number(hotel.averageRating).toFixed(1)}</strong>
                       <span>{hotel.reviewCount.toLocaleString('vi-VN')} đánh giá</span></span>}
                   </div>
                   <div className="sh-hotel-body">
-                    <span className="sh-hotel-stars">{hotel.starRating > 0 ? '★'.repeat(Math.min(5, hotel.starRating)) : 'Khách sạn'}</span>
-                    <h3><Link to={hotelLink(hotel)}>{hotel.name}</Link></h3>
-                    <p className="sh-hotel-location"><HomeIcon name="pin" />{hotel.district?.name || hotel.province.name}</p>
-                    <p className="sh-hotel-description">{hotel.description || hotel.addressLine}</p>
-                    <div className="sh-hotel-tags"><span>{hotel.province.name}</span>
-                      {hotel.reviewCount > 0 && <span>{Number(hotel.averageRating).toFixed(1)} / 5 · {hotel.reviewCount} đánh giá</span>}</div>
-                    <div className="sh-hotel-price">
-                      <div><small>Giá phòng từ</small><strong>{formatCurrency(hotel.startingPrice)}</strong><small>/ phòng / đêm</small></div>
-                      <Link to={hotelLink(hotel)} className="sh-button sh-button--dark">Xem phòng</Link>
+                    <div className="voy-card-meta">
+                      <span className="sh-hotel-stars" aria-label={hotel.starRating > 0 ? `${hotel.starRating} sao` : 'Khách sạn'}>
+                        {hotel.starRating > 0 ? '★'.repeat(Math.min(5, hotel.starRating)) : 'Khách sạn'}
+                      </span>
                     </div>
-                    <CompareHotelButton hotel={hotel} />
+                    <h3><Link to={hotelLink(hotel)} title={hotel.name}>{hotel.name}</Link></h3>
+                    <p className="sh-hotel-location"><HomeIcon name="pin" />
+                      <span>{[hotel.district?.name, hotel.province.name].filter(Boolean).join(', ')}</span>
+                    </p>
+                    <p className="sh-hotel-description">{hotel.description || hotel.addressLine}</p>
+                    <div className="sh-hotel-price">
+                      <div><small>Giá từ / phòng / đêm</small><strong>{formatCurrency(hotel.startingPrice)}</strong></div>
+                    </div>
+                    <div className="voy-card-actions">
+                      <Link to={hotelLink(hotel)} className="sh-button sh-button--dark">Xem phòng</Link>
+                      <div className="voy-card-compare"><CompareHotelButton hotel={hotel} /></div>
+                    </div>
                   </div>
                 </article>
               ))}
@@ -1025,6 +1043,9 @@ export function HomePage() {
               <button type="button" disabled={page >= meta.totalPages} onClick={() => changePage(page + 1)}>Sau →</button>
             </nav>
           )}
+          <div className="voy-results-more">
+            <Link to={exploreResultsLink()} className="sh-button sh-button--teal">Xem tất cả khách sạn &amp; tìm phòng <HomeIcon name="arrow" /></Link>
+          </div>
           <p className="sh-footnote">Giá cơ bản tham khảo. Chọn ngày và phòng để xem tình trạng trống, điều kiện và tổng tiền.</p>
         </section>
 
@@ -1090,8 +1111,8 @@ export function HomePage() {
           <div><h3>Dành cho khách hàng</h3><Link to="/explore">Tìm khách sạn & bản đồ</Link>
             <Link to="/my-bookings">Đơn đặt phòng của tôi</Link><Link to="/my-rewards">Điểm thưởng & ưu đãi</Link>
             <Link to="/my-support">Hỗ trợ chuyến đi</Link></div>
-          <div><h3>Dành cho đối tác</h3><Link to="/partner-application">Đăng ký hợp tác</Link>
-            <Link to="/partner">Cổng quản lý khách sạn</Link><Link to="/team-invitations">Lời mời tham gia khách sạn</Link>
+          <div><h3>Dành cho đối tác</h3>
+            <Link to="/partner">Cổng quản lý khách sạn</Link>
             <button type="button" onClick={() => setInfoOpen('booking')}>Điều kiện đặt & hủy phòng</button></div>
           <div><h3>Thanh toán & trải nghiệm</h3><div className="sh-payment-tags"><span>VNPay</span><span>Tiền mặt tại khách sạn</span></div>
             <p>Kiểm tra phương thức và điều kiện thanh toán khi đặt phòng.</p>

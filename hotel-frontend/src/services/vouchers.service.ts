@@ -138,3 +138,7 @@ export async function getHotelOffers(hotelId: string, page = 1, signal?: AbortSi
     })
   ).data;
 }
+export async function deleteVoucher(id: string) {
+  assertStaffAccess();
+  return (await http.delete<{ message: string }>(`/vouchers/${encodeURIComponent(id)}/permanent`)).data;
+}

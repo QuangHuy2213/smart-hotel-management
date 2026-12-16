@@ -66,7 +66,6 @@ const LoyaltyPage = lazy(() => import('./pages/LoyaltyPage'));
 const LoyaltyProgramPage = lazy(() => import('./pages/LoyaltyProgramPage'));
 const UserManagementPage = lazy(() => import('./pages/UserManagementPage'));
 const TeamPage = lazy(() => import('./pages/TeamPage'));
-const TeamInvitationsPage = lazy(() => import('./pages/TeamInvitationsPage'));
 const QualityPage = lazy(() => import('./pages/QualityPage'));
 const AuditPage = lazy(() => import('./pages/AuditPage'));
 const AccountSecurityPage = lazy(() => import('./pages/AccountSecurityPage'));
@@ -213,14 +212,7 @@ function App() {
             }
           />
 
-          <Route
-            path="/team-invitations"
-            element={
-              <ProtectedRoute allowedRoles={['CUSTOMER', 'STAFF']}>
-                <TeamInvitationsPage />
-              </ProtectedRoute>
-            }
-          />
+
 
           <Route
             path="/account"
@@ -321,7 +313,7 @@ function App() {
           <Route
             path="/partner-application"
             element={
-              <ProtectedRoute allowedRoles={['CUSTOMER', 'STAFF']}>
+              <ProtectedRoute allowedRoles={['STAFF']}>
                 <PartnerApplicationPage />
               </ProtectedRoute>
             }

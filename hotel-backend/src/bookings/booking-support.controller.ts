@@ -12,6 +12,7 @@ import {
 import { Transform, Type } from 'class-transformer';
 import {
   IsEnum,
+  IsIn,
   IsInt,
   IsOptional,
   IsString,
@@ -49,6 +50,7 @@ export class CreateBookingSupportDto {
 export class QueryBookingSupportDto {
   @IsOptional() @IsUUID('4') bookingId?: string;
   @IsOptional() @IsEnum(SupportState) state?: SupportState;
+  @IsOptional() @IsIn(['ACTIVE', 'HISTORY']) view?: 'ACTIVE' | 'HISTORY';
   @IsOptional() @IsEnum(SupportCategory) category?: SupportCategory;
   @IsOptional() @IsEnum(SupportPriority) priority?: SupportPriority;
   @IsOptional() @Transform(trim) @IsString() @MaxLength(80) search?: string;

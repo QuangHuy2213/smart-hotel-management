@@ -317,20 +317,14 @@ function PartnerView() {
         <PopupDialog title={`Hồ sơ đối tác · ${detail.name}`} busy={working}
           onClose={() => setSelected('')}>
         <section className="partner-detail voy-partner-detail">
-          <header className="finance-heading">
-            <h2>{detail.name}</h2>
-            <button disabled={working} onClick={() => setSelected('')}>
-              Đóng
-            </button>
-          </header>
+          <div className="partner-profile-summary">
+            <div><strong>{detail.code}</strong><span>{PARTNER_LABELS[detail.status]}</span></div>
+            <div><small>Hoa hồng hiện tại</small><strong>{detail.commissionRate}%</strong></div>
+            <div><small>Thành viên</small><strong>{detail.members.length}</strong></div>
+            <div><small>Khách sạn</small><strong>{detail.hotels.length}</strong></div>
+          </div>
+          <h3>Thông tin liên hệ và pháp lý</h3>
           <div className="partner-info">
-            <p>
-              Mã đối tác: <strong>{detail.code}</strong>
-            </p>
-            <p>
-              Trạng thái:{' '}
-              <strong>{PARTNER_LABELS[detail.status]}</strong>
-            </p>
             <p>Tên pháp lý: {detail.legalName || '—'}</p>
             <p>Mã số thuế: {detail.taxCode || '—'}</p>
             <p>Email: {detail.email}</p>
@@ -341,7 +335,6 @@ function PartnerView() {
               Điện thoại đại diện: {detail.representativePhone || '—'}
             </p>
             <p>Người duyệt: {detail.approvedBy?.fullName || '—'}</p>
-            <p>Hoa hồng hiện tại: {detail.commissionRate}%</p>
           </div>
           {license && (
             <a href={license} target="_blank" rel="noreferrer">
@@ -354,6 +347,7 @@ function PartnerView() {
             </p>
           )}
 
+          <h3>Thiết lập hợp tác</h3>
           {['PENDING', 'APPROVED', 'SUSPENDED'].includes(
             detail.status,
           ) && (
@@ -390,6 +384,8 @@ function PartnerView() {
           )}
 
           {['PENDING', 'APPROVED'].includes(detail.status) && (
+            <details className="partner-decision">
+              <summary>{detail.status === 'PENDING' ? 'Từ chối hồ sơ' : 'Tạm ngưng hợp tác'}</summary>
             <div className="finance-filters">
               <label>
                 Lý do từ chối / tạm ngưng
@@ -412,6 +408,7 @@ function PartnerView() {
                 {detail.status === 'PENDING' ? 'Từ chối' : 'Tạm ngưng'}
               </button>
             </div>
+            </details>
           )}
 
           {detail.status === 'SUSPENDED' && (
@@ -427,11 +424,9 @@ function PartnerView() {
           <ul className="partner-items">
             {detail.members.map((member) => (
               <li key={member.id}>
-                {member.user.fullName} · {member.user.email} ·{' '}
-                {member.user.role} · {member.user.status} ·{' '}
-                {member.isActive
-                  ? 'Quyền thành viên hoạt động'
-                  : 'Quyền thành viên đã thu hồi'}
+                <div><strong>{member.user.fullName}</strong><small>{member.user.email}</small></div>
+                <span>{({CUSTOMER:'Khách hàng', STAFF:'Nhân viên', ADMIN:'Quản trị viên'} as Record<string,string>)[member.user.role] ?? member.user.role}</span>
+                <span>{member.isActive ? 'Đang có quyền' : 'Đã thu hồi'} · {({ACTIVE:'Hoạt động', BLOCKED:'Đã khóa', INACTIVE:'Ngừng hoạt động', SUSPENDED:'Tạm ngưng'} as Record<string,string>)[member.user.status] ?? member.user.status}</span>
               </li>
             ))}
           </ul>
@@ -439,7 +434,7 @@ function PartnerView() {
           <ul className="partner-items">
             {detail.hotels.map((hotel) => (
               <li key={hotel.id}>
-                {hotel.name} · {hotel.status}
+                <strong>{hotel.name}</strong><span>{({ACTIVE:'Hoạt động', PUBLISHED:'Đã công khai', DRAFT:'Bản nháp', PENDING:'Chờ duyệt', INACTIVE:'Ngừng hoạt động', SUSPENDED:'Tạm ngưng', APPROVED:'Đã duyệt', REJECTED:'Từ chối'} as Record<string,string>)[hotel.status] ?? hotel.status}</span>
               </li>
             ))}
           </ul>

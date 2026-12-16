@@ -173,9 +173,6 @@ export function LoginPage() {
     
     <p className="guest-auth-bottom">Chưa có tài khoản? <Link to="/register"
       state={{ from: navigationState?.from }}>Đăng ký tài khoản mới</Link></p>
-    <p className="guest-auth-bottom">
-      <Link to="/partner-application">Đăng ký hợp tác khách sạn ↗</Link>
-    </p>
     <p className="guest-auth-fineprint">Khách hàng · Nhân viên khách sạn · Quản trị nền tảng
       <br />Quyền sử dụng được xác định theo tài khoản đã xác thực.</p>
   </AuthLayout>;

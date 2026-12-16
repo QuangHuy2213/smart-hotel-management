@@ -274,3 +274,5 @@
     max-height: min(65vh, 440px);
   }
 }
+
+.hn-item-row{display:flex;align-items:center;min-width:0;border-bottom:1px solid #e0e8ee}.hn-item-row .hotel-notification__item{flex:1;min-width:0;width:auto;border-bottom:0}.hotel-notification .hn-delete{color:#b42318}.hn-delete-one{flex:none;background:#fff;border:1px solid #e8b4ae;border-radius:6px;padding:6px;margin:6px;font-size:12px;cursor:pointer}

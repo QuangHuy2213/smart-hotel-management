@@ -49,7 +49,7 @@ export default function ServiceRequestsPage() {
   const [catalog, setCatalog] = useState<ServiceCatalog | null>(null);
   const [catalogLoading, setCatalogLoading] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [state, setState] = useState<ServiceState | ''>('');
+  const [state, setState] = useState<ServiceState | 'ACTIVE' | 'HISTORY' | ''>(() => staff && !bookingId ? 'ACTIVE' : '');
   const [page, setPage] = useState(1);
   const [reload, setReload] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -93,7 +93,9 @@ export default function ServiceRequestsPage() {
     const controller = new AbortController();
     setLoading(true);
     void getServiceRequests(
-      { page, bookingId: bookingId || undefined, state: state || undefined },
+      { page, bookingId: bookingId || undefined,
+        state: state !== 'ACTIVE' && state !== 'HISTORY' ? state || undefined : undefined,
+        view: state === 'ACTIVE' || state === 'HISTORY' ? state : undefined },
       controller.signal,
     )
       .then((value) => {
@@ -201,9 +203,8 @@ export default function ServiceRequestsPage() {
   const selectedDetail = admin && detailId ? response?.data.find(row => row.id === detailId) : undefined;
   function renderDetails(row: ServiceRequest) {
     return <>
-                <p className="gx-note">
-                  {row.quantity} {row.unit} × {money(row.unitPrice)} · Yêu cầu lúc{' '}
-                  {time(row.createdAt)}
+                <p className="gx-note gx-request-meta">
+                  {row.quantity} {row.unit} × {money(row.unitPrice)} · {time(row.createdAt)}
                 </p>
                 {row.note && (
                   <p className="gx-note">
@@ -381,18 +382,20 @@ export default function ServiceRequestsPage() {
       )}
       <section className="gx-section">
         <div className="gx-section-heading">
-          <h2>{customer ? 'Yêu cầu của bạn' : 'Danh sách cần xử lý'}</h2>
+          <h2>{customer ? 'Yêu cầu của bạn' : 'Danh sách yêu cầu'}</h2>
           <label className="gx-field">
             Trạng thái
             <select
               value={state}
               disabled={busy}
               onChange={(e) => {
-                setState(e.target.value as ServiceState | '');
+                setState(e.target.value as ServiceState | 'ACTIVE' | 'HISTORY' | '');
                 setPage(1);
               }}
             >
               <option value="">Tất cả trạng thái</option>
+              <option value="ACTIVE">Đang cần xử lý</option>
+              <option value="HISTORY">Lịch sử đã xử lý</option>
               {Object.entries(SERVICE_LABELS).map(([key, label]) => (
                 <option key={key} value={key}>
                   {label}
@@ -420,13 +423,13 @@ export default function ServiceRequestsPage() {
         ) : (
           <div className="gx-list">
             {response.data.map((row) => (
-              <article className="gx-card" key={row.id}>
+              <article className="gx-card gx-request-card" key={row.id}>
                 <header className="gx-card-heading">
                   <div>
+                    <div className="gx-request-title"><h2>{row.productName}</h2>
                     <span className={`gx-badge gx-badge--${row.state.toLowerCase()}`}>
                       {SERVICE_LABELS[row.state]}
-                    </span>
-                    <h2>{row.productName}</h2>
+                    </span></div>
                     <p>
                       {row.booking.hotel.name} · {row.booking.code}
                       {!customer ? ` · ${row.booking.guestName}` : ''}

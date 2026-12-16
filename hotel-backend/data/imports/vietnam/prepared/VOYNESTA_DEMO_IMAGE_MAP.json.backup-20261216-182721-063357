@@ -1,0 +1,3931 @@
+{
+  "data_type": "VOYNESTA_HOTEL_DEMO_IMAGE_MAPPING",
+  "warning": "ALL PHOTOS HERE ARE ILLUSTRATIONS, NOT VERIFIED IMAGES OF REAL NAMED HOTELS. KEEP DRAFT AND LABEL DEMO.",
+  "license": "https://www.pexels.com/license/",
+  "hotel_count": 120,
+  "unique_photo_count": 20,
+  "records": [
+    {
+      "osm_key": "node/13504233437",
+      "city_key": "hcm",
+      "name": "CHOWA HOME by DNM Hospitality",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của CHOWA HOME by DNM Hospitality"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186822.jpg",
+          "source_url": "https://www.pexels.com/photo/6186822/",
+          "license": "Pexels License",
+          "photo_id": 6186822,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của CHOWA HOME by DNM Hospitality"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của CHOWA HOME by DNM Hospitality"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/39598474",
+      "city_key": "hcm",
+      "name": "Khách sạn Rex Sài Gòn",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Rex Sài Gòn"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Rex Sài Gòn"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Rex Sài Gòn"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/10562292708",
+      "city_key": "hcm",
+      "name": "LEHA Saigon Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130048.jpg",
+          "source_url": "https://www.pexels.com/photo/6130048/",
+          "license": "Pexels License",
+          "photo_id": 6130048,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của LEHA Saigon Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của LEHA Saigon Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của LEHA Saigon Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4214941891",
+      "city_key": "hcm",
+      "name": "Khách Sạn Sunrise Central",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Sunrise Central"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Sunrise Central"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Sunrise Central"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/741084351",
+      "city_key": "hcm",
+      "name": "Hilton Saigon",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Saigon"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186822.jpg",
+          "source_url": "https://www.pexels.com/photo/6186822/",
+          "license": "Pexels License",
+          "photo_id": 6186822,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Saigon"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Saigon"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/493567433",
+      "city_key": "hcm",
+      "name": "Hotel L'Odeon",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel L'Odeon"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel L'Odeon"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel L'Odeon"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/440707744",
+      "city_key": "hcm",
+      "name": "Saigon Hanoi Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Saigon Hanoi Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Saigon Hanoi Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Saigon Hanoi Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/264548275",
+      "city_key": "hcm",
+      "name": "Victory Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Victory Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Victory Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Victory Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/14089176592",
+      "city_key": "hcm",
+      "name": "Babylon Garden Serviced Apartment",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Babylon Garden Serviced Apartment"
+        },
+        {
+          "url": "/demo-hotels/pexels-4455836.jpg",
+          "source_url": "https://www.pexels.com/photo/4455836/",
+          "license": "Pexels License",
+          "photo_id": 4455836,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Babylon Garden Serviced Apartment"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Babylon Garden Serviced Apartment"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/8363996572",
+      "city_key": "hcm",
+      "name": "Khách Sạn Hải Vân",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Hải Vân"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Hải Vân"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Hải Vân"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/289968621",
+      "city_key": "hcm",
+      "name": "Khách sạn Nikko Saigon",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Nikko Saigon"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Nikko Saigon"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Nikko Saigon"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/193142046",
+      "city_key": "hcm",
+      "name": "Khách Sạn Novotel Saigon Centre",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Novotel Saigon Centre"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Novotel Saigon Centre"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Novotel Saigon Centre"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1152739363",
+      "city_key": "hcm",
+      "name": "Acnos Grand Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Acnos Grand Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Acnos Grand Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Acnos Grand Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/13206822602",
+      "city_key": "hcm",
+      "name": "AN CHI HOTEL",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của AN CHI HOTEL"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của AN CHI HOTEL"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của AN CHI HOTEL"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/13504181620",
+      "city_key": "hcm",
+      "name": "DNM Hospitality",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của DNM Hospitality"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của DNM Hospitality"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của DNM Hospitality"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/13504330100",
+      "city_key": "hcm",
+      "name": "GO VILLA by DNM Hospitality",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của GO VILLA by DNM Hospitality"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của GO VILLA by DNM Hospitality"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của GO VILLA by DNM Hospitality"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12692795748",
+      "city_key": "hcm",
+      "name": "Hotel Indigo Saigon The City",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel Indigo Saigon The City"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel Indigo Saigon The City"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel Indigo Saigon The City"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4121579923",
+      "city_key": "hcm",
+      "name": "Khách Sạn Eden Garden 2",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Eden Garden 2"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Eden Garden 2"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Eden Garden 2"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4601742491",
+      "city_key": "hcm",
+      "name": "Khách Sạn Green Suites",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Green Suites"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Green Suites"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Green Suites"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4254655893",
+      "city_key": "hcm",
+      "name": "Khách Sạn Lê Duy",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Lê Duy"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Lê Duy"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách Sạn Lê Duy"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/37933051",
+      "city_key": "hanoi",
+      "name": "Hilton Hanoi Opera",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130048.jpg",
+          "source_url": "https://www.pexels.com/photo/6130048/",
+          "license": "Pexels License",
+          "photo_id": 6130048,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Hanoi Opera"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Hanoi Opera"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Hanoi Opera"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/321329256",
+      "city_key": "hanoi",
+      "name": "InterContinental Hanoi Westlake",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của InterContinental Hanoi Westlake"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của InterContinental Hanoi Westlake"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của InterContinental Hanoi Westlake"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12277048825",
+      "city_key": "hanoi",
+      "name": "InterContinental Hanoi Landmark72",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của InterContinental Hanoi Landmark72"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của InterContinental Hanoi Landmark72"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của InterContinental Hanoi Landmark72"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1235776391",
+      "city_key": "hanoi",
+      "name": "A25 Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130048.jpg",
+          "source_url": "https://www.pexels.com/photo/6130048/",
+          "license": "Pexels License",
+          "photo_id": 6130048,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của A25 Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của A25 Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của A25 Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1205265959",
+      "city_key": "hanoi",
+      "name": "A25 Hotel & Spa",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của A25 Hotel & Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-4455836.jpg",
+          "source_url": "https://www.pexels.com/photo/4455836/",
+          "license": "Pexels License",
+          "photo_id": 4455836,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của A25 Hotel & Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của A25 Hotel & Spa"
+        }
+      ]
+    },
+    {
+      "osm_key": "relation/21802493",
+      "city_key": "hanoi",
+      "name": "Capella Hanoi",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Capella Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Capella Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Capella Hanoi"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/704147259",
+      "city_key": "hanoi",
+      "name": "Conifer Boutique Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Conifer Boutique Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Conifer Boutique Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Conifer Boutique Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/1491593858",
+      "city_key": "hanoi",
+      "name": "Especen Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Especen Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Especen Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Especen Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/451544215",
+      "city_key": "hanoi",
+      "name": "Hilton Garden Inn Hanoi",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Garden Inn Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Garden Inn Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Garden Inn Hanoi"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/222427943",
+      "city_key": "hanoi",
+      "name": "Hotel de l'Opera Hanoi",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel de l'Opera Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel de l'Opera Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel de l'Opera Hanoi"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/710176318",
+      "city_key": "hanoi",
+      "name": "Khách sạn Cây Xoài",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Cây Xoài"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Cây Xoài"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Cây Xoài"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/196084599",
+      "city_key": "hanoi",
+      "name": "Khách sạn Fraser Suites Hà Nội",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Fraser Suites Hà Nội"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Fraser Suites Hà Nội"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Fraser Suites Hà Nội"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/9980248117",
+      "city_key": "hanoi",
+      "name": "Khách sạn Grand Plaza Hanoi",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Grand Plaza Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Grand Plaza Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Grand Plaza Hanoi"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1247039155",
+      "city_key": "hanoi",
+      "name": "Khách sạn Hà Nội Daewoo",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Hà Nội Daewoo"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Hà Nội Daewoo"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Hà Nội Daewoo"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1234036435",
+      "city_key": "hanoi",
+      "name": "Khách sạn Hồng Hà",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Hồng Hà"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Hồng Hà"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Hồng Hà"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1253517128",
+      "city_key": "hanoi",
+      "name": "Khách sạn Midori Boutique Hanoi",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Midori Boutique Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Midori Boutique Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Midori Boutique Hanoi"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1246805133",
+      "city_key": "hanoi",
+      "name": "Nesta Boutique Hotel Hanoi",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nesta Boutique Hotel Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nesta Boutique Hotel Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nesta Boutique Hotel Hanoi"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/10601668708",
+      "city_key": "hanoi",
+      "name": "Nhà Phố Hà Nội 437 Hồng Hà Sinsoledad",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nhà Phố Hà Nội 437 Hồng Hà Sinsoledad"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nhà Phố Hà Nội 437 Hồng Hà Sinsoledad"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nhà Phố Hà Nội 437 Hồng Hà Sinsoledad"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/200543135",
+      "city_key": "hanoi",
+      "name": "Pullman Hanoi",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130048.jpg",
+          "source_url": "https://www.pexels.com/photo/6130048/",
+          "license": "Pexels License",
+          "photo_id": 6130048,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Pullman Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186810.jpg",
+          "source_url": "https://www.pexels.com/photo/6186810/",
+          "license": "Pexels License",
+          "photo_id": 6186810,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Pullman Hanoi"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Pullman Hanoi"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/231049358",
+      "city_key": "hanoi",
+      "name": "The Hanoi Club Hotel & Residences",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của The Hanoi Club Hotel & Residences"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của The Hanoi Club Hotel & Residences"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của The Hanoi Club Hotel & Residences"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/693392824",
+      "city_key": "danang",
+      "name": "Four Points by Sheraton Danang",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Four Points by Sheraton Danang"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Four Points by Sheraton Danang"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Four Points by Sheraton Danang"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/164333086",
+      "city_key": "danang",
+      "name": "Hyatt Regency Danang Resort and Spa",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hyatt Regency Danang Resort and Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hyatt Regency Danang Resort and Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hyatt Regency Danang Resort and Spa"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/316236720",
+      "city_key": "danang",
+      "name": "Tru by Hilton Da Nang City Centre",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Tru by Hilton Da Nang City Centre"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Tru by Hilton Da Nang City Centre"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Tru by Hilton Da Nang City Centre"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1473534994",
+      "city_key": "danang",
+      "name": "Khách sạn Wyndham Soleil Đà Nẵng",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Wyndham Soleil Đà Nẵng"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Wyndham Soleil Đà Nẵng"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Wyndham Soleil Đà Nẵng"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/655921406",
+      "city_key": "danang",
+      "name": "Hilton Da Nang",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130048.jpg",
+          "source_url": "https://www.pexels.com/photo/6130048/",
+          "license": "Pexels License",
+          "photo_id": 6130048,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Da Nang"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Da Nang"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Da Nang"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1279557691",
+      "city_key": "danang",
+      "name": "Hilton Garden Inn Da Nang",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Garden Inn Da Nang"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Garden Inn Da Nang"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hilton Garden Inn Da Nang"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12171202636",
+      "city_key": "danang",
+      "name": "Sontra Sea Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sontra Sea Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sontra Sea Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sontra Sea Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/630836302",
+      "city_key": "danang",
+      "name": "Yarra Ocean Suites Danang",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Yarra Ocean Suites Danang"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Yarra Ocean Suites Danang"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Yarra Ocean Suites Danang"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/9243903065",
+      "city_key": "danang",
+      "name": "Aria Đà Nẵng",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Aria Đà Nẵng"
+        },
+        {
+          "url": "/demo-hotels/pexels-4455836.jpg",
+          "source_url": "https://www.pexels.com/photo/4455836/",
+          "license": "Pexels License",
+          "photo_id": 4455836,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Aria Đà Nẵng"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Aria Đà Nẵng"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4759000238",
+      "city_key": "danang",
+      "name": "Dan Oasis Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130048.jpg",
+          "source_url": "https://www.pexels.com/photo/6130048/",
+          "license": "Pexels License",
+          "photo_id": 6130048,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Dan Oasis Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Dan Oasis Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Dan Oasis Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/485212452",
+      "city_key": "danang",
+      "name": "Furama Resort",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Furama Resort"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Furama Resort"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Furama Resort"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/486214075",
+      "city_key": "danang",
+      "name": "Furama Villas",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Furama Villas"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Furama Villas"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Furama Villas"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1314768595",
+      "city_key": "danang",
+      "name": "Golden Lotus Grand",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Golden Lotus Grand"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Golden Lotus Grand"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Golden Lotus Grand"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12830575034",
+      "city_key": "danang",
+      "name": "Alani Da Nang Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Alani Da Nang Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Alani Da Nang Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Alani Da Nang Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12121684001",
+      "city_key": "danang",
+      "name": "Alibaba",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Alibaba"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186822.jpg",
+          "source_url": "https://www.pexels.com/photo/6186822/",
+          "license": "Pexels License",
+          "photo_id": 6186822,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Alibaba"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Alibaba"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/13020264601",
+      "city_key": "danang",
+      "name": "Avenis",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Avenis"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Avenis"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Avenis"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12410940702",
+      "city_key": "danang",
+      "name": "Century Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Century Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Century Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Century Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12147633201",
+      "city_key": "danang",
+      "name": "Hodi Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hodi Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hodi Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hodi Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/5412275622",
+      "city_key": "danang",
+      "name": "Iris Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Iris Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-4455836.jpg",
+          "source_url": "https://www.pexels.com/photo/4455836/",
+          "license": "Pexels License",
+          "photo_id": 4455836,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Iris Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Iris Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12817099303",
+      "city_key": "danang",
+      "name": "Nghe Home - Homestay Da Nang",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nghe Home - Homestay Da Nang"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nghe Home - Homestay Da Nang"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nghe Home - Homestay Da Nang"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/407699702",
+      "city_key": "dalat",
+      "name": "Dalat Palace Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Dalat Palace Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Dalat Palace Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Dalat Palace Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/9958560375",
+      "city_key": "dalat",
+      "name": "DALAT STREAM HOTEL",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của DALAT STREAM HOTEL"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của DALAT STREAM HOTEL"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của DALAT STREAM HOTEL"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/1152347479",
+      "city_key": "dalat",
+      "name": "Khách sạn Mường Thanh Holiday Đà Lạt",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Mường Thanh Holiday Đà Lạt"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Mường Thanh Holiday Đà Lạt"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Mường Thanh Holiday Đà Lạt"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12555857254",
+      "city_key": "dalat",
+      "name": "An Phu Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của An Phu Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186810.jpg",
+          "source_url": "https://www.pexels.com/photo/6186810/",
+          "license": "Pexels License",
+          "photo_id": 6186810,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của An Phu Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của An Phu Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/9391972636",
+      "city_key": "dalat",
+      "name": "Hè Maison Home & Cafe",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hè Maison Home & Cafe"
+        },
+        {
+          "url": "/demo-hotels/pexels-4455836.jpg",
+          "source_url": "https://www.pexels.com/photo/4455836/",
+          "license": "Pexels License",
+          "photo_id": 4455836,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hè Maison Home & Cafe"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hè Maison Home & Cafe"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/7941511094",
+      "city_key": "dalat",
+      "name": "Biệt Thự Lê Hoàng",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Biệt Thự Lê Hoàng"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Biệt Thự Lê Hoàng"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Biệt Thự Lê Hoàng"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/13125055601",
+      "city_key": "dalat",
+      "name": "Homestay Đà Lạt - The November Stay",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Homestay Đà Lạt - The November Stay"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Homestay Đà Lạt - The November Stay"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Homestay Đà Lạt - The November Stay"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/6278073886",
+      "city_key": "dalat",
+      "name": "Khách sạn Chuông",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Chuông"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Chuông"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Chuông"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/5447660821",
+      "city_key": "dalat",
+      "name": "Khách sạn Ladalat",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Ladalat"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186822.jpg",
+          "source_url": "https://www.pexels.com/photo/6186822/",
+          "license": "Pexels License",
+          "photo_id": 6186822,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Ladalat"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Ladalat"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/3759974845",
+      "city_key": "dalat",
+      "name": "Etape Dalat",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Etape Dalat"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186822.jpg",
+          "source_url": "https://www.pexels.com/photo/6186822/",
+          "license": "Pexels License",
+          "photo_id": 6186822,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Etape Dalat"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Etape Dalat"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/14269707929",
+      "city_key": "dalat",
+      "name": "LeCloud Đà lạt Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của LeCloud Đà lạt Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-4455836.jpg",
+          "source_url": "https://www.pexels.com/photo/4455836/",
+          "license": "Pexels License",
+          "photo_id": 4455836,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của LeCloud Đà lạt Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của LeCloud Đà lạt Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1308553136",
+      "city_key": "dalat",
+      "name": "New Century Dalat Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130048.jpg",
+          "source_url": "https://www.pexels.com/photo/6130048/",
+          "license": "Pexels License",
+          "photo_id": 6130048,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của New Century Dalat Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186810.jpg",
+          "source_url": "https://www.pexels.com/photo/6186810/",
+          "license": "Pexels License",
+          "photo_id": 6186810,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của New Century Dalat Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của New Century Dalat Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/971572456",
+      "city_key": "dalat",
+      "name": "Khôi Nguyên Homestay Đà Lạt - K&N homestay",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khôi Nguyên Homestay Đà Lạt - K&N homestay"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khôi Nguyên Homestay Đà Lạt - K&N homestay"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khôi Nguyên Homestay Đà Lạt - K&N homestay"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/971572472",
+      "city_key": "dalat",
+      "name": "Clivia Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Clivia Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Clivia Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Clivia Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/1981034409",
+      "city_key": "dalat",
+      "name": "Dreams Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Dreams Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Dreams Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Dreams Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/1997696104",
+      "city_key": "nhatrang",
+      "name": "Ha Van Hotel Nha Trang",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Ha Van Hotel Nha Trang"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Ha Van Hotel Nha Trang"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Ha Van Hotel Nha Trang"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/776834858",
+      "city_key": "nhatrang",
+      "name": "Navy Nha Trang",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Navy Nha Trang"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Navy Nha Trang"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Navy Nha Trang"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/206245067",
+      "city_key": "nhatrang",
+      "name": "Sheraton Nha Trang Hotel & Spa",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sheraton Nha Trang Hotel & Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sheraton Nha Trang Hotel & Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sheraton Nha Trang Hotel & Spa"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/5060154558",
+      "city_key": "nhatrang",
+      "name": "Sunny Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sunny Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186810.jpg",
+          "source_url": "https://www.pexels.com/photo/6186810/",
+          "license": "Pexels License",
+          "photo_id": 6186810,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sunny Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sunny Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4763438521",
+      "city_key": "nhatrang",
+      "name": "Nha trang Paradise",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nha trang Paradise"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nha trang Paradise"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nha trang Paradise"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/13513534001",
+      "city_key": "nhatrang",
+      "name": "PANAMA HOTEL",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của PANAMA HOTEL"
+        },
+        {
+          "url": "/demo-hotels/pexels-4455836.jpg",
+          "source_url": "https://www.pexels.com/photo/4455836/",
+          "license": "Pexels License",
+          "photo_id": 4455836,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của PANAMA HOTEL"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của PANAMA HOTEL"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/13161510818",
+      "city_key": "nhatrang",
+      "name": "Scenia Bay Nha Trang Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Scenia Bay Nha Trang Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Scenia Bay Nha Trang Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Scenia Bay Nha Trang Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/267171701",
+      "city_key": "nhatrang",
+      "name": "InterContinental Nha Trang",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của InterContinental Nha Trang"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của InterContinental Nha Trang"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của InterContinental Nha Trang"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/790446299",
+      "city_key": "nhatrang",
+      "name": "Queen Ann Hotel Nha Trang",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Queen Ann Hotel Nha Trang"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Queen Ann Hotel Nha Trang"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Queen Ann Hotel Nha Trang"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/2574087800",
+      "city_key": "nhatrang",
+      "name": "Sun City",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sun City"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sun City"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sun City"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/13976707801",
+      "city_key": "nhatrang",
+      "name": "Sunrise Nha Trang Beach Hotel & Spa",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sunrise Nha Trang Beach Hotel & Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sunrise Nha Trang Beach Hotel & Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Sunrise Nha Trang Beach Hotel & Spa"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/3093676888",
+      "city_key": "nhatrang",
+      "name": "VDB Nha Trang Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130048.jpg",
+          "source_url": "https://www.pexels.com/photo/6130048/",
+          "license": "Pexels License",
+          "photo_id": 6130048,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của VDB Nha Trang Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-4455836.jpg",
+          "source_url": "https://www.pexels.com/photo/4455836/",
+          "license": "Pexels License",
+          "photo_id": 4455836,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của VDB Nha Trang Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của VDB Nha Trang Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/442904754",
+      "city_key": "nhatrang",
+      "name": "Happy Light",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Happy Light"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Happy Light"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Happy Light"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4055841687",
+      "city_key": "nhatrang",
+      "name": "Prime",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Prime"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Prime"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Prime"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12730813276",
+      "city_key": "nhatrang",
+      "name": "Larosa 2 hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Larosa 2 hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Larosa 2 hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Larosa 2 hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/6092535782",
+      "city_key": "phuquoc",
+      "name": "Phoung Binh House",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Phoung Binh House"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186822.jpg",
+          "source_url": "https://www.pexels.com/photo/6186822/",
+          "license": "Pexels License",
+          "photo_id": 6186822,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Phoung Binh House"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Phoung Binh House"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/11499885685",
+      "city_key": "phuquoc",
+      "name": "La Festa Phu Quoc, Curio Collection by Hilton",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của La Festa Phu Quoc, Curio Collection by Hilton"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của La Festa Phu Quoc, Curio Collection by Hilton"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của La Festa Phu Quoc, Curio Collection by Hilton"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4661428020",
+      "city_key": "phuquoc",
+      "name": "Khách sạn Alanis Phú Quốc",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Alanis Phú Quốc"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Alanis Phú Quốc"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Alanis Phú Quốc"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/6991517685",
+      "city_key": "phuquoc",
+      "name": "An Nhien Retreat",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của An Nhien Retreat"
+        },
+        {
+          "url": "/demo-hotels/pexels-19045889.jpg",
+          "source_url": "https://www.pexels.com/photo/19045889/",
+          "license": "Pexels License",
+          "photo_id": 19045889,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của An Nhien Retreat"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của An Nhien Retreat"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/11373456236",
+      "city_key": "phuquoc",
+      "name": "Bon Bon Bungalow Phu Quoc",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Bon Bon Bungalow Phu Quoc"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186822.jpg",
+          "source_url": "https://www.pexels.com/photo/6186822/",
+          "license": "Pexels License",
+          "photo_id": 6186822,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Bon Bon Bungalow Phu Quoc"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Bon Bon Bungalow Phu Quoc"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12581499561",
+      "city_key": "phuquoc",
+      "name": "Home Coffee shop Ty Uyen",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Home Coffee shop Ty Uyen"
+        },
+        {
+          "url": "/demo-hotels/pexels-4455836.jpg",
+          "source_url": "https://www.pexels.com/photo/4455836/",
+          "license": "Pexels License",
+          "photo_id": 4455836,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Home Coffee shop Ty Uyen"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Home Coffee shop Ty Uyen"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/7200746687",
+      "city_key": "phuquoc",
+      "name": "Bãi Thom Retreat",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Bãi Thom Retreat"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186810.jpg",
+          "source_url": "https://www.pexels.com/photo/6186810/",
+          "license": "Pexels License",
+          "photo_id": 6186810,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Bãi Thom Retreat"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Bãi Thom Retreat"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4223453789",
+      "city_key": "phuquoc",
+      "name": "Lien Hiep Thanh Resort",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130048.jpg",
+          "source_url": "https://www.pexels.com/photo/6130048/",
+          "license": "Pexels License",
+          "photo_id": 6130048,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Lien Hiep Thanh Resort"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186810.jpg",
+          "source_url": "https://www.pexels.com/photo/6186810/",
+          "license": "Pexels License",
+          "photo_id": 6186810,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Lien Hiep Thanh Resort"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Lien Hiep Thanh Resort"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/11383154942",
+      "city_key": "phuquoc",
+      "name": "Atina Boutique Homestay",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Atina Boutique Homestay"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Atina Boutique Homestay"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Atina Boutique Homestay"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/3561662109",
+      "city_key": "phuquoc",
+      "name": "Saigon - Phu Quoc Resort & Spa",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Saigon - Phu Quoc Resort & Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Saigon - Phu Quoc Resort & Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Saigon - Phu Quoc Resort & Spa"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4810010494",
+      "city_key": "phuquoc",
+      "name": "Trung Huynh Bungalow",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Trung Huynh Bungalow"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186822.jpg",
+          "source_url": "https://www.pexels.com/photo/6186822/",
+          "license": "Pexels License",
+          "photo_id": 6186822,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Trung Huynh Bungalow"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Trung Huynh Bungalow"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4804053422",
+      "city_key": "phuquoc",
+      "name": "Nha Nghi Thao van",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nha Nghi Thao van"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nha Nghi Thao van"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Nha Nghi Thao van"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/12073653650",
+      "city_key": "phuquoc",
+      "name": "Rosetta Hotel Phu Quoc",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Rosetta Hotel Phu Quoc"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Rosetta Hotel Phu Quoc"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Rosetta Hotel Phu Quoc"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1266043525",
+      "city_key": "phuquoc",
+      "name": "SOHO INN",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của SOHO INN"
+        },
+        {
+          "url": "/demo-hotels/pexels-8082564.jpg",
+          "source_url": "https://www.pexels.com/photo/8082564/",
+          "license": "Pexels License",
+          "photo_id": 8082564,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của SOHO INN"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của SOHO INN"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/5424811051",
+      "city_key": "phuquoc",
+      "name": "Boulevard Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130048.jpg",
+          "source_url": "https://www.pexels.com/photo/6130048/",
+          "license": "Pexels License",
+          "photo_id": 6130048,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Boulevard Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186822.jpg",
+          "source_url": "https://www.pexels.com/photo/6186822/",
+          "license": "Pexels License",
+          "photo_id": 6186822,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Boulevard Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Boulevard Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/240131252",
+      "city_key": "hue",
+      "name": "Khách sạn Indochine Palace",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Indochine Palace"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Indochine Palace"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Indochine Palace"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/240266283",
+      "city_key": "hue",
+      "name": "La Résidence",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của La Résidence"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của La Résidence"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của La Résidence"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/251616147",
+      "city_key": "hue",
+      "name": "Silk Path Grand Hue Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Silk Path Grand Hue Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Silk Path Grand Hue Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Silk Path Grand Hue Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/239566031",
+      "city_key": "hue",
+      "name": "Hotel Saigon Morin",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel Saigon Morin"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel Saigon Morin"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hotel Saigon Morin"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1280445132",
+      "city_key": "hue",
+      "name": "Senna Hue Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Senna Hue Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Senna Hue Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Senna Hue Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/6315935944",
+      "city_key": "hue",
+      "name": "Hong Thien Ruby Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hong Thien Ruby Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436912.jpg",
+          "source_url": "https://www.pexels.com/photo/16436912/",
+          "license": "Pexels License",
+          "photo_id": 16436912,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hong Thien Ruby Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hong Thien Ruby Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/5380958122",
+      "city_key": "hue",
+      "name": "Home Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024060.jpg",
+          "source_url": "https://www.pexels.com/photo/14024060/",
+          "license": "Pexels License",
+          "photo_id": 14024060,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Home Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Home Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Home Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/4511359692",
+      "city_key": "hue",
+      "name": "Khách sạn Nhà hàng tiệc cưới Trúc Xanh",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-9400881.jpg",
+          "source_url": "https://www.pexels.com/photo/9400881/",
+          "license": "Pexels License",
+          "photo_id": 9400881,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Nhà hàng tiệc cưới Trúc Xanh"
+        },
+        {
+          "url": "/demo-hotels/pexels-4455836.jpg",
+          "source_url": "https://www.pexels.com/photo/4455836/",
+          "license": "Pexels License",
+          "photo_id": 4455836,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Nhà hàng tiệc cưới Trúc Xanh"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Khách sạn Nhà hàng tiệc cưới Trúc Xanh"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/513708544",
+      "city_key": "hoian",
+      "name": "RMH Le Belhamy Beach Resort",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của RMH Le Belhamy Beach Resort"
+        },
+        {
+          "url": "/demo-hotels/pexels-4455836.jpg",
+          "source_url": "https://www.pexels.com/photo/4455836/",
+          "license": "Pexels License",
+          "photo_id": 4455836,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của RMH Le Belhamy Beach Resort"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của RMH Le Belhamy Beach Resort"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/565185092",
+      "city_key": "hoian",
+      "name": "Yzistel Hoi An",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Yzistel Hoi An"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Yzistel Hoi An"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Yzistel Hoi An"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/7866791124",
+      "city_key": "hoian",
+      "name": "Hoi An Heart Lodge",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130047.jpg",
+          "source_url": "https://www.pexels.com/photo/6130047/",
+          "license": "Pexels License",
+          "photo_id": 6130047,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hoi An Heart Lodge"
+        },
+        {
+          "url": "/demo-hotels/pexels-34672504.jpg",
+          "source_url": "https://www.pexels.com/photo/34672504/",
+          "license": "Pexels License",
+          "photo_id": 34672504,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hoi An Heart Lodge"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Hoi An Heart Lodge"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1090142456",
+      "city_key": "hoian",
+      "name": "Laluna Hoi An Riverside Hotel & Spa",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-6130052.jpg",
+          "source_url": "https://www.pexels.com/photo/6130052/",
+          "license": "Pexels License",
+          "photo_id": 6130052,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Laluna Hoi An Riverside Hotel & Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186810.jpg",
+          "source_url": "https://www.pexels.com/photo/6186810/",
+          "license": "Pexels License",
+          "photo_id": 6186810,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Laluna Hoi An Riverside Hotel & Spa"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Laluna Hoi An Riverside Hotel & Spa"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/563637023",
+      "city_key": "hoian",
+      "name": "River Suites Hoi An",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14022381.jpg",
+          "source_url": "https://www.pexels.com/photo/14022381/",
+          "license": "Pexels License",
+          "photo_id": 14022381,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của River Suites Hoi An"
+        },
+        {
+          "url": "/demo-hotels/pexels-16436911.jpg",
+          "source_url": "https://www.pexels.com/photo/16436911/",
+          "license": "Pexels License",
+          "photo_id": 16436911,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của River Suites Hoi An"
+        },
+        {
+          "url": "/demo-hotels/pexels-14025913.jpg",
+          "source_url": "https://www.pexels.com/photo/14025913/",
+          "license": "Pexels License",
+          "photo_id": 14025913,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của River Suites Hoi An"
+        }
+      ]
+    },
+    {
+      "osm_key": "way/1090142465",
+      "city_key": "hoian",
+      "name": "Thanh Binh Riverside Hotel",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-15173125.jpg",
+          "source_url": "https://www.pexels.com/photo/15173125/",
+          "license": "Pexels License",
+          "photo_id": 15173125,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Thanh Binh Riverside Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-6186822.jpg",
+          "source_url": "https://www.pexels.com/photo/6186822/",
+          "license": "Pexels License",
+          "photo_id": 6186822,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Thanh Binh Riverside Hotel"
+        },
+        {
+          "url": "/demo-hotels/pexels-14022368.jpg",
+          "source_url": "https://www.pexels.com/photo/14022368/",
+          "license": "Pexels License",
+          "photo_id": 14022368,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Thanh Binh Riverside Hotel"
+        }
+      ]
+    },
+    {
+      "osm_key": "node/11492007470",
+      "city_key": "hoian",
+      "name": "Lantana Riverside Hotel Hoi An",
+      "images": [
+        {
+          "url": "/demo-hotels/pexels-14024023.jpg",
+          "source_url": "https://www.pexels.com/photo/14024023/",
+          "license": "Pexels License",
+          "photo_id": 14024023,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Lantana Riverside Hotel Hoi An"
+        },
+        {
+          "url": "/demo-hotels/pexels-17948132.jpg",
+          "source_url": "https://www.pexels.com/photo/17948132/",
+          "license": "Pexels License",
+          "photo_id": 17948132,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Lantana Riverside Hotel Hoi An"
+        },
+        {
+          "url": "/demo-hotels/pexels-6876607.jpg",
+          "source_url": "https://www.pexels.com/photo/6876607/",
+          "license": "Pexels License",
+          "photo_id": 6876607,
+          "is_illustration": true,
+          "alt_text": "Ảnh minh họa phục vụ đồ án; không phải ảnh xác thực của Lantana Riverside Hotel Hoi An"
+        }
+      ]
+    }
+  ],
+  "photo_library": [
+    {
+      "id": 6130052,
+      "category": "resort",
+      "caption": "Hồ bơi khu nghỉ dưỡng nhiệt đới",
+      "url": "/demo-hotels/pexels-6130052.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/6130052/",
+      "license": "Pexels License",
+      "filename": "pexels-6130052.jpg"
+    },
+    {
+      "id": 6130048,
+      "category": "resort",
+      "caption": "Hồ bơi khu nghỉ dưỡng",
+      "url": "/demo-hotels/pexels-6130048.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/6130048/",
+      "license": "Pexels License",
+      "filename": "pexels-6130048.jpg"
+    },
+    {
+      "id": 6130047,
+      "category": "resort",
+      "caption": "Resort nhiệt đới",
+      "url": "/demo-hotels/pexels-6130047.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/6130047/",
+      "license": "Pexels License",
+      "filename": "pexels-6130047.jpg"
+    },
+    {
+      "id": 14024060,
+      "category": "resort",
+      "caption": "Hồ bơi nhiệt đới",
+      "url": "/demo-hotels/pexels-14024060.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/14024060/",
+      "license": "Pexels License",
+      "filename": "pexels-14024060.jpg"
+    },
+    {
+      "id": 14024023,
+      "category": "resort",
+      "caption": "Resort và hồ bơi",
+      "url": "/demo-hotels/pexels-14024023.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/14024023/",
+      "license": "Pexels License",
+      "filename": "pexels-14024023.jpg"
+    },
+    {
+      "id": 14022381,
+      "category": "resort",
+      "caption": "Sân trong khu nghỉ dưỡng",
+      "url": "/demo-hotels/pexels-14022381.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/14022381/",
+      "license": "Pexels License",
+      "filename": "pexels-14022381.jpg"
+    },
+    {
+      "id": 15173125,
+      "category": "resort",
+      "caption": "Hồ bơi bên sườn núi",
+      "url": "/demo-hotels/pexels-15173125.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/15173125/",
+      "license": "Pexels License",
+      "filename": "pexels-15173125.jpg"
+    },
+    {
+      "id": 9400881,
+      "category": "resort",
+      "caption": "Khu phức hợp hồ bơi",
+      "url": "/demo-hotels/pexels-9400881.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/9400881/",
+      "license": "Pexels License",
+      "filename": "pexels-9400881.jpg"
+    },
+    {
+      "id": 14025913,
+      "category": "lobby",
+      "caption": "Sảnh tiếp tân khu nghỉ dưỡng",
+      "url": "/demo-hotels/pexels-14025913.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/14025913/",
+      "license": "Pexels License",
+      "filename": "pexels-14025913.jpg"
+    },
+    {
+      "id": 14022368,
+      "category": "lobby",
+      "caption": "Sảnh khách sạn",
+      "url": "/demo-hotels/pexels-14022368.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/14022368/",
+      "license": "Pexels License",
+      "filename": "pexels-14022368.jpg"
+    },
+    {
+      "id": 6876607,
+      "category": "lobby",
+      "caption": "Quầy lễ tân",
+      "url": "/demo-hotels/pexels-6876607.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/6876607/",
+      "license": "Pexels License",
+      "filename": "pexels-6876607.jpg"
+    },
+    {
+      "id": 4455836,
+      "category": "room",
+      "caption": "Phòng ngủ khách sạn",
+      "url": "/demo-hotels/pexels-4455836.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/4455836/",
+      "license": "Pexels License",
+      "filename": "pexels-4455836.jpg"
+    },
+    {
+      "id": 19045889,
+      "category": "room",
+      "caption": "Phòng nghỉ nội thất gỗ",
+      "url": "/demo-hotels/pexels-19045889.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/19045889/",
+      "license": "Pexels License",
+      "filename": "pexels-19045889.jpg"
+    },
+    {
+      "id": 16436911,
+      "category": "room",
+      "caption": "Phòng ngủ khu nghỉ dưỡng",
+      "url": "/demo-hotels/pexels-16436911.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/16436911/",
+      "license": "Pexels License",
+      "filename": "pexels-16436911.jpg"
+    },
+    {
+      "id": 16436912,
+      "category": "room",
+      "caption": "Phòng nghỉ tiện nghi",
+      "url": "/demo-hotels/pexels-16436912.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/16436912/",
+      "license": "Pexels License",
+      "filename": "pexels-16436912.jpg"
+    },
+    {
+      "id": 6186822,
+      "category": "room",
+      "caption": "Phòng ngủ hiện đại",
+      "url": "/demo-hotels/pexels-6186822.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/6186822/",
+      "license": "Pexels License",
+      "filename": "pexels-6186822.jpg"
+    },
+    {
+      "id": 6186810,
+      "category": "room",
+      "caption": "Phòng ngủ sáng",
+      "url": "/demo-hotels/pexels-6186810.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/6186810/",
+      "license": "Pexels License",
+      "filename": "pexels-6186810.jpg"
+    },
+    {
+      "id": 8082564,
+      "category": "room",
+      "caption": "Phòng nghỉ sang trọng",
+      "url": "/demo-hotels/pexels-8082564.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/8082564/",
+      "license": "Pexels License",
+      "filename": "pexels-8082564.jpg"
+    },
+    {
+      "id": 17948132,
+      "category": "room",
+      "caption": "Phòng ngủ nội thất hiện đại",
+      "url": "/demo-hotels/pexels-17948132.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/17948132/",
+      "license": "Pexels License",
+      "filename": "pexels-17948132.jpg"
+    },
+    {
+      "id": 34672504,
+      "category": "room",
+      "caption": "Phòng nghỉ cao cấp",
+      "url": "/demo-hotels/pexels-34672504.jpg",
+      "source_url": "https://www.pexels.com/search/hotel/",
+      "photo_page": "https://www.pexels.com/photo/34672504/",
+      "license": "Pexels License",
+      "filename": "pexels-34672504.jpg"
+    }
+  ]
+}

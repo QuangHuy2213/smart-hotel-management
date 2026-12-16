@@ -25,3 +25,12 @@
   font-size: 12px;
   color: #6a8490;
 }
+
+:is(.pms-hotel-partner,.pms-platform-admin) .pms-audit .biz-table td {padding:11px 14px;color:#263f4b;line-height:1.45}
+:is(.pms-hotel-partner,.pms-platform-admin) .pms-audit .biz-audit-code{display:inline-block;font-family:inherit;font-size:13px;font-weight:600;line-height:1.45;color:#155c58;background:#edf7f4;border-radius:7px;padding:6px 9px}
+.pms-audit .biz-table td small{display:block;color:#536773;margin-top:4px}
+.sh-popup-dialog:has(.audit-detail){width:min(1000px,calc(100vw - 28px))}
+.audit-detail .biz-json-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.audit-detail pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto;padding:12px;background:#f1f6f8;color:#243d4b;border-radius:8px}
+@media(max-width:720px){.audit-detail .biz-json-grid{grid-template-columns:1fr}}
+

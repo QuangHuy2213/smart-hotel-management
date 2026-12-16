@@ -472,6 +472,23 @@ export class VouchersService {
       return { message: 'Đã tạm ngưng mã cho lượt đặt mới' };
     });
   }
+  async remove(actor: AuthenticatedUser, id: string) {
+    this.access.assertStaff(actor);
+    return this.write(async (tx) => {
+      const before = await this.scoped(actor, id, tx);
+      if (before.reservedForUserId || await tx.loyaltyRedemption.count({ where: { voucherId: id } }) ||
+          await tx.booking.count({ where: { voucherId: id } })) {
+        throw new ConflictException('Mã đã liên kết đặt phòng hoặc đổi điểm. Chỉ được tạm ngưng.');
+      }
+      await tx.auditLog.create({ data: {
+        actorId: actor.id, hotelId: before.hotelId, action: 'VOUCHER_DELETED',
+        entityType: 'HotelVoucher', entityId: id,
+        beforeData: snapshot(before), afterData: { deleted: true },
+      } });
+      await tx.hotelVoucher.delete({ where: { id } });
+      return { message: 'Đã xóa mã ưu đãi chưa phát sinh giao dịch' };
+    });
+  }
   private terms(dto: CreateVoucherDto | UpdateVoucherDto) {
     if (
       Object.entries(dto).some(([key, value]) => value === null && key !== 'maxDiscount')
@@ -535,6 +552,7 @@ export class VouchersService {
         actorId: actor.id,
         action,
         entityType: 'HotelVoucher',
+        hotelId: voucher.hotelId,
         entityId: voucher.id,
         ...(before && {
           beforeData: JSON.parse(JSON.stringify(before)) as Prisma.InputJsonObject,

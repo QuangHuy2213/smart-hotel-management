@@ -1,25 +1,23 @@
 import './TeamPage.css';
 import PmsHighlights from '../partner/components/PmsHighlights';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Link } from 'react-router-dom';
 import { useAuthStore } from '../stores/auth.store';
 import {
   BusinessHeading,
   BusinessHotelSelect,
-  businessTime,
 } from '../components/BusinessShared';
-import { confirmPopup, notifyPopup, PopupDialog } from '../components/RealtimeToast';
+import { notifyPopup, PopupDialog } from '../components/RealtimeToast';
 import { getAdminApiError } from '../admin/services/admin.service';
 import {
-  decideTeamInvitation,
   getHotelTeam,
-  inviteTeamMember,
+  assignHotelStaff,
   revokeTeamAccess,
   type HotelTeam,
 } from '../services/business.service';
 export default function TeamPage() {
   const actor = useAuthStore((s) => s.user),
-    staff = actor?.role === 'STAFF';
+    admin = actor?.role === 'ADMIN',
+    canManage = admin || actor?.role === 'STAFF';
   const [hotelId, setHotelId] = useState(''),
     [data, setData] = useState<HotelTeam | null>(null),
     [reload, setReload] = useState(0);
@@ -59,34 +57,13 @@ export default function TeamPage() {
     lock.current = true;
     setBusy(true);
     try {
-      const result = await inviteTeamMember({
+      const result = await assignHotelStaff({
         hotelId,
         email: email.trim(),
         position: position.trim(),
       });
       notifyPopup(result.message, { kind: 'success' });
       setInvite(false);
-      setReload((v) => v + 1);
-    } catch (error: unknown) {
-      notifyPopup(getAdminApiError(error), { kind: 'error' });
-    } finally {
-      lock.current = false;
-      setBusy(false);
-    }
-  }
-  async function withdraw(id: string) {
-    if (lock.current) return;
-    lock.current = true;
-    setBusy(true);
-    try {
-      if (
-        !(await confirmPopup('Thu hồi lời mời tham gia khách sạn này?', {
-          confirmLabel: 'Thu hồi',
-        }))
-      )
-        return;
-      const result = await decideTeamInvitation(id, 'REVOKE');
-      notifyPopup(result.message, { kind: 'success' });
       setReload((v) => v + 1);
     } catch (error: unknown) {
       notifyPopup(getAdminApiError(error), { kind: 'error' });
@@ -119,15 +96,12 @@ export default function TeamPage() {
   return (
     <main className="biz-page voy-team-page pms-page pms-team">
       <BusinessHeading
-        eyebrow="VOYNESTA · NHÂN SỰ KHÁCH SẠN"
+        eyebrow="NHÂN SỰ KHÁCH SẠN"
         title="Thành viên & phân công"
-        description="Mọi STAFF có cùng quyền vận hành trong khách sạn được gán. Lời mời được người nhận xác thực và chấp nhận."
+        description="Quản lý nhân viên và quyền vận hành theo từng khách sạn."
       >
-        {staff && (
+        {admin && (
           <>
-            <Link className="biz-button" to="/team-invitations">
-              Lời mời của tôi
-            </Link>
             <button
               className="biz-primary"
               disabled={!hotelId || !data || busy}
@@ -136,7 +110,7 @@ export default function TeamPage() {
                 setEmail('');
               }}
             >
-              ＋ Mời thành viên
+              ＋ Phân công nhân viên
             </button>
           </>
         )}
@@ -157,9 +131,8 @@ export default function TeamPage() {
       </div>
       {data && <PmsHighlights busy={loading} label="Nhân sự khách sạn" items={[
         { label: 'Thành viên được phân công', value: data.data.length, detail: 'Khách sạn đang chọn' },
-        { label: 'Phân công đang hiệu lực', value: data.data.filter(r => r.isActive && r.membershipActive && r.user.status === 'ACTIVE').length, detail: 'Đúng phân quyền', tone: 'blue' },
-        { label: 'Lời mời chờ phản hồi', value: data.invitations.filter(r => r.state === 'PENDING').length, detail: 'Trong khách sạn', tone: 'amber' },
-        { label: 'Tổng lời mời', value: data.invitations.length, detail: 'Lịch sử lời mời' },
+        { label: 'Phân công đang hiệu lực', value: data.data.filter(r => r.isActive && r.membershipActive && r.user.status === 'ACTIVE' && r.user.role === 'STAFF').length, detail: 'Đúng phân quyền', tone: 'blue' },
+        { label: 'Phân công không hiệu lực', value: data.data.filter(r => !r.isActive || !r.membershipActive || r.user.status !== 'ACTIVE' || r.user.role !== 'STAFF').length, detail: 'Cần kiểm tra', tone: 'amber' },
       ]} />}
       {!hotelId ? (
         <div className="biz-empty">Chọn khách sạn để quản lý thành viên.</div>
@@ -178,7 +151,7 @@ export default function TeamPage() {
                   {
                     data.data.filter(
                       (x) =>
-                        x.isActive && x.membershipActive && x.user.status === 'ACTIVE',
+                        x.isActive && x.membershipActive && x.user.status === 'ACTIVE' && x.user.role === 'STAFF',
                     ).length
                   }{' '}
                   phân công hợp lệ
@@ -204,24 +177,24 @@ export default function TeamPage() {
                         <td>{row.position || 'Nhân viên'}</td>
                         <td>
                           <span
-                            className={`biz-badge ${row.isActive && row.membershipActive && row.user.status === 'ACTIVE' ? 'biz-badge--green' : 'biz-badge--amber'}`}
+                            className={`biz-badge ${row.isActive && row.membershipActive && row.user.status === 'ACTIVE' && row.user.role === 'STAFF' ? 'biz-badge--green' : 'biz-badge--amber'}`}
                           >
                             {row.isActive &&
                             row.membershipActive &&
-                            row.user.status === 'ACTIVE'
+                            row.user.status === 'ACTIVE' && row.user.role === 'STAFF'
                               ? 'Đang có quyền'
                               : 'Chưa có quyền hiệu lực'}
                           </span>
                           <small>
-                            Membership:{' '}
-                            {row.membershipActive ? 'Hoạt động' : 'Đã thu hồi'} · User:{' '}
-                            {row.user.status}
+                            Thành viên đối tác:{' '}
+                            {row.membershipActive ? 'Hoạt động' : 'Đã thu hồi'} · Tài khoản:{' '}
+                            {row.user.status === "ACTIVE" ? "Hoạt động" : row.user.status === "BANNED" ? "Đã khóa" : "Ngừng hoạt động"}
                           </small>
                         </td>
                         <td>
                           {row.userId === actor?.id ? (
                             <span className="biz-badge">Bạn</span>
-                          ) : staff ? (
+                          ) : canManage ? (
                             <div className="biz-actions">
                               {row.isActive && (
                                 <button
@@ -251,7 +224,7 @@ export default function TeamPage() {
                                     });
                                   }}
                                 >
-                                  Thu hồi membership
+                                  Thu hồi quyền thành viên
                                 </button>
                               )}
                             </div>
@@ -265,62 +238,10 @@ export default function TeamPage() {
                 </table>
               </div>
             </section>
-            <section className="biz-panel">
-              <div className="biz-panel-head">
-                <h2>Lịch sử lời mời</h2>
-              </div>
-              {data.invitations.length ? (
-                <div className="biz-table-wrap">
-                  <table className="biz-table">
-                    <thead>
-                      <tr>
-                        <th>Người nhận</th>
-                        <th>Vị trí</th>
-                        <th>Hạn phản hồi</th>
-                        <th>Trạng thái</th>
-                        <th />
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {data.invitations.map((row) => (
-                        <tr key={row.id}>
-                          <td>{row.email}</td>
-                          <td>{row.position}</td>
-                          <td>{businessTime(row.expiresAt)}</td>
-                          <td>
-                            <span className="biz-badge">
-                              {{
-                                PENDING: 'Chờ phản hồi',
-                                ACCEPTED: 'Đã nhận',
-                                REJECTED: 'Từ chối',
-                                REVOKED: 'Thu hồi',
-                                EXPIRED: 'Hết hạn',
-                              }[row.state] ?? row.state}
-                            </span>
-                          </td>
-                          <td>
-                            {staff && row.state === 'PENDING' && (
-                              <button
-                                disabled={busy}
-                                onClick={() => void withdraw(row.id)}
-                              >
-                                Thu hồi
-                              </button>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ) : (
-                <div className="biz-empty">Chưa có lời mời.</div>
-              )}
-            </section>
             </div>
             <p className="biz-note">
-              Thu hồi phân công chỉ tác động khách sạn đang chọn. Thu hồi membership tác
-              động toàn Partner và yêu cầu bạn có quyền tại tất cả khách sạn đang phân
+              Thu hồi phân công chỉ tác động khách sạn đang chọn. Thu hồi quyền thành viên tác
+              động toàn đối tác và yêu cầu bạn có quyền tại tất cả khách sạn đang phân
               công cho người đó.
             </p>
           </>
@@ -328,14 +249,14 @@ export default function TeamPage() {
       )}
       {invite && (
         <PopupDialog
-          title="Mời thành viên khách sạn"
+          title="Phân công nhân viên khách sạn"
           busy={busy}
           onClose={() => setInvite(false)}
         >
           <div className="biz-page biz-dialog-surface">
             <form className="biz-dialog-form" onSubmit={(e) => void create(e)}>
               <label>
-                Email tài khoản đã đăng ký
+                Email tài khoản nhân viên
                 <input
                   type="email"
                   required
@@ -358,15 +279,14 @@ export default function TeamPage() {
                 />
               </label>
               <p className="biz-note">
-                Người nhận đăng nhập tài khoản của mình, xác thực email và chấp nhận lời
-                mời. Sau đó được cấp membership STAFF và phân công khách sạn đang chọn.
+                Tài khoản phải có vai trò Nhân viên và đang hoạt động. Quyền chỉ được cấp tại khách sạn đang chọn.
               </p>
               <div className="biz-actions">
                 <button type="button" disabled={busy} onClick={() => setInvite(false)}>
                   Đóng
                 </button>
                 <button type="submit" disabled={busy} className="biz-primary">
-                  Gửi lời mời
+                  Lưu phân công
                 </button>
               </div>
             </form>
@@ -378,7 +298,7 @@ export default function TeamPage() {
           title={
             revoke.kind === 'assignments'
               ? 'Thu hồi phân công'
-              : 'Thu hồi membership Partner'
+              : 'Thu hồi quyền thành viên đối tác'
           }
           busy={busy}
           onClose={() => setRevoke(null)}

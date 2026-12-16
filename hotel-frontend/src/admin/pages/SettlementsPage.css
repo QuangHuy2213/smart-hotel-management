@@ -156,3 +156,23 @@ body .sh-popup-dialog .settlement-popup .finance-primary {background:#087f76;col
 @media(max-width:600px) {.st-workspace.st-admin .st-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}.st-workspace .st-filter-bar,.st-staff-list,.st-staff-guide,.st-draft-popup .st-draft-form {grid-template-columns:1fr;}.st-header-actions {width:100%;}.st-header-actions button {flex:1;}.st-workspace .st-metric {padding:12px;}.st-staff-card {padding:15px;}}
 
 .st-payment-check {display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px;}
+
+
+.st-workspace .biz-heading{margin:0 0 2px}
+.st-workspace .biz-heading h1{font-size:26px;color:#173b49;margin:0 0 6px}
+.st-workspace .biz-heading p{font-size:13px;color:#425e6b;margin:0;line-height:1.55}
+.st-workspace .biz-heading .biz-actions{display:flex;gap:8px;flex-wrap:wrap}
+.st-workspace.st-admin,.st-workspace.st-staff{--st-accent:#007e74;gap:12px}
+.st-workspace.st-staff .st-metrics,.st-workspace.st-admin .st-metrics{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.st-workspace.st-staff .st-metric,.st-workspace.st-staff .st-metric:nth-child(n+4),.st-workspace.st-admin .st-metric{grid-column:auto;min-height:100px;padding:12px;gap:5px;background:#fff;border-color:#dce8eb;box-shadow:none}
+.st-workspace .st-metric strong{font-size:20px}
+.st-workspace .st-metric small{font-size:11px;color:#465e69}
+.st-list-panel{background:#fff;padding:14px;border:1px solid #dce8eb;border-radius:12px;gap:10px}
+.st-staff-card{gap:8px;padding:13px;border-radius:10px;box-shadow:none}
+.st-staff-amount{padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.st-staff-amount strong{font-size:20px}
+.st-staff-card h3{font-size:15px}
+.st-workspace .st-filter-bar{margin:0;padding:9px;background:#f6f9fa}
+@media(max-width:1150px){.st-workspace.st-staff .st-metrics,.st-workspace.st-admin .st-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.st-workspace.st-staff .st-metrics,.st-workspace.st-admin .st-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.st-workspace .st-metric strong{font-size:17px}.st-list-panel{padding:10px}}
+
