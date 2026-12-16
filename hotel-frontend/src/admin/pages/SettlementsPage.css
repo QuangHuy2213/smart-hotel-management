@@ -84,3 +84,75 @@ body .sh-popup-dialog .settlement-popup .finance-primary {background:#087f76;col
   body .sh-popup-dialog:has(.settlement-popup) .sh-popup-body {padding:12px;}
   .settlement-popup .settlement-overview {grid-template-columns:1fr;padding:14px;}
 }
+
+/* Role-specific settlement workspaces. Only affects the settlement screens. */
+.st-workspace { --st-accent:#087f76; --st-ink:#183b48; --st-muted:#526d78; --st-line:#dce8eb; gap:18px; min-width:0; }
+.st-workspace.st-admin { --st-accent:#245b85; }
+.st-workspace .st-header { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:23px 25px; border:1px solid var(--st-line); border-radius:14px; background:#fff; }
+.st-workspace.st-staff .st-header {background:linear-gradient(115deg,#edf8f4,#fff 85%);border-color:#d6e9e4;}
+.st-header h1 {margin:5px 0 7px;color:var(--st-ink);font-size:clamp(23px,2.4vw,29px);line-height:1.25;}
+.st-header p,.st-list-heading p {margin:0;color:var(--st-muted);font-size:13px;line-height:1.6;}
+.st-eyebrow {font-size:11px;font-weight:750;letter-spacing:.09em;color:var(--st-accent);}
+.st-header-actions {display:flex;gap:9px;flex-wrap:wrap;flex-shrink:0;}
+:is(.pms-platform-admin,.pms-hotel-partner) .st-workspace button.finance-primary,.st-workspace button.finance-primary {background:var(--st-accent);border-color:var(--st-accent);color:#fff;font-weight:650;}
+.st-workspace .st-metrics {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;}
+.st-workspace .st-metric {min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:9px;min-height:116px;padding:17px 15px;background:#fff;border:1px solid var(--st-line);border-radius:13px;box-shadow:0 3px 12px #173b4b06;transition:border-color .15s,box-shadow .15s;}
+.st-workspace .st-metric:hover,.st-workspace .st-metric:focus-visible {border-color:var(--st-accent);box-shadow:0 3px 12px #173b4b10;}
+.st-metric > span {font-weight:650;color:#385663;font-size:13px;}
+.st-metric strong {font-size:clamp(18px,1.8vw,24px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:var(--st-ink);line-height:1.3;}
+.st-metric small {font-size:11.5px;color:var(--st-muted);line-height:1.5;margin-top:auto;}
+.st-workspace.st-staff .st-metrics {grid-template-columns:repeat(6,minmax(0,1fr));}
+.st-workspace.st-staff .st-metric {grid-column:span 2;}
+.st-workspace.st-staff .st-metric:nth-child(n+4) {grid-column:span 3;min-height:95px;}
+.st-workspace.st-staff .st-metric[data-kind="pay"] {background:#fff8ec;border-color:#f0dfc1;}
+.st-workspace.st-staff .st-metric[data-kind="receive"] {background:#eef9f5;border-color:#d4e9e0;}
+.st-workspace.st-staff .st-metric[data-kind="waiting"] {background:#eef5fb;border-color:#d6e4f2;}
+.st-staff-guide {display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.st-staff-guide > div {background:#fff;padding:16px 19px;border:1px solid var(--st-line);border-radius:12px;}
+.st-staff-guide strong {color:var(--st-accent);font-size:14px;}
+.st-staff-guide p {font-size:13px;color:var(--st-muted);margin:5px 0 0;line-height:1.6;}
+.st-list-panel {display:grid;gap:13px;min-width:0;}
+.st-list-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.st-list-heading h2 {font-size:19px;color:var(--st-ink);margin:0 0 4px;}
+.st-workspace .st-filter-bar {display:grid!important;grid-template-columns:minmax(220px,1.4fr) minmax(160px,1fr) minmax(150px,1fr);align-items:end;gap:12px;}
+.st-filter-bar label {min-width:0;}
+.st-admin-table .finance-table {min-width:820px;}
+.st-admin-table .finance-table td,.st-admin-table .finance-table th {padding:13px 12px;vertical-align:middle;}
+.st-admin-table .finance-table th {background:#f1f6fa;color:#456071;}
+.st-admin-table .finance-table tbody tr:hover {background:#f8fbfc;}
+.st-admin-table .st-number {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.st-admin-table button {font-size:12px;white-space:nowrap;}
+.st-workspace .settlement-state {display:inline-block;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:650;line-height:1.4;background:#f8edd8;color:#81560b;white-space:nowrap;}
+.st-workspace .settlement-state[data-state="PAID"] {background:#e0f4e9;color:#166546;}
+.st-workspace .settlement-state[data-state="DISPUTED"] {background:#fce9e7;color:#a13b35;}
+.st-workspace .settlement-state[data-state="AWAITING_CONFIRMATION"] {background:#e8effa;color:#315a90;}
+.st-staff-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.st-staff-card {display:flex;flex-direction:column;gap:13px;min-width:0;padding:19px;border:1px solid var(--st-line);border-radius:14px;background:#fff;box-shadow:0 4px 14px #173b4b08;}
+.st-card-top {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.st-direction {font-size:12px;font-weight:700;color:#965e14;}
+.st-staff-card[data-direction="PLATFORM_TO_HOTEL"] .st-direction {color:#087f76;}
+.st-staff-card h3 {font-size:17px;margin:0 0 4px;overflow-wrap:anywhere;color:var(--st-ink);}
+.st-staff-card small,.st-period {font-size:12px;color:var(--st-muted);margin:0;}
+.st-staff-amount {padding:12px 14px;background:#f5f8f9;border-radius:10px;display:grid;gap:4px;}
+.st-staff-amount span {font-size:12px;color:var(--st-muted);}
+.st-staff-amount strong {font-size:25px;font-variant-numeric:tabular-nums;color:var(--st-ink);overflow-wrap:anywhere;}
+.st-staff-card button {margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;}
+.st-reason {font-size:12px;line-height:1.5;color:#a13b35;margin:0;overflow-wrap:anywhere;}
+.st-empty {padding:36px 18px;text-align:center;border:1px dashed var(--st-line);border-radius:12px;background:#fff;color:var(--st-muted);}
+.st-empty strong {color:var(--st-ink);font-size:15px;}
+.st-empty p {font-size:13px;margin:7px 0 0;}
+.st-draft-popup .st-draft-form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+.st-draft-popup .st-draft-form label {min-width:0;}
+.st-draft-popup .st-draft-form > button {grid-column:1/-1;}
+.st-preview-result {display:grid;gap:10px;background:#fff;border:1px solid #dce8e7;padding:19px;border-radius:12px;}
+.st-preview-result > span {color:#526d78;font-size:13px;}
+.st-preview-result > strong {font-size:28px;color:#087f76;overflow-wrap:anywhere;}
+.st-detail-meta {font-size:12px;color:#526d78;}
+.st-bank-info,.st-payment-record {background:#fff;border:1px solid #dce8e7;border-radius:12px;padding:14px;overflow-wrap:anywhere;}
+.st-payment-record small {color:#526d78;font-size:12px;}
+.settlement-popup .finance-table:has(th:nth-child(7)) {min-width:900px;}
+@media(max-width:1200px) {.st-workspace.st-admin .st-metrics {grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:850px) {.st-workspace .st-header {align-items:flex-start;flex-direction:column;padding:19px;}.st-workspace .st-filter-bar {grid-template-columns:1fr 1fr;}.st-filter-bar > label:first-child {grid-column:1/-1;}.st-workspace.st-staff .st-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}.st-workspace.st-staff .st-metric,.st-workspace.st-staff .st-metric:nth-child(n+4) {grid-column:auto;}}
+@media(max-width:600px) {.st-workspace.st-admin .st-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}.st-workspace .st-filter-bar,.st-staff-list,.st-staff-guide,.st-draft-popup .st-draft-form {grid-template-columns:1fr;}.st-header-actions {width:100%;}.st-header-actions button {flex:1;}.st-workspace .st-metric {padding:12px;}.st-staff-card {padding:15px;}}
+
+.st-payment-check {display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:10px;}

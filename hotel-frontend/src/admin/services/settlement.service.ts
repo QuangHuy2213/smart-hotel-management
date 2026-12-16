@@ -27,6 +27,8 @@ export interface Settlement {
   transferredAt: string | null;
   paidAt: string | null;
   disputeReason: string | null;
+  createdAt: string;
+  updatedAt: string;
 
   hotel: {
     id: string;
@@ -54,6 +56,8 @@ export interface SettlementDetail
     grossAmount: string;
     commissionAmount: string;
     partnerNetAmount: string;
+    refundedCommissionAmount?: string;
+    refundedPartnerNetAmount?: string;
     status: string;
     booking: {
       code: string;
@@ -67,6 +71,7 @@ export interface SettlementDetail
     status: string;
     providerTransactionId: string | null;
     createdAt: string;
+    expiresAt?: string;
     paidAt: string | null;
   }[];
 }
@@ -233,4 +238,8 @@ export async function reviewSettlement(
     root + '/' + id + '/review',
     { reason },
   );
+}
+
+export async function reconcileSettlementPayment(id: string, paymentId: string) {
+  return (await http.post<{ message: string; status: 'PENDING' | 'SUCCESS' | 'FAILED' }>(`${root}/${id}/payments/${paymentId}/reconcile`)).data;
 }

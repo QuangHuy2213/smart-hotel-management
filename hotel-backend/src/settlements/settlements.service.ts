@@ -258,7 +258,7 @@ export class SettlementsService {
         await this.scope(user, query.hotelId, tx);
       }
 
-      const where: Prisma.HotelSettlementWhereInput = {
+      const scopeWhere: Prisma.HotelSettlementWhereInput = {
         ...(ids !== null && {
           hotelId: { in: ids },
           partner: {
@@ -278,6 +278,11 @@ export class SettlementsService {
           hotelId: query.hotelId,
         }),
 
+      };
+
+      // Tổng công nợ theo khách sạn, không thay đổi khi lọc trạng thái/chiều.
+      const where: Prisma.HotelSettlementWhereInput = {
+        ...scopeWhere,
         ...(query.direction && {
           direction: query.direction,
         }),
@@ -301,7 +306,7 @@ export class SettlementsService {
 
       const groups = await tx.hotelSettlement.groupBy({
         by: ['direction', 'status'],
-        where,
+        where: scopeWhere,
         _sum: { amount: true },
       });
 
@@ -364,6 +369,8 @@ export class SettlementsService {
               grossAmount: true,
               commissionAmount: true,
               partnerNetAmount: true,
+              refundedCommissionAmount: true,
+              refundedPartnerNetAmount: true,
               status: true,
               booking: {
                 select: {
@@ -384,6 +391,7 @@ export class SettlementsService {
               status: true,
               providerTransactionId: true,
               createdAt: true,
+              expiresAt: true,
               paidAt: true,
             },
           },
@@ -451,6 +459,10 @@ export class SettlementsService {
           ),
         new Prisma.Decimal(0),
       );
+
+      if (amount.lte(0)) {
+        throw new ConflictException('Số tiền ròng của phiếu phải lớn hơn 0');
+      }
 
       const bill = await tx.hotelSettlement.create({
         data: {
@@ -632,7 +644,7 @@ export class SettlementsService {
         data: {
           status: SettlementStatus.AWAITING_CONFIRMATION,
           transferReference: dto.reference,
-          proofUrl: dto.proofUrl,
+          proofUrl: dto.proofUrl ?? null,
           transferredAt: new Date(),
         },
       });
@@ -832,6 +844,55 @@ export class SettlementsService {
       return {
         paymentUrl: this.gateway.url(payment, ip),
       };
+    });
+  }
+
+  // Claim under the same settlement lock used by IPN, then release the
+  // transaction before contacting VNPay. Both roles remain hotel-scoped.
+  async reconcile(user: AuthenticatedUser, id: string, paymentId: string) {
+    const payment = await this.transaction(user, async (tx) => {
+      const bill = await this.bill(user, id, tx);
+      if (bill.direction !== SettlementDirection.HOTEL_TO_PLATFORM) {
+        throw new ConflictException('Chỉ tra cứu giao dịch hoa hồng VNPay');
+      }
+      const row = await tx.settlementPayment.findFirst({ where: { id: paymentId, settlementId: id } });
+      if (!row) throw new NotFoundException('Không tìm thấy giao dịch VNPay của phiếu');
+      if (row.status !== SettlementPaymentStatus.PENDING) return row;
+      const previous = row.providerResponse;
+      const metadata: Prisma.JsonObject = previous !== null && typeof previous === 'object' && !Array.isArray(previous) ? previous : {};
+      const last = typeof metadata.lastQueryAt === 'string' ? Date.parse(metadata.lastQueryAt) : 0;
+      if (Number.isFinite(last) && Date.now() - last < 60_000) {
+        throw new ConflictException('Giao dịch vừa được kiểm tra. Vui lòng chờ 60 giây rồi thử lại.');
+      }
+      await tx.settlementPayment.update({ where: { id: row.id }, data: { providerResponse: { ...metadata, lastQueryAt: new Date().toISOString() } } });
+      return row;
+    });
+    if (payment.status !== SettlementPaymentStatus.PENDING) {
+      return { message: 'Giao dịch đã có kết quả. Xem trạng thái phiếu.', status: payment.status };
+    }
+    const result = await this.gateway.query(payment);
+    return this.transaction(user, async (tx) => {
+      const bill = await this.bill(user, id, tx);
+      const current = await tx.settlementPayment.findUniqueOrThrow({ where: { id: paymentId } });
+      // An IPN may have completed this transaction while the query was running.
+      if (current.status !== SettlementPaymentStatus.PENDING) {
+        return { message: 'Giao dịch đã được cập nhật. Xem trạng thái phiếu.', status: current.status };
+      }
+      if (result.outcome === 'PENDING') return { message: result.message, status: current.status };
+      if (result.outcome === 'FAILED') {
+        await tx.settlementPayment.update({ where: { id: current.id }, data: { status: SettlementPaymentStatus.FAILED, providerResponse: result.params } });
+        await this.audit(tx, user.id, id, 'SETTLEMENT_VNPAY_QUERY', { reference: current.reference, outcome: 'FAILED' });
+        return { message: 'VNPay xác nhận thất bại. Có thể thanh toán lại nếu phiếu còn chờ thanh toán.', status: SettlementPaymentStatus.FAILED };
+      }
+      const paidAt = new Date();
+      await tx.settlementPayment.update({ where: { id: current.id }, data: { status: SettlementPaymentStatus.SUCCESS, providerTransactionId: result.params.vnp_TransactionNo, providerResponse: result.params, paidAt } });
+      if (bill.status === SettlementStatus.PENDING && (await this.sourceValid(tx, bill))) {
+        await this.settle(tx, id, paidAt);
+      } else {
+        await tx.hotelSettlement.update({ where: { id }, data: { status: SettlementStatus.DISPUTED, disputeReason: 'VNPay nhận tiền nhưng phiếu hoặc dữ liệu đã thay đổi' } });
+      }
+      await this.audit(tx, user.id, id, 'SETTLEMENT_VNPAY_QUERY', { reference: current.reference, outcome: 'SUCCESS', transaction: result.params.vnp_TransactionNo });
+      return { message: 'VNPay xác nhận đã nhận tiền. Xem trạng thái phiếu để biết kết quả đối soát.', status: SettlementPaymentStatus.SUCCESS };
     });
   }
 

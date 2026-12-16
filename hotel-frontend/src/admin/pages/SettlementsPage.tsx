@@ -1,6 +1,6 @@
 import { managementPath } from '../../services/management-navigation';
-import { confirmPopup, PopupDialog, usePopupMessage } from '../../components/RealtimeToast';
-import { useEffect, useState, type FormEvent } from 'react';
+import { confirmPopup, notifyPopup, PopupDialog, usePopupMessage } from '../../components/RealtimeToast';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../stores/auth.store';
 import { getAdminApiError } from '../services/admin.service';
@@ -16,6 +16,7 @@ import {
   declareSettlementTransfer,
   disputeSettlement,
   reviewSettlement,
+  reconcileSettlementPayment,
   listSettlements,
   paySettlement,
   saveSettlementBank,
@@ -26,21 +27,29 @@ import {
   type SettlementDetail,
   type SettlementDirection,
   type SettlementDraft,
+  type SettlementStatus,
 } from '../services/settlement.service';
 import './FinancePage.css';
 import './SettlementsPage.css';
 
-const directionLabel = {
-  HOTEL_TO_PLATFORM: 'Khách sạn trả hoa hồng',
-  PLATFORM_TO_HOTEL: 'Nền tảng trả khách sạn',
-};
-const statusLabel = {
-  PENDING: 'Chờ thanh toán',
-  AWAITING_CONFIRMATION: 'Chờ khách sạn xác nhận',
-  PAID: 'Đã hoàn tất',
-  DISPUTED: 'Cần kiểm tra',
-};
-const day = (value: string) => value.slice(0, 10);
+import { AdminSettlementsView, StaffSettlementsView, SettlementMetrics, SettlementStatusTag, directionLabel, statusLabel, day, hasBank } from './SettlementRoleViews';
+import VietnamDateField from '../../components/VietnamDateField';
+import { vietnamTime } from '../../components/vietnam-date';
+
+// Tiền lưu theo Decimal(15,2), không trừ bằng số thực JavaScript.
+function netMoney(gross: string, refunded: string | undefined) {
+  if (refunded === undefined) return '—';
+  const cents = (value: string) => {
+    const match = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(value);
+    if (!match) return null;
+    const number = BigInt(match[2]) * 100n + BigInt((match[3] ?? '').padEnd(2, '0'));
+    return match[1] ? -number : number;
+  };
+  const a = cents(gross), b = cents(refunded);
+  if (a === null || b === null) return '—';
+  const net = a - b, absolute = net < 0n ? -net : net;
+  return formatFinanceMoney(`${net < 0n ? '-' : ''}${absolute / 100n}.${String(absolute % 100n).padStart(2, '0')}`);
+}
 
 export default function SettlementsPage() {
   const user = useAuthStore((state) => state.user);
@@ -69,6 +78,13 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
       direction: 'HOTEL_TO_PLATFORM',
     };
   });
+  const [hotelFilter, setHotelFilter] = useState('');
+  const [directionFilter, setDirectionFilter] = useState<SettlementDirection | ''>('');
+  const [statusFilter, setStatusFilter] = useState<SettlementStatus | ''>('');
+  const [draftOpen, setDraftOpen] = useState(false);
+  const [total, setTotal] = useState(0);
+  const [listError, setListError] = useState('');
+  const actionLock = useRef(false);
   const [rows, setRows] = useState<Settlement[]>([]);
   const [summary, setSummary] = useState<SettlementSummary | null>(null);
   const [page, setPage] = useState(1);
@@ -97,24 +113,26 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
-    setRows([]);
-    setSummary(null);
-    void listSettlements({ page }, controller.signal)
+    setListError('');
+    void listSettlements({ page, hotelId: hotelFilter || undefined, direction: directionFilter || undefined, status: statusFilter || undefined }, controller.signal)
       .then((data) => {
         if (!controller.signal.aborted) {
           setRows(data.data);
           setSummary(data.summary);
-          setPages(Math.max(1, data.meta.totalPages));
+          const maxPage = Math.max(1, data.meta.totalPages);
+          setPages(maxPage);
+          setTotal(data.meta.total);
+          if (page > maxPage) setPage(maxPage);
         }
       })
       .catch((e: unknown) => {
-        if (!controller.signal.aborted) setError(getAdminApiError(e));
+        if (!controller.signal.aborted) { setListError(getAdminApiError(e)); setRows([]); setSummary(null); setTotal(0); }
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
       });
     return () => controller.abort();
-  }, [page, reload]);
+  }, [page, reload, hotelFilter, directionFilter, statusFilter]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -147,13 +165,9 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
     void verifySettlementReturn(location.search, controller.signal)
       .then((value) => {
         if (controller.signal.aborted) return;
-        setMessage(
-          !value.validSignature
-            ? 'Chữ ký VNPay không hợp lệ.'
-            : value.success
-              ? 'VNPay báo thành công. Làm mới để xem xác nhận IPN.'
-              : 'VNPay chưa báo thanh toán thành công.',
-        );
+        if (!value.validSignature) setError('Chữ ký VNPay không hợp lệ.');
+        else if (!value.success) setError('VNPay chưa báo thanh toán thành công. Kiểm tra lại trạng thái phiếu trước khi thử lại.');
+        else setMessage('VNPay báo thành công. Phiếu chỉ hoàn tất khi Backend xác nhận IPN hoặc tra cứu VNPay hợp lệ.');
         setReload((value) => value + 1);
         navigate(managementPath('settlements'), { replace: true });
       })
@@ -165,34 +179,51 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
 
   async function action(
     work: () => Promise<unknown>,
-    successMessage = 'Đã cập nhật phiếu đối soát.',
+    successMessage: string | null = 'Đã cập nhật phiếu đối soát.',
   ) {
-    if (working) return;
+    if (actionLock.current) return;
+    actionLock.current = true;
     setWorking(true);
     setError('');
     setMessage('');
-    setReady(null);
     try {
       await work();
-      setMessage(successMessage);
+      if (successMessage) setMessage(successMessage);
       setReload((value) => value + 1);
     } catch (e) {
-      setDetail(null);
       setError(getAdminApiError(e));
     } finally {
+      actionLock.current = false;
       setWorking(false);
     }
   }
 
   async function preview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!draft.hotelId) { setError('Vui lòng chọn khách sạn.'); return; }
+    if (actionLock.current) return;
+    if (!draft.hotelId || !draft.from || !draft.to || draft.from > draft.to) {
+      setError('Chọn khách sạn và kỳ đối soát hợp lệ.'); return;
+    }
+    actionLock.current = true;
+    setWorking(true);
     setReady(null);
-    await action(async () => {
-      const value = await availableSettlements(draft);
-      setReady(value);
-    }, 'Đã tính các khoản đủ điều kiện.');
+    try { setReady(await availableSettlements(draft)); }
+    catch (e) { setError(getAdminApiError(e)); }
+    finally { actionLock.current = false; setWorking(false); }
   }
+
+  function filter(direction: SettlementDirection | '', status: SettlementStatus | '') {
+    setDirectionFilter(direction); setStatusFilter(status); setPage(1);
+  }
+  function openDraft() {
+    setReady(null);
+    setDraft(current => ({ ...current, hotelId: hotelFilter || current.hotelId }));
+    setDraftOpen(true);
+  }
+  function openRow(row: Settlement) {
+    setSelected(row.id);
+  }
+  const expiredPayment = detail?.payments.some(payment => payment.status === 'PENDING' && payment.expiresAt && new Date(payment.expiresAt).getTime() <= Date.now());
 
   const payout = detail?.direction === 'PLATFORM_TO_HOTEL';
 
@@ -201,18 +232,19 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
           <div className="settlement-overview">
             <div><span>Khách sạn</span><h3>{detail.hotel.name}</h3>
               <p>{directionLabel[detail.direction]}</p>
-              <small>Kỳ trả phòng: {day(detail.periodFrom)} – {day(detail.periodTo)}</small>
+              <small>Kỳ đối soát: {day(detail.periodFrom)} – {day(detail.periodTo)}</small>
             </div>
             <div className="settlement-overview-amount"><span>Giá trị phiếu</span>
               <strong>{formatFinanceMoney(detail.amount)}</strong>
-              <span className="settlement-state" data-state={detail.status}>{statusLabel[detail.status]}</span>
+              <SettlementStatusTag status={detail.status} />
             </div>
           </div>
           {detail.disputeReason && (
             <p className="finance-error">{detail.disputeReason}</p>
           )}
+          <p className="st-detail-meta">Lập phiếu: {vietnamTime(detail.createdAt)}{detail.transferredAt ? ` · Chuyển khoản: ${vietnamTime(detail.transferredAt)}` : ''}{detail.paidAt ? ` · Hoàn tất: ${vietnamTime(detail.paidAt)}` : ''}</p>
           {payout && (
-            <p>
+            <p className="st-bank-info">
               Tài khoản nhận: {detail.bankName || 'Chưa khai báo'} ·{' '}
               {detail.bankAccount || '—'} · {detail.accountName || '—'}
             </p>
@@ -220,7 +252,7 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
           {detail.transferReference && (
             <p>Mã chuyển khoản: {detail.transferReference}</p>
           )}
-          {detail.proofUrl && (
+          {detail.proofUrl?.startsWith('https://') && (
             <a href={detail.proofUrl} target="_blank" rel="noreferrer">
               Xem chứng từ chuyển khoản
             </a>
@@ -277,17 +309,17 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
           {payout &&
             isAdmin &&
             detail.status === 'PENDING' &&
-            detail.bankAccount && (
+            hasBank(detail) && (
               <form
                 className="finance-filters"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  void action(() =>
-                    declareSettlementTransfer(detail.id, {
-                      reference: transfer.reference.trim(),
-                      proofUrl: transfer.proofUrl.trim() || undefined,
-                    }),
-                  );
+                  void (async () => {
+                    if (transfer.proofUrl.trim() && !transfer.proofUrl.trim().startsWith('https://')) { setError('Link chứng từ phải dùng HTTPS.'); return; }
+                    if (await confirmPopup(`Bạn đã chuyển thực tế ${formatFinanceMoney(detail.amount)} tới tài khoản ${detail.bankAccount}?`, { confirmLabel: 'Đã chuyển khoản' })) {
+                      await action(() => declareSettlementTransfer(detail.id, { reference: transfer.reference.trim(), proofUrl: transfer.proofUrl.trim() || undefined }));
+                    }
+                  })();
                 }}
               >
                 <p className="finance-note">
@@ -314,6 +346,7 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
                   Link chứng từ HTTPS (nếu có)
                   <input
                     type="url"
+                    maxLength={2000}
                     disabled={working}
                     value={transfer.proofUrl}
                     onChange={(e) =>
@@ -341,20 +374,24 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
                 Tôi đã nhận đủ tiền
               </button>
             )}
+          {isAdmin && payout && detail.status === 'PENDING' && !hasBank(detail) && <p className="finance-notice">Chờ STAFF cung cấp đầy đủ tài khoản ngân hàng trước khi chuyển khoản.</p>}
           {!isAdmin && !payout && detail.status === 'PENDING' && (
             <button
               className="finance-primary"
-              disabled={working}
-              onClick={() =>
-                void action(async () => {
-                  const result = await paySettlement(detail.id);
-                  window.location.assign(result.paymentUrl);
-                })
-              }
+              disabled={working || Boolean(expiredPayment)}
+              onClick={() => void (async () => {
+                if (await confirmPopup(`Thanh toán hoa hồng ${formatFinanceMoney(detail.amount)} qua VNPay?`, { confirmLabel: 'Đến VNPay' })) {
+                  await action(async () => {
+                    const result = await paySettlement(detail.id);
+                    window.location.assign(result.paymentUrl);
+                  });
+                }
+              })()}
             >
               Thanh toán hoa hồng qua VNPay
             </button>
           )}
+          {expiredPayment && detail.status !== 'PAID' && <p className="finance-notice">Giao dịch VNPay hết hạn nhưng chưa có kết quả cuối cùng. Dùng nút Kiểm tra VNPay trong lịch sử giao dịch. Chỉ thanh toán lại sau khi xác nhận giao dịch cũ thất bại.</p>}
           {isAdmin && detail.status === 'DISPUTED' && (
             <form
               className="finance-filters"
@@ -411,6 +448,8 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
                   <th>Tỷ lệ</th>
                   <th>Hoa hồng</th>
                   <th>Khách sạn hưởng</th>
+                  <th>Khấu trừ hoàn tiền</th>
+                  <th>Đối soát ròng</th>
                 </tr>
               </thead>
               <tbody>
@@ -421,6 +460,8 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
                     <td>{row.rate}%</td>
                     <td>{formatFinanceMoney(row.commissionAmount)}</td>
                     <td>{formatFinanceMoney(row.partnerNetAmount)}</td>
+                    <td>{(payout ? row.refundedPartnerNetAmount : row.refundedCommissionAmount) === undefined ? '—' : formatFinanceMoney((payout ? row.refundedPartnerNetAmount : row.refundedCommissionAmount)!)}</td>
+                    <td>{netMoney(payout ? row.partnerNetAmount : row.commissionAmount, payout ? row.refundedPartnerNetAmount : row.refundedCommissionAmount)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -428,188 +469,61 @@ function SettlementView({ isAdmin }: { isAdmin: boolean }) {
           </div>
           {!!detail.payments.length && <h3 className="settlement-section-title">Giao dịch thanh toán</h3>}
           {detail.payments.map((payment) => (
-            <p key={payment.id}>
-              VNPay: {payment.reference} · {payment.status} ·{' '}
-              {formatFinanceMoney(payment.amount)}
-              {payment.providerTransactionId &&
-                ` · Mã ngân hàng: ${payment.providerTransactionId}`}
-            </p>
+            <article key={payment.id} className="st-payment-record">
+              <strong>{formatFinanceMoney(payment.amount)} · {({ PENDING: 'Chờ IPN', SUCCESS: 'Thành công', FAILED: 'Thất bại' } as Record<string, string>)[payment.status] ?? payment.status}</strong>
+              <p>VNPay: {payment.reference}</p><small>Tạo lúc: {vietnamTime(payment.createdAt)}{payment.paidAt ? ` · Nhận tiền: ${vietnamTime(payment.paidAt)}` : ''}</small>
+              {payment.providerTransactionId && <p>Mã ngân hàng: {payment.providerTransactionId}</p>}
+              {!payout && payment.status === 'PENDING' && <div className="st-payment-check"><small>{payment.expiresAt ? `Hết hạn: ${vietnamTime(payment.expiresAt)}` : 'Chưa có kết quả cuối cùng'}</small><button type="button" disabled={working} onClick={() => void action(async () => {
+                const result = await reconcileSettlementPayment(detail.id, payment.id);
+                notifyPopup(result.message, { kind: result.status === 'SUCCESS' ? 'success' : result.status === 'FAILED' ? 'warning' : 'info' });
+              }, null)}>Kiểm tra VNPay</button></div>}
+            </article>
           ))}
         </section>
   );
 
   return (
-    <main className="finance-page pms-page pms-settlements">
-      <header className="finance-heading">
-        <div>
-          <h1>Công nợ & đối soát</h1>
-          <span>
-            {isAdmin
-              ? 'Lập phiếu và theo dõi chi trả.'
-              : 'Thanh toán hoa hồng và xác nhận nhận tiền.'}
-          </span>
-        </div>
-        <button
-          disabled={working || loading}
-          onClick={() => {
-            setError('');
-            setReload((value) => value + 1);
-          }}
-        >
-          Làm mới
-        </button>
+    <main className={`finance-page pms-page pms-settlements st-workspace ${isAdmin ? 'st-admin' : 'st-staff'}`}>
+      <header className="st-header">
+        <div><span className="st-eyebrow">{isAdmin ? 'QUẢN TRỊ TÀI CHÍNH' : 'TÀI CHÍNH KHÁCH SẠN'}</span>
+          <h1>{isAdmin ? 'Quản lý đối soát' : 'Công nợ của khách sạn'}</h1>
+          <p>{isAdmin ? 'Lập phiếu, kiểm soát hoa hồng và chi trả cho đối tác.' : 'Thanh toán hoa hồng, nhận doanh thu và theo dõi phiếu của bạn.'}</p></div>
+        <div className="st-header-actions"><button disabled={working || loading} onClick={() => setReload(v => v + 1)}>Làm mới</button>
+          <button className="finance-primary" disabled={working} onClick={openDraft}>{isAdmin ? '+ Lập phiếu đối soát' : 'Tính khoản chưa lập phiếu'}</button></div>
       </header>
-      <p className="finance-note">
-        Kỳ tính theo ngày trả phòng thực tế. Chỉ lấy booking đã trả phòng,
-        payment thành công và chưa có khoản hoàn tiền đang chờ hoặc đã hoàn.
-        Tiền mặt: khách sạn trả hoa hồng. VNPay: nền tảng trả phần khách sạn
-        hưởng.
-      </p>
-      {summary && (
-        <section
-          className="finance-cards"
-          aria-label="Tổng công nợ theo phiếu"
-        >
-          {[
-            ['Khách sạn còn phải trả', summary.hotelDebt],
-            ['Nền tảng còn phải chuyển', summary.platformDebt],
-            ['Đã chuyển, chờ xác nhận', summary.awaiting],
-            ['Cần kiểm tra riêng', summary.disputed],
-            ['Đã hoàn tất đối soát', summary.paid],
-          ].map(([label, amount]) => (
-            <article key={label}>
-              <span>{label}</span>
-              <strong>{formatFinanceMoney(amount)}</strong>
-            </article>
-          ))}
-        </section>
-      )}
-      <form
-        className="finance-filters"
-        onSubmit={(event) => void preview(event)}
-      >
-        <BusinessHotelSelect value={draft.hotelId} disabled={working} all={false} required
-          onChange={(hotelId) => { setReady(null); setDraft((current) => ({ ...current, hotelId })); }} />
-        <label>
-          Từ ngày
-          <input
-            type="date"
-            required
-            value={draft.from}
-            disabled={working}
-            onChange={(e) => {
-              setReady(null);
-              setDraft({ ...draft, from: e.target.value });
-            }}
-          />
-        </label>
-        <label>
-          Đến ngày
-          <input
-            type="date"
-            required
-            value={draft.to}
-            disabled={working}
-            onChange={(e) => {
-              setReady(null);
-              setDraft({ ...draft, to: e.target.value });
-            }}
-          />
-        </label>
-        <label>
-          Chiều thanh toán
-          <select
-            value={draft.direction}
-            disabled={working}
-            onChange={(e) => {
-              setReady(null);
-              setDraft({
-                ...draft,
-                direction: e.target.value as SettlementDirection,
-              });
-            }}
-          >
-            {Object.entries(directionLabel).map(([key, value]) => (
-              <option key={key} value={key}>
-                {value}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button type="submit" disabled={working}>
-          Tính khoản chưa lập phiếu
-        </button>
-      </form>
-      {ready && (
-        <div className="settlement-ready">
-          <strong>
-            {ready.count} khoản · {formatFinanceMoney(ready.amount)}
-          </strong>
-          {isAdmin && ready.count > 0 && (
-            <button
-              disabled={working}
-              onClick={() =>
-                void action(async () => {
-                  const created = await createSettlement(draft);
-                  setSelected(created.id);
-                  setPage(1);
-                })
-              }
-            >
-              Lập phiếu đối soát
-            </button>
-          )}
+      <SettlementMetrics summary={summary} admin={isAdmin} onFilter={filter} />
+      {!isAdmin && <section className="st-staff-guide"><div><strong>Thanh toán hoa hồng</strong><p>Chọn phiếu phải trả, kiểm tra số tiền và thanh toán bằng VNPay.</p></div><div><strong>Nhận doanh thu</strong><p>Cập nhật tài khoản ngân hàng, sau đó xác nhận khi đã thực nhận tiền.</p></div></section>}
+      <section className="st-list-panel">
+        <div className="st-list-heading"><div><h2>{isAdmin ? 'Danh sách phiếu' : 'Phiếu đối soát của tôi'}</h2><p>{loading ? 'Đang tải…' : `${total} phiếu theo bộ lọc`}</p></div><button onClick={() => {setHotelFilter(''); setSummary(null); filter('', ''); setReload(v => v + 1);}} disabled={working}>Xóa bộ lọc</button></div>
+        <div className="st-filter-bar finance-filters">
+          <BusinessHotelSelect value={hotelFilter} disabled={working} onChange={value => {setHotelFilter(value); setPage(1); setSummary(null);}} />
+          <label>Chiều đối soát<select value={directionFilter} onChange={e => filter(e.target.value as SettlementDirection | '', statusFilter)} disabled={working}><option value="">Tất cả</option>{Object.entries(directionLabel).map(([key, value]) => <option key={key} value={key}>{value}</option>)}</select></label>
+          <label>Trạng thái<select value={statusFilter} onChange={e => filter(directionFilter, e.target.value as SettlementStatus | '')} disabled={working}><option value="">Tất cả</option>{Object.entries(statusLabel).map(([key,value]) => <option key={key} value={key}>{value}</option>)}</select></label>
         </div>
-      )}
-      
-      
-      {loading && <p role="status">Đang tải phiếu...</p>}
-      <div className="finance-table-wrap">
-        <table className="finance-table">
-          <thead>
-            <tr>
-              <th>Khách sạn</th>
-              <th>Kỳ trả phòng</th>
-              <th>Chiều thanh toán</th>
-              <th>Số tiền</th>
-              <th>Trạng thái</th>
-              <th />
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.id}>
-                <td>
-                  {row.hotel.name}
-                  <small>{row._count.commissions} khoản</small>
-                </td>
-                <td>
-                  {day(row.periodFrom)} – {day(row.periodTo)}
-                </td>
-                <td>{directionLabel[row.direction]}</td>
-                <td>{formatFinanceMoney(row.amount)}</td>
-                <td>{statusLabel[row.status]}</td>
-                <td>
-                  <button
-                    disabled={working}
-                    onClick={() => {
-                      setDetail(null);
-                      if (selected === row.id)
-                        setReload((value) => value + 1);
-                      else setSelected(row.id);
-                    }}
-                  >
-                    Chi tiết
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {!loading && !rows.length && (
-          <p className="finance-empty">Chưa có phiếu đối soát.</p>
-        )}
-      </div>
+        {listError ? <div className="finance-error" role="alert">{listError} <button onClick={() => setReload(v => v + 1)}>Thử lại</button></div> : isAdmin ? <AdminSettlementsView rows={rows} loading={loading} working={working} onOpen={openRow} /> : <StaffSettlementsView rows={rows} loading={loading} working={working} onOpen={openRow} />}
+      </section>
+      {draftOpen && <PopupDialog title={isAdmin ? 'Lập phiếu đối soát' : 'Tính khoản chưa lập phiếu'} busy={working} onClose={() => {setDraftOpen(false);setReady(null);}}>
+        <div className="settlement-popup finance-page st-draft-popup">
+          <p className="finance-note">Tính theo ngày trả phòng thực tế hoặc ngày hủy đã hoàn tất xử lý. Chỉ lấy khoản hoa hồng EARNED chưa lập phiếu, thanh toán thành công hoặc hoàn một phần, không có hoàn tiền đang chờ.</p>
+          <form className="finance-filters st-draft-form" onSubmit={e => void preview(e)}>
+            <BusinessHotelSelect value={draft.hotelId} disabled={working} all={false} required onChange={hotelId => {setReady(null);setDraft(current => ({...current,hotelId}));}} />
+            <label>Từ ngày<VietnamDateField required value={draft.from} max={draft.to} disabled={working} onChange={from => {setReady(null);setDraft(current => ({...current,from}));}} /></label>
+            <label>Đến ngày<VietnamDateField required value={draft.to} min={draft.from} disabled={working} onChange={to => {setReady(null);setDraft(current => ({...current,to}));}} /></label>
+            <label>Chiều đối soát<select value={draft.direction} disabled={working} onChange={e => {setReady(null);setDraft(current => ({...current,direction:e.target.value as SettlementDirection}));}}>{Object.entries(directionLabel).map(([key,value]) => <option key={key} value={key}>{value}</option>)}</select></label>
+            <button className="finance-primary" type="submit" disabled={working}>{working ? 'Đang xử lý…' : 'Tính số tiền'}</button>
+          </form>
+          {ready && <div className="st-preview-result"><span>{ready.count} khoản đủ điều kiện</span><strong>{formatFinanceMoney(ready.amount)}</strong>
+            {ready.count > 200 && <p className="finance-notice">Tối đa 200 khoản mỗi phiếu. Hãy thu hẹp kỳ.</p>}
+            {Number(ready.amount) <= 0 && <p className="finance-note">Không có số tiền ròng dương để lập phiếu.</p>}
+            {isAdmin && <button className="finance-primary" disabled={working || ready.count < 1 || ready.count > 200 || Number(ready.amount) <= 0} onClick={() => void (async () => {
+              if (!await confirmPopup(`Lập phiếu đối soát cho ${ready.count} khoản, dự kiến ${formatFinanceMoney(ready.amount)}?`, { confirmLabel: 'Lập phiếu' })) return;
+              await action(async () => { const created = await createSettlement(draft); setDraftOpen(false); setReady(null); setHotelFilter(created.hotelId); setSummary(null); filter('', ''); setSelected(created.id); }, 'Đã lập phiếu đối soát.');
+            })()}>Xác nhận lập phiếu</button>}
+            {!isAdmin && <p className="finance-note">Đây là số tiền dự kiến. ADMIN là người lập phiếu chính thức.</p>}
+          </div>}
+          <footer className="settlement-popup-footer"><button disabled={working} onClick={() => {setDraftOpen(false);setReady(null);}}>Đóng</button></footer>
+        </div>
+      </PopupDialog>}
       <nav className="finance-pagination">
         <button
           disabled={loading || working || page <= 1}

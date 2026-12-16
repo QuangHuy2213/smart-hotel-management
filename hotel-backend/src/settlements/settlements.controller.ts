@@ -132,6 +132,16 @@ export class SettlementsController {
     return this.service.pay(user, id, ip);
   }
 
+  @Post(':id/payments/:paymentId/reconcile')
+  @HttpCode(200)
+  reconcile(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', uuid) id: string,
+    @Param('paymentId', uuid) paymentId: string,
+  ) {
+    return this.service.reconcile(user, id, paymentId);
+  }
+
   @Patch(':id/transfer')
   @Roles(UserRole.ADMIN)
   transfer(

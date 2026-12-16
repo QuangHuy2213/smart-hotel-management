@@ -1,0 +1,14 @@
+const ts=require('typescript'), fs=require('fs'), assert=require('node:assert/strict');
+const React=require('react'), {renderToStaticMarkup}=require('react-dom/server');
+const source=fs.readFileSync('src/admin/pages/SettlementRoleViews.tsx','utf8');
+const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
+const exportsObj={};new Function('require','exports',js)((id)=>id.includes('finance.service')?{formatFinanceMoney:v=>v+' ₫'}:require(id),exportsObj);
+const {nextStep,AdminSettlementsView,StaffSettlementsView}=exportsObj;
+const base={id:'12345678-x',hotel:{name:'Hotel Demo',id:'x'},direction:'HOTEL_TO_PLATFORM',status:'PENDING',amount:'100000',periodFrom:'2026-12-01',periodTo:'2026-12-15',_count:{commissions:2},bankName:null,bankAccount:null,accountName:null};
+assert.equal(nextStep(base,true),'Theo dõi VNPay');assert.equal(nextStep(base,false),'Thanh toán VNPay');
+const payout={...base,direction:'PLATFORM_TO_HOTEL'};assert.equal(nextStep(payout,true),'Chờ thông tin ngân hàng');assert.equal(nextStep(payout,false),'Nhập tài khoản nhận tiền');
+assert.equal(nextStep({...payout,bankName:'A',bankAccount:'1234',accountName:'B'},true),'Ghi nhận chuyển khoản');assert.equal(nextStep({...payout,status:'AWAITING_CONFIRMATION'},false),'Xác nhận nhận tiền');
+assert.equal(nextStep({...base,status:'DISPUTED'},true),'Kiểm tra phiếu');assert.equal(nextStep({...base,status:'PAID'},false),'Xem phiếu');
+const props={rows:[base,payout],loading:false,working:false,onOpen:()=>{}};
+const admin=renderToStaticMarkup(React.createElement(AdminSettlementsView,props));const staff=renderToStaticMarkup(React.createElement(StaffSettlementsView,props));
+assert.ok(admin.includes('<table'));assert.ok(!staff.includes('<table'));assert.ok(staff.includes('st-staff-card'));assert.ok(admin.includes('15/12/2026'));assert.ok(staff.includes('Thanh toán VNPay'));console.log('PASS: role actions + two rendered layouts (SSR)');
