@@ -4,6 +4,73 @@ from pathlib import Path
 from unittest.mock import patch
 from fastapi.testclient import TestClient
 import cloud_service as c
+import httpx
+from contextlib import redirect_stdout
+from io import StringIO
+
+class RestTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.dict(os.environ, {
+            'SUPABASE_URL':' https://test.supabase.co/rest/v1/ ',
+            'SUPABASE_SERVICE_ROLE_KEY':' sb_secret_private ',
+            'ML_SERVICE_SECRET':'x'*32}))
+        self.client=TestClient(c.app)
+        self.requests=[]
+        self.responses=[]
+        def handle(request):
+            self.requests.append(request)
+            return self.responses.pop(0)
+        transport=httpx.MockTransport(handle)
+        original=httpx.Client
+        self.enterContext(patch.object(c.httpx,'Client',lambda **kw:original(transport=transport,**kw)))
+        self.state={'files':{},'history':[],'current':None}
+
+    def test_headers_and_revision(self):
+        for key in ('sb_secret_private','legacy.jwt.signature'):
+            os.environ['SUPABASE_SERVICE_ROLE_KEY']=key
+            self.responses=[httpx.Response(200,json=[{'revision':0,'state':self.state}]),
+                            httpx.Response(200,json=[{'revision':1}]),httpx.Response(200,json=[])]
+            store=c.Store()
+            rev,state=store.read()
+            self.assertTrue(store.cas(rev,state))
+            self.assertFalse(store.cas(rev,state))
+            for req in self.requests[-3:]:
+                self.assertEqual(req.url.path,'/rest/v1/ml_cloud_state')
+                self.assertEqual(req.headers['apikey'],key)
+                self.assertEqual(req.headers.get('authorization'),None if key.startswith('sb_secret_') else 'Bearer '+key)
+            req=self.requests[-1]
+            self.assertEqual(req.url.params['revision'],'eq.0')
+            self.assertEqual(req.url.params['select'],'revision')
+            self.assertEqual(json.loads(req.content)['revision'],1)
+
+    def test_readiness(self):
+        self.assertEqual(self.client.get('/health').status_code,200)
+        self.assertFalse(self.requests)
+        self.responses=[httpx.Response(200,json=[{'revision':0,'state':self.state}]),
+                        httpx.Response(200,json=[])]
+        self.assertEqual(self.client.get('/ready').status_code,200)
+        self.assertEqual(self.client.get('/ready').status_code,503)
+        self.state['current']={'status':'running','leaseUntil':(c.now()+timedelta(seconds=60)).isoformat()}
+        self.responses.append(httpx.Response(200,json=[{'revision':1,'state':self.state}]))
+        self.assertEqual(self.client.get('/ready').status_code,503)
+        self.assertEqual([r.method for r in self.requests],['GET']*3)
+
+    def test_safe_job_errors(self):
+        for method,status,code,expected in [('GET',404,'PGRST205','PGRST205'),('PATCH',403,'42501','42501'),
+                                             ('GET',401,'sb_secret_private','unknown'),('GET',502,None,'unknown')]:
+            if method=='PATCH':
+                self.responses.append(httpx.Response(200,json=[{'revision':0,'state':self.state}]))
+            self.responses.append(httpx.Response(status,json={'code':code,'message':'customer private model'})
+                                  if code else httpx.Response(status,text='private gateway error'))
+            out=StringIO()
+            with redirect_stdout(out):
+                resp=self.client.post('/jobs',headers={'Authorization':'Bearer '+'x'*32},
+                    json={'action':'benchmark','seed':{'model.json':raw(model())}})
+            self.assertEqual(resp.status_code,503)
+            self.assertEqual(out.getvalue().splitlines(),[
+                f'ML Supabase method={method} path=/rest/v1/ml_cloud_state status={status} code={expected}',
+                'ML claim failed: StoreError'])
+            self.assertEqual(resp.json(),{'detail':'Cloud state unavailable'})
 
 def model(schema=1):
     ids=[str(uuid.UUID(int=i+1)) for i in range(3)]

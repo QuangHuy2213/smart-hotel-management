@@ -33,30 +33,63 @@ def validate_state(s):
     return s
 
 def config():
-    url=os.environ.get('SUPABASE_URL','').rstrip('/')
-    key=os.environ.get('SUPABASE_SERVICE_ROLE_KEY','')
+    url=os.environ.get('SUPABASE_URL','').strip().rstrip('/').removesuffix('/rest/v1')
+    key=os.environ.get('SUPABASE_SERVICE_ROLE_KEY','').strip()
     secret=os.environ.get('ML_SERVICE_SECRET','')
-    if urlsplit(url).scheme!='https' or not urlsplit(url).hostname or not key or len(secret)<32: raise StoreError('missing cloud configuration')
+    try:
+        parts=urlsplit(url)
+        _=parts.port  # Validate an explicit port before building requests.
+    except ValueError:
+        raise StoreError('invalid cloud URL') from None
+    if (parts.scheme!='https' or not parts.hostname or parts.username is not None
+            or parts.path or parts.query or parts.fragment or not key or key.startswith('sb_publishable_')
+            or not key.isascii() or not key.isprintable() or ' ' in key or len(secret)<32):
+        raise StoreError('invalid cloud configuration')
     # Legacy service_role JWT requires Bearer; newer sb_secret keys use apikey only.
     headers={'apikey':key,'Content-Type':'application/json'}
     if not key.startswith('sb_secret_'): headers['Authorization']='Bearer '+key
     return url,headers,secret
 
+STATE_PATH='/rest/v1/ml_cloud_state'
+
+def check_response(response,method,path):
+    if response.is_success:
+        return
+    # Never log the URL, headers, body, exception text or arbitrary error fields.
+    code='unknown'
+    try:
+        data=response.json()
+        value=data.get('code') if isinstance(data,dict) else None
+        if isinstance(value,str) and re.fullmatch(r'PGRST[0-9X]{3}|[0-9A-Z]{5}',value):
+            code=value
+    except ValueError:
+        pass
+    print(f'ML Supabase method={method} path={path} status={response.status_code} code={code}',flush=True)
+    raise StoreError('Supabase request failed')
+
 class Store:
     def __init__(self):
-        url,self.headers,_=config();self.url=url+'/rest/v1/ml_cloud_state'
+        url,self.headers,_=config();self.url=url+STATE_PATH
     def read(self):
         with httpx.Client(timeout=20,follow_redirects=False) as c:
-            r=c.get(self.url,params={'id':'eq.1','select':'revision,state'},headers=self.headers)
-            r.raise_for_status(); rows=r.json()
-        if len(rows)!=1: raise StoreError('state row missing; apply migration')
+            r=c.get(self.url,params={'id':'eq.1','select':'revision,state'},headers={**self.headers,'Accept-Profile':'public'})
+            check_response(r,'GET',STATE_PATH)
+            rows=r.json()
+        if (not isinstance(rows,list) or len(rows)!=1 or not isinstance(rows[0],dict)
+                or type(rows[0].get('revision')) is not int or rows[0]['revision']<0):
+            raise StoreError('invalid state row')
         return rows[0]['revision'],validate_state(rows[0]['state'])
     def cas(self,rev,state):
         validate_state(state)
         with httpx.Client(timeout=30,follow_redirects=False) as c:
-            r=c.patch(self.url,params={'id':'eq.1','revision':f'eq.{rev}'},headers={**self.headers,'Prefer':'return=representation'},json={'revision':rev+1,'state':state,'updated_at':iso()})
-            r.raise_for_status(); rows=r.json()
-        return len(rows)==1
+            r=c.patch(self.url,params={'id':'eq.1','revision':f'eq.{rev}','select':'revision'},
+                      headers={**self.headers,'Content-Profile':'public','Prefer':'return=representation'},
+                      json={'revision':rev+1,'state':state,'updated_at':iso()})
+            check_response(r,'PATCH',STATE_PATH)
+            rows=r.json()
+        if rows==[]: return False
+        if rows!=[{'revision':rev+1}]: raise StoreError('invalid revision response')
+        return True
 
 def expired(job): return job and job.get('status')=='running' and datetime.fromisoformat(job['leaseUntil'])<=now()
 def with_history(state,job):
@@ -162,6 +195,19 @@ def execute(store,rev,state,job,payload):
 
 @app.get('/health')
 def health(): return {'ok':True,'service':'voynesta-ml'}
+
+@app.get('/ready')
+def ready():
+    # Read-only probe. Only a real conditional update can confirm write access.
+    try:
+        _,state=Store().read()
+        current=state.get('current')
+        busy=bool(current and current.get('status')=='running' and not expired(current))
+    except Exception as e:
+        print('ML readiness failed:',type(e).__name__,flush=True)
+        raise HTTPException(503,'Cloud state unavailable') from None
+    if busy: raise HTTPException(503,'Worker busy')
+    return {'ready':True,'supabaseRead':True}
 
 @app.post('/jobs',status_code=202)
 async def jobs(request:Request):
