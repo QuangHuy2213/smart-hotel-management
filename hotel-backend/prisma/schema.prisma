@@ -302,8 +302,6 @@ enum OutboxStatus {
 // ============================================================
 
 model User {
-  teamInvitationsReceived TeamInvitation[] @relation("TeamRecipient")
-  teamInvitationsSent     TeamInvitation[] @relation("TeamInviter")
   reviewReplies           Review[]         @relation("ReviewResponder")
   privateVouchers         HotelVoucher[]   @relation("PrivateVoucherRecipient")
 
@@ -367,7 +365,6 @@ model User {
 // ============================================================
 
 model Partner {
-  invitations TeamInvitation[]
 
   id                  String        @id @default(uuid()) @db.Uuid
   code                String        @unique @db.VarChar(30)
@@ -1687,7 +1684,6 @@ model AccountAction {
   tokenHash       String    @unique @map("token_hash") @db.VarChar(64)
   tokenCiphertext String?   @map("token_ciphertext") @db.Text
   tokenVersion    Int       @map("token_version")
-  contextId       String?   @map("context_id") @db.Uuid
   expiresAt       DateTime  @map("expires_at") @db.Timestamptz(6)
   usedAt          DateTime? @map("used_at") @db.Timestamptz(6)
   deliveryState   String    @default("PENDING") @map("delivery_state") @db.VarChar(20)
@@ -1702,29 +1698,6 @@ model AccountAction {
   @@index([userId, purpose, createdAt])
   @@index([deliveryState, availableAt])
   @@map("account_actions")
-}
-
-model TeamInvitation {
-  partner   Partner @relation(fields: [partnerId], references: [id], onDelete: Restrict)
-  recipient User    @relation("TeamRecipient", fields: [recipientId], references: [id], onDelete: Restrict)
-  inviter   User    @relation("TeamInviter", fields: [invitedById], references: [id], onDelete: Restrict)
-
-  id          String    @id @default(uuid()) @db.Uuid
-  partnerId   String    @map("partner_id") @db.Uuid
-  recipientId String    @map("recipient_id") @db.Uuid
-  email       String    @db.VarChar(255)
-  invitedById String    @map("invited_by_id") @db.Uuid
-  hotelIds    String[]  @map("hotel_ids") @db.Uuid
-  position    String    @db.VarChar(100)
-  state       String    @default("PENDING") @db.VarChar(20)
-  revision    Int       @default(0)
-  expiresAt   DateTime  @map("expires_at") @db.Timestamptz(6)
-  decidedAt   DateTime? @map("decided_at") @db.Timestamptz(6)
-  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-
-  @@index([recipientId, state, expiresAt])
-  @@index([partnerId, state])
-  @@map("team_invitations")
 }
 
 model LoyaltyLedger {

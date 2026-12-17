@@ -13,19 +13,22 @@ import {
 } from '../services/experience.service';
 import { useAuthStore } from '../stores/auth.store';
 import '../styles/guest-experience.css';
+import '../styles/customer-page-heading.css';
 import './EmailHistoryPage.css';
 
 const states: Record<string, string> = {
   PENDING: 'Trong hàng đợi',
   SENDING: 'Đang gửi',
-  SENT: 'Đã gửi qua SMTP',
-  PREVIEW: 'Bản xem trước · chưa gửi',
+  SENT: 'Đã gửi',
+  PREVIEW: 'Chưa gửi (bản xem trước)',
   FAILED: 'Chưa gửi thành công',
   SKIPPED: 'Không gửi theo điều kiện hiện tại',
 };
 export default function EmailHistoryPage() {
   const user = useAuthStore((s) => s.user);
   const management = user?.role === 'STAFF' || user?.role === 'ADMIN';
+  const customer = user?.role === 'CUSTOMER';
+  const canRetry = user?.role === 'STAFF';
   const [response, setResponse] = useState<
     (ApiPage<EmailDelivery> & { mode: string; smtpRestricted?: boolean }) | null
   >(null);
@@ -87,13 +90,15 @@ export default function EmailHistoryPage() {
     return () => controller.abort();
   }, [selected, selectedStatus, user?.id]);
   async function retry(id: string) {
-    if (lock.current) return;
+    if (!canRetry || lock.current || response?.mode === 'off') return;
     lock.current = true;
     setBusy(true);
     try {
       if (
         !(await confirmPopup(
-          'Đưa email này vào hàng đợi xử lý lại? Ở chế độ SMTP, email sẽ được gửi đến người nhận của booking.',
+          response?.mode === 'smtp'
+            ? 'Đưa email này vào hàng đợi gửi lại cho khách hàng? Hãy xác nhận chưa gửi thành công để tránh gửi trùng.'
+            : 'Bạn muốn tạo lại nội dung xem trước của email này?',
         ))
       )
         return;
@@ -109,13 +114,13 @@ export default function EmailHistoryPage() {
   }
   const previewBookingId = response?.data.find((row) => row.id === selected)?.bookingId;
   return (
-    <main className={`gx-page pms-page pms-emails ${user?.role === 'CUSTOMER' ? 'gx-page--customer' : ''}`}>
-      <header className="gx-heading">
+    <main className={`gx-page pms-page pms-emails ${customer ? 'gx-page--customer voy-customer-page voy-emails-page' : ''}`}>
+      <header className={`gx-heading${customer ? " vn-page-heading" : ""}`}>
         <div>
           
           <h1>
             {user?.role === 'CUSTOMER'
-              ? 'Thông tin chuyến đi qua email'
+              ? 'Email giao dịch'
               : 'Theo dõi email giao dịch'}
           </h1>
           <p>Xác nhận đặt phòng, thanh toán, nhắc lịch nhận phòng và hóa đơn lưu trú.</p>
@@ -134,7 +139,9 @@ export default function EmailHistoryPage() {
           { label: 'Đang chờ gửi', value: response?.data.filter(r => ['PENDING','SENDING'].includes(r.status)).length ?? '—', detail: 'Trong trang hiện tại', tone: 'amber' },
           { label: 'Gửi thất bại', value: response?.data.filter(r => r.status === 'FAILED').length ?? '—', detail: 'Trong trang hiện tại', tone: 'red' },
         ]} />}
-      {management && response?.mode === 'smtp' && <p className="gx-info mail-mode-live"><strong>Chế độ gửi thật:</strong> {response.smtpRestricted ? 'đang giới hạn người nhận để kiểm thử. Email ngoài danh sách chỉ tạo bản xem trước.' : 'máy chủ gửi qua SMTP.'} Trạng thái Đã gửi qua SMTP xác nhận máy chủ thư đã tiếp nhận.</p>}
+      {management && response?.mode === 'smtp' && response.smtpRestricted && (
+        <p className="gx-info">Người nhận đang được giới hạn; email ngoài danh sách cho phép chỉ tạo bản xem trước.</p>
+      )}
       {management && response?.mode === 'preview' && (
         <p className="gx-info">
           <strong>Chế độ xem trước:</strong> hệ thống tạo nội dung để demo tại local; chưa
@@ -167,22 +174,26 @@ export default function EmailHistoryPage() {
             <article className={`gx-card gx-email-row ${selected === row.id ? "pms-email-selected" : ""}`} key={row.id}>
               <span className="gx-email-icon">✉</span>
               <div>
-                <span className={`gx-badge gx-badge--${row.status.toLowerCase()}`}>
+                <span title={row.status === 'SENT' ? 'Máy chủ thư đã tiếp nhận email; không xác nhận đã vào hộp thư.' : undefined} className={`gx-badge gx-badge--${row.status.toLowerCase()}`}>
                   {states[row.status] ?? row.status}
                 </span>
                 <h2>{row.subject || `Thông tin booking ${row.booking.code}`}</h2>
                 <p className="gx-note">
-                  {row.recipient} · {row.booking.code}
+                  {row.recipient}
+                  {row.subject && !row.subject.includes(row.booking.code) && ` · ${row.booking.code}`}
                 </p>
                 <small>
                   {experienceTime(row.createdAt)}
                   {row.sentAt ? ` · Gửi lúc ${experienceTime(row.sentAt)}` : ''}
                 </small>
-                {row.lastError && <p className="gx-note">{row.lastError}</p>}
+                {row.lastError && management && <p className="gx-note">{row.lastError}</p>}
+                {customer && row.status === 'FAILED' && (
+                  <p className="gx-note mail-customer-error">{response.mode === 'off' ? 'Email chưa gửi được. Hệ thống đang tạm dừng gửi email.' : 'Email chưa gửi được. Nhân viên khách sạn có thể xử lý gửi lại khi cần.'}</p>
+                )}
               </div>
               <div className="gx-actions">
                 <button onClick={() => setSelected(row.id)}>Xem nội dung</button>
-                {user?.role !== 'STAFF' && response.mode !== 'off' && ['FAILED', 'PREVIEW'].includes(row.status) && (
+                {canRetry && response.mode !== 'off' && ['FAILED', 'PREVIEW'].includes(row.status) && (
                   <button disabled={busy} onClick={() => void retry(row.id)}>
                     {response.mode === 'smtp' ? 'Gửi lại' : 'Tạo lại bản xem trước'}
                   </button>

@@ -171,19 +171,29 @@ export class MailService implements OnApplicationBootstrap, OnModuleDestroy {
     };
   }
   async retry(actor: AuthenticatedUser, id: string) {
-    if (actor.role === UserRole.STAFF)
-      throw new ForbiddenException('STAFF chỉ xem email giao dịch trong phạm vi khách sạn');
+    if (actor.role !== UserRole.STAFF)
+      throw new ForbiddenException('Chỉ nhân viên phụ trách khách sạn được gửi lại email giao dịch');
     const where = await this.scope(actor);
-    const row = await this.prisma.emailDelivery.findFirst({ where: { ...where, id } });
+    const row = await this.prisma.emailDelivery.findFirst({
+      where: { ...where, id },
+      include: { booking: { select: { hotelId: true } } },
+    });
     if (!row)
       throw new NotFoundException('Không tìm thấy email');
+    await this.access.assertCanOperateHotel(actor, row.booking.hotelId);
     if (this.mode() === 'off') throw new ConflictException('Hàng đợi email đang tạm dừng');
     if (!['FAILED', 'PREVIEW'].includes(row.status))
       throw new ConflictException('Chỉ gửi lại email thất bại hoặc bản xem trước');
     if (row.lastRetryAt && Date.now() - row.lastRetryAt.getTime() < 120000)
       throw new ConflictException('Chờ ít nhất 2 phút trước khi gửi lại');
     const changed = await this.prisma.emailDelivery.updateMany({
-      where: { ...where, id, status: row.status, attempts: row.attempts },
+      where: {
+        ...where, id, status: row.status, attempts: row.attempts, lastRetryAt: row.lastRetryAt,
+        AND: [{ booking: { is: { hotel: { is: {
+          staff: { some: { userId: actor.id, isActive: true, user: { is: { role: UserRole.STAFF, status: UserStatus.ACTIVE } } } },
+          partner: { is: { status: 'APPROVED', members: { some: { userId: actor.id, isActive: true } } } },
+        } } } } }],
+      },
       data: {
         status: 'PENDING',
         attempts: 0,

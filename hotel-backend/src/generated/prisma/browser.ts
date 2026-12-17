@@ -238,11 +238,6 @@ export type EmailDelivery = Prisma.EmailDeliveryModel
  */
 export type AccountAction = Prisma.AccountActionModel
 /**
- * Model TeamInvitation
- * 
- */
-export type TeamInvitation = Prisma.TeamInvitationModel
-/**
  * Model LoyaltyLedger
  * 
  */

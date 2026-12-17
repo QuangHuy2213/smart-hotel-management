@@ -95,7 +95,6 @@ export const ModelName = {
   SavedTraveller: 'SavedTraveller',
   EmailDelivery: 'EmailDelivery',
   AccountAction: 'AccountAction',
-  TeamInvitation: 'TeamInvitation',
   LoyaltyLedger: 'LoyaltyLedger',
   LoyaltyRedemption: 'LoyaltyRedemption',
   Destination: 'Destination',
@@ -958,7 +957,6 @@ export const AccountActionScalarFieldEnum = {
   tokenHash: 'tokenHash',
   tokenCiphertext: 'tokenCiphertext',
   tokenVersion: 'tokenVersion',
-  contextId: 'contextId',
   expiresAt: 'expiresAt',
   usedAt: 'usedAt',
   deliveryState: 'deliveryState',
@@ -971,24 +969,6 @@ export const AccountActionScalarFieldEnum = {
 } as const
 
 export type AccountActionScalarFieldEnum = (typeof AccountActionScalarFieldEnum)[keyof typeof AccountActionScalarFieldEnum]
-
-
-export const TeamInvitationScalarFieldEnum = {
-  id: 'id',
-  partnerId: 'partnerId',
-  recipientId: 'recipientId',
-  email: 'email',
-  invitedById: 'invitedById',
-  hotelIds: 'hotelIds',
-  position: 'position',
-  state: 'state',
-  revision: 'revision',
-  expiresAt: 'expiresAt',
-  decidedAt: 'decidedAt',
-  createdAt: 'createdAt'
-} as const
-
-export type TeamInvitationScalarFieldEnum = (typeof TeamInvitationScalarFieldEnum)[keyof typeof TeamInvitationScalarFieldEnum]
 
 
 export const LoyaltyLedgerScalarFieldEnum = {

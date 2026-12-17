@@ -3,7 +3,7 @@
   "dataset": "ViHoRec",
   "schemaVersion": 2,
   "status": "ok",
-  "createdAt": "2026-12-13T05:20:00.880620+00:00",
+  "createdAt": "2026-12-16T20:28:52.570637+00:00",
   "fileSha256": {
     "interactions": "f63dba2c8e6e23302f1bd16e501d37bc5e1e2fec6f3117f0ab90263ffce7b086",
     "hotels": "75431a485a2ad2f8a19406aa30ed807ea1b140c20bd19113ab1b343b3632bd08",
@@ -498,16 +498,16 @@
   },
   "timings": {
     "svd": {
-      "validationSeconds": 0.12340560000302503,
-      "refitScoreSeconds": 0.010358100000303239
+      "validationSeconds": 0.12254050000046846,
+      "refitScoreSeconds": 0.007718699998804368
     },
     "knn": {
-      "validationSeconds": 0.33756220000213943,
-      "refitScoreSeconds": 0.04573549999986426
+      "validationSeconds": 0.2797858999983873,
+      "refitScoreSeconds": 0.04581590000088909
     },
     "als": {
-      "validationSeconds": 2.5924774999984947,
-      "refitScoreSeconds": 0.6992645999998786
+      "validationSeconds": 2.5448321999974723,
+      "refitScoreSeconds": 0.6130835000003572
     }
   },
   "coldStart": {

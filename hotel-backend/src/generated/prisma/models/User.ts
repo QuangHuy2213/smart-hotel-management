@@ -304,8 +304,6 @@ export type UserWhereInput = {
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationListRelationFilter
-  teamInvitationsSent?: Prisma.TeamInvitationListRelationFilter
   reviewReplies?: Prisma.ReviewListRelationFilter
   privateVouchers?: Prisma.HotelVoucherListRelationFilter
   accountActions?: Prisma.AccountActionListRelationFilter
@@ -356,8 +354,6 @@ export type UserOrderByWithRelationInput = {
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  teamInvitationsReceived?: Prisma.TeamInvitationOrderByRelationAggregateInput
-  teamInvitationsSent?: Prisma.TeamInvitationOrderByRelationAggregateInput
   reviewReplies?: Prisma.ReviewOrderByRelationAggregateInput
   privateVouchers?: Prisma.HotelVoucherOrderByRelationAggregateInput
   accountActions?: Prisma.AccountActionOrderByRelationAggregateInput
@@ -411,8 +407,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationListRelationFilter
-  teamInvitationsSent?: Prisma.TeamInvitationListRelationFilter
   reviewReplies?: Prisma.ReviewListRelationFilter
   privateVouchers?: Prisma.HotelVoucherListRelationFilter
   accountActions?: Prisma.AccountActionListRelationFilter
@@ -509,8 +503,6 @@ export type UserCreateInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -561,8 +553,6 @@ export type UserUncheckedCreateInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -613,8 +603,6 @@ export type UserUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -665,8 +653,6 @@ export type UserUncheckedUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -1302,34 +1288,6 @@ export type UserUpdateOneRequiredWithoutAccountActionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccountActionsInput, Prisma.UserUpdateWithoutAccountActionsInput>, Prisma.UserUncheckedUpdateWithoutAccountActionsInput>
 }
 
-export type UserCreateNestedOneWithoutTeamInvitationsReceivedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitationsReceivedInput, Prisma.UserUncheckedCreateWithoutTeamInvitationsReceivedInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeamInvitationsReceivedInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserCreateNestedOneWithoutTeamInvitationsSentInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitationsSentInput, Prisma.UserUncheckedCreateWithoutTeamInvitationsSentInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeamInvitationsSentInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutTeamInvitationsReceivedNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitationsReceivedInput, Prisma.UserUncheckedCreateWithoutTeamInvitationsReceivedInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeamInvitationsReceivedInput
-  upsert?: Prisma.UserUpsertWithoutTeamInvitationsReceivedInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeamInvitationsReceivedInput, Prisma.UserUpdateWithoutTeamInvitationsReceivedInput>, Prisma.UserUncheckedUpdateWithoutTeamInvitationsReceivedInput>
-}
-
-export type UserUpdateOneRequiredWithoutTeamInvitationsSentNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitationsSentInput, Prisma.UserUncheckedCreateWithoutTeamInvitationsSentInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTeamInvitationsSentInput
-  upsert?: Prisma.UserUpsertWithoutTeamInvitationsSentInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTeamInvitationsSentInput, Prisma.UserUpdateWithoutTeamInvitationsSentInput>, Prisma.UserUncheckedUpdateWithoutTeamInvitationsSentInput>
-}
-
 export type UserCreateNestedOneWithoutLoyaltyEntriesInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutLoyaltyEntriesInput, Prisma.UserUncheckedCreateWithoutLoyaltyEntriesInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutLoyaltyEntriesInput
@@ -1375,8 +1333,6 @@ export type UserCreateWithoutApprovedPartnersInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -1426,8 +1382,6 @@ export type UserUncheckedCreateWithoutApprovedPartnersInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -1493,8 +1447,6 @@ export type UserUpdateWithoutApprovedPartnersInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -1544,8 +1496,6 @@ export type UserUncheckedUpdateWithoutApprovedPartnersInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -1595,8 +1545,6 @@ export type UserCreateWithoutPartnerMembershipsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -1646,8 +1594,6 @@ export type UserUncheckedCreateWithoutPartnerMembershipsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -1713,8 +1659,6 @@ export type UserUpdateWithoutPartnerMembershipsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -1764,8 +1708,6 @@ export type UserUncheckedUpdateWithoutPartnerMembershipsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -1815,8 +1757,6 @@ export type UserCreateWithoutHotelAssignmentsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -1866,8 +1806,6 @@ export type UserUncheckedCreateWithoutHotelAssignmentsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -1933,8 +1871,6 @@ export type UserUpdateWithoutHotelAssignmentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -1984,8 +1920,6 @@ export type UserUncheckedUpdateWithoutHotelAssignmentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -2035,8 +1969,6 @@ export type UserCreateWithoutCreatedRoomTasksInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -2086,8 +2018,6 @@ export type UserUncheckedCreateWithoutCreatedRoomTasksInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -2142,8 +2072,6 @@ export type UserCreateWithoutAssignedRoomTasksInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -2193,8 +2121,6 @@ export type UserUncheckedCreateWithoutAssignedRoomTasksInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -2249,8 +2175,6 @@ export type UserCreateWithoutCompletedRoomTasksInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -2300,8 +2224,6 @@ export type UserUncheckedCreateWithoutCompletedRoomTasksInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -2367,8 +2289,6 @@ export type UserUpdateWithoutCreatedRoomTasksInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -2418,8 +2338,6 @@ export type UserUncheckedUpdateWithoutCreatedRoomTasksInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -2480,8 +2398,6 @@ export type UserUpdateWithoutAssignedRoomTasksInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -2531,8 +2447,6 @@ export type UserUncheckedUpdateWithoutAssignedRoomTasksInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -2593,8 +2507,6 @@ export type UserUpdateWithoutCompletedRoomTasksInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -2644,8 +2556,6 @@ export type UserUncheckedUpdateWithoutCompletedRoomTasksInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -2695,8 +2605,6 @@ export type UserCreateWithoutBookingsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -2746,8 +2654,6 @@ export type UserUncheckedCreateWithoutBookingsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -2802,8 +2708,6 @@ export type UserCreateWithoutCreatedBookingsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -2853,8 +2757,6 @@ export type UserUncheckedCreateWithoutCreatedBookingsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -2920,8 +2822,6 @@ export type UserUpdateWithoutBookingsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -2971,8 +2871,6 @@ export type UserUncheckedUpdateWithoutBookingsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -3033,8 +2931,6 @@ export type UserUpdateWithoutCreatedBookingsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -3084,8 +2980,6 @@ export type UserUncheckedUpdateWithoutCreatedBookingsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -3135,8 +3029,6 @@ export type UserCreateWithoutProductUsagesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -3186,8 +3078,6 @@ export type UserUncheckedCreateWithoutProductUsagesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -3242,8 +3132,6 @@ export type UserCreateWithoutVoidedProductUsagesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -3293,8 +3181,6 @@ export type UserUncheckedCreateWithoutVoidedProductUsagesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -3360,8 +3246,6 @@ export type UserUpdateWithoutProductUsagesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -3411,8 +3295,6 @@ export type UserUncheckedUpdateWithoutProductUsagesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -3473,8 +3355,6 @@ export type UserUpdateWithoutVoidedProductUsagesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -3524,8 +3404,6 @@ export type UserUncheckedUpdateWithoutVoidedProductUsagesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -3575,8 +3453,6 @@ export type UserCreateWithoutStayChargesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -3626,8 +3502,6 @@ export type UserUncheckedCreateWithoutStayChargesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -3682,8 +3556,6 @@ export type UserCreateWithoutVoidedStayChargesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -3733,8 +3605,6 @@ export type UserUncheckedCreateWithoutVoidedStayChargesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -3800,8 +3670,6 @@ export type UserUpdateWithoutStayChargesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -3851,8 +3719,6 @@ export type UserUncheckedUpdateWithoutStayChargesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -3913,8 +3779,6 @@ export type UserUpdateWithoutVoidedStayChargesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -3964,8 +3828,6 @@ export type UserUncheckedUpdateWithoutVoidedStayChargesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -4015,8 +3877,6 @@ export type UserCreateWithoutReceivedPaymentsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -4066,8 +3926,6 @@ export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -4133,8 +3991,6 @@ export type UserUpdateWithoutReceivedPaymentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -4184,8 +4040,6 @@ export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -4235,8 +4089,6 @@ export type UserCreateWithoutSettlementsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -4286,8 +4138,6 @@ export type UserUncheckedCreateWithoutSettlementsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -4353,8 +4203,6 @@ export type UserUpdateWithoutSettlementsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -4404,8 +4252,6 @@ export type UserUncheckedUpdateWithoutSettlementsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -4455,8 +4301,6 @@ export type UserCreateWithoutReviewRepliesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
   loyaltyEntries?: Prisma.LoyaltyLedgerCreateNestedManyWithoutUserInput
@@ -4506,8 +4350,6 @@ export type UserUncheckedCreateWithoutReviewRepliesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
   loyaltyEntries?: Prisma.LoyaltyLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -4562,8 +4404,6 @@ export type UserCreateWithoutReviewsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -4613,8 +4453,6 @@ export type UserUncheckedCreateWithoutReviewsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -4680,8 +4518,6 @@ export type UserUpdateWithoutReviewRepliesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
   loyaltyEntries?: Prisma.LoyaltyLedgerUpdateManyWithoutUserNestedInput
@@ -4731,8 +4567,6 @@ export type UserUncheckedUpdateWithoutReviewRepliesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
   loyaltyEntries?: Prisma.LoyaltyLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -4793,8 +4627,6 @@ export type UserUpdateWithoutReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -4844,8 +4676,6 @@ export type UserUncheckedUpdateWithoutReviewsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -4895,8 +4725,6 @@ export type UserCreateWithoutFavoritesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -4946,8 +4774,6 @@ export type UserUncheckedCreateWithoutFavoritesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -5013,8 +4839,6 @@ export type UserUpdateWithoutFavoritesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -5064,8 +4888,6 @@ export type UserUncheckedUpdateWithoutFavoritesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -5115,8 +4937,6 @@ export type UserCreateWithoutInteractionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -5166,8 +4986,6 @@ export type UserUncheckedCreateWithoutInteractionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -5233,8 +5051,6 @@ export type UserUpdateWithoutInteractionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -5284,8 +5100,6 @@ export type UserUncheckedUpdateWithoutInteractionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -5335,8 +5149,6 @@ export type UserCreateWithoutRecommendationsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -5386,8 +5198,6 @@ export type UserUncheckedCreateWithoutRecommendationsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -5453,8 +5263,6 @@ export type UserUpdateWithoutRecommendationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -5504,8 +5312,6 @@ export type UserUncheckedUpdateWithoutRecommendationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -5555,8 +5361,6 @@ export type UserCreateWithoutNotificationsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -5606,8 +5410,6 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -5673,8 +5475,6 @@ export type UserUpdateWithoutNotificationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -5724,8 +5524,6 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -5775,8 +5573,6 @@ export type UserCreateWithoutConversationsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -5826,8 +5622,6 @@ export type UserUncheckedCreateWithoutConversationsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -5893,8 +5687,6 @@ export type UserUpdateWithoutConversationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -5944,8 +5736,6 @@ export type UserUncheckedUpdateWithoutConversationsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -5995,8 +5785,6 @@ export type UserCreateWithoutChatMessagesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -6046,8 +5834,6 @@ export type UserUncheckedCreateWithoutChatMessagesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -6113,8 +5899,6 @@ export type UserUpdateWithoutChatMessagesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -6164,8 +5948,6 @@ export type UserUncheckedUpdateWithoutChatMessagesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -6215,8 +5997,6 @@ export type UserCreateWithoutAuditLogsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -6266,8 +6046,6 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -6333,8 +6111,6 @@ export type UserUpdateWithoutAuditLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -6384,8 +6160,6 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -6435,8 +6209,6 @@ export type UserCreateWithoutPrivateVouchersInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
   loyaltyEntries?: Prisma.LoyaltyLedgerCreateNestedManyWithoutUserInput
@@ -6486,8 +6258,6 @@ export type UserUncheckedCreateWithoutPrivateVouchersInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
   loyaltyEntries?: Prisma.LoyaltyLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -6542,8 +6312,6 @@ export type UserCreateWithoutCreatedVouchersInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -6593,8 +6361,6 @@ export type UserUncheckedCreateWithoutCreatedVouchersInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -6660,8 +6426,6 @@ export type UserUpdateWithoutPrivateVouchersInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
   loyaltyEntries?: Prisma.LoyaltyLedgerUpdateManyWithoutUserNestedInput
@@ -6711,8 +6475,6 @@ export type UserUncheckedUpdateWithoutPrivateVouchersInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
   loyaltyEntries?: Prisma.LoyaltyLedgerUncheckedUpdateManyWithoutUserNestedInput
@@ -6773,8 +6535,6 @@ export type UserUpdateWithoutCreatedVouchersInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -6824,8 +6584,6 @@ export type UserUncheckedUpdateWithoutCreatedVouchersInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -6875,8 +6633,6 @@ export type UserCreateWithoutBookingChangesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -6926,8 +6682,6 @@ export type UserUncheckedCreateWithoutBookingChangesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -6982,8 +6736,6 @@ export type UserCreateWithoutDecidedBookingChangesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -7033,8 +6785,6 @@ export type UserUncheckedCreateWithoutDecidedBookingChangesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -7100,8 +6850,6 @@ export type UserUpdateWithoutBookingChangesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -7151,8 +6899,6 @@ export type UserUncheckedUpdateWithoutBookingChangesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -7213,8 +6959,6 @@ export type UserUpdateWithoutDecidedBookingChangesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -7264,8 +7008,6 @@ export type UserUncheckedUpdateWithoutDecidedBookingChangesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -7315,8 +7057,6 @@ export type UserCreateWithoutSavedTravellersInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -7366,8 +7106,6 @@ export type UserUncheckedCreateWithoutSavedTravellersInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -7433,8 +7171,6 @@ export type UserUpdateWithoutSavedTravellersInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -7484,8 +7220,6 @@ export type UserUncheckedUpdateWithoutSavedTravellersInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -7535,8 +7269,6 @@ export type UserCreateWithoutAccountActionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   loyaltyEntries?: Prisma.LoyaltyLedgerCreateNestedManyWithoutUserInput
@@ -7586,8 +7318,6 @@ export type UserUncheckedCreateWithoutAccountActionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   loyaltyEntries?: Prisma.LoyaltyLedgerUncheckedCreateNestedManyWithoutUserInput
@@ -7653,8 +7383,6 @@ export type UserUpdateWithoutAccountActionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   loyaltyEntries?: Prisma.LoyaltyLedgerUpdateManyWithoutUserNestedInput
@@ -7704,450 +7432,8 @@ export type UserUncheckedUpdateWithoutAccountActionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
-  loyaltyEntries?: Prisma.LoyaltyLedgerUncheckedUpdateManyWithoutUserNestedInput
-  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutUserNestedInput
-  bookingChanges?: Prisma.BookingChangeRequestUncheckedUpdateManyWithoutCustomerNestedInput
-  decidedBookingChanges?: Prisma.BookingChangeRequestUncheckedUpdateManyWithoutDecidedByNestedInput
-  createdVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutCreatedByNestedInput
-  savedTravellers?: Prisma.SavedTravellerUncheckedUpdateManyWithoutUserNestedInput
-  hotelAssignments?: Prisma.HotelStaffUncheckedUpdateManyWithoutUserNestedInput
-  partnerMemberships?: Prisma.PartnerMemberUncheckedUpdateManyWithoutUserNestedInput
-  approvedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutApprovedByNestedInput
-  bookings?: Prisma.BookingUncheckedUpdateManyWithoutUserNestedInput
-  createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
-  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
-  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
-  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
-  interactions?: Prisma.UserInteractionUncheckedUpdateManyWithoutUserNestedInput
-  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutUserNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutStaffUserNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  settlements?: Prisma.HotelSettlementUncheckedUpdateManyWithoutCreatedByNestedInput
-  createdRoomTasks?: Prisma.RoomTaskUncheckedUpdateManyWithoutCreatedByNestedInput
-  assignedRoomTasks?: Prisma.RoomTaskUncheckedUpdateManyWithoutAssigneeNestedInput
-  completedRoomTasks?: Prisma.RoomTaskUncheckedUpdateManyWithoutCompletedByNestedInput
-  productUsages?: Prisma.BookingProductUsageUncheckedUpdateManyWithoutCreatedByNestedInput
-  voidedProductUsages?: Prisma.BookingProductUsageUncheckedUpdateManyWithoutVoidedByNestedInput
-  stayCharges?: Prisma.BookingChargeUncheckedUpdateManyWithoutCreatedByNestedInput
-  voidedStayCharges?: Prisma.BookingChargeUncheckedUpdateManyWithoutVoidedByNestedInput
-}
-
-export type UserCreateWithoutTeamInvitationsReceivedInput = {
-  emailVerifiedAt?: Date | string | null
-  recommendationsEnabled?: boolean
-  emailNotifications?: boolean
-  id?: string
-  email: string
-  phone?: string | null
-  tokenVersion?: number
-  passwordHash: string
-  fullName: string
-  avatarUrl?: string | null
-  dateOfBirth?: Date | string | null
-  role?: $Enums.UserRole
-  status?: $Enums.UserStatus
-  lastLoginAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
-  reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
-  privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
-  accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
-  loyaltyEntries?: Prisma.LoyaltyLedgerCreateNestedManyWithoutUserInput
-  loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutUserInput
-  bookingChanges?: Prisma.BookingChangeRequestCreateNestedManyWithoutCustomerInput
-  decidedBookingChanges?: Prisma.BookingChangeRequestCreateNestedManyWithoutDecidedByInput
-  createdVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutCreatedByInput
-  savedTravellers?: Prisma.SavedTravellerCreateNestedManyWithoutUserInput
-  hotelAssignments?: Prisma.HotelStaffCreateNestedManyWithoutUserInput
-  partnerMemberships?: Prisma.PartnerMemberCreateNestedManyWithoutUserInput
-  approvedPartners?: Prisma.PartnerCreateNestedManyWithoutApprovedByInput
-  bookings?: Prisma.BookingCreateNestedManyWithoutUserInput
-  createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
-  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
-  reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
-  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
-  interactions?: Prisma.UserInteractionCreateNestedManyWithoutUserInput
-  recommendations?: Prisma.RecommendationCreateNestedManyWithoutUserInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ChatConversationCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutStaffUserInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  settlements?: Prisma.HotelSettlementCreateNestedManyWithoutCreatedByInput
-  createdRoomTasks?: Prisma.RoomTaskCreateNestedManyWithoutCreatedByInput
-  assignedRoomTasks?: Prisma.RoomTaskCreateNestedManyWithoutAssigneeInput
-  completedRoomTasks?: Prisma.RoomTaskCreateNestedManyWithoutCompletedByInput
-  productUsages?: Prisma.BookingProductUsageCreateNestedManyWithoutCreatedByInput
-  voidedProductUsages?: Prisma.BookingProductUsageCreateNestedManyWithoutVoidedByInput
-  stayCharges?: Prisma.BookingChargeCreateNestedManyWithoutCreatedByInput
-  voidedStayCharges?: Prisma.BookingChargeCreateNestedManyWithoutVoidedByInput
-}
-
-export type UserUncheckedCreateWithoutTeamInvitationsReceivedInput = {
-  emailVerifiedAt?: Date | string | null
-  recommendationsEnabled?: boolean
-  emailNotifications?: boolean
-  id?: string
-  email: string
-  phone?: string | null
-  tokenVersion?: number
-  passwordHash: string
-  fullName: string
-  avatarUrl?: string | null
-  dateOfBirth?: Date | string | null
-  role?: $Enums.UserRole
-  status?: $Enums.UserStatus
-  lastLoginAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
-  reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
-  privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
-  accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
-  loyaltyEntries?: Prisma.LoyaltyLedgerUncheckedCreateNestedManyWithoutUserInput
-  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutUserInput
-  bookingChanges?: Prisma.BookingChangeRequestUncheckedCreateNestedManyWithoutCustomerInput
-  decidedBookingChanges?: Prisma.BookingChangeRequestUncheckedCreateNestedManyWithoutDecidedByInput
-  createdVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutCreatedByInput
-  savedTravellers?: Prisma.SavedTravellerUncheckedCreateNestedManyWithoutUserInput
-  hotelAssignments?: Prisma.HotelStaffUncheckedCreateNestedManyWithoutUserInput
-  partnerMemberships?: Prisma.PartnerMemberUncheckedCreateNestedManyWithoutUserInput
-  approvedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutApprovedByInput
-  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutUserInput
-  createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
-  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
-  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
-  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
-  interactions?: Prisma.UserInteractionUncheckedCreateNestedManyWithoutUserInput
-  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutUserInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutStaffUserInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  settlements?: Prisma.HotelSettlementUncheckedCreateNestedManyWithoutCreatedByInput
-  createdRoomTasks?: Prisma.RoomTaskUncheckedCreateNestedManyWithoutCreatedByInput
-  assignedRoomTasks?: Prisma.RoomTaskUncheckedCreateNestedManyWithoutAssigneeInput
-  completedRoomTasks?: Prisma.RoomTaskUncheckedCreateNestedManyWithoutCompletedByInput
-  productUsages?: Prisma.BookingProductUsageUncheckedCreateNestedManyWithoutCreatedByInput
-  voidedProductUsages?: Prisma.BookingProductUsageUncheckedCreateNestedManyWithoutVoidedByInput
-  stayCharges?: Prisma.BookingChargeUncheckedCreateNestedManyWithoutCreatedByInput
-  voidedStayCharges?: Prisma.BookingChargeUncheckedCreateNestedManyWithoutVoidedByInput
-}
-
-export type UserCreateOrConnectWithoutTeamInvitationsReceivedInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitationsReceivedInput, Prisma.UserUncheckedCreateWithoutTeamInvitationsReceivedInput>
-}
-
-export type UserCreateWithoutTeamInvitationsSentInput = {
-  emailVerifiedAt?: Date | string | null
-  recommendationsEnabled?: boolean
-  emailNotifications?: boolean
-  id?: string
-  email: string
-  phone?: string | null
-  tokenVersion?: number
-  passwordHash: string
-  fullName: string
-  avatarUrl?: string | null
-  dateOfBirth?: Date | string | null
-  role?: $Enums.UserRole
-  status?: $Enums.UserStatus
-  lastLoginAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
-  privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
-  accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
-  loyaltyEntries?: Prisma.LoyaltyLedgerCreateNestedManyWithoutUserInput
-  loyaltyRedemptions?: Prisma.LoyaltyRedemptionCreateNestedManyWithoutUserInput
-  bookingChanges?: Prisma.BookingChangeRequestCreateNestedManyWithoutCustomerInput
-  decidedBookingChanges?: Prisma.BookingChangeRequestCreateNestedManyWithoutDecidedByInput
-  createdVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutCreatedByInput
-  savedTravellers?: Prisma.SavedTravellerCreateNestedManyWithoutUserInput
-  hotelAssignments?: Prisma.HotelStaffCreateNestedManyWithoutUserInput
-  partnerMemberships?: Prisma.PartnerMemberCreateNestedManyWithoutUserInput
-  approvedPartners?: Prisma.PartnerCreateNestedManyWithoutApprovedByInput
-  bookings?: Prisma.BookingCreateNestedManyWithoutUserInput
-  createdBookings?: Prisma.BookingCreateNestedManyWithoutCreatedByInput
-  receivedPayments?: Prisma.PaymentCreateNestedManyWithoutReceivedByInput
-  reviews?: Prisma.ReviewCreateNestedManyWithoutUserInput
-  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
-  interactions?: Prisma.UserInteractionCreateNestedManyWithoutUserInput
-  recommendations?: Prisma.RecommendationCreateNestedManyWithoutUserInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ChatConversationCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageCreateNestedManyWithoutStaffUserInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-  settlements?: Prisma.HotelSettlementCreateNestedManyWithoutCreatedByInput
-  createdRoomTasks?: Prisma.RoomTaskCreateNestedManyWithoutCreatedByInput
-  assignedRoomTasks?: Prisma.RoomTaskCreateNestedManyWithoutAssigneeInput
-  completedRoomTasks?: Prisma.RoomTaskCreateNestedManyWithoutCompletedByInput
-  productUsages?: Prisma.BookingProductUsageCreateNestedManyWithoutCreatedByInput
-  voidedProductUsages?: Prisma.BookingProductUsageCreateNestedManyWithoutVoidedByInput
-  stayCharges?: Prisma.BookingChargeCreateNestedManyWithoutCreatedByInput
-  voidedStayCharges?: Prisma.BookingChargeCreateNestedManyWithoutVoidedByInput
-}
-
-export type UserUncheckedCreateWithoutTeamInvitationsSentInput = {
-  emailVerifiedAt?: Date | string | null
-  recommendationsEnabled?: boolean
-  emailNotifications?: boolean
-  id?: string
-  email: string
-  phone?: string | null
-  tokenVersion?: number
-  passwordHash: string
-  fullName: string
-  avatarUrl?: string | null
-  dateOfBirth?: Date | string | null
-  role?: $Enums.UserRole
-  status?: $Enums.UserStatus
-  lastLoginAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
-  privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
-  accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
-  loyaltyEntries?: Prisma.LoyaltyLedgerUncheckedCreateNestedManyWithoutUserInput
-  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedCreateNestedManyWithoutUserInput
-  bookingChanges?: Prisma.BookingChangeRequestUncheckedCreateNestedManyWithoutCustomerInput
-  decidedBookingChanges?: Prisma.BookingChangeRequestUncheckedCreateNestedManyWithoutDecidedByInput
-  createdVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutCreatedByInput
-  savedTravellers?: Prisma.SavedTravellerUncheckedCreateNestedManyWithoutUserInput
-  hotelAssignments?: Prisma.HotelStaffUncheckedCreateNestedManyWithoutUserInput
-  partnerMemberships?: Prisma.PartnerMemberUncheckedCreateNestedManyWithoutUserInput
-  approvedPartners?: Prisma.PartnerUncheckedCreateNestedManyWithoutApprovedByInput
-  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutUserInput
-  createdBookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCreatedByInput
-  receivedPayments?: Prisma.PaymentUncheckedCreateNestedManyWithoutReceivedByInput
-  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutUserInput
-  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
-  interactions?: Prisma.UserInteractionUncheckedCreateNestedManyWithoutUserInput
-  recommendations?: Prisma.RecommendationUncheckedCreateNestedManyWithoutUserInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
-  conversations?: Prisma.ChatConversationUncheckedCreateNestedManyWithoutUserInput
-  chatMessages?: Prisma.ChatMessageUncheckedCreateNestedManyWithoutStaffUserInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-  settlements?: Prisma.HotelSettlementUncheckedCreateNestedManyWithoutCreatedByInput
-  createdRoomTasks?: Prisma.RoomTaskUncheckedCreateNestedManyWithoutCreatedByInput
-  assignedRoomTasks?: Prisma.RoomTaskUncheckedCreateNestedManyWithoutAssigneeInput
-  completedRoomTasks?: Prisma.RoomTaskUncheckedCreateNestedManyWithoutCompletedByInput
-  productUsages?: Prisma.BookingProductUsageUncheckedCreateNestedManyWithoutCreatedByInput
-  voidedProductUsages?: Prisma.BookingProductUsageUncheckedCreateNestedManyWithoutVoidedByInput
-  stayCharges?: Prisma.BookingChargeUncheckedCreateNestedManyWithoutCreatedByInput
-  voidedStayCharges?: Prisma.BookingChargeUncheckedCreateNestedManyWithoutVoidedByInput
-}
-
-export type UserCreateOrConnectWithoutTeamInvitationsSentInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitationsSentInput, Prisma.UserUncheckedCreateWithoutTeamInvitationsSentInput>
-}
-
-export type UserUpsertWithoutTeamInvitationsReceivedInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutTeamInvitationsReceivedInput, Prisma.UserUncheckedUpdateWithoutTeamInvitationsReceivedInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitationsReceivedInput, Prisma.UserUncheckedCreateWithoutTeamInvitationsReceivedInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutTeamInvitationsReceivedInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutTeamInvitationsReceivedInput, Prisma.UserUncheckedUpdateWithoutTeamInvitationsReceivedInput>
-}
-
-export type UserUpdateWithoutTeamInvitationsReceivedInput = {
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  recommendationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  emailNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
-  reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
-  privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
-  accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
-  loyaltyEntries?: Prisma.LoyaltyLedgerUpdateManyWithoutUserNestedInput
-  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutUserNestedInput
-  bookingChanges?: Prisma.BookingChangeRequestUpdateManyWithoutCustomerNestedInput
-  decidedBookingChanges?: Prisma.BookingChangeRequestUpdateManyWithoutDecidedByNestedInput
-  createdVouchers?: Prisma.HotelVoucherUpdateManyWithoutCreatedByNestedInput
-  savedTravellers?: Prisma.SavedTravellerUpdateManyWithoutUserNestedInput
-  hotelAssignments?: Prisma.HotelStaffUpdateManyWithoutUserNestedInput
-  partnerMemberships?: Prisma.PartnerMemberUpdateManyWithoutUserNestedInput
-  approvedPartners?: Prisma.PartnerUpdateManyWithoutApprovedByNestedInput
-  bookings?: Prisma.BookingUpdateManyWithoutUserNestedInput
-  createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
-  receivedPayments?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
-  reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
-  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
-  interactions?: Prisma.UserInteractionUpdateManyWithoutUserNestedInput
-  recommendations?: Prisma.RecommendationUpdateManyWithoutUserNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ChatConversationUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutStaffUserNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  settlements?: Prisma.HotelSettlementUpdateManyWithoutCreatedByNestedInput
-  createdRoomTasks?: Prisma.RoomTaskUpdateManyWithoutCreatedByNestedInput
-  assignedRoomTasks?: Prisma.RoomTaskUpdateManyWithoutAssigneeNestedInput
-  completedRoomTasks?: Prisma.RoomTaskUpdateManyWithoutCompletedByNestedInput
-  productUsages?: Prisma.BookingProductUsageUpdateManyWithoutCreatedByNestedInput
-  voidedProductUsages?: Prisma.BookingProductUsageUpdateManyWithoutVoidedByNestedInput
-  stayCharges?: Prisma.BookingChargeUpdateManyWithoutCreatedByNestedInput
-  voidedStayCharges?: Prisma.BookingChargeUpdateManyWithoutVoidedByNestedInput
-}
-
-export type UserUncheckedUpdateWithoutTeamInvitationsReceivedInput = {
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  recommendationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  emailNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
-  reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
-  privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
-  accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
-  loyaltyEntries?: Prisma.LoyaltyLedgerUncheckedUpdateManyWithoutUserNestedInput
-  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutUserNestedInput
-  bookingChanges?: Prisma.BookingChangeRequestUncheckedUpdateManyWithoutCustomerNestedInput
-  decidedBookingChanges?: Prisma.BookingChangeRequestUncheckedUpdateManyWithoutDecidedByNestedInput
-  createdVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutCreatedByNestedInput
-  savedTravellers?: Prisma.SavedTravellerUncheckedUpdateManyWithoutUserNestedInput
-  hotelAssignments?: Prisma.HotelStaffUncheckedUpdateManyWithoutUserNestedInput
-  partnerMemberships?: Prisma.PartnerMemberUncheckedUpdateManyWithoutUserNestedInput
-  approvedPartners?: Prisma.PartnerUncheckedUpdateManyWithoutApprovedByNestedInput
-  bookings?: Prisma.BookingUncheckedUpdateManyWithoutUserNestedInput
-  createdBookings?: Prisma.BookingUncheckedUpdateManyWithoutCreatedByNestedInput
-  receivedPayments?: Prisma.PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
-  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutUserNestedInput
-  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
-  interactions?: Prisma.UserInteractionUncheckedUpdateManyWithoutUserNestedInput
-  recommendations?: Prisma.RecommendationUncheckedUpdateManyWithoutUserNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ChatConversationUncheckedUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUncheckedUpdateManyWithoutStaffUserNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-  settlements?: Prisma.HotelSettlementUncheckedUpdateManyWithoutCreatedByNestedInput
-  createdRoomTasks?: Prisma.RoomTaskUncheckedUpdateManyWithoutCreatedByNestedInput
-  assignedRoomTasks?: Prisma.RoomTaskUncheckedUpdateManyWithoutAssigneeNestedInput
-  completedRoomTasks?: Prisma.RoomTaskUncheckedUpdateManyWithoutCompletedByNestedInput
-  productUsages?: Prisma.BookingProductUsageUncheckedUpdateManyWithoutCreatedByNestedInput
-  voidedProductUsages?: Prisma.BookingProductUsageUncheckedUpdateManyWithoutVoidedByNestedInput
-  stayCharges?: Prisma.BookingChargeUncheckedUpdateManyWithoutCreatedByNestedInput
-  voidedStayCharges?: Prisma.BookingChargeUncheckedUpdateManyWithoutVoidedByNestedInput
-}
-
-export type UserUpsertWithoutTeamInvitationsSentInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutTeamInvitationsSentInput, Prisma.UserUncheckedUpdateWithoutTeamInvitationsSentInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutTeamInvitationsSentInput, Prisma.UserUncheckedCreateWithoutTeamInvitationsSentInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutTeamInvitationsSentInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutTeamInvitationsSentInput, Prisma.UserUncheckedUpdateWithoutTeamInvitationsSentInput>
-}
-
-export type UserUpdateWithoutTeamInvitationsSentInput = {
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  recommendationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  emailNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
-  privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
-  accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
-  loyaltyEntries?: Prisma.LoyaltyLedgerUpdateManyWithoutUserNestedInput
-  loyaltyRedemptions?: Prisma.LoyaltyRedemptionUpdateManyWithoutUserNestedInput
-  bookingChanges?: Prisma.BookingChangeRequestUpdateManyWithoutCustomerNestedInput
-  decidedBookingChanges?: Prisma.BookingChangeRequestUpdateManyWithoutDecidedByNestedInput
-  createdVouchers?: Prisma.HotelVoucherUpdateManyWithoutCreatedByNestedInput
-  savedTravellers?: Prisma.SavedTravellerUpdateManyWithoutUserNestedInput
-  hotelAssignments?: Prisma.HotelStaffUpdateManyWithoutUserNestedInput
-  partnerMemberships?: Prisma.PartnerMemberUpdateManyWithoutUserNestedInput
-  approvedPartners?: Prisma.PartnerUpdateManyWithoutApprovedByNestedInput
-  bookings?: Prisma.BookingUpdateManyWithoutUserNestedInput
-  createdBookings?: Prisma.BookingUpdateManyWithoutCreatedByNestedInput
-  receivedPayments?: Prisma.PaymentUpdateManyWithoutReceivedByNestedInput
-  reviews?: Prisma.ReviewUpdateManyWithoutUserNestedInput
-  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
-  interactions?: Prisma.UserInteractionUpdateManyWithoutUserNestedInput
-  recommendations?: Prisma.RecommendationUpdateManyWithoutUserNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
-  conversations?: Prisma.ChatConversationUpdateManyWithoutUserNestedInput
-  chatMessages?: Prisma.ChatMessageUpdateManyWithoutStaffUserNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-  settlements?: Prisma.HotelSettlementUpdateManyWithoutCreatedByNestedInput
-  createdRoomTasks?: Prisma.RoomTaskUpdateManyWithoutCreatedByNestedInput
-  assignedRoomTasks?: Prisma.RoomTaskUpdateManyWithoutAssigneeNestedInput
-  completedRoomTasks?: Prisma.RoomTaskUpdateManyWithoutCompletedByNestedInput
-  productUsages?: Prisma.BookingProductUsageUpdateManyWithoutCreatedByNestedInput
-  voidedProductUsages?: Prisma.BookingProductUsageUpdateManyWithoutVoidedByNestedInput
-  stayCharges?: Prisma.BookingChargeUpdateManyWithoutCreatedByNestedInput
-  voidedStayCharges?: Prisma.BookingChargeUpdateManyWithoutVoidedByNestedInput
-}
-
-export type UserUncheckedUpdateWithoutTeamInvitationsSentInput = {
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  recommendationsEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  emailNotifications?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
-  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
-  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
-  privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
-  accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
   loyaltyEntries?: Prisma.LoyaltyLedgerUncheckedUpdateManyWithoutUserNestedInput
   loyaltyRedemptions?: Prisma.LoyaltyRedemptionUncheckedUpdateManyWithoutUserNestedInput
   bookingChanges?: Prisma.BookingChangeRequestUncheckedUpdateManyWithoutCustomerNestedInput
@@ -8195,8 +7481,6 @@ export type UserCreateWithoutLoyaltyEntriesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -8246,8 +7530,6 @@ export type UserUncheckedCreateWithoutLoyaltyEntriesInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -8313,8 +7595,6 @@ export type UserUpdateWithoutLoyaltyEntriesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -8364,8 +7644,6 @@ export type UserUncheckedUpdateWithoutLoyaltyEntriesInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -8415,8 +7693,6 @@ export type UserCreateWithoutLoyaltyRedemptionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionCreateNestedManyWithoutUserInput
@@ -8466,8 +7742,6 @@ export type UserUncheckedCreateWithoutLoyaltyRedemptionsInput = {
   lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutRecipientInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   reviewReplies?: Prisma.ReviewUncheckedCreateNestedManyWithoutResponderInput
   privateVouchers?: Prisma.HotelVoucherUncheckedCreateNestedManyWithoutReservedForUserInput
   accountActions?: Prisma.AccountActionUncheckedCreateNestedManyWithoutUserInput
@@ -8533,8 +7807,6 @@ export type UserUpdateWithoutLoyaltyRedemptionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUpdateManyWithoutUserNestedInput
@@ -8584,8 +7856,6 @@ export type UserUncheckedUpdateWithoutLoyaltyRedemptionsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  teamInvitationsReceived?: Prisma.TeamInvitationUncheckedUpdateManyWithoutRecipientNestedInput
-  teamInvitationsSent?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   reviewReplies?: Prisma.ReviewUncheckedUpdateManyWithoutResponderNestedInput
   privateVouchers?: Prisma.HotelVoucherUncheckedUpdateManyWithoutReservedForUserNestedInput
   accountActions?: Prisma.AccountActionUncheckedUpdateManyWithoutUserNestedInput
@@ -8624,8 +7894,6 @@ export type UserUncheckedUpdateWithoutLoyaltyRedemptionsInput = {
  */
 
 export type UserCountOutputType = {
-  teamInvitationsReceived: number
-  teamInvitationsSent: number
   reviewReplies: number
   privateVouchers: number
   accountActions: number
@@ -8660,8 +7928,6 @@ export type UserCountOutputType = {
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  teamInvitationsReceived?: boolean | UserCountOutputTypeCountTeamInvitationsReceivedArgs
-  teamInvitationsSent?: boolean | UserCountOutputTypeCountTeamInvitationsSentArgs
   reviewReplies?: boolean | UserCountOutputTypeCountReviewRepliesArgs
   privateVouchers?: boolean | UserCountOutputTypeCountPrivateVouchersArgs
   accountActions?: boolean | UserCountOutputTypeCountAccountActionsArgs
@@ -8703,20 +7969,6 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountTeamInvitationsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TeamInvitationWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountTeamInvitationsSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TeamInvitationWhereInput
 }
 
 /**
@@ -8954,8 +8206,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  teamInvitationsReceived?: boolean | Prisma.User$teamInvitationsReceivedArgs<ExtArgs>
-  teamInvitationsSent?: boolean | Prisma.User$teamInvitationsSentArgs<ExtArgs>
   reviewReplies?: boolean | Prisma.User$reviewRepliesArgs<ExtArgs>
   privateVouchers?: boolean | Prisma.User$privateVouchersArgs<ExtArgs>
   accountActions?: boolean | Prisma.User$accountActionsArgs<ExtArgs>
@@ -9049,8 +8299,6 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"emailVerifiedAt" | "recommendationsEnabled" | "emailNotifications" | "id" | "email" | "phone" | "tokenVersion" | "passwordHash" | "fullName" | "avatarUrl" | "dateOfBirth" | "role" | "status" | "lastLoginAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  teamInvitationsReceived?: boolean | Prisma.User$teamInvitationsReceivedArgs<ExtArgs>
-  teamInvitationsSent?: boolean | Prisma.User$teamInvitationsSentArgs<ExtArgs>
   reviewReplies?: boolean | Prisma.User$reviewRepliesArgs<ExtArgs>
   privateVouchers?: boolean | Prisma.User$privateVouchersArgs<ExtArgs>
   accountActions?: boolean | Prisma.User$accountActionsArgs<ExtArgs>
@@ -9090,8 +8338,6 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
-    teamInvitationsReceived: Prisma.$TeamInvitationPayload<ExtArgs>[]
-    teamInvitationsSent: Prisma.$TeamInvitationPayload<ExtArgs>[]
     reviewReplies: Prisma.$ReviewPayload<ExtArgs>[]
     privateVouchers: Prisma.$HotelVoucherPayload<ExtArgs>[]
     accountActions: Prisma.$AccountActionPayload<ExtArgs>[]
@@ -9535,8 +8781,6 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  teamInvitationsReceived<T extends Prisma.User$teamInvitationsReceivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teamInvitationsReceivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  teamInvitationsSent<T extends Prisma.User$teamInvitationsSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$teamInvitationsSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewReplies<T extends Prisma.User$reviewRepliesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewRepliesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   privateVouchers<T extends Prisma.User$privateVouchersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$privateVouchersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HotelVoucherPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   accountActions<T extends Prisma.User$accountActionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$accountActionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AccountActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -10003,54 +9247,6 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
-}
-
-/**
- * User.teamInvitationsReceived
- */
-export type User$teamInvitationsReceivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the TeamInvitation
-   */
-  select?: Prisma.TeamInvitationSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the TeamInvitation
-   */
-  omit?: Prisma.TeamInvitationOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TeamInvitationInclude<ExtArgs> | null
-  where?: Prisma.TeamInvitationWhereInput
-  orderBy?: Prisma.TeamInvitationOrderByWithRelationInput | Prisma.TeamInvitationOrderByWithRelationInput[]
-  cursor?: Prisma.TeamInvitationWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.TeamInvitationScalarFieldEnum | Prisma.TeamInvitationScalarFieldEnum[]
-}
-
-/**
- * User.teamInvitationsSent
- */
-export type User$teamInvitationsSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the TeamInvitation
-   */
-  select?: Prisma.TeamInvitationSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the TeamInvitation
-   */
-  omit?: Prisma.TeamInvitationOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TeamInvitationInclude<ExtArgs> | null
-  where?: Prisma.TeamInvitationWhereInput
-  orderBy?: Prisma.TeamInvitationOrderByWithRelationInput | Prisma.TeamInvitationOrderByWithRelationInput[]
-  cursor?: Prisma.TeamInvitationWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.TeamInvitationScalarFieldEnum | Prisma.TeamInvitationScalarFieldEnum[]
 }
 
 /**

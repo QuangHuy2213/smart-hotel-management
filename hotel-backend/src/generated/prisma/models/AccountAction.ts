@@ -43,7 +43,6 @@ export type AccountActionMinAggregateOutputType = {
   tokenHash: string | null
   tokenCiphertext: string | null
   tokenVersion: number | null
-  contextId: string | null
   expiresAt: Date | null
   usedAt: Date | null
   deliveryState: string | null
@@ -62,7 +61,6 @@ export type AccountActionMaxAggregateOutputType = {
   tokenHash: string | null
   tokenCiphertext: string | null
   tokenVersion: number | null
-  contextId: string | null
   expiresAt: Date | null
   usedAt: Date | null
   deliveryState: string | null
@@ -81,7 +79,6 @@ export type AccountActionCountAggregateOutputType = {
   tokenHash: number
   tokenCiphertext: number
   tokenVersion: number
-  contextId: number
   expiresAt: number
   usedAt: number
   deliveryState: number
@@ -112,7 +109,6 @@ export type AccountActionMinAggregateInputType = {
   tokenHash?: true
   tokenCiphertext?: true
   tokenVersion?: true
-  contextId?: true
   expiresAt?: true
   usedAt?: true
   deliveryState?: true
@@ -131,7 +127,6 @@ export type AccountActionMaxAggregateInputType = {
   tokenHash?: true
   tokenCiphertext?: true
   tokenVersion?: true
-  contextId?: true
   expiresAt?: true
   usedAt?: true
   deliveryState?: true
@@ -150,7 +145,6 @@ export type AccountActionCountAggregateInputType = {
   tokenHash?: true
   tokenCiphertext?: true
   tokenVersion?: true
-  contextId?: true
   expiresAt?: true
   usedAt?: true
   deliveryState?: true
@@ -256,7 +250,6 @@ export type AccountActionGroupByOutputType = {
   tokenHash: string
   tokenCiphertext: string | null
   tokenVersion: number
-  contextId: string | null
   expiresAt: Date
   usedAt: Date | null
   deliveryState: string
@@ -298,7 +291,6 @@ export type AccountActionWhereInput = {
   tokenHash?: Prisma.StringFilter<"AccountAction"> | string
   tokenCiphertext?: Prisma.StringNullableFilter<"AccountAction"> | string | null
   tokenVersion?: Prisma.IntFilter<"AccountAction"> | number
-  contextId?: Prisma.UuidNullableFilter<"AccountAction"> | string | null
   expiresAt?: Prisma.DateTimeFilter<"AccountAction"> | Date | string
   usedAt?: Prisma.DateTimeNullableFilter<"AccountAction"> | Date | string | null
   deliveryState?: Prisma.StringFilter<"AccountAction"> | string
@@ -318,7 +310,6 @@ export type AccountActionOrderByWithRelationInput = {
   tokenHash?: Prisma.SortOrder
   tokenCiphertext?: Prisma.SortOrderInput | Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
-  contextId?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   usedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveryState?: Prisma.SortOrder
@@ -341,7 +332,6 @@ export type AccountActionWhereUniqueInput = Prisma.AtLeast<{
   purpose?: Prisma.StringFilter<"AccountAction"> | string
   tokenCiphertext?: Prisma.StringNullableFilter<"AccountAction"> | string | null
   tokenVersion?: Prisma.IntFilter<"AccountAction"> | number
-  contextId?: Prisma.UuidNullableFilter<"AccountAction"> | string | null
   expiresAt?: Prisma.DateTimeFilter<"AccountAction"> | Date | string
   usedAt?: Prisma.DateTimeNullableFilter<"AccountAction"> | Date | string | null
   deliveryState?: Prisma.StringFilter<"AccountAction"> | string
@@ -361,7 +351,6 @@ export type AccountActionOrderByWithAggregationInput = {
   tokenHash?: Prisma.SortOrder
   tokenCiphertext?: Prisma.SortOrderInput | Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
-  contextId?: Prisma.SortOrderInput | Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   usedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveryState?: Prisma.SortOrder
@@ -388,7 +377,6 @@ export type AccountActionScalarWhereWithAggregatesInput = {
   tokenHash?: Prisma.StringWithAggregatesFilter<"AccountAction"> | string
   tokenCiphertext?: Prisma.StringNullableWithAggregatesFilter<"AccountAction"> | string | null
   tokenVersion?: Prisma.IntWithAggregatesFilter<"AccountAction"> | number
-  contextId?: Prisma.UuidNullableWithAggregatesFilter<"AccountAction"> | string | null
   expiresAt?: Prisma.DateTimeWithAggregatesFilter<"AccountAction"> | Date | string
   usedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AccountAction"> | Date | string | null
   deliveryState?: Prisma.StringWithAggregatesFilter<"AccountAction"> | string
@@ -406,7 +394,6 @@ export type AccountActionCreateInput = {
   tokenHash: string
   tokenCiphertext?: string | null
   tokenVersion: number
-  contextId?: string | null
   expiresAt: Date | string
   usedAt?: Date | string | null
   deliveryState?: string
@@ -426,7 +413,6 @@ export type AccountActionUncheckedCreateInput = {
   tokenHash: string
   tokenCiphertext?: string | null
   tokenVersion: number
-  contextId?: string | null
   expiresAt: Date | string
   usedAt?: Date | string | null
   deliveryState?: string
@@ -444,7 +430,6 @@ export type AccountActionUpdateInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  contextId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveryState?: Prisma.StringFieldUpdateOperationsInput | string
@@ -464,7 +449,6 @@ export type AccountActionUncheckedUpdateInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  contextId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveryState?: Prisma.StringFieldUpdateOperationsInput | string
@@ -483,7 +467,6 @@ export type AccountActionCreateManyInput = {
   tokenHash: string
   tokenCiphertext?: string | null
   tokenVersion: number
-  contextId?: string | null
   expiresAt: Date | string
   usedAt?: Date | string | null
   deliveryState?: string
@@ -501,7 +484,6 @@ export type AccountActionUpdateManyMutationInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  contextId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveryState?: Prisma.StringFieldUpdateOperationsInput | string
@@ -520,7 +502,6 @@ export type AccountActionUncheckedUpdateManyInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  contextId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveryState?: Prisma.StringFieldUpdateOperationsInput | string
@@ -549,7 +530,6 @@ export type AccountActionCountOrderByAggregateInput = {
   tokenHash?: Prisma.SortOrder
   tokenCiphertext?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
-  contextId?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   usedAt?: Prisma.SortOrder
   deliveryState?: Prisma.SortOrder
@@ -573,7 +553,6 @@ export type AccountActionMaxOrderByAggregateInput = {
   tokenHash?: Prisma.SortOrder
   tokenCiphertext?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
-  contextId?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   usedAt?: Prisma.SortOrder
   deliveryState?: Prisma.SortOrder
@@ -592,7 +571,6 @@ export type AccountActionMinOrderByAggregateInput = {
   tokenHash?: Prisma.SortOrder
   tokenCiphertext?: Prisma.SortOrder
   tokenVersion?: Prisma.SortOrder
-  contextId?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
   usedAt?: Prisma.SortOrder
   deliveryState?: Prisma.SortOrder
@@ -657,7 +635,6 @@ export type AccountActionCreateWithoutUserInput = {
   tokenHash: string
   tokenCiphertext?: string | null
   tokenVersion: number
-  contextId?: string | null
   expiresAt: Date | string
   usedAt?: Date | string | null
   deliveryState?: string
@@ -675,7 +652,6 @@ export type AccountActionUncheckedCreateWithoutUserInput = {
   tokenHash: string
   tokenCiphertext?: string | null
   tokenVersion: number
-  contextId?: string | null
   expiresAt: Date | string
   usedAt?: Date | string | null
   deliveryState?: string
@@ -723,7 +699,6 @@ export type AccountActionScalarWhereInput = {
   tokenHash?: Prisma.StringFilter<"AccountAction"> | string
   tokenCiphertext?: Prisma.StringNullableFilter<"AccountAction"> | string | null
   tokenVersion?: Prisma.IntFilter<"AccountAction"> | number
-  contextId?: Prisma.UuidNullableFilter<"AccountAction"> | string | null
   expiresAt?: Prisma.DateTimeFilter<"AccountAction"> | Date | string
   usedAt?: Prisma.DateTimeNullableFilter<"AccountAction"> | Date | string | null
   deliveryState?: Prisma.StringFilter<"AccountAction"> | string
@@ -741,7 +716,6 @@ export type AccountActionCreateManyUserInput = {
   tokenHash: string
   tokenCiphertext?: string | null
   tokenVersion: number
-  contextId?: string | null
   expiresAt: Date | string
   usedAt?: Date | string | null
   deliveryState?: string
@@ -759,7 +733,6 @@ export type AccountActionUpdateWithoutUserInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  contextId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveryState?: Prisma.StringFieldUpdateOperationsInput | string
@@ -777,7 +750,6 @@ export type AccountActionUncheckedUpdateWithoutUserInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  contextId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveryState?: Prisma.StringFieldUpdateOperationsInput | string
@@ -795,7 +767,6 @@ export type AccountActionUncheckedUpdateManyWithoutUserInput = {
   tokenHash?: Prisma.StringFieldUpdateOperationsInput | string
   tokenCiphertext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   tokenVersion?: Prisma.IntFieldUpdateOperationsInput | number
-  contextId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiresAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   usedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   deliveryState?: Prisma.StringFieldUpdateOperationsInput | string
@@ -816,7 +787,6 @@ export type AccountActionSelect<ExtArgs extends runtime.Types.Extensions.Interna
   tokenHash?: boolean
   tokenCiphertext?: boolean
   tokenVersion?: boolean
-  contextId?: boolean
   expiresAt?: boolean
   usedAt?: boolean
   deliveryState?: boolean
@@ -836,7 +806,6 @@ export type AccountActionSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   tokenHash?: boolean
   tokenCiphertext?: boolean
   tokenVersion?: boolean
-  contextId?: boolean
   expiresAt?: boolean
   usedAt?: boolean
   deliveryState?: boolean
@@ -856,7 +825,6 @@ export type AccountActionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   tokenHash?: boolean
   tokenCiphertext?: boolean
   tokenVersion?: boolean
-  contextId?: boolean
   expiresAt?: boolean
   usedAt?: boolean
   deliveryState?: boolean
@@ -876,7 +844,6 @@ export type AccountActionSelectScalar = {
   tokenHash?: boolean
   tokenCiphertext?: boolean
   tokenVersion?: boolean
-  contextId?: boolean
   expiresAt?: boolean
   usedAt?: boolean
   deliveryState?: boolean
@@ -888,7 +855,7 @@ export type AccountActionSelectScalar = {
   createdAt?: boolean
 }
 
-export type AccountActionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "purpose" | "tokenHash" | "tokenCiphertext" | "tokenVersion" | "contextId" | "expiresAt" | "usedAt" | "deliveryState" | "attempts" | "availableAt" | "lockedUntil" | "claimToken" | "sentAt" | "createdAt", ExtArgs["result"]["accountAction"]>
+export type AccountActionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "purpose" | "tokenHash" | "tokenCiphertext" | "tokenVersion" | "expiresAt" | "usedAt" | "deliveryState" | "attempts" | "availableAt" | "lockedUntil" | "claimToken" | "sentAt" | "createdAt", ExtArgs["result"]["accountAction"]>
 export type AccountActionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -911,7 +878,6 @@ export type $AccountActionPayload<ExtArgs extends runtime.Types.Extensions.Inter
     tokenHash: string
     tokenCiphertext: string | null
     tokenVersion: number
-    contextId: string | null
     expiresAt: Date
     usedAt: Date | null
     deliveryState: string
@@ -1351,7 +1317,6 @@ export interface AccountActionFieldRefs {
   readonly tokenHash: Prisma.FieldRef<"AccountAction", 'String'>
   readonly tokenCiphertext: Prisma.FieldRef<"AccountAction", 'String'>
   readonly tokenVersion: Prisma.FieldRef<"AccountAction", 'Int'>
-  readonly contextId: Prisma.FieldRef<"AccountAction", 'String'>
   readonly expiresAt: Prisma.FieldRef<"AccountAction", 'DateTime'>
   readonly usedAt: Prisma.FieldRef<"AccountAction", 'DateTime'>
   readonly deliveryState: Prisma.FieldRef<"AccountAction", 'String'>

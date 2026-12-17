@@ -441,7 +441,6 @@ export const ModelName = {
   SavedTraveller: 'SavedTraveller',
   EmailDelivery: 'EmailDelivery',
   AccountAction: 'AccountAction',
-  TeamInvitation: 'TeamInvitation',
   LoyaltyLedger: 'LoyaltyLedger',
   LoyaltyRedemption: 'LoyaltyRedemption',
   Destination: 'Destination',
@@ -461,7 +460,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "partner" | "partnerMember" | "hotelStaff" | "province" | "district" | "hotel" | "hotelModule" | "hotelProduct" | "hotelImage" | "amenity" | "hotelAmenity" | "roomType" | "roomTypeImage" | "roomTypeAmenity" | "room" | "roomTask" | "booking" | "bookingProductUsage" | "bookingCharge" | "bookingDetail" | "payment" | "refund" | "platformCommission" | "hotelSettlement" | "settlementPayment" | "review" | "favorite" | "userInteraction" | "recommendation" | "modelRun" | "notification" | "chatConversation" | "chatMessage" | "outboxEvent" | "auditLog" | "hotelVoucher" | "roomTypeNightRate" | "bookingChangeRequest" | "bookingCancellation" | "bookingServiceRequest" | "savedTraveller" | "emailDelivery" | "accountAction" | "teamInvitation" | "loyaltyLedger" | "loyaltyRedemption" | "destination" | "mlCloudState"
+    modelProps: "user" | "partner" | "partnerMember" | "hotelStaff" | "province" | "district" | "hotel" | "hotelModule" | "hotelProduct" | "hotelImage" | "amenity" | "hotelAmenity" | "roomType" | "roomTypeImage" | "roomTypeAmenity" | "room" | "roomTask" | "booking" | "bookingProductUsage" | "bookingCharge" | "bookingDetail" | "payment" | "refund" | "platformCommission" | "hotelSettlement" | "settlementPayment" | "review" | "favorite" | "userInteraction" | "recommendation" | "modelRun" | "notification" | "chatConversation" | "chatMessage" | "outboxEvent" | "auditLog" | "hotelVoucher" | "roomTypeNightRate" | "bookingChangeRequest" | "bookingCancellation" | "bookingServiceRequest" | "savedTraveller" | "emailDelivery" | "accountAction" | "loyaltyLedger" | "loyaltyRedemption" | "destination" | "mlCloudState"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -3721,80 +3720,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    TeamInvitation: {
-      payload: Prisma.$TeamInvitationPayload<ExtArgs>
-      fields: Prisma.TeamInvitationFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.TeamInvitationFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamInvitationPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.TeamInvitationFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamInvitationPayload>
-        }
-        findFirst: {
-          args: Prisma.TeamInvitationFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamInvitationPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.TeamInvitationFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamInvitationPayload>
-        }
-        findMany: {
-          args: Prisma.TeamInvitationFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamInvitationPayload>[]
-        }
-        create: {
-          args: Prisma.TeamInvitationCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamInvitationPayload>
-        }
-        createMany: {
-          args: Prisma.TeamInvitationCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.TeamInvitationCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamInvitationPayload>[]
-        }
-        delete: {
-          args: Prisma.TeamInvitationDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamInvitationPayload>
-        }
-        update: {
-          args: Prisma.TeamInvitationUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamInvitationPayload>
-        }
-        deleteMany: {
-          args: Prisma.TeamInvitationDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.TeamInvitationUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.TeamInvitationUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamInvitationPayload>[]
-        }
-        upsert: {
-          args: Prisma.TeamInvitationUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TeamInvitationPayload>
-        }
-        aggregate: {
-          args: Prisma.TeamInvitationAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateTeamInvitation>
-        }
-        groupBy: {
-          args: Prisma.TeamInvitationGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.TeamInvitationGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.TeamInvitationCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.TeamInvitationCountAggregateOutputType> | number
-        }
-      }
-    }
     LoyaltyLedger: {
       payload: Prisma.$LoyaltyLedgerPayload<ExtArgs>
       fields: Prisma.LoyaltyLedgerFieldRefs
@@ -4970,7 +4895,6 @@ export const AccountActionScalarFieldEnum = {
   tokenHash: 'tokenHash',
   tokenCiphertext: 'tokenCiphertext',
   tokenVersion: 'tokenVersion',
-  contextId: 'contextId',
   expiresAt: 'expiresAt',
   usedAt: 'usedAt',
   deliveryState: 'deliveryState',
@@ -4983,24 +4907,6 @@ export const AccountActionScalarFieldEnum = {
 } as const
 
 export type AccountActionScalarFieldEnum = (typeof AccountActionScalarFieldEnum)[keyof typeof AccountActionScalarFieldEnum]
-
-
-export const TeamInvitationScalarFieldEnum = {
-  id: 'id',
-  partnerId: 'partnerId',
-  recipientId: 'recipientId',
-  email: 'email',
-  invitedById: 'invitedById',
-  hotelIds: 'hotelIds',
-  position: 'position',
-  state: 'state',
-  revision: 'revision',
-  expiresAt: 'expiresAt',
-  decidedAt: 'decidedAt',
-  createdAt: 'createdAt'
-} as const
-
-export type TeamInvitationScalarFieldEnum = (typeof TeamInvitationScalarFieldEnum)[keyof typeof TeamInvitationScalarFieldEnum]
 
 
 export const LoyaltyLedgerScalarFieldEnum = {
@@ -5990,7 +5896,6 @@ export type GlobalOmitConfig = {
   savedTraveller?: Prisma.SavedTravellerOmit
   emailDelivery?: Prisma.EmailDeliveryOmit
   accountAction?: Prisma.AccountActionOmit
-  teamInvitation?: Prisma.TeamInvitationOmit
   loyaltyLedger?: Prisma.LoyaltyLedgerOmit
   loyaltyRedemption?: Prisma.LoyaltyRedemptionOmit
   destination?: Prisma.DestinationOmit

@@ -92,7 +92,6 @@ export class SecurityService implements OnApplicationBootstrap, OnModuleDestroy 
       tokenVersion: number;
     },
     purpose: 'RESET_PASSWORD' | 'VERIFY_EMAIL',
-    contextId?: string,
   ) {
     const token = randomBytes(32).toString('base64url');
     await tx.accountAction.updateMany({
@@ -106,7 +105,6 @@ export class SecurityService implements OnApplicationBootstrap, OnModuleDestroy 
         tokenHash: hash(token),
         tokenCiphertext: this.seal(token),
         tokenVersion: user.tokenVersion,
-        contextId,
         expiresAt: new Date(
           Date.now() + (purpose === 'RESET_PASSWORD' ? 1800000 : 86400000),
         ),
@@ -307,6 +305,7 @@ export class SecurityService implements OnApplicationBootstrap, OnModuleDestroy 
       const rows = await this.prisma.accountAction.findMany({
         where: {
           deliveryState: 'PENDING',
+          purpose: { in: ['RESET_PASSWORD', 'VERIFY_EMAIL'] },
           usedAt: null,
           expiresAt: { gt: new Date() },
           attempts: { lt: 5 },
@@ -346,14 +345,6 @@ export class SecurityService implements OnApplicationBootstrap, OnModuleDestroy 
           });
           if (fresh.usedAt || !fresh.tokenCiphertext || fresh.expiresAt <= new Date())
             throw new Error('Liên kết đã hết hiệu lực');
-          if (row.purpose === 'TEAM_INVITE') {
-            await this.prisma.accountAction.updateMany({
-              where: { id: row.id, claimToken: claim },
-              data: { deliveryState: 'CANCELLED', usedAt: new Date(), tokenCiphertext: null,
-                claimToken: null, lockedUntil: null },
-            });
-            continue;
-          }
           if (mode !== 'smtp' || !smtpRecipientAllowed(this.config.get<string>('MAIL_SMTP_ALLOWED_RECIPIENTS', ''), user.email)) {
             await this.prisma.accountAction.updateMany({
               where: { id: row.id, claimToken: claim, usedAt: null },
@@ -391,7 +382,7 @@ export class SecurityService implements OnApplicationBootstrap, OnModuleDestroy 
               subject,
               messageId: `<account-${row.id}@smart-hotel.local>`,
               text: `${subject}\n${link}\nBỏ qua nếu bạn không yêu cầu.`,
-              html: `<div style="font:15px Arial;max-width:560px;margin:auto;padding:30px;border:1px solid #dbeafe;border-radius:20px"><h2 style="color:#1d4ed8">${subject}</h2><p>Xin chào ${escape(user.fullName)}.</p><a href="${escape(link)}" style="display:inline-block;background:#2563eb;color:white;padding:14px 22px;border-radius:12px">Tiếp tục</a><p>Liên kết bảo mật chỉ sử dụng một lần. Nếu không yêu cầu, bạn có thể bỏ qua email.</p></div>`,
+              html: `<div style="background:#f2f7f7;padding:24px 12px;font:15px/1.65 Arial,sans-serif;color:#183b48"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;margin:auto;background:#fff;border:1px solid #dce9e9;border-radius:16px;overflow:hidden"><tr><td style="padding:22px 28px;background:#0a746e;color:#fff"><strong style="font-size:23px;letter-spacing:2px">VOYNESTA</strong><br><span style="font-size:13px;color:#e1f6f2">Your Journey, Your Stay.</span></td></tr><tr><td style="padding:28px"><p style="font-size:12px;font-weight:bold;letter-spacing:1px;color:#087e74;margin:0">BẢO MẬT TÀI KHOẢN</p><h2 style="font-size:24px;line-height:1.35;margin:10px 0 20px;color:#123747">${row.purpose === 'RESET_PASSWORD' ? 'Đặt lại mật khẩu' : 'Xác thực địa chỉ email'}</h2><p>Xin chào ${escape(user.fullName)}.</p><p>${row.purpose === 'RESET_PASSWORD' ? 'Bạn đã yêu cầu đặt lại mật khẩu. Nhấn nút bên dưới để tạo mật khẩu mới.' : 'Nhấn nút bên dưới để xác nhận địa chỉ email của tài khoản.'}</p><p style="margin:24px 0"><a href="${escape(link)}" style="display:inline-block;background:#087e74;color:#fff;text-decoration:none;font-weight:bold;padding:13px 24px;border-radius:8px">${row.purpose === 'RESET_PASSWORD' ? 'Đặt lại mật khẩu' : 'Xác nhận email'}</a></p><p style="background:#edf7f5;padding:12px 14px;border-radius:8px;font-size:13px">Liên kết có hiệu lực ${row.purpose === 'RESET_PASSWORD' ? '30 phút' : '24 giờ'} kể từ khi được tạo và chỉ sử dụng một lần.</p><p style="font-size:13px;color:#506773">Nếu không thực hiện yêu cầu này, bạn có thể bỏ qua email.</p></td></tr><tr><td style="border-top:1px solid #e3ecec;padding:16px 28px;font-size:12px;color:#506773">VOYNESTA · Email tự động về bảo mật tài khoản</td></tr></table></div>`,
             });
           } finally {
             transport.close();

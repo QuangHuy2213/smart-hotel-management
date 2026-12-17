@@ -7,9 +7,9 @@ for (let i = 2; i < process.argv.length; i += 2)
   options.set(process.argv[i], process.argv[i + 1]);
 const email = options.get('--email')?.trim().toLowerCase();
 const purpose = options.get('--purpose') ?? 'VERIFY_EMAIL';
-if (!email || !['RESET_PASSWORD', 'VERIFY_EMAIL', 'TEAM_INVITE'].includes(purpose))
+if (!email || !['RESET_PASSWORD', 'VERIFY_EMAIL'].includes(purpose))
   throw new Error(
-    'Dùng: node scripts/preview-account-email.mjs --email EMAIL --purpose VERIFY_EMAIL|RESET_PASSWORD|TEAM_INVITE',
+    'Dùng: node scripts/preview-account-email.mjs --email EMAIL --purpose VERIFY_EMAIL|RESET_PASSWORD',
   );
 if ((process.env.MAIL_MODE ?? 'preview') !== 'preview')
   throw new Error('Lệnh chỉ dùng trong MAIL_MODE=preview');
@@ -53,11 +53,7 @@ try {
   );
   const path = purpose === 'RESET_PASSWORD' ? '/reset-password' : '/verify-email';
   console.log('Liên kết demo chỉ dành cho người quản trị database cục bộ:');
-  console.log(
-    purpose === 'TEAM_INVITE'
-      ? `${app.origin}/team-invitations`
-      : `${app.origin}${path}#token=${token}`,
-  );
+  console.log(`${app.origin}${path}#token=${token}`);
   console.log('Hết hạn:', action.expiresAt.toISOString());
 } finally {
   await prisma.$disconnect();

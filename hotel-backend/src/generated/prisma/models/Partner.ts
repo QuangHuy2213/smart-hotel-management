@@ -336,7 +336,6 @@ export type PartnerWhereInput = {
   rejectionReason?: Prisma.StringNullableFilter<"Partner"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Partner"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Partner"> | Date | string
-  invitations?: Prisma.TeamInvitationListRelationFilter
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   members?: Prisma.PartnerMemberListRelationFilter
   hotels?: Prisma.HotelListRelationFilter
@@ -365,7 +364,6 @@ export type PartnerOrderByWithRelationInput = {
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  invitations?: Prisma.TeamInvitationOrderByRelationAggregateInput
   approvedBy?: Prisma.UserOrderByWithRelationInput
   members?: Prisma.PartnerMemberOrderByRelationAggregateInput
   hotels?: Prisma.HotelOrderByRelationAggregateInput
@@ -397,7 +395,6 @@ export type PartnerWhereUniqueInput = Prisma.AtLeast<{
   rejectionReason?: Prisma.StringNullableFilter<"Partner"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Partner"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Partner"> | Date | string
-  invitations?: Prisma.TeamInvitationListRelationFilter
   approvedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   members?: Prisma.PartnerMemberListRelationFilter
   hotels?: Prisma.HotelListRelationFilter
@@ -479,7 +476,6 @@ export type PartnerCreateInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationCreateNestedManyWithoutPartnerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedPartnersInput
   members?: Prisma.PartnerMemberCreateNestedManyWithoutPartnerInput
   hotels?: Prisma.HotelCreateNestedManyWithoutPartnerInput
@@ -508,7 +504,6 @@ export type PartnerUncheckedCreateInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutPartnerInput
   members?: Prisma.PartnerMemberUncheckedCreateNestedManyWithoutPartnerInput
   hotels?: Prisma.HotelUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PlatformCommissionUncheckedCreateNestedManyWithoutPartnerInput
@@ -535,7 +530,6 @@ export type PartnerUpdateInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUpdateManyWithoutPartnerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedPartnersNestedInput
   members?: Prisma.PartnerMemberUpdateManyWithoutPartnerNestedInput
   hotels?: Prisma.HotelUpdateManyWithoutPartnerNestedInput
@@ -564,7 +558,6 @@ export type PartnerUncheckedUpdateInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutPartnerNestedInput
   members?: Prisma.PartnerMemberUncheckedUpdateManyWithoutPartnerNestedInput
   hotels?: Prisma.HotelUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PlatformCommissionUncheckedUpdateManyWithoutPartnerNestedInput
@@ -848,20 +841,6 @@ export type PartnerUpdateOneRequiredWithoutSettlementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PartnerUpdateToOneWithWhereWithoutSettlementsInput, Prisma.PartnerUpdateWithoutSettlementsInput>, Prisma.PartnerUncheckedUpdateWithoutSettlementsInput>
 }
 
-export type PartnerCreateNestedOneWithoutInvitationsInput = {
-  create?: Prisma.XOR<Prisma.PartnerCreateWithoutInvitationsInput, Prisma.PartnerUncheckedCreateWithoutInvitationsInput>
-  connectOrCreate?: Prisma.PartnerCreateOrConnectWithoutInvitationsInput
-  connect?: Prisma.PartnerWhereUniqueInput
-}
-
-export type PartnerUpdateOneRequiredWithoutInvitationsNestedInput = {
-  create?: Prisma.XOR<Prisma.PartnerCreateWithoutInvitationsInput, Prisma.PartnerUncheckedCreateWithoutInvitationsInput>
-  connectOrCreate?: Prisma.PartnerCreateOrConnectWithoutInvitationsInput
-  upsert?: Prisma.PartnerUpsertWithoutInvitationsInput
-  connect?: Prisma.PartnerWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.PartnerUpdateToOneWithWhereWithoutInvitationsInput, Prisma.PartnerUpdateWithoutInvitationsInput>, Prisma.PartnerUncheckedUpdateWithoutInvitationsInput>
-}
-
 export type PartnerCreateWithoutApprovedByInput = {
   id?: string
   code: string
@@ -882,7 +861,6 @@ export type PartnerCreateWithoutApprovedByInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationCreateNestedManyWithoutPartnerInput
   members?: Prisma.PartnerMemberCreateNestedManyWithoutPartnerInput
   hotels?: Prisma.HotelCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PlatformCommissionCreateNestedManyWithoutPartnerInput
@@ -909,7 +887,6 @@ export type PartnerUncheckedCreateWithoutApprovedByInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutPartnerInput
   members?: Prisma.PartnerMemberUncheckedCreateNestedManyWithoutPartnerInput
   hotels?: Prisma.HotelUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PlatformCommissionUncheckedCreateNestedManyWithoutPartnerInput
@@ -988,7 +965,6 @@ export type PartnerCreateWithoutMembersInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationCreateNestedManyWithoutPartnerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedPartnersInput
   hotels?: Prisma.HotelCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PlatformCommissionCreateNestedManyWithoutPartnerInput
@@ -1016,7 +992,6 @@ export type PartnerUncheckedCreateWithoutMembersInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutPartnerInput
   hotels?: Prisma.HotelUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PlatformCommissionUncheckedCreateNestedManyWithoutPartnerInput
   settlements?: Prisma.HotelSettlementUncheckedCreateNestedManyWithoutPartnerInput
@@ -1058,7 +1033,6 @@ export type PartnerUpdateWithoutMembersInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUpdateManyWithoutPartnerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedPartnersNestedInput
   hotels?: Prisma.HotelUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PlatformCommissionUpdateManyWithoutPartnerNestedInput
@@ -1086,7 +1060,6 @@ export type PartnerUncheckedUpdateWithoutMembersInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutPartnerNestedInput
   hotels?: Prisma.HotelUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PlatformCommissionUncheckedUpdateManyWithoutPartnerNestedInput
   settlements?: Prisma.HotelSettlementUncheckedUpdateManyWithoutPartnerNestedInput
@@ -1112,7 +1085,6 @@ export type PartnerCreateWithoutHotelsInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationCreateNestedManyWithoutPartnerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedPartnersInput
   members?: Prisma.PartnerMemberCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PlatformCommissionCreateNestedManyWithoutPartnerInput
@@ -1140,7 +1112,6 @@ export type PartnerUncheckedCreateWithoutHotelsInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutPartnerInput
   members?: Prisma.PartnerMemberUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PlatformCommissionUncheckedCreateNestedManyWithoutPartnerInput
   settlements?: Prisma.HotelSettlementUncheckedCreateNestedManyWithoutPartnerInput
@@ -1182,7 +1153,6 @@ export type PartnerUpdateWithoutHotelsInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUpdateManyWithoutPartnerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedPartnersNestedInput
   members?: Prisma.PartnerMemberUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PlatformCommissionUpdateManyWithoutPartnerNestedInput
@@ -1210,7 +1180,6 @@ export type PartnerUncheckedUpdateWithoutHotelsInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutPartnerNestedInput
   members?: Prisma.PartnerMemberUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PlatformCommissionUncheckedUpdateManyWithoutPartnerNestedInput
   settlements?: Prisma.HotelSettlementUncheckedUpdateManyWithoutPartnerNestedInput
@@ -1236,7 +1205,6 @@ export type PartnerCreateWithoutCommissionsInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationCreateNestedManyWithoutPartnerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedPartnersInput
   members?: Prisma.PartnerMemberCreateNestedManyWithoutPartnerInput
   hotels?: Prisma.HotelCreateNestedManyWithoutPartnerInput
@@ -1264,7 +1232,6 @@ export type PartnerUncheckedCreateWithoutCommissionsInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutPartnerInput
   members?: Prisma.PartnerMemberUncheckedCreateNestedManyWithoutPartnerInput
   hotels?: Prisma.HotelUncheckedCreateNestedManyWithoutPartnerInput
   settlements?: Prisma.HotelSettlementUncheckedCreateNestedManyWithoutPartnerInput
@@ -1306,7 +1273,6 @@ export type PartnerUpdateWithoutCommissionsInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUpdateManyWithoutPartnerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedPartnersNestedInput
   members?: Prisma.PartnerMemberUpdateManyWithoutPartnerNestedInput
   hotels?: Prisma.HotelUpdateManyWithoutPartnerNestedInput
@@ -1334,7 +1300,6 @@ export type PartnerUncheckedUpdateWithoutCommissionsInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutPartnerNestedInput
   members?: Prisma.PartnerMemberUncheckedUpdateManyWithoutPartnerNestedInput
   hotels?: Prisma.HotelUncheckedUpdateManyWithoutPartnerNestedInput
   settlements?: Prisma.HotelSettlementUncheckedUpdateManyWithoutPartnerNestedInput
@@ -1360,7 +1325,6 @@ export type PartnerCreateWithoutSettlementsInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationCreateNestedManyWithoutPartnerInput
   approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedPartnersInput
   members?: Prisma.PartnerMemberCreateNestedManyWithoutPartnerInput
   hotels?: Prisma.HotelCreateNestedManyWithoutPartnerInput
@@ -1388,7 +1352,6 @@ export type PartnerUncheckedCreateWithoutSettlementsInput = {
   rejectionReason?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  invitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutPartnerInput
   members?: Prisma.PartnerMemberUncheckedCreateNestedManyWithoutPartnerInput
   hotels?: Prisma.HotelUncheckedCreateNestedManyWithoutPartnerInput
   commissions?: Prisma.PlatformCommissionUncheckedCreateNestedManyWithoutPartnerInput
@@ -1430,7 +1393,6 @@ export type PartnerUpdateWithoutSettlementsInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUpdateManyWithoutPartnerNestedInput
   approvedBy?: Prisma.UserUpdateOneWithoutApprovedPartnersNestedInput
   members?: Prisma.PartnerMemberUpdateManyWithoutPartnerNestedInput
   hotels?: Prisma.HotelUpdateManyWithoutPartnerNestedInput
@@ -1458,134 +1420,9 @@ export type PartnerUncheckedUpdateWithoutSettlementsInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutPartnerNestedInput
   members?: Prisma.PartnerMemberUncheckedUpdateManyWithoutPartnerNestedInput
   hotels?: Prisma.HotelUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PlatformCommissionUncheckedUpdateManyWithoutPartnerNestedInput
-}
-
-export type PartnerCreateWithoutInvitationsInput = {
-  id?: string
-  code: string
-  name: string
-  legalName?: string | null
-  taxCode?: string | null
-  email: string
-  phone: string
-  address?: string | null
-  representativeName?: string | null
-  representativePhone?: string | null
-  businessLicenseUrl?: string | null
-  logoUrl?: string | null
-  websiteUrl?: string | null
-  status?: $Enums.PartnerStatus
-  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  approvedAt?: Date | string | null
-  rejectionReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  approvedBy?: Prisma.UserCreateNestedOneWithoutApprovedPartnersInput
-  members?: Prisma.PartnerMemberCreateNestedManyWithoutPartnerInput
-  hotels?: Prisma.HotelCreateNestedManyWithoutPartnerInput
-  commissions?: Prisma.PlatformCommissionCreateNestedManyWithoutPartnerInput
-  settlements?: Prisma.HotelSettlementCreateNestedManyWithoutPartnerInput
-}
-
-export type PartnerUncheckedCreateWithoutInvitationsInput = {
-  id?: string
-  code: string
-  name: string
-  legalName?: string | null
-  taxCode?: string | null
-  email: string
-  phone: string
-  address?: string | null
-  representativeName?: string | null
-  representativePhone?: string | null
-  businessLicenseUrl?: string | null
-  logoUrl?: string | null
-  websiteUrl?: string | null
-  status?: $Enums.PartnerStatus
-  commissionRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  approvedById?: string | null
-  approvedAt?: Date | string | null
-  rejectionReason?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  members?: Prisma.PartnerMemberUncheckedCreateNestedManyWithoutPartnerInput
-  hotels?: Prisma.HotelUncheckedCreateNestedManyWithoutPartnerInput
-  commissions?: Prisma.PlatformCommissionUncheckedCreateNestedManyWithoutPartnerInput
-  settlements?: Prisma.HotelSettlementUncheckedCreateNestedManyWithoutPartnerInput
-}
-
-export type PartnerCreateOrConnectWithoutInvitationsInput = {
-  where: Prisma.PartnerWhereUniqueInput
-  create: Prisma.XOR<Prisma.PartnerCreateWithoutInvitationsInput, Prisma.PartnerUncheckedCreateWithoutInvitationsInput>
-}
-
-export type PartnerUpsertWithoutInvitationsInput = {
-  update: Prisma.XOR<Prisma.PartnerUpdateWithoutInvitationsInput, Prisma.PartnerUncheckedUpdateWithoutInvitationsInput>
-  create: Prisma.XOR<Prisma.PartnerCreateWithoutInvitationsInput, Prisma.PartnerUncheckedCreateWithoutInvitationsInput>
-  where?: Prisma.PartnerWhereInput
-}
-
-export type PartnerUpdateToOneWithWhereWithoutInvitationsInput = {
-  where?: Prisma.PartnerWhereInput
-  data: Prisma.XOR<Prisma.PartnerUpdateWithoutInvitationsInput, Prisma.PartnerUncheckedUpdateWithoutInvitationsInput>
-}
-
-export type PartnerUpdateWithoutInvitationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  representativeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  representativePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  businessLicenseUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumPartnerStatusFieldUpdateOperationsInput | $Enums.PartnerStatus
-  commissionRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  approvedBy?: Prisma.UserUpdateOneWithoutApprovedPartnersNestedInput
-  members?: Prisma.PartnerMemberUpdateManyWithoutPartnerNestedInput
-  hotels?: Prisma.HotelUpdateManyWithoutPartnerNestedInput
-  commissions?: Prisma.PlatformCommissionUpdateManyWithoutPartnerNestedInput
-  settlements?: Prisma.HotelSettlementUpdateManyWithoutPartnerNestedInput
-}
-
-export type PartnerUncheckedUpdateWithoutInvitationsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  code?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  legalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  taxCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  phone?: Prisma.StringFieldUpdateOperationsInput | string
-  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  representativeName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  representativePhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  businessLicenseUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  logoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumPartnerStatusFieldUpdateOperationsInput | $Enums.PartnerStatus
-  commissionRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  approvedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  approvedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.PartnerMemberUncheckedUpdateManyWithoutPartnerNestedInput
-  hotels?: Prisma.HotelUncheckedUpdateManyWithoutPartnerNestedInput
-  commissions?: Prisma.PlatformCommissionUncheckedUpdateManyWithoutPartnerNestedInput
-  settlements?: Prisma.HotelSettlementUncheckedUpdateManyWithoutPartnerNestedInput
 }
 
 export type PartnerCreateManyApprovedByInput = {
@@ -1630,7 +1467,6 @@ export type PartnerUpdateWithoutApprovedByInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUpdateManyWithoutPartnerNestedInput
   members?: Prisma.PartnerMemberUpdateManyWithoutPartnerNestedInput
   hotels?: Prisma.HotelUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PlatformCommissionUpdateManyWithoutPartnerNestedInput
@@ -1657,7 +1493,6 @@ export type PartnerUncheckedUpdateWithoutApprovedByInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  invitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutPartnerNestedInput
   members?: Prisma.PartnerMemberUncheckedUpdateManyWithoutPartnerNestedInput
   hotels?: Prisma.HotelUncheckedUpdateManyWithoutPartnerNestedInput
   commissions?: Prisma.PlatformCommissionUncheckedUpdateManyWithoutPartnerNestedInput
@@ -1692,7 +1527,6 @@ export type PartnerUncheckedUpdateManyWithoutApprovedByInput = {
  */
 
 export type PartnerCountOutputType = {
-  invitations: number
   members: number
   hotels: number
   commissions: number
@@ -1700,7 +1534,6 @@ export type PartnerCountOutputType = {
 }
 
 export type PartnerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  invitations?: boolean | PartnerCountOutputTypeCountInvitationsArgs
   members?: boolean | PartnerCountOutputTypeCountMembersArgs
   hotels?: boolean | PartnerCountOutputTypeCountHotelsArgs
   commissions?: boolean | PartnerCountOutputTypeCountCommissionsArgs
@@ -1715,13 +1548,6 @@ export type PartnerCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Select specific fields to fetch from the PartnerCountOutputType
    */
   select?: Prisma.PartnerCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * PartnerCountOutputType without action
- */
-export type PartnerCountOutputTypeCountInvitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.TeamInvitationWhereInput
 }
 
 /**
@@ -1774,7 +1600,6 @@ export type PartnerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   rejectionReason?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  invitations?: boolean | Prisma.Partner$invitationsArgs<ExtArgs>
   approvedBy?: boolean | Prisma.Partner$approvedByArgs<ExtArgs>
   members?: boolean | Prisma.Partner$membersArgs<ExtArgs>
   hotels?: boolean | Prisma.Partner$hotelsArgs<ExtArgs>
@@ -1856,7 +1681,6 @@ export type PartnerSelectScalar = {
 
 export type PartnerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "legalName" | "taxCode" | "email" | "phone" | "address" | "representativeName" | "representativePhone" | "businessLicenseUrl" | "logoUrl" | "websiteUrl" | "status" | "commissionRate" | "approvedById" | "approvedAt" | "rejectionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["partner"]>
 export type PartnerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  invitations?: boolean | Prisma.Partner$invitationsArgs<ExtArgs>
   approvedBy?: boolean | Prisma.Partner$approvedByArgs<ExtArgs>
   members?: boolean | Prisma.Partner$membersArgs<ExtArgs>
   hotels?: boolean | Prisma.Partner$hotelsArgs<ExtArgs>
@@ -1874,7 +1698,6 @@ export type PartnerIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
 export type $PartnerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Partner"
   objects: {
-    invitations: Prisma.$TeamInvitationPayload<ExtArgs>[]
     approvedBy: Prisma.$UserPayload<ExtArgs> | null
     members: Prisma.$PartnerMemberPayload<ExtArgs>[]
     hotels: Prisma.$HotelPayload<ExtArgs>[]
@@ -2296,7 +2119,6 @@ readonly fields: PartnerFieldRefs;
  */
 export interface Prisma__PartnerClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  invitations<T extends Prisma.Partner$invitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   approvedBy<T extends Prisma.Partner$approvedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$approvedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   members<T extends Prisma.Partner$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PartnerMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   hotels<T extends Prisma.Partner$hotelsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Partner$hotelsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HotelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2749,30 +2571,6 @@ export type PartnerDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Partners to delete.
    */
   limit?: number
-}
-
-/**
- * Partner.invitations
- */
-export type Partner$invitationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the TeamInvitation
-   */
-  select?: Prisma.TeamInvitationSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the TeamInvitation
-   */
-  omit?: Prisma.TeamInvitationOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.TeamInvitationInclude<ExtArgs> | null
-  where?: Prisma.TeamInvitationWhereInput
-  orderBy?: Prisma.TeamInvitationOrderByWithRelationInput | Prisma.TeamInvitationOrderByWithRelationInput[]
-  cursor?: Prisma.TeamInvitationWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.TeamInvitationScalarFieldEnum | Prisma.TeamInvitationScalarFieldEnum[]
 }
 
 /**

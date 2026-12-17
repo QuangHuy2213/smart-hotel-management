@@ -45,5 +45,47 @@
 .mail-reader-meta{background:#f1f7f7;border:1px solid #dfebed;border-radius:9px;padding:9px 12px;margin-bottom:10px}
 .mail-reader-meta p{margin:3px 0;font-size:12px}
 :is(.pms-hotel-partner,.pms-platform-admin) .pms-emails .mail-workspace-management .pms-reader-body iframe{margin-top:12px;display:block;height:clamp(420px,64vh,720px);min-height:0;border-radius:10px;border:1px solid #dce8e9}
-.mail-mode-live{background:#edf8f3!important;border-color:#b8ded1!important;color:#215a4c!important}
 @media(max-width:1100px){:is(.pms-hotel-partner,.pms-platform-admin) .pms-emails .mail-workspace-management{grid-template-columns:1fr}:is(.pms-hotel-partner,.pms-platform-admin) .pms-emails .mail-workspace-management .pms-email-reader{position:static}}
+
+/* CUSTOMER: compact email history; keep management layout untouched. */
+body .voy-emails-page.gx-page--customer .pms-email-list { min-width: 0; }
+body .voy-emails-page .gx-list { display: grid; gap: 12px; }
+body .voy-emails-page .gx-email-row {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: start; gap: 12px; margin: 0; min-height: 0;
+  padding: 16px 18px; border: 1px solid #dce7eb; border-radius: 14px;
+  background: #fff; box-shadow: 0 3px 12px #153b4806;
+}
+body .voy-emails-page .gx-email-icon {
+  width: 40px; height: 40px; border-radius: 10px; font-size: 19px;
+}
+body .voy-emails-page .gx-email-row > div:first-of-type {
+  min-width: 0; overflow-wrap: anywhere;
+}
+body .voy-emails-page .gx-email-row h2 {
+  margin: 6px 0 4px; font-size: 16px; line-height: 1.45; color: #153b48;
+}
+body .voy-emails-page .gx-email-row .gx-note {
+  margin: 3px 0; font-size: 13px; line-height: 1.5; color: #526b78;
+}
+body .voy-emails-page .gx-email-row small {
+  display: block; margin-top: 5px; font-size: 12px; color: #526b78;
+}
+body .voy-emails-page .gx-email-row .mail-customer-error {
+  margin-top: 6px; color: #91504a;
+}
+body .voy-emails-page .gx-email-row > .gx-actions {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px;
+}
+body .voy-emails-page .gx-email-row .gx-actions button {
+  min-height: 36px; padding: 7px 12px; border-color: #cfe2e6; color: #174d58;
+}
+@media(max-width: 760px) {
+  body .voy-emails-page .gx-email-row {
+    grid-template-columns: 36px minmax(0, 1fr); padding: 13px;
+  }
+  body .voy-emails-page .gx-email-icon { width: 36px; height: 36px; }
+  body .voy-emails-page .gx-email-row > .gx-actions {
+    grid-column: 2; justify-content: flex-start;
+  }
+}
