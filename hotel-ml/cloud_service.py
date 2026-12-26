@@ -234,13 +234,24 @@ async def jobs(request:Request):
 _demo_gate = threading.Lock()
 
 @app.post('/demo-v3')
-def demo_v3(request: Request):
+async def demo_v3(request: Request):
     from fastapi.responses import JSONResponse
     secret = os.environ.get('ML_SERVICE_SECRET', '')
     if len(secret) < 32 or not hmac.compare_digest(
         request.headers.get('authorization', '').encode(), ('Bearer '+secret).encode()
     ):
         raise HTTPException(403, 'Forbidden')
+    from synthetic_v3 import validate
+    raw=bytearray()
+    async for chunk in request.stream():
+        raw.extend(chunk)
+        if len(raw)>300000: raise HTTPException(413,'Catalog too large')
+    try: validate(json.loads(raw))
+    except (ValueError,TypeError,RecursionError): raise HTTPException(400,'Invalid demo catalog')
+    return await asyncio.to_thread(_simulate_once, bytes(raw))
+
+def _simulate_once(payload):
+    from fastapi.responses import JSONResponse
     if not _demo_gate.acquire(blocking=False):
         raise HTTPException(409, 'Demo busy')
     try:
@@ -250,9 +261,10 @@ def demo_v3(request: Request):
             env={k:os.environ[k] for k in ('PATH','SYSTEMROOT','WINDIR','LD_LIBRARY_PATH') if k in os.environ}
             env.update(OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1',
                        HOME=tmp,TEMP=tmp,TMP=tmp,TMPDIR=tmp,PYTHONNOUSERSITE='1')
-            proc=subprocess.run([sys.executable,'-B','synthetic_v3.py'], cwd=tmp, env=env,
+            proc=subprocess.run([sys.executable,'-B','synthetic_v3.py'], cwd=tmp, env=env,input=payload,
                                 stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=90,check=True)
             result=json.loads(proc.stdout)
+            if result.get('status')=='insufficient': raise HTTPException(422,'Insufficient data')
             if result.get('source')!='synthetic' or result.get('status')!='ok':
                 raise ValueError('Unexpected demo output')
         return JSONResponse(result,headers={'Cache-Control':'no-store'})

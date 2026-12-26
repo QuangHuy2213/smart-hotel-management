@@ -1,4 +1,4 @@
-import { runSyntheticV3 } from './ml-demo-v3.js';
+import { demoCatalog, runSyntheticV3 } from './ml-demo-v3.js';
 import { Controller, Get, Post, Body, Header, UseGuards, ServiceUnavailableException, Logger, ForbiddenException, BadRequestException } from '@nestjs/common';
 import { readFileSync, statSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -73,9 +73,16 @@ export class MachineLearningDashboardController {
   onModuleInit() { this.cloud.start(); }
   onModuleDestroy() { this.cloud.stop(); }
 
+  @Get('demo-v3/catalog')
+  @Header('Cache-Control','no-store')
+  async previewDemoCatalog() {
+    const {count,version,extra}=await demoCatalog(this.prisma);
+    return {count,version,extra};
+  }
+
   @Post('demo-v3')
   @Header('Cache-Control', 'no-store')
-  simulateV3() { return runSyntheticV3(); }
+  simulateV3(@Body() body: unknown) { return runSyntheticV3(this.prisma,body); }
 
   @Get('management')
   @Header('Cache-Control','no-store')
