@@ -76,8 +76,8 @@ export class MachineLearningDashboardController {
   @Get('demo-v3/catalog')
   @Header('Cache-Control','no-store')
   async previewDemoCatalog() {
-    const {count,version,extra}=await demoCatalog(this.prisma);
-    return {count,version,extra};
+    const {count,version,extra,audit}=await demoCatalog(this.prisma);
+    return {count,version,extra,audit};
   }
 
   @Post('demo-v3')

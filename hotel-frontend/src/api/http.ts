@@ -1,4 +1,5 @@
 
+import { addPublicPhotos } from './demoPhotos';
 import axios from 'axios';
 
 const SESSION_EXPIRED_EVENT =
@@ -67,7 +68,10 @@ http.interceptors.request.use(
 /* ================= RESPONSE ================= */
 
 http.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    addPublicPhotos(response.config.method,response.config.url ?? '',response.data);
+    return response;
+  },
 
   (error: unknown) => {
     if (!axios.isAxiosError(error)) {

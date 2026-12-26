@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 import cloud_service as svc
 
 def fixture(n=60,seed=42):
-    return dict(users=n,seed=seed,catalog=[dict(price=400000+(i%7)*170000,province=i%9,amenities=[1,2+i%11,i%5+20]) for i in range(107)])
+    return dict(users=n,seed=seed,catalog=[dict(price=400000+(i%7)*170000,province=i%9,zone=i%25,stars=1+i%5,amenities=[1,2+i%11,i%5+20]) for i in range(107)])
 
 class DemoTest(TestCase):
     def test_private_and_ephemeral(self):
@@ -45,3 +45,17 @@ class DemoTest(TestCase):
             self.assertEqual(result['status'],'ok')
             self.assertEqual(len(result['profiles']),n)
             self.assertTrue(all(len(p['top'])==5 for p in result['profiles']))
+
+    def test_selection(self):
+        from synthetic_v3 import simulate
+        for seed in (42,100,2026):
+            r=simulate(fixture(60,seed))
+            best=min(r['tuning'],key=lambda t:(-t['ndcg'],t['alpha'],t['dimensions']))
+            self.assertEqual((best['alpha'],best['dimensions']),(r['alpha'],r['dimensions']))
+            self.assertEqual(len(r['tuning']),25)
+            for p in r['profiles']:
+                for t in p['top']:
+                    self.assertAlmostEqual(t['score'],t['learned']+t['contribution'],delta=.0052)
+        bad=fixture();bad['catalog'][0]['stars']=9
+        from synthetic_v3 import validate
+        with self.assertRaises(ValueError):validate(bad)

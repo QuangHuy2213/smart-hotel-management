@@ -28,3 +28,10 @@
 .vnDemo .vnPhoto{position:relative;background:#ebf4f2;border-radius:8px;overflow:hidden;height:76px}
 .vnDemo .vnPhoto img{width:100%;height:100%;object-fit:cover}
 .vnDemo .vnPhoto span{position:absolute;top:0;left:0;padding:2px 8px;background:#123b46;color:white;border-radius:0 0 8px 0}
+
+.vnDemo details{margin:14px 0;padding:12px 16px;background:#f5faf9;border:1px solid #d7e8e5;border-radius:10px}
+.vnDemo summary{cursor:pointer;color:#076961;font-weight:600}
+.vnDemo .vnAudit{max-height:310px;overflow:auto}
+.vnDemo mark{background:#096c63;color:white;border-radius:4px;padding:3px 6px}
+.vnDemo .vnPics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 16px}
+.vnDemo .vnPics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}

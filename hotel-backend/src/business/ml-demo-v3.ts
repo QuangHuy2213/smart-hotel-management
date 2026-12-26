@@ -8,27 +8,33 @@ export async function demoCatalog(prisma:PrismaService){
   const rows=await prisma.hotel.findMany({
     where:{...bookableHotelWhere(),roomTypes:{some:ML_ROOM_WHERE}},
     orderBy:[{reviewCount:'desc'},{averageRating:'desc'},{id:'asc'}],take:108,
-    select:{id:true,name:true,provinceCode:true,province:{select:{name:true}},
+    select:{id:true,name:true,districtCode:true,starRating:true,provinceCode:true,province:{select:{name:true}},
       images:{orderBy:[{sortOrder:'asc'},{id:'asc'}],take:1,select:{url:true}},
       amenities:{select:{amenityId:true,amenity:{select:{name:true}}}},
-      roomTypes:{where:ML_ROOM_WHERE,orderBy:[{basePrice:'asc'},{id:'asc'}],take:1,select:{basePrice:true}}
+      roomTypes:{where:ML_ROOM_WHERE,orderBy:[{basePrice:'asc'},{id:'asc'}],select:{basePrice:true,amenities:{select:{amenityId:true,amenity:{select:{name:true}}}}}}
     }
   });
-  const places:string[]=[],features:string[]=[],placeCodes:string[]=[],ids:string[]=[];
+  const districts:string[]=[],places:string[]=[],features:string[]=[],placeCodes:string[]=[],ids:string[]=[];
   const hotels=rows.slice(0,107).sort((a,b)=>a.id.localeCompare(b.id)).map(h=>{
     if(!placeCodes.includes(h.provinceCode)){placeCodes.push(h.provinceCode);places.push(h.province.name);}
-    const amenities=h.amenities.sort((a,b)=>a.amenityId.localeCompare(b.amenityId)).map(a=>{
+    const district=h.districtCode;
+    if(!districts.includes(district))districts.push(district);
+    const all=new Map(h.amenities.map(a=>[a.amenityId,a]));
+    for(const room of h.roomTypes)for(const a of room.amenities)all.set(a.amenityId,a);
+    const amenities=[...all.values()].sort((a,b)=>a.amenityId.localeCompare(b.amenityId)).map(a=>{
       if(!ids.includes(a.amenityId)){ids.push(a.amenityId);features.push(a.amenity.name);}
       return ids.indexOf(a.amenityId);
     });
     const price=Number(h.roomTypes[0]?.basePrice);
     if(!Number.isFinite(price)||price<0) throw new ConflictException('Giá phòng thay đổi. Vui lòng thử lại.');
     const url=h.images[0]?.url??'';
-    return {name:h.name,photo:/^(https:\/\/|\/(?!\/))/.test(url)?url:null,price,province:placeCodes.indexOf(h.provinceCode),amenities};
+    const roomOnly=amenities.filter(idx=>!h.amenities.some(a=>a.amenityId===ids[idx]));
+    return {id:h.id,roomOnly,zone:districts.indexOf(district),stars:h.starRating,name:h.name,photo:/^(https:\/\/|\/(?!\/))/.test(url)?url:null,price,province:placeCodes.indexOf(h.provinceCode),amenities};
   });
-  const catalog=hotels.map(({price,province,amenities})=>({price,province,amenities}));
+  const catalog=hotels.map(({price,province,amenities,zone,stars})=>({price,province,amenities,zone,stars}));
   const version=createHash('sha256').update(JSON.stringify([rows.slice(0,107).map(h=>h.id),catalog])).digest('hex');
-  return {hotels,catalog,places,features,version,count:hotels.length,extra:rows.length>107};
+  const audit=hotels.map(h=>({name:h.name,hotel:h.amenities.length-h.roomOnly.length,room:h.roomOnly.length}));
+  return {audit,hotels,catalog,places,features,version,count:hotels.length,extra:rows.length>107};
 }
 
 export async function runSyntheticV3(prisma:PrismaService,body:unknown) {

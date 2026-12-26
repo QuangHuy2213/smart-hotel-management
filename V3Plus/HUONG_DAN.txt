@@ -1,0 +1,32 @@
+VOYNESTA | MÔ PHỎNG V3 PLUS
+Bản cập nhật dành cho dự án đã cài Admin107, có tab Mô phỏng V3 đọc 107 khách sạn.
+Không dùng script VoynestaDemo cũ cùng lúc. Giữ nguyên các thư mục chính của dự án.
+
+1. Cài trong VS Code
+Giải nén sao cho V3Plus nằm cùng cấp hotel-frontend, hotel-backend và hotel-ml.
+Dừng các tiến trình dev trước khi cài. Mở Terminal tại thư mục gốc smart-hotel-management.
+py -3 V3Plus/install.py --check
+py -3 V3Plus/install.py
+Nếu máy dùng lệnh python thì thay py -3 bằng python. Dùng Python 3.10 trở lên.
+Trình cài kiểm tra 20 tệp, sao lưu tệp bị thay thế trong V3Plus/backup-..., dừng nếu gặp bản khác. Không chép đè khi có cảnh báo. So sánh bản cũ ở base và bản mới ở files. Không chạy migration hoặc seed database.
+Khởi động lại dịch vụ Python, backend và frontend như trước. Giữ cấu hình ML_SERVICE_URL và ML_SERVICE_SECRET hiện tại ở server.
+
+2. Kiểm tra ở môi trường thử nghiệm
+Admin → Machine Learning → Mô phỏng V3. Kiểm tra 107/107, mở Kiểm tra tiện nghi. Số bổ sung chỉ đếm tiện nghi hạng phòng chưa ghi ở cấp khách sạn. Không tự tạo tiện nghi thiếu.
+Chọn 100 hồ sơ và mã 42. Bấm huấn luyện. Mở bảng chọn α, kiểm tra ô được đánh dấu. Tập xác thực quyết định cả số chiều và α theo NDCG@5. Nếu bằng nhau ưu tiên α nhỏ rồi số chiều nhỏ. α = 0 dùng nội dung, α = 1 dùng SVD khi có vector. Thiếu vector dùng nội dung. Các giá trị trung gian kết hợp cả hai. Điểm có thể trùng và số làm tròn có thể lệch 0,01.
+Chọn So sánh 3 mã liên tiếp, mã 42 để chạy 42, 43, 44. Bảng trung bình tính đều ba lần thử. Mỗi lần tự chọn α, không dùng tập kiểm tra để chọn. Mã 42 có thể cho kết quả khác bản cũ vì đã đổi cách sinh hành vi và bổ sung đặc trưng. Kết quả chỉ minh họa, không dùng để kết luận hiệu quả thật.
+Mở ảnh minh họa sau huấn luyện. Có 4 ảnh Pexels mỗi khách sạn từ bộ ảnh demo có sẵn, mã ảnh nằm trong tên tệp. Đối chiếu UUID và tên ở hotel-frontend/src/api/demoPhotos.ts nếu thiếu. Ảnh dùng cho Smart Hotel Sài Gòn, Smart Hotel Test B, Smart Hotel Premium. Kiểm tra trang chi tiết khách sạn và các thẻ gợi ý. Ưu tiên ảnh sẵn có. Không tự công khai khách sạn đã khóa.
+
+3. Xóa
+Bấm Xóa dữ liệu mô phỏng. Kiểm tra bảng và hai hồ sơ đã biến mất. Bấm Tải lại danh mục để chạy tiếp. Tải lại trang cũng bỏ kết quả. Ngừng chờ sẽ hủy chờ ở trình duyệt, tác vụ đã nhận trên máy chủ có thể chạy đến khi kết thúc hoặc hết thời gian. Dịch vụ Python dùng thư mục tạm riêng và tự dọn khi thoát khỏi tác vụ bình thường hoặc gặp lỗi được xử lý. Nếu máy chủ bị tắt cưỡng bức, kiểm tra thư mục tạm voynesta-synthetic- trên máy chủ.
+Chế độ này chỉ đọc danh mục bằng Prisma. Không gửi tài khoản thật vào trình huấn luyện, không tạo đơn, đánh giá hoặc tương tác trong DB, không xuất bản mô hình. Không bấm Huấn luyện hoặc Quản lý phiên bản ở tab khác để demo. Ảnh minh họa là tài nguyên giao diện cố định, vẫn còn sau khi xóa phiên. Nếu muốn gỡ bản cập nhật khi chưa có sửa đổi khác, khôi phục tệp từ backup, gỡ các tệp mới demoPhotos.ts và 12 ảnh mới trong public/voynesta-demo nếu chúng chưa tồn tại trước cài, sau đó build lại.
+
+4. Đưa lên website sau khi thử
+Chỉ đưa các đường dẫn dưới đây vào commit, không đưa V3Plus, bản sao lưu hay .env lên Git.
+git add hotel-ml/synthetic_v3.py hotel-ml/test_demo_v3.py hotel-backend/src/business/ml-demo-v3.ts hotel-backend/src/business/ml-dashboard.controller.ts
+git add hotel-frontend/src/admin/components/MlDemoV3.tsx hotel-frontend/src/admin/components/MlDemoV3.css hotel-frontend/src/api/demoPhotos.ts hotel-frontend/src/api/http.ts hotel-frontend/public/voynesta-demo
+git diff --cached --stat
+Kiểm tra đúng các tệp trước khi chạy tiếp.
+git commit -m "Update isolated V3 simulator and demo photos"
+git push
+Nếu deploy thủ công, cập nhật hotel-ml trên Render trước, rồi backend Render và frontend Vercel. Nếu tự deploy, đợi cả ba dùng cùng commit rồi thử lại.
