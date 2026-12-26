@@ -1,3 +1,4 @@
+import MlDemoV3 from './MlDemoV3';
 import { useEffect, useState } from 'react';
 import http from '../../api/http';
 import './MlDashboardPanel.css';
@@ -46,7 +47,7 @@ export default function MlDashboardPanel({reload}: {reload:number}) {
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState(false);
   const [refresh,setRefresh]=useState(0);
-  const [tab,setTab]=useState<'quality'|'catalog'|'v3'|'public'|'history'|'active'|'train'|'versions'|'advanced'|'match'|'preview'>('quality');
+  const [tab,setTab]=useState<'quality'|'catalog'|'v3'|'public'|'history'|'active'|'train'|'versions'|'advanced'|'match'|'preview'|'demo'>('quality');
   useEffect(()=>{
     if (tab !== 'v3' && tab !== 'active') return;
     const controller=new AbortController(); setLoading(true); setError(false); setData(null);
@@ -55,13 +56,14 @@ export default function MlDashboardPanel({reload}: {reload:number}) {
   },[reload,refresh,tab]);
   const reportTab = tab === 'v3' || tab === 'active';
   return <section className="ml-dashboard" aria-label="Quản lý Machine Learning">
-    <header className="ml-heading"><div><h2>Quản lý mô hình gợi ý</h2><p>Dữ liệu thật · Theo dõi kết quả thực nghiệm</p></div><button type="button" onClick={()=>setRefresh(v=>v+1)} disabled={reportTab && loading}>Cập nhật</button></header>
+    <header className="ml-heading"><div><h2>Quản lý mô hình gợi ý</h2><p>{tab==='demo'?'Dữ liệu mô phỏng · Chỉ trong phiên này':'Dữ liệu thật · Theo dõi kết quả thực nghiệm'}</p></div><button hidden={tab==='demo'} type="button" onClick={()=>setRefresh(v=>v+1)} disabled={reportTab && loading}>Cập nhật</button></header>
     {reportTab && loading && <p role="status">Đang tải trạng thái mô hình…</p>}
     {reportTab && error && <p role="alert">Không tải được dữ liệu. Kiểm tra Backend và quyền ADMIN.</p>}
     <div className="ml-tabs" aria-label="Nguồn dữ liệu"><button type="button" aria-pressed={tab==='quality'} onClick={()=>setTab('quality')}>Chất lượng dữ liệu</button><button type="button" aria-pressed={tab==='catalog'} onClick={()=>setTab('catalog')}>Danh mục khách sạn</button><button type="button" aria-pressed={tab==='v3'} onClick={()=>setTab('v3')}>Đánh giá V3</button><button type="button" aria-pressed={tab==='public'} onClick={()=>setTab('public')}>Thực nghiệm công khai</button><button type="button" aria-pressed={tab==='history'} onClick={()=>setTab('history')}>Lịch sử đánh giá</button><button type="button" aria-pressed={tab==='active'} onClick={()=>setTab('active')}>Mô hình đang nạp</button>{([
-      ['train','Huấn luyện'],['advanced','Đánh giá mở rộng'],['match','Đối chiếu dữ liệu'],['versions','Quản lý phiên bản'],['preview','Kiểm thử cá nhân hóa']
+      ['train','Huấn luyện'],['demo','Mô phỏng V3'],['advanced','Đánh giá mở rộng'],['match','Đối chiếu dữ liệu'],['versions','Quản lý phiên bản'],['preview','Kiểm thử cá nhân hóa']
     ] as const).map(([id,label])=><button key={id} type="button" aria-pressed={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</div>
     {(tab==='quality'||tab==='catalog'||tab==='history') && <MlDataQualityPanel reload={reload+refresh} section={tab}/>}
+    {tab==='demo' && <MlDemoV3/>}
     {tab==='public' && <MlPublicBenchmarkPanel reload={reload+refresh}/>}
     {(tab==='train'||tab==='advanced'||tab==='match'||tab==='versions'||tab==='preview') && <MlFinalPanel section={tab} reload={reload+refresh}/>}
     {data && reportTab && !loading && <>

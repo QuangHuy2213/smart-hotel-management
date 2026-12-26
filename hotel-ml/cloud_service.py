@@ -229,3 +229,34 @@ async def jobs(request:Request):
         print('ML claim failed:',type(e).__name__,flush=True);raise HTTPException(503,'Cloud state unavailable')
     threading.Thread(target=execute,args=(store,rev,state,job,payload),daemon=True).start()
     return {'id':job['id'],'status':'running'}
+
+# Separate from /jobs. Never calls Store, claim, publish, restore or collect.
+_demo_gate = threading.Lock()
+
+@app.post('/demo-v3')
+def demo_v3(request: Request):
+    from fastapi.responses import JSONResponse
+    secret = os.environ.get('ML_SERVICE_SECRET', '')
+    if len(secret) < 32 or not hmac.compare_digest(
+        request.headers.get('authorization', '').encode(), ('Bearer '+secret).encode()
+    ):
+        raise HTTPException(403, 'Forbidden')
+    if not _demo_gate.acquire(blocking=False):
+        raise HTTPException(409, 'Demo busy')
+    try:
+        with tempfile.TemporaryDirectory(prefix='voynesta-synthetic-') as tmp:
+            for name in ('synthetic_v3.py','real_experiment.py','train.py'):
+                shutil.copyfile(ROOT/name, Path(tmp)/name)
+            env={k:os.environ[k] for k in ('PATH','SYSTEMROOT','WINDIR','LD_LIBRARY_PATH') if k in os.environ}
+            env.update(OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1',
+                       HOME=tmp,TEMP=tmp,TMP=tmp,TMPDIR=tmp,PYTHONNOUSERSITE='1')
+            proc=subprocess.run([sys.executable,'-B','synthetic_v3.py'], cwd=tmp, env=env,
+                                stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=90,check=True)
+            result=json.loads(proc.stdout)
+            if result.get('source')!='synthetic' or result.get('status')!='ok':
+                raise ValueError('Unexpected demo output')
+        return JSONResponse(result,headers={'Cache-Control':'no-store'})
+    except (ValueError,OSError,subprocess.SubprocessError) as exc:
+        raise HTTPException(503,'Demo V3 failed') from exc
+    finally:
+        _demo_gate.release()

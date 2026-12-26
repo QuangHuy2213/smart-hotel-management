@@ -1,3 +1,4 @@
+import { runSyntheticV3 } from './ml-demo-v3.js';
 import { Controller, Get, Post, Body, Header, UseGuards, ServiceUnavailableException, Logger, ForbiddenException, BadRequestException } from '@nestjs/common';
 import { readFileSync, statSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -71,6 +72,10 @@ export class MachineLearningDashboardController {
   constructor(private readonly prisma: PrismaService, private readonly recommendations: RecommendationsService) { this.cloud=new MlCloudBridge(prisma); }
   onModuleInit() { this.cloud.start(); }
   onModuleDestroy() { this.cloud.stop(); }
+
+  @Post('demo-v3')
+  @Header('Cache-Control', 'no-store')
+  simulateV3() { return runSyntheticV3(); }
 
   @Get('management')
   @Header('Cache-Control','no-store')
