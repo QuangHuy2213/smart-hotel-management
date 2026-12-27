@@ -1,3 +1,5 @@
+import VietnamDateField from '../../components/VietnamDateField';
+import { displayLocalDate } from '../../components/vietnam-date';
 import { notifyPopup, usePopupMessage } from '../../components/RealtimeToast';
 import { type FormEvent, useEffect, useState } from 'react';
 import { useAuthStore } from '../../stores/auth.store';
@@ -38,16 +40,12 @@ const COMMISSION_STATUS: Record<string, string> = {
   REVERSED: 'Đã đảo ngược',
   PENDING: 'Chờ ghi nhận',
 };
-function dateTime(value: string) {
-  const date = new Date(value);
-  return Number.isFinite(date.getTime())
-    ? new Intl.DateTimeFormat('vi-VN', {
-        timeZone: 'Asia/Ho_Chi_Minh',
-        dateStyle: 'short',
-        timeStyle: 'short',
-      }).format(date)
-    : '—';
+const dateTime = businessTime;
+function reportDay(value: string) {
+  if (/^\d{4}-\d{2}$/.test(value)) return value.slice(5) + '/' + value.slice(0,4);
+  return displayLocalDate(value.slice(0,10)) || value;
 }
+
 
 function StayStatisticsView({ isAdmin }: { isAdmin: boolean }) {
   const initialRange = (): RangeQuery => vietnamMonthToDate();
@@ -197,7 +195,7 @@ function StayStatisticsView({ isAdmin }: { isAdmin: boolean }) {
       ) : (
         <>
           <p className="biz-note">
-            Kỳ {report.criteria.from} — {report.criteria.to} · Giờ Việt Nam · Cập nhật{' '}
+            Kỳ {reportDay(report.criteria.from)} — {reportDay(report.criteria.to)} · Giờ Việt Nam · Cập nhật{' '}
             {businessTime(report.generatedAt)}
           </p>
 
@@ -255,7 +253,7 @@ function StayStatisticsView({ isAdmin }: { isAdmin: boolean }) {
                 <tbody>
                   {report.data.map((day) => (
                     <tr key={day.day}>
-                      <td>{day.day}</td>
+                      <td>{reportDay(day.day)}</td>
                       <td className="biz-number">{count(day.roomNights)}</td>
                       <td className="biz-number">{count(day.capacity)}</td>
                       <td className="biz-number">{percent(day.occupancy)}</td>
@@ -446,23 +444,11 @@ function FinanceView({ isAdmin }: { isAdmin: boolean }) {
       <form className="finance-filters finance-no-print" onSubmit={apply}>
         <label>
           Từ ngày
-          <input
-            type="date"
-            value={draft.from}
-            required
-            disabled={loading}
-            onChange={(event) => setDraft({ ...draft, from: event.target.value })}
-          />
+          <VietnamDateField required disabled={loading} value={draft.from} onChange={value => setDraft(current => ({ ...current, from: value }))} />
         </label>
         <label>
           Đến ngày
-          <input
-            type="date"
-            value={draft.to}
-            required
-            disabled={loading}
-            onChange={(event) => setDraft({ ...draft, to: event.target.value })}
-          />
+          <VietnamDateField required disabled={loading} value={draft.to} onChange={value => setDraft(current => ({ ...current, to: value }))} />
         </label>
         <BusinessHotelSelect value={draft.hotelId} disabled={loading}
           onChange={(hotelId) => setDraft((current) => ({ ...current, hotelId }))} />
@@ -491,7 +477,7 @@ function FinanceView({ isAdmin }: { isAdmin: boolean }) {
       {!loading && report && (
         <>
           <p className="finance-period">
-            Kỳ báo cáo: {report.criteria.from} – {report.criteria.to} · VND ·{' '}
+            Kỳ báo cáo: {reportDay(report.criteria.from)} – {reportDay(report.criteria.to)} · VND ·{' '}
             {report.summary.successfulPaymentCount} khoản thu
           </p>
           <section className="finance-cards" aria-label="Tổng hợp doanh thu">
@@ -757,21 +743,11 @@ function BusinessReportView({ isAdmin }: { isAdmin: boolean }) {
       <form className="finance-filters finance-no-print" noValidate onSubmit={apply}>
         <label>
           Từ ngày
-          <input
-            type="date"
-            value={draft.from}
-            disabled={loading}
-            onChange={(event) => setDraft({ ...draft, from: event.target.value })}
-          />
+          <VietnamDateField required disabled={loading} value={draft.from} onChange={value => setDraft(current => ({ ...current, from: value }))} />
         </label>
         <label>
           Đến ngày
-          <input
-            type="date"
-            value={draft.to}
-            disabled={loading}
-            onChange={(event) => setDraft({ ...draft, to: event.target.value })}
-          />
+          <VietnamDateField required disabled={loading} value={draft.to} onChange={value => setDraft(current => ({ ...current, to: value }))} />
         </label>
         <BusinessHotelSelect value={draft.hotelId} disabled={loading}
           onChange={(hotelId) => setDraft((current) => ({ ...current, hotelId }))} />
@@ -790,7 +766,7 @@ function BusinessReportView({ isAdmin }: { isAdmin: boolean }) {
       ) : (
         <>
           <p className="finance-period business-period">
-            {report.criteria.from} → {report.criteria.to} · {report.summary.hotelCount}{' '}
+            {reportDay(report.criteria.from)} → {reportDay(report.criteria.to)} · {report.summary.hotelCount}{' '}
             khách sạn trong phạm vi · Giờ Việt Nam
             <small>Lập lúc {dateTime(report.criteria.generatedAt)}</small>
           </p>
@@ -858,10 +834,10 @@ function BusinessReportView({ isAdmin }: { isAdmin: boolean }) {
                       type="button"
                       key={row.date}
                       className="business-chart-column"
-                      title={`${row.date}: thu ${formatFinanceMoney(row.grossAmount)}, hoàn ${formatFinanceMoney(row.refundedAmount)}`}
+                      title={`${reportDay(row.date)}: thu ${formatFinanceMoney(row.grossAmount)}, hoàn ${formatFinanceMoney(row.refundedAmount)}`}
                       onClick={() =>
                         notifyPopup(
-                          `${row.date}: đã thu ${formatFinanceMoney(row.grossAmount)}; đã hoàn ${formatFinanceMoney(row.refundedAmount)}; còn lại ${formatFinanceMoney(row.netAmount)}.`,
+                          `${reportDay(row.date)}: đã thu ${formatFinanceMoney(row.grossAmount)}; đã hoàn ${formatFinanceMoney(row.refundedAmount)}; còn lại ${formatFinanceMoney(row.netAmount)}.`,
                           { title: 'Chi tiết dòng tiền' },
                         )
                       }
@@ -986,7 +962,7 @@ function BusinessReportView({ isAdmin }: { isAdmin: boolean }) {
                     <tbody>
                       {rows.map((row) => (
                         <tr key={row.date}>
-                          <td>{row.date}</td>
+                          <td>{reportDay(row.date)}</td>
                           <td>{formatFinanceMoney(row.grossAmount)}</td>
                           <td>{formatFinanceMoney(row.refundedAmount)}</td>
                           <td>{formatFinanceMoney(row.netAmount)}</td>

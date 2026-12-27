@@ -102,7 +102,6 @@ export default function HotelLocation({ hotelId }: { hotelId: string }) {
     <section className="hd-location">
       <header>
         <div>
-          <span className="hd-eyebrow">VỊ TRÍ & KHU VỰC XUNG QUANH</span>
           <h2>Ở đây, bạn gần những đâu?</h2>
         </div>
         {position && (

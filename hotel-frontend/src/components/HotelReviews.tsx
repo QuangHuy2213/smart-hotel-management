@@ -297,7 +297,6 @@ export default function HotelReviews({ hotelId, onReviewCreated }: HotelReviewsP
     <section id="hotel-reviews" className="hotel-reviews">
       <div className="hotel-reviews__heading">
         <div>
-          <p className="hotel-reviews__eyebrow">TRẢI NGHIỆM KHÁCH HÀNG</p>
 
           <h2>Đánh giá khách sạn</h2>
 

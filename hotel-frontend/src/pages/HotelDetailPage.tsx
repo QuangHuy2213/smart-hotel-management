@@ -381,14 +381,11 @@ export function HotelDetailPage() {
         </nav>
         <section className="hotel-heading">
           <div className="hotel-heading-info">
-            <div className="hotel-detail-eyebrow">
-              <span className="hotel-detail-tag">Khách sạn</span>
-              {hotel.starRating > 0 && (
+            {hotel.starRating > 0 && <div className="hotel-detail-eyebrow">
                 <div className="hotel-stars" aria-label={`${hotel.starRating} sao`}>
                   {'★'.repeat(hotel.starRating)}
                 </div>
-              )}
-            </div>
+            </div>}
             <h1>{hotel.name}</h1>
             <div className="hotel-detail-address">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
