@@ -76,8 +76,7 @@
   box-shadow: 0 12px 35px #1765e820;
 }
 
-.hd-hero > div > span,
-.hd-eyebrow {
+.hd-hero > div > span {
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -702,13 +701,10 @@
 }
 
 .hd-location h2 {
-  margin: 8px 0;
+  margin: 0 0 8px;
   font-size: 25px;
 }
 
-.hd-eyebrow {
-  color: #1765e8;
-}
 
 .hd-center-note {
   display: flex;

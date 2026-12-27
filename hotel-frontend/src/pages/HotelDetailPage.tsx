@@ -169,7 +169,6 @@ function HotelProducts({ hotelId }: { hotelId: string }) {
     >
       <div className="hotel-products-heading">
         <div>
-          <p>SẢN PHẨM TẠI KHÁCH SẠN</p>
           <h2 id="hotel-products-title">Sản phẩm và giá</h2>
         </div>
         {catalog && <span>{catalog.meta.total} sản phẩm</span>}
@@ -381,7 +380,7 @@ export function HotelDetailPage() {
         </nav>
         <section className="hotel-heading">
           <div className="hotel-heading-info">
-            {hotel.starRating > 0 && <div className="hotel-detail-eyebrow">
+            {hotel.starRating > 0 && <div className="hotel-detail-star-row">
                 <div className="hotel-stars" aria-label={`${hotel.starRating} sao`}>
                   {'★'.repeat(hotel.starRating)}
                 </div>

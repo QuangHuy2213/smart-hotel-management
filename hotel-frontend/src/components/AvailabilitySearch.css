@@ -14,16 +14,11 @@
   min-width: 0;
 }
 
-.availability-label {
-  font-size: 10px;
-  color: #00877b;
-  letter-spacing: .05em;
-}
 
 .availability-heading h2 {
   font-size: 21px;
   letter-spacing: -.03em;
-  margin: 7px 0 10px;
+  margin: 0 0 10px;
 }
 
 .availability-heading p {

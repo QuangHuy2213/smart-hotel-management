@@ -409,13 +409,6 @@
   margin-bottom: 22px;
 }
 
-.hotel-products-heading p {
-  margin: 0 0 7px;
-  color: #2563eb;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
 
 .hotel-products-heading h2 {
   margin: 0;
@@ -1189,8 +1182,7 @@
 .hotel-detail-modern .hotel-detail-breadcrumb { margin-bottom: 20px; gap: 9px; font-size: 13px; }
 .hotel-detail-modern .hotel-heading { display: flex; align-items: flex-end; flex-direction: row; gap: 24px; margin-bottom: 24px; }
 .hotel-detail-modern .hotel-heading-info { min-width: 0; flex: 1; }
-.hotel-detail-eyebrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.hotel-detail-tag { border-radius: 999px; padding: 5px 11px; background: #e3f1ee; color: #096e69; font-size: 12px; font-weight: 700; }
+.hotel-detail-star-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .hotel-detail-modern .hotel-stars { color: #b77916; font-size: 15px; letter-spacing: 2px; }
 .hotel-detail-modern .hotel-heading h1 { font-size: clamp(27px, 3.4vw, 42px); line-height: 1.2; letter-spacing: -.035em; margin: 11px 0; overflow-wrap: anywhere; }
 .hotel-detail-address { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: var(--detail-muted); }

@@ -221,7 +221,6 @@ export default function HotelOffers({
     <section className="hotel-offers-section" aria-label="Ưu đãi khách sạn">
       <header className="hotel-offers-heading">
         <div>
-          <p>ƯU ĐÃI DÀNH CHO BẠN</p>
           <h2>Mã giảm giá khách sạn</h2>
         </div>
         <span>{result ? `${result.meta.total} ưu đãi` : 'Đang cập nhật'}</span>

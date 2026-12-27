@@ -263,8 +263,6 @@ export default function AvailabilitySearch({ hotelId }: AvailabilitySearchProps)
     <section className="availability-section" id="availability-search">
       <div className="availability-heading">
         <div>
-          <span className="availability-label">Đặt phòng</span>
-
           <h2>Tìm phòng phù hợp</h2>
 
           <p>Chọn lịch ở và số khách mỗi phòng, sau đó chọn số lượng từng hạng phòng. Tối đa 10 phòng trong một đơn.</p>
