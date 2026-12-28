@@ -16,7 +16,8 @@ const hotel=(id,name,price,amenities=['Hồ bơi'],location='Nha Trang',modules=
   roomTypes:[room('Standard',price),room('Deluxe',price+100000)]
 });
 const all=[hotel('a','Ha Van Hotel Nha Trang',650000),hotel('b','Queen Ann Hotel Nha Trang',700000),hotel('c','Khách sạn Hà Nội',500000,[],'Hà Nội',[]),hotel('d','Larosa Nha Trang',900000)];
-const fixture=({personalized=true,overdue=false}={})=>{
+const fixture=({personalized=true,overdue=false,catalog=all}={})=>{
+  const all=catalog;
   let productReads=0, rankReads=0;
   const inv=[];
   const db={hotel:{findMany:async args=>{assert.equal(args.where.status,'ACTIVE');return all;}},hotelProduct:{findMany:async args=>{
@@ -87,4 +88,76 @@ test('lịch tiếp theo và kiểm tra mẫu parsing offline',()=>{
   const old=parseIntent({intent:'search',destination:'Nha Trang',...stay,maxPrice:800000});
   const r=localAdvice('Thử lịch hôm sau',old);assert.equal(r.checkIn,shiftDay(stay.checkIn,1));assert.equal(r.maxPrice,800000);
   const budget=localAdvice('Dưới 1 triệu',old,true);assert.equal(budget.maxPrice,1000000);assert.equal(budget.destination,'Nha Trang');
+});
+
+
+const amenityCatalog=[
+  hotel('a','Khách sạn Có hồ bơi',650000,['Hồ bơi','Wi-Fi miễn phí']),
+  hotel('b','Khách sạn Không ghi nhận hồ bơi',700000,['Wi-Fi miễn phí','Bãi đỗ xe']),
+  hotel('c','Khách sạn Chưa có thông tin',500000,[]),
+  hotel('d','Khách sạn Có bể bơi',600000,['Bể bơi ngoài trời','Wi-Fi']),
+];
+
+test('không có hồ bơi: không trả khách sạn có hồ/bể bơi hoặc hồ sơ thiếu toàn bộ tiện nghi',async()=>{
+  const f=fixture({catalog:amenityCatalog});
+  f.svc.classify=async()=>{throw new Error('Không cần Gemini cho câu đơn giản');};
+  const r=await f.msg('không có hồ bơi');
+  assert.deepEqual(r.hotels.map(h=>h.id),['b']);
+  assert.match(r.criteria,/Không ghi nhận Hồ bơi/);
+  assert.match(r.text,/tiện nghi đã khai báo/);
+  assert.ok(!r.hotels[0].reasons.some(x=>/Có Hồ bơi/.test(x)));
+});
+
+test('thay đổi tiện nghi tiếp nối giữ điểm đến, ngày, ngân sách và số khách',async()=>{
+  const f=fixture({catalog:amenityCatalog});
+  override(f.svc,{intent:'search',destination:'Nha Trang',maxPrice:800000,amenities:['Hồ bơi'],...stay});
+  await f.msg('Tìm ở Nha Trang dưới 800k');
+  const r=await f.msg('không có hồ bơi');
+  assert.deepEqual(r.hotels.map(h=>h.id),['b']);
+  assert.match(r.criteria,/Nha Trang/);
+  assert.match(r.criteria,/800\.000/);
+  assert.equal(r.hotels[0].stay.checkIn,stay.checkIn);
+  const next=await f.msg('Dưới 750k');
+  assert.deepEqual(next.hotels.map(h=>h.id),['b']);
+});
+
+test('không cần/bỏ hồ bơi khác với loại trừ hồ bơi; có hồ bơi khôi phục tiêu chí dương',()=>{
+  const old=parseIntent({intent:'search',destination:'Nha Trang',amenities:['Hồ bơi','Wi-Fi'],...stay});
+  const negative=localAdvice('không có bể bơi',old);
+  assert.deepEqual(negative.amenities,['Wi-Fi']);
+  assert.deepEqual(negative.excludedAmenities,['Hồ bơi']);
+  for(const q of ['không cần hồ bơi','bỏ tiêu chí hồ bơi']) {
+    const neutral=localAdvice(q,negative);
+    assert.deepEqual(neutral.amenities,['Wi-Fi']);
+    assert.deepEqual(neutral.excludedAmenities,[]);
+  }
+  const positive=localAdvice('có hồ bơi',negative);
+  assert.ok(positive.amenities.includes('Hồ bơi'));
+  assert.deepEqual(positive.excludedAmenities,[]);
+});
+
+test('câu có nhiều tiện nghi: áp dụng phủ định riêng từng tiện nghi',async()=>{
+  const f=fixture({catalog:amenityCatalog});
+  const r=await f.msg('không có hồ bơi nhưng có wifi');
+  assert.deepEqual(r.hotels.map(h=>h.id),['b']);
+  assert.match(r.criteria,/Có Wi-Fi/);
+  assert.match(r.criteria,/Không ghi nhận Hồ bơi/);
+  const both=localAdvice('không có hồ bơi và spa',parseIntent({intent:'search'}));
+  assert.deepEqual(both.excludedAmenities,['Hồ bơi','Spa']);
+});
+
+test('Gemini trả nhầm tiện nghi dương: bộ lọc backend sửa lại yêu cầu rõ ràng',async()=>{
+  const f=fixture({catalog:amenityCatalog});
+  override(f.svc,{intent:'search',destination:'Nha Trang',amenities:['Hồ bơi','Wi-Fi']});
+  const r=await f.msg('Tìm khách sạn ở Nha Trang không có hồ bơi nhưng có wifi');
+  assert.deepEqual(r.hotels.map(h=>h.id),['b']);
+});
+
+test('không tự nới điều kiện loại trừ khi không có kết quả, kể cả tìm phương án khác',async()=>{
+  const f=fixture();
+  const r=await f.msg('không có hồ bơi');
+  assert.deepEqual(r.hotels,[]);
+  assert.match(r.text,/Không tự bỏ điều kiện/);
+  const alternative=await f.msg('Tìm lựa chọn khác');
+  assert.deepEqual(alternative.hotels,[]);
 });

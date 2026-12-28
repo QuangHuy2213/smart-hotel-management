@@ -10,6 +10,75 @@ export type Context = {
 };
 export const money = (n: number) => n.toLocaleString('vi-VN') + ' đ';
 export const key = (s: string) => normalize(s).replace(/[^a-z0-9]+/g, ' ').replace(/\bwi fi\b/g,'wifi').trim();
+// Canonical vocabulary used for both user criteria and the existing amenity catalogue.
+const amenityAliases: Record<string, string[]> = {
+  'Hồ bơi': ['ho boi', 'be boi', 'swimming pool', 'pool'],
+  'Wi-Fi': ['wifi', 'internet'],
+  'Bãi đỗ xe': ['bai do xe', 'bai dau xe', 'cho do xe', 'cho dau xe', 'parking'],
+  'Bữa sáng': ['bua sang', 'an sang', 'breakfast'],
+  'Lễ tân 24h': ['le tan 24h', 'le tan 24 gio', 'le tan 24 7', 'reception 24h'],
+  'Spa': ['spa'],
+  'Phòng gym': ['phong gym', 'phong tap', 'gym', 'fitness'],
+};
+const aliasEntries = Object.entries(amenityAliases).flatMap(([name, aliases]) =>
+  aliases.map(alias => ({name, alias}))).sort((a,b)=>b.alias.length-a.alias.length);
+const aliasPattern = aliasEntries.map(x=>x.alias).join('|');
+const boundedAlias = (value:string, alias:string) => (' '+key(value)+' ').includes(' '+alias+' ');
+export const amenityKey = (value:string) =>
+  aliasEntries.find(x=>boundedAlias(value,x.alias))?.name ?? key(value);
+export const amenityMatches = (name:string, requested:string) => {
+  const canonical = amenityKey(requested);
+  return (amenityAliases[canonical]?.some(alias=>boundedAlias(name,alias)) ?? false) ||
+    amenityKey(name) === canonical || boundedAlias(name, key(requested));
+};
+
+type AmenityMode = 'require' | 'exclude' | 'remove';
+type AmenityEdit = { name:string; mode:AmenityMode; explicit:boolean };
+const removePattern = 'khong can(?: phai)?(?: co)?|khong bat buoc(?: co)?|bo(?: yeu cau| tieu chi)?|khong quan trong';
+const excludePattern = 'khong co|khong muon(?: co)?|khong thich|tranh|loai(?: bo)?|khong';
+const requirePattern = 'bat buoc(?: co)?|can(?: co)?|muon(?: co)?|phai co|co|them|uu tien';
+const modPattern = removePattern+'|'+excludePattern+'|'+requirePattern;
+
+// Each modifier applies to its own amenity and a following list joined with "và".
+// "không cần" relaxes a filter, while "không có" excludes that amenity.
+export function amenityEdits(message:string): AmenityEdit[] {
+  const q=key(message);
+  const result: AmenityEdit[]=[];
+  let previousEnd=0;
+  let previousMode: AmenityMode='require';
+  for (const m of q.matchAll(new RegExp('\\b('+aliasPattern+')\\b','g'))) {
+    const start=m.index!;
+    const before=q.slice(previousEnd,start).trim();
+    const modifier=before.match(new RegExp('(?:^| )('+modPattern+')$'))?.[1];
+    let mode: AmenityMode='require';
+    let explicit=Boolean(modifier);
+    if(modifier) {
+      mode = new RegExp('^(?:'+removePattern+')$').test(modifier) ? 'remove'
+        : new RegExp('^(?:'+excludePattern+')$').test(modifier) ? 'exclude' : 'require';
+    } else if(result.length && /^(va|hoac|cung nhu|cung|voi)?$/.test(before)) {
+      mode=previousMode; explicit=result[result.length-1].explicit;
+    }
+    result.push({name:amenityKey(m[0]),mode,explicit});
+    previousEnd=start+m[0].length;
+    previousMode=mode;
+  }
+  return result;
+}
+
+export function applyAmenityEdits(intent:ChatIntent, edits:AmenityEdit[]):ChatIntent {
+  let required=[...intent.amenities], excluded=[...intent.excludedAmenities];
+  for(const {name,mode} of edits) {
+    required=required.filter(a=>amenityKey(a)!==name);
+    excluded=excluded.filter(a=>amenityKey(a)!==name);
+    if(mode==='require') required.push(name);
+    if(mode==='exclude') excluded.push(name);
+  }
+  // A negative criterion takes precedence even if the classifier returned conflicting fields.
+  const unique=(items:string[])=>[...new Map(items.map(a=>[amenityKey(a),a])).values()].slice(0,5);
+  excluded=unique(excluded);
+  required=unique(required).filter(a=>!excluded.some(b=>amenityKey(a)===amenityKey(b)));
+  return {...intent,amenities:required,excludedAmenities:excluded};
+}
 export const shiftDay = (s: string, days: number) =>
   new Date(Date.parse(s) + days * 86400000).toISOString().slice(0, 10);
 
@@ -20,7 +89,8 @@ export function stayOf(i: ChatIntent): Stay {
 export function criteriaOf(i: ChatIntent) {
   return [i.destination, i.hotelName, i.roomTypeName,
     i.maxPrice ? 'Tối đa ' + money(i.maxPrice) + '/phòng/đêm' : '',
-    ...i.amenities,
+    ...i.amenities.map(a=>'Có '+a),
+    ...i.excludedAmenities.map(a=>'Không ghi nhận '+a),
     i.checkIn || i.checkOut ? (i.checkIn || '?') + ' → ' + (i.checkOut || '?') : '',
     i.adults + ' người lớn, ' + i.children + ' trẻ em/phòng · ' + i.roomCount + ' phòng'
   ].filter(Boolean).join(' · ');
@@ -44,7 +114,8 @@ export function localAdvice(message: string, previous?: ChatIntent, allowSearch 
   }
   // Deterministic single-field follow-ups must not discard earlier dates/criteria.
   const budgetOnly = /^(duoi|toi da|ngan sach|khong qua|tam|khoang) +\d+(?:[.,]\d+)* *(?:trieu|tr|k|nghin|ngan|vnd|dong|d)?[.!?]*$/i.test(normalize(message));
-  const amenityOnly = /^(co|them|bo|khong can) (ho boi|wifi|bai do xe|bua sang|spa)$/.test(q);
+  const amenityOnly = new RegExp('^(?:(?:'+modPattern+') )?(?:'+aliasPattern+')(?: (?:va |hoac |nhung )?(?:(?:'+modPattern+') )?(?:'+aliasPattern+'))*$').test(q);
+  if (amenityOnly) return applyAmenityEdits({...base,intent:'search'},amenityEdits(message));
   const guestOnly = /^(cho )?\d+ (nguoi lon|tre em|phong)$/.test(q);
   if (!allowSearch && !(previous && (budgetOnly || amenityOnly || guestOnly))) return null;
   if (/\b(so sanh|doi chieu)\b/.test(q))
@@ -53,8 +124,8 @@ export function localAdvice(message: string, previous?: ChatIntent, allowSearch 
     return {...base, intent:'products', hotelName:'', hotelNames:[], productQuery:''};
   if (!/\b(tim|goi y|khach san|phong|ngan sach|duoi|toi da|ho boi|gia)\b/.test(q) && !previous) return null;
   // Limited fallback: only accept explicit common criteria; don't silently reinterpret unknown places.
-  const follow = /^(duoi|toi da|ngan sach|khong qua|tam |khoang |tang|giam|co |them |bo |khong can|cho |doi |va |con |\d)/.test(q);
-  const out = {...(follow && previous ? base : parseIntent({intent:'search'})), intent: (/\b(goi y|phu hop voi toi)\b/.test(q) ? 'recommend' : 'search') as ChatIntent['intent']};
+  const follow = /^(duoi|toi da|ngan sach|khong qua|tam |khoang |tang|giam|co |them |bo |khong |tranh |loai |cho |doi |va |con |\d)/.test(q);
+  let out = {...(follow && previous ? base : parseIntent({intent:'search'})), intent: (/\b(goi y|phu hop voi toi)\b/.test(q) ? 'recommend' : 'search') as ChatIntent['intent']};
   let recognized = false;
   const places = ['nha trang','khanh hoa','da nang','ha noi','ho chi minh','sai gon','da lat','lam dong','phu quoc','kien giang','hoi an','quang nam','hue'];
   const place = places.find(p => q.includes(p));
@@ -66,11 +137,8 @@ export function localAdvice(message: string, previous?: ChatIntent, allowSearch 
     const value = multiplier === 1 ? Number(raw.replace(/[.,]/g,'')) : Number(raw.replace(',','.'))*multiplier;
     if (Number.isSafeInteger(value) && value>0 && value<=1e9) {out.maxPrice=value;recognized=true;}
   }
-  const amenities = ['ho boi','wifi','bai do xe','bua sang','le tan 24h','spa'];
-  for (const a of amenities) if (q.includes(a)) {
-    out.amenities = /\b(bo|khong can)\b/.test(q) ? out.amenities.filter(x=>key(x)!==a) : [...new Set([...out.amenities,a])].slice(0,5);
-    recognized=true;
-  }
+  const edits=amenityEdits(message);
+  if(edits.length) {out=applyAmenityEdits(out,edits);recognized=true;}
   const roomType = q.match(/\b(?:hang phong|phong) (standard|deluxe|suite|superior|family|executive)\b/);
   if (roomType) { out.roomTypeName=roomType[1]; recognized=true; }
   const dates = [...message.matchAll(/\b(\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{4})\b/g)].map(m => {

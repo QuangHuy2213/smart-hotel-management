@@ -20,6 +20,7 @@ export type ChatIntent = {
   productQuery: string;
   maxPrice: number;
   amenities: string[];
+  excludedAmenities: string[];
   checkIn: string;
   checkOut: string;
   adults: number;
@@ -57,6 +58,7 @@ export const intentSchema = {
       type: 'array',
       items: { type: 'string' },
     },
+    excludedAmenities: { type: 'array', items: { type: 'string' } },
     checkIn: { type: 'string' },
     checkOut: { type: 'string' },
     adults: { type: 'integer' },
@@ -72,6 +74,7 @@ export const intentSchema = {
     'productQuery',
     'maxPrice',
     'amenities',
+    'excludedAmenities',
     'checkIn',
     'checkOut',
     'adults',
@@ -135,6 +138,10 @@ export function parseIntent(raw: unknown): ChatIntent {
           .slice(0, 5)
           .map(x => text(x, 80))
           .filter(Boolean)
+      : [],
+
+    excludedAmenities: Array.isArray(r.excludedAmenities)
+      ? r.excludedAmenities.slice(0, 5).map(x => text(x, 80)).filter(Boolean)
       : [],
 
     checkIn: text(r.checkIn, 10),
