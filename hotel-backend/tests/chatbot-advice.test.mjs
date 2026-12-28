@@ -161,3 +161,179 @@ test('không tự nới điều kiện loại trừ khi không có kết quả, 
   const alternative=await f.msg('Tìm lựa chọn khác');
   assert.deepEqual(alternative.hotels,[]);
 });
+
+// New conversational layer: a fake Gemini HTTP response, no external API calls.
+const mockGemini = async (t, answer, run, httpStatus=200) => {
+  const old=process.env.GEMINI_API_KEY, oldFlag=process.env.CHATBOT_AI_REPLY_ENABLED;
+  process.env.GEMINI_API_KEY='fake-local-test-key';
+  delete process.env.CHATBOT_AI_REPLY_ENABLED;
+  const calls=[];
+  const original=globalThis.fetch;
+  globalThis.fetch=async (url, opts)=>{
+    calls.push({url,body:JSON.parse(opts.body)});
+    if(httpStatus!==200)return new Response('',{status:httpStatus});
+    return new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify({answer})}]}}]}),{status:200});
+  };
+  try { await run(calls); }
+  finally {
+    globalThis.fetch=original;
+    if(old===undefined)delete process.env.GEMINI_API_KEY;else process.env.GEMINI_API_KEY=old;
+    if(oldFlag===undefined)delete process.env.CHATBOT_AI_REPLY_ENABLED;else process.env.CHATBOT_AI_REPLY_ENABLED=oldFlag;
+  }
+};
+
+test('Gemini sinh tư vấn tự nhiên, giữ toàn bộ kết quả backend và dùng đúng dữ liệu công khai',async t=>{
+  await mockGemini(t,'Bạn có thể cân nhắc lựa chọn phù hợp với ngân sách. Bạn muốn kiểm tra ngày lưu trú không?',async calls=>{
+    const f=fixture();
+    override(f.svc,{intent:'search',destination:'Nha Trang',maxPrice:800000});
+    const r=await f.msg('Tìm khách sạn ở Nha Trang');
+    assert.equal(r.responseMode,'gemini');
+    assert.match(r.aiAdvice,/ngân sách/);
+    assert.match(r.text,/Giá cơ bản tham khảo/);
+    assert.deepEqual(r.hotels.map(h=>h.id),['b','a']);
+    assert.deepEqual(r.hotels.map(h=>h.price),[700000,650000]);
+    assert.equal(calls.length,1);
+    const payload=JSON.parse(calls[0].body.contents[0].parts[0].text);
+    assert.equal(payload.evidence.hotels[0].price,700000);
+    assert.equal(payload.evidence.hotels[0].id,undefined);
+    assert.equal(payload.evidence.hotels[0].imageUrl,undefined);
+    assert.equal(payload.user,undefined);
+  });
+});
+
+test('Lỗi Gemini: vẫn trả kết quả xác minh và không gắn nhãn AI giả',async t=>{
+  await mockGemini(t,'',async calls=>{
+    const f=fixture();
+    override(f.svc,{intent:'search',destination:'Nha Trang',maxPrice:800000});
+    const r=await f.msg('Tìm khách sạn');
+    assert.equal(r.responseMode,'system');
+    assert.equal(r.aiAdvice,undefined);
+    assert.deepEqual(r.hotels.map(h=>h.id),['b','a']);
+    assert.equal(r.hotels[0].price,700000);
+    assert.ok(calls.length>=1);
+  },503);
+});
+
+test('Gemini sinh giá bịa: bỏ lời tư vấn AI, không đụng giá thật',async t=>{
+  await mockGemini(t,'Giá chỉ 100.000 đồng và chắc chắn còn phòng.',async ()=>{
+    const f=fixture();
+    override(f.svc,{intent:'search',destination:'Nha Trang',maxPrice:800000});
+    const r=await f.msg('Tìm khách sạn');
+    assert.equal(r.responseMode,'system');
+    assert.equal(r.aiAdvice,undefined);
+    assert.equal(r.hotels[0].price,700000);
+  });
+});
+
+test('Gemini không thể đưa tiện nghi bị loại trừ trở lại lời tư vấn',async t=>{
+  await mockGemini(t,'Bạn nên chọn khách sạn có hồ bơi.',async ()=>{
+    const f=fixture({catalog:amenityCatalog});
+    const r=await f.msg('không có hồ bơi');
+    assert.equal(r.responseMode,'system');
+    assert.equal(r.aiAdvice,undefined);
+    assert.deepEqual(r.hotels.map(h=>h.id),['b']);
+  });
+});
+
+test('Tư vấn du lịch sử dụng câu trả lời Gemini và ghi rõ chỉ là tham khảo',async t=>{
+  await mockGemini(t,'Bạn có thể dành một buổi nghỉ ngơi và một buổi khám phá thành phố. Bạn muốn đi cùng gia đình hay bạn bè?',async calls=>{
+    const f=fixture();
+    override(f.svc,{intent:'travel_advice',destination:'Nha Trang'});
+    const r=await f.msg('Tư vấn lịch trình du lịch Nha Trang');
+    assert.equal(r.responseMode,'gemini');
+    assert.match(r.text,/khám phá thành phố/);
+    assert.match(r.text,/Gợi ý tham khảo/);
+    assert.deepEqual(r.hotels,[]);
+    assert.equal(f.ranks,0);
+    assert.equal(JSON.parse(calls[0].body.contents[0].parts[0].text).evidence,null);
+  });
+});
+
+test('Lời chào/cảm ơn và trợ lý đối thoại qua Gemini đúng chế độ',async t=>{
+  await mockGemini(t,'Không có gì! Bạn muốn mình giúp lựa chọn nơi lưu trú nào tiếp theo?',async calls=>{
+    const f=fixture();
+    const r=await f.msg('Cảm ơn bạn');
+    assert.equal(r.responseMode,'gemini');
+    assert.match(r.text,/Không có gì/);
+    assert.equal(calls.length,1);
+    assert.equal(f.ranks,0);
+  });
+});
+
+test('Các nghiệp vụ thanh toán, hủy phòng không bị AI viết lại',async t=>{
+  await mockGemini(t,'Đã thanh toán thành công',async calls=>{
+    const f=fixture();
+    const payment=await f.msg('Hướng dẫn thanh toán VNPay');
+    assert.equal(payment.action,'bookings');assert.equal(payment.responseMode,'system');
+    const support=await f.msg('Tôi muốn hủy đặt phòng');
+    assert.equal(support.action,'support');assert.match(support.text,/không tự thay đổi/);
+    assert.equal(calls.length,0);
+  });
+});
+
+test('Từ chối gửi rõ ràng bí mật, nhưng không chặn ngày lưu trú hợp lệ',async t=>{
+  await mockGemini(t,'Bạn muốn lựa chọn nào?',async calls=>{
+    const f=fixture();
+    const sensitive=await f.msg('password: my-test-password');
+    assert.match(sensitive.text,/không gửi mật khẩu/);
+    assert.equal(calls.length,0);
+    override(f.svc,{intent:'search',destination:'Nha Trang',...stay});
+    const r=await f.msg('Tìm phòng '+stay.checkIn+' - '+stay.checkOut);
+    assert.ok(r.hotels.length);
+    assert.equal(r.responseMode,'gemini');
+  });
+});
+
+test('Lịch sử gửi Gemini được lọc thông tin nhạy cảm rõ ràng',async t=>{
+  await mockGemini(t,'Bạn muốn bổ sung thông tin nào về chuyến đi?',async calls=>{
+    const f=fixture();
+    override(f.svc,{intent:'travel_advice'});
+    const r=await f.msg('Tư vấn chuyến đi',{history:[
+      {role:'user',text:'Email: test@example.com, điện thoại 0901234567'},
+      {role:'user',text:'password: secret-demo'},
+    ]});
+    assert.equal(r.responseMode,'gemini');
+    const body=JSON.stringify(calls[0].body);
+    assert.ok(!body.includes('test@example.com'));
+    assert.ok(!body.includes('0901234567'));
+    assert.ok(!body.includes('secret-demo'));
+  });
+});
+
+test('Câu hỏi tự nhiên đi qua hai lượt Gemini: phân loại rồi sinh lời tư vấn',async()=>{
+  const old=process.env.GEMINI_API_KEY, oldFlag=process.env.CHATBOT_AI_REPLY_ENABLED;
+  process.env.GEMINI_API_KEY='fake-local-test-key';
+  delete process.env.CHATBOT_AI_REPLY_ENABLED;
+  const original=globalThis.fetch;const calls=[];
+  globalThis.fetch=async (url,opts)=>{
+    const body=JSON.parse(opts.body);calls.push(body);
+    const schema=body.generationConfig.responseJsonSchema;
+    const output=schema.properties.intent
+      ? parseIntent({intent:'search',destination:'Nha Trang',maxPrice:800000})
+      : {answer:'Bạn muốn mình kiểm tra phòng theo ngày nào?'};
+    return new Response(JSON.stringify({candidates:[{content:{parts:[{text:JSON.stringify(output)}]}}]}),{status:200});
+  };
+  try{
+    const f=fixture();const r=await f.msg('Mình muốn đi chơi ở Nha Trang, tiền phòng khoảng tám trăm nghìn');
+    assert.equal(calls.length,2);
+    assert.equal(r.responseMode,'gemini');
+    assert.match(r.aiAdvice,/theo ngày nào/);
+    assert.deepEqual(r.hotels.map(h=>h.id),['b','a']);
+  }finally{
+    globalThis.fetch=original;
+    if(old===undefined)delete process.env.GEMINI_API_KEY;else process.env.GEMINI_API_KEY=old;
+    if(oldFlag===undefined)delete process.env.CHATBOT_AI_REPLY_ENABLED;else process.env.CHATBOT_AI_REPLY_ENABLED=oldFlag;
+  }
+});
+
+test('Tắt sinh câu trả lời AI bằng biến cấu hình vẫn dùng được gợi ý backend',async t=>{
+  await mockGemini(t,'Nội dung không được gọi',async calls=>{
+    process.env.CHATBOT_AI_REPLY_ENABLED='false';
+    const f=fixture();
+    override(f.svc,{intent:'search',destination:'Nha Trang',maxPrice:800000});
+    const r=await f.msg('Tìm khách sạn');
+    assert.equal(calls.length,0);
+    assert.equal(r.responseMode,'system');
+    assert.deepEqual(r.hotels.map(h=>h.id),['b','a']);
+  });
+});

@@ -40,6 +40,8 @@ type Action =
 type Message = {
   role: 'user' | 'assistant';
   text: string;
+  aiAdvice?: string;
+  responseMode?: 'gemini' | 'system';
   hotels?: HotelCard[];
   action?: Action;
   criteria?: string;
@@ -85,6 +87,7 @@ const welcome: Message = {
 const suggestions = [
   'Gợi ý khách sạn phù hợp với tôi',
   'Tìm khách sạn ở Đà Nẵng dưới 1 triệu',
+  'Tư vấn chuyến đi Nha Trang cho hai người',
   'Tìm khách sạn tại Nha Trang có hồ bơi',
   'So sánh 2 khách sạn đầu',
   'Hướng dẫn thanh toán VNPay',
@@ -199,11 +202,8 @@ function CustomerChat({
       .slice(-10)
       .map(m => ({
         role: m.role,
-        text: (
-          m.criteria
-            ? `${m.text}\nĐiều kiện: ${m.criteria}`
-            : m.text
-        ).slice(0, 1800),
+        text: [m.aiAdvice, m.text, m.criteria ? `Điều kiện: ${m.criteria}` : '']
+          .filter(Boolean).join('\n').slice(0,1800),
       }));
 
     setMessages(prev => [
@@ -356,10 +356,13 @@ function CustomerChat({
               >
                 <span className="vn-chat-speaker">
                   {m.role === 'assistant'
-                    ? 'Voynesta'
+                    ? (m.responseMode === 'gemini' ? 'Voynesta AI' : 'Voynesta')
                     : 'Bạn'}
                 </span>
 
+                {m.aiAdvice && (
+                  <div className="vn-chat-bubble vn-chat-ai-advice">{m.aiAdvice}</div>
+                )}
                 <div className="vn-chat-bubble">
                   {m.text}
                 </div>

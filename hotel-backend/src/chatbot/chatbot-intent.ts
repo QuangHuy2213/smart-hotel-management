@@ -9,6 +9,8 @@ export type Intent =
   | 'payment_help'
   | 'support'
   | 'greeting'
+  | 'travel_advice'
+  | 'conversation'
   | 'other';
 
 export type ChatIntent = {
@@ -38,6 +40,8 @@ const intents: Intent[] = [
   'payment_help',
   'support',
   'greeting',
+  'travel_advice',
+  'conversation',
   'other',
 ];
 
