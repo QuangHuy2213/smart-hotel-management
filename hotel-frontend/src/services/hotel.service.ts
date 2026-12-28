@@ -16,6 +16,7 @@ export interface PublicHotelProduct {
   price: string;
   stock: number;
   isActive: boolean;
+  imageUrl?: string | null;
 }
 
 export interface PublicHotelProductList {

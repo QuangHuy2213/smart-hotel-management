@@ -427,58 +427,68 @@
 }
 
 .hotel-product-card {
+  display: grid;
+  grid-template-columns: 98px minmax(0, 1fr);
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #e2e8e8;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.hotel-product-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #f4f5f3;
+}
+
+.hotel-product-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hotel-product-photo-empty {
+  color: #657881;
+  text-align: center;
+  font-size: 11px;
+  padding: 5px;
+}
+
+.hotel-product-info {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
   min-width: 0;
-  padding: 20px;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  background: #f8fafc;
-}
-
-.hotel-product-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.hotel-product-symbol {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border-radius: 12px;
-  background: #dbeafe;
-  color: #1d4ed8;
-  font-size: 28px;
 }
 
 .hotel-product-stock {
-  padding: 6px 10px;
+  padding: 3px 8px;
   border-radius: 999px;
-  background: #dcfce7;
+  background: #e5f4ec;
   color: #166534;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: normal;
 }
 
 .hotel-product-stock--empty {
-  background: #e2e8f0;
+  background: #eff1f2;
   color: #475569;
 }
 
 .hotel-product-card h3 {
-  margin: 18px 0 8px;
-  font-size: 18px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.hotel-product-code {
-  margin: 0 0 20px;
-  color: #64748b;
-  font-size: 12px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
 
@@ -486,19 +496,20 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: auto;
+  gap: 4px;
+  margin: 0;
 }
 
 .hotel-product-price strong {
-  color: #dc2626;
-  font-size: 21px;
+  color: #087d73;
+  font-size: 17px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .hotel-product-price span {
   color: #64748b;
-  font-size: 13px;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
@@ -1042,7 +1053,7 @@
   font-size: 18px;
 }
 
-.hotel-stay-main :is(.hotel-offers-grid,.hotel-products-grid) {
+.hotel-stay-main .hotel-offers-grid {
   grid-template-columns: repeat(2,minmax(0,1fr));
 }
 
@@ -1153,7 +1164,7 @@
   .hotel-description-card {
     padding: 20px;
   }
-  .hotel-stay-main :is(.hotel-products-grid,.hotel-offers-grid) {
+  .hotel-stay-main .hotel-offers-grid {
     grid-template-columns: 1fr;
   }
   .hotel-full-gallery {
@@ -1302,6 +1313,45 @@
 @container vn-room-catalog (max-width: 480px) {
   .hotel-detail-modern .hotel-stay-main .room-type-card {
     grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+  }
+}
+
+/* Compact photographic product catalogue; break by the available column width. */
+.hotel-detail-modern .hotel-stay-main .hotel-products-section {
+  padding: 18px;
+  container-type: inline-size;
+}
+
+.hotel-detail-modern .hotel-products-heading {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.hotel-detail-modern .hotel-products-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hotel-detail-modern .hotel-products-note {
+  margin-top: 12px;
+}
+
+@container (min-width: 1000px) {
+  .hotel-detail-modern .hotel-products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 559px) {
+  .hotel-detail-modern .hotel-products-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hotel-detail-modern .hotel-product-card {
+    grid-template-columns: 84px minmax(0, 1fr);
     gap: 12px;
   }
 }

@@ -119,6 +119,29 @@ function RoomTypeCard({ roomType }: { roomType: RoomType }) {
   );
 }
 
+function HotelProductPhoto({ name, imageUrl }: { name: string; imageUrl?: string | null }) {
+  const [failed, setFailed] = useState(false);
+  const photo = imageUrl?.trim();
+
+  return (
+    <div className="hotel-product-photo">
+      {photo && !failed ? (
+        <img
+          src={photo}
+          alt={name}
+          width={240}
+          height={240}
+          loading="lazy"
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <span className="hotel-product-photo-empty">Chưa có ảnh</span>
+      )}
+    </div>
+  );
+}
+
 function HotelProducts({ hotelId }: { hotelId: string }) {
   const [catalog, setCatalog] = useState<PublicHotelProductList | null>(null);
   const [page, setPage] = useState(1);
@@ -194,10 +217,17 @@ function HotelProducts({ hotelId }: { hotelId: string }) {
           <div className="hotel-products-grid">
             {catalog.data.map((product) => (
               <article key={product.id} className="hotel-product-card">
-                <div className="hotel-product-card-top">
-                  <span className="hotel-product-symbol" aria-hidden>
-                    ◈
-                  </span>
+                <HotelProductPhoto
+                  key={product.imageUrl ?? ''}
+                  name={product.name}
+                  imageUrl={product.imageUrl}
+                />
+                <div className="hotel-product-info">
+                  <h3>{product.name}</h3>
+                  <div className="hotel-product-price">
+                    <strong>{formatCurrency(product.price)}</strong>
+                    <span>/ {product.unit}</span>
+                  </div>
                   <span
                     className={
                       product.stock > 0
@@ -207,12 +237,6 @@ function HotelProducts({ hotelId }: { hotelId: string }) {
                   >
                     {product.stock > 0 ? 'Còn hàng' : 'Tạm hết hàng'}
                   </span>
-                </div>
-
-                <h3>{product.name}</h3>
-                <div className="hotel-product-price">
-                  <strong>{formatCurrency(product.price)}</strong>
-                  <span>/ {product.unit}</span>
                 </div>
               </article>
             ))}
