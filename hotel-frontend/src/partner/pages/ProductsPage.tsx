@@ -7,7 +7,8 @@ import { Link } from 'react-router-dom';
 import { type FormEvent, useEffect, useState } from 'react';
 import {
   getAdminHotels, getHotelProducts, saveHotelProduct, deactivateHotelProduct,
-  type AdminHotel, type HotelProduct, type HotelProductList,
+  previewHotelDemoProducts, addHotelDemoProducts,
+  type AdminHotel, type HotelProduct, type HotelProductList, type HotelDemoProducts,
 } from '../../admin/services/hotel-admin.service';
 import { formatBookingMoney, getAdminApiError } from '../../admin/services/admin.service';
 import { confirmPopup, notifyPopup, PopupDialog } from '../../components/RealtimeToast';
@@ -30,6 +31,24 @@ export default function ProductsPage() {
   const [busy, setBusy] = useState(false);
   const [editing, setEditing] = useState<HotelProduct | null>(null);
   const [formOpen, setFormOpen] = useState(false);
+  const [demoPreview, setDemoPreview] = useState<HotelDemoProducts | null>(null);
+  async function previewDemo() {
+    if (!hotelId || busy) return;
+    setBusy(true);
+    try { setDemoPreview(await previewHotelDemoProducts(hotelId)); }
+    catch (error) { notifyPopup(getAdminApiError(error), { kind: 'error' }); }
+    finally { setBusy(false); }
+  }
+  async function applyDemo() {
+    if (busy || !demoPreview || demoPreview.hotel.id !== hotelId) return;
+    setBusy(true);
+    try {
+      const result = await addHotelDemoProducts(hotelId);
+      notifyPopup(`Đã thêm ${result.created} sản phẩm; bỏ qua ${result.skipped} sản phẩm đã có.`, {kind:'success'});
+      setDemoPreview(null); setPage(1); setKeyword(''); setSearch(''); setReload(n => n + 1);
+    } catch (error) { notifyPopup(getAdminApiError(error), { kind: 'error' }); }
+    finally { setBusy(false); }
+  }
   useEffect(() => {
     const controller = new AbortController();
     void (async () => {
@@ -67,8 +86,13 @@ export default function ProductsPage() {
   return <main className="hotel-work-page voy-products-page pms-page pms-products">
     <header className="hotel-work-heading"><div><p>DANH MỤC / HÀNG HÓA</p>
       <h1>Sản phẩm & dịch vụ</h1><span>Quản lý giá bán, đơn vị tính, tồn kho và thông tin sản phẩm.</span></div>
-      <button className="sh-button-primary" type="button" disabled={!hotelId || loading || busy || !list?.isEnabled}
-        onClick={() => { setEditing(null); setFormOpen(true); }}>+ Thêm sản phẩm</button></header>
+      <div className="gx-actions">
+        <button type="button" disabled={!hotelId || loading || busy || !list?.isEnabled} onClick={() => void previewDemo()}>
+          Thêm 10 sản phẩm mẫu
+        </button>
+        <button className="sh-button-primary" type="button" disabled={!hotelId || loading || busy || !list?.isEnabled}
+          onClick={() => { setEditing(null); setFormOpen(true); }}>+ Thêm sản phẩm</button>
+      </div></header>
     <form className="hotel-work-toolbar" onSubmit={(event) => {
       event.preventDefault(); setPage(1); setSearch(keyword.trim()); setReload((value) => value + 1);
     }}>
@@ -131,6 +155,16 @@ export default function ProductsPage() {
       <button type="button" disabled={busy || loading || page <= 1} onClick={() => setPage((value) => value - 1)}>← Trước</button>
       <button type="button" disabled={busy || loading || page >= list.meta.totalPages}
         onClick={() => setPage((value) => value + 1)}>Sau →</button></footer>}
+    {demoPreview && <PopupDialog title="Thêm sản phẩm mẫu" busy={busy} onClose={() => setDemoPreview(null)}>
+      <p><strong>{demoPreview.hotel.name}</strong> · {demoPreview.items.filter(item => !item.exists).length} sản phẩm chưa có.</p>
+      <p>Chỉ xác nhận nếu đây là khách sạn sử dụng để demo. Sản phẩm mẫu sẽ được lưu và mở bán trong danh mục thật của khách sạn được chọn. Không sửa sản phẩm hiện có.</p>
+      <div className="hotel-work-table-scroll"><table className="hotel-work-table"><thead><tr><th>Sản phẩm</th><th>Giá bán</th><th>Tồn kho</th><th>Thao tác</th></tr></thead>
+        <tbody>{demoPreview.items.map(item => <tr key={item.name}><td>{item.name}</td><td>{formatBookingMoney(String(item.price))} / {item.unit}</td>
+          <td>{item.stock}</td><td>{item.exists ? 'Bỏ qua' : 'Thêm mới'}</td></tr>)}</tbody></table></div>
+      <div className="gx-actions"><button disabled={busy} onClick={() => setDemoPreview(null)}>Hủy</button>
+        <button className="sh-button-primary" disabled={busy || demoPreview.items.every(item => item.exists)}
+          onClick={() => void applyDemo()}>{busy ? 'Đang thêm...' : 'Xác nhận thêm sản phẩm mẫu'}</button></div>
+    </PopupDialog>}
     {formOpen && <PopupDialog title={editing ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm'}
       busy={busy} onClose={() => setFormOpen(false)}>
       <ProductForm key={editing?.id ?? 'new'} initial={editing} busy={busy}

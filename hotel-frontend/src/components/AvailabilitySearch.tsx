@@ -197,7 +197,9 @@ export default function AvailabilitySearch({ hotelId }: AvailabilitySearchProps)
         roomCount,
       });
 
-      if (latestCriteria.current === criteriaKey) setResult(response);
+      if (latestCriteria.current === criteriaKey) setResult({
+        ...response, data: response.data.filter(type => type.availableRoomCount > 0),
+      });
     } catch (requestError: unknown) {
       if (latestCriteria.current !== criteriaKey) return;
       const errorResponse = requestError as {
@@ -392,9 +394,6 @@ export default function AvailabilitySearch({ hotelId }: AvailabilitySearchProps)
                           </div>
                         )}
 
-                        <div className="available-room-count">
-                          Còn {roomType.availableRoomCount} phòng
-                        </div>
                       </div>
 
                       <div className="available-room-price">

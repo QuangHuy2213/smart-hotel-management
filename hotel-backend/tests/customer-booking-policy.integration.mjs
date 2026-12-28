@@ -708,6 +708,43 @@ async function main() {
               );
             },
           );
+          await check(
+            'Phòng 101 quá hạn CHECKED_IN không còn bán; giữ phòng tự chuyển 102',
+            async () => {
+              const old = (await bookings.createHold(customer, dto(2, 90))).hold;
+              assert.equal(old.rooms[0].room.roomNumber, '101');
+              await tx.bookingDetail.updateMany({
+                where: { bookingId: old.bookingId },
+                data: { checkIn: new Date(date(-5) + 'T00:00:00Z'),
+                  checkOut: new Date(date(-3) + 'T00:00:00Z') },
+              });
+              await tx.booking.update({
+                where: { id: old.bookingId },
+                data: { status: 'CHECKED_IN', holdToken: null, holdExpiresAt: null,
+                  checkedInAt: new Date(date(-5) + 'T07:00:00Z') },
+              });
+              await tx.room.update({
+                where: { id: old.rooms[0].room.id }, data: { status: 'OCCUPIED' },
+              });
+              assert.equal((await availability.search(query(2, 91))).data[0].availableRoomCount, 1);
+              const next = (await bookings.createHold(other, dto(2, 91))).hold;
+              assert.equal(next.rooms[0].room.roomNumber, '102');
+              assert.equal((await availability.search(query(2, 91))).data.length, 0);
+              await denied(() => bookings.createHold(customer, dto(2, 91)), 409);
+              await tx.booking.update({ where: { id: old.bookingId },
+                data: { status: 'CHECKED_OUT', checkedOutAt: new Date() } });
+              await tx.room.update({
+                where: { id: old.rooms[0].room.id }, data: { status: 'CLEANING' },
+              });
+              assert.equal((await availability.search(query(2, 91))).data.length, 0);
+              await tx.room.update({
+                where: { id: old.rooms[0].room.id }, data: { status: 'AVAILABLE' },
+              });
+              assert.equal((await availability.search(query(2, 91))).data[0].availableRoomCount, 1);
+              assert.ok((await bookings.findMyBookings(customer,{page:1,limit:50,group:'COMPLETED'})).data.some(row => row.id === old.bookingId));
+              assert.ok(!(await bookings.findMyBookings(customer,{page:1,limit:50,group:'CURRENT'})).data.some(row => row.id === old.bookingId));
+            },
+          );
           const expired = (await bookings.createHold(customer, dto(0, 50)))
             .hold;
           await tx.booking.update({

@@ -499,6 +499,21 @@ export async function getHotelProducts(
   return response.data;
 }
 
+export interface HotelDemoProducts {
+  hotel: { id: string; name: string };
+  items: (Omit<HotelProductValues, 'isActive'> & { exists: boolean })[];
+  created: number;
+  skipped: number;
+}
+export async function previewHotelDemoProducts(hotelId: string): Promise<HotelDemoProducts> {
+  assertStaffAccess();
+  return (await http.get<HotelDemoProducts>(hotelProductsUrl(hotelId) + '/demo-template')).data;
+}
+export async function addHotelDemoProducts(hotelId: string): Promise<HotelDemoProducts> {
+  assertStaffAccess();
+  return (await http.post<HotelDemoProducts>(hotelProductsUrl(hotelId) + '/demo-template')).data;
+}
+
 export async function saveHotelProduct(
   hotelId: string,
   values: HotelProductValues,

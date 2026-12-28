@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
-import { Prisma, RoomStatus } from '../generated/prisma/client.js';
+import { Prisma } from '../generated/prisma/client.js';
 import {
-  blockingBookingDetailWhere,
+  websiteAvailableRoomWhere,
   bookableHotelWhere,
 } from '../hotel-access/hotel-booking-policy.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -16,109 +16,103 @@ export class AvailabilityService {
     const checkIn = this.parseDate(query.checkIn);
     const checkOut = this.parseDate(query.checkOut);
     this.validateDateRange(query.checkIn, query.checkOut, checkIn, checkOut);
-    const hotel = await this.prisma.hotel.findFirst({
-      where: { id: query.hotelId, ...bookableHotelWhere() },
-      select: {
-        id: true,
-        name: true,
-        slug: true,
-        starRating: true,
-        addressLine: true,
-        checkInTime: true,
-        checkOutTime: true,
-      },
-    });
-    if (!hotel) {
-      throw new NotFoundException('Không tìm thấy khách sạn đang nhận đặt phòng');
-    }
-    const availableRoomWhere: Prisma.RoomWhereInput = {
-      isActive: true,
-      status: {
-        notIn: [RoomStatus.MAINTENANCE, RoomStatus.OUT_OF_SERVICE],
-      },
-      bookingDetails: {
-        none: {
-          ...blockingBookingDetailWhere(checkIn, checkOut, new Date()),
+    return this.prisma.$transaction(async (tx) => {
+      const hotel = await tx.hotel.findFirst({
+        where: { id: query.hotelId, ...bookableHotelWhere() },
+        select: {
+          id: true,
+          name: true,
+          slug: true,
+          starRating: true,
+          addressLine: true,
+          checkInTime: true,
+          checkOutTime: true,
         },
-      },
-    };
-    const roomTypes = await this.prisma.roomType.findMany({
-      where: {
-        hotelId: query.hotelId,
-        isActive: true,
-        // Kiểm tra lại ở query đọc inventory nếu Partner vừa thay đổi.
-        hotel: { is: bookableHotelWhere() },
-        maxAdults: { gte: query.adults },
-        maxChildren: { gte: query.children },
-        rooms: { some: availableRoomWhere },
-      },
-      orderBy: { basePrice: 'asc' },
-      select: {
-        id: true,
-        hotelId: true,
-        name: true,
-        slug: true,
-        description: true,
-        basePrice: true,
-        maxAdults: true,
-        maxChildren: true,
-        bedType: true,
-        bedCount: true,
-        areaSqm: true,
-        images: {
-          take: 5,
-          orderBy: { sortOrder: 'asc' },
-          select: { id: true, url: true, altText: true, sortOrder: true },
+      });
+      if (!hotel) {
+        throw new NotFoundException('Không tìm thấy khách sạn đang nhận đặt phòng');
+      }
+      const availableRoomWhere = await websiteAvailableRoomWhere(
+        tx, checkIn, checkOut, query.hotelId,
+      );
+      const roomTypes = await tx.roomType.findMany({
+        where: {
+          hotelId: query.hotelId,
+          isActive: true,
+          // Kiểm tra lại ở query đọc inventory nếu Partner vừa thay đổi.
+          hotel: { is: bookableHotelWhere() },
+          maxAdults: { gte: query.adults },
+          maxChildren: { gte: query.children },
+          rooms: { some: availableRoomWhere },
         },
-        amenities: {
-          select: {
-            amenity: {
-              select: {
-                id: true,
-                code: true,
-                name: true,
-                icon: true,
-                category: true,
+        orderBy: { basePrice: 'asc' },
+        select: {
+          id: true,
+          hotelId: true,
+          name: true,
+          slug: true,
+          description: true,
+          basePrice: true,
+          maxAdults: true,
+          maxChildren: true,
+          bedType: true,
+          bedCount: true,
+          areaSqm: true,
+          images: {
+            take: 5,
+            orderBy: { sortOrder: 'asc' },
+            select: { id: true, url: true, altText: true, sortOrder: true },
+          },
+          amenities: {
+            select: {
+              amenity: {
+                select: {
+                  id: true,
+                  code: true,
+                  name: true,
+                  icon: true,
+                  category: true,
+                },
               },
             },
           },
+          rooms: { where: availableRoomWhere, select: { id: true } },
         },
-        rooms: { where: availableRoomWhere, select: { id: true } },
-      },
-    });
-    const nights = this.calculateNights(checkIn, checkOut);
-    const roomCount = query.roomCount ?? 1;
-    const data = [];
-    for (const { rooms, amenities, ...roomType } of roomTypes) {
-      if (rooms.length < roomCount) continue;
-      const quote = await quoteRoomNights(this.prisma, roomType, checkIn, checkOut);
-      data.push({
-        ...roomType,
-        amenities: amenities.map((item) => item.amenity),
-        availableRoomCount: rooms.length,
-        nights,
-        nightlyPrices: quote.nightlyPrices,
-        averageNightlyPrice: quote.average.toFixed(2),
-        estimatedSubtotal: quote.subtotal.mul(roomCount).toFixed(2),
-        currency: 'VND',
       });
-    }
-    data.sort((left, right) =>
-      new Prisma.Decimal(left.estimatedSubtotal).cmp(right.estimatedSubtotal),
-    );
-    return {
-      criteria: {
-        hotelId: query.hotelId,
-        checkIn: query.checkIn,
-        checkOut: query.checkOut,
-        adults: query.adults,
-        children: query.children,
-        roomCount,
-        nights,
-      },
-      hotel,
-      data,
-    };
+      const nights = this.calculateNights(checkIn, checkOut);
+      const roomCount = query.roomCount ?? 1;
+      const data = [];
+      for (const { rooms, amenities, ...roomType } of roomTypes) {
+        if (rooms.length < roomCount) continue;
+        const quote = await quoteRoomNights(tx, roomType, checkIn, checkOut);
+        data.push({
+          ...roomType,
+          amenities: amenities.map((item) => item.amenity),
+          availableRoomCount: rooms.length,
+          nights,
+          nightlyPrices: quote.nightlyPrices,
+          averageNightlyPrice: quote.average.toFixed(2),
+          estimatedSubtotal: quote.subtotal.mul(roomCount).toFixed(2),
+          currency: 'VND',
+        });
+      }
+      data.sort((left, right) =>
+        new Prisma.Decimal(left.estimatedSubtotal).cmp(right.estimatedSubtotal),
+      );
+      return {
+        criteria: {
+          hotelId: query.hotelId,
+          checkIn: query.checkIn,
+          checkOut: query.checkOut,
+          adults: query.adults,
+          children: query.children,
+          roomCount,
+          nights,
+        },
+        hotel,
+        data,
+      };
+    }, { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead });
   }
 
   private parseDate(value: string): Date {

@@ -12,12 +12,11 @@ import { ConfigService } from '@nestjs/config';
 import type { AuthenticatedUser } from '../auth/interfaces/auth-user.interface.js';
 import {
   Prisma,
-  RoomStatus,
   UserRole,
   UserStatus,
 } from '../generated/prisma/client.js';
 import {
-  blockingBookingDetailWhere,
+  websiteAvailableRoomWhere,
   bookableHotelWhere,
 } from '../hotel-access/hotel-booking-policy.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -219,106 +218,89 @@ export class DiscoveryService {
       );
     }
 
-    const available: Prisma.RoomWhereInput = {
-      isActive: true,
-      status: {
-        notIn: [
-          RoomStatus.MAINTENANCE,
-          RoomStatus.OUT_OF_SERVICE,
-        ],
-      },
-      bookingDetails: {
-        none: {
-          ...blockingBookingDetailWhere(
-            arrival,
-            departure,
-            new Date(),
-          ),
-        },
-      },
-    };
-
-    const types: Prisma.RoomTypeWhereInput = {
-      isActive: true,
-      maxAdults: { gte: query.adults },
-      maxChildren: { gte: query.children },
-      rooms: {
-        some: available,
-      },
-      ...(query.minPrice !== undefined ||
-      query.maxPrice !== undefined
-        ? {
-            basePrice: {
-              gte: query.minPrice,
-              lte: query.maxPrice,
-            },
-          }
-        : {}),
-    };
-
-    const search = query.search?.trim();
-
-    const where: Prisma.HotelWhereInput = {
-      AND: [
-        bookableHotelWhere(),
-        ...amenities.map((code) => ({
-          amenities: {
-            some: {
-              amenity: { code },
-            },
-          },
-        })),
-      ],
-      ...(query.provinceCode && {
-        provinceCode: query.provinceCode,
-      }),
-      ...(query.starRating !== undefined && {
-        starRating: query.starRating,
-      }),
-      ...(query.minRating !== undefined && {
-        averageRating: {
-          gte: query.minRating,
-        },
-      }),
-      ...(search && {
-        OR: [
-          {
-            name: {
-              contains: search,
-              mode: 'insensitive' as const,
-            },
-          },
-          {
-            addressLine: {
-              contains: search,
-              mode: 'insensitive' as const,
-            },
-          },
-          {
-            province: {
-              name: {
-                contains: search,
-                mode: 'insensitive' as const,
-              },
-            },
-          },
-          {
-            district: {
-              name: {
-                contains: search,
-                mode: 'insensitive' as const,
-              },
-            },
-          },
-        ],
-      }),
-      roomTypes: {
-        some: types,
-      },
-    };
-
     return this.prisma.$transaction(
       async (tx) => {
+        const available = await websiteAvailableRoomWhere(tx, arrival, departure, undefined, query.provinceCode);
+
+        const types: Prisma.RoomTypeWhereInput = {
+          isActive: true,
+          maxAdults: { gte: query.adults },
+          maxChildren: { gte: query.children },
+          rooms: {
+            some: available,
+          },
+          ...(query.minPrice !== undefined ||
+          query.maxPrice !== undefined
+            ? {
+                basePrice: {
+                  gte: query.minPrice,
+                  lte: query.maxPrice,
+                },
+              }
+            : {}),
+        };
+
+        const search = query.search?.trim();
+
+        const where: Prisma.HotelWhereInput = {
+          AND: [
+            bookableHotelWhere(),
+            ...amenities.map((code) => ({
+              amenities: {
+                some: {
+                  amenity: { code },
+                },
+              },
+            })),
+          ],
+          ...(query.provinceCode && {
+            provinceCode: query.provinceCode,
+          }),
+          ...(query.starRating !== undefined && {
+            starRating: query.starRating,
+          }),
+          ...(query.minRating !== undefined && {
+            averageRating: {
+              gte: query.minRating,
+            },
+          }),
+          ...(search && {
+            OR: [
+              {
+                name: {
+                  contains: search,
+                  mode: 'insensitive' as const,
+                },
+              },
+              {
+                addressLine: {
+                  contains: search,
+                  mode: 'insensitive' as const,
+                },
+              },
+              {
+                province: {
+                  name: {
+                    contains: search,
+                    mode: 'insensitive' as const,
+                  },
+                },
+              },
+              {
+                district: {
+                  name: {
+                    contains: search,
+                    mode: 'insensitive' as const,
+                  },
+                },
+              },
+            ],
+          }),
+          roomTypes: {
+            some: types,
+          },
+        };
+
         if (await tx.hotel.count({ where }) > 2000) {
           throw new BadRequestException(
             'Có quá nhiều khách sạn. Hãy chọn tỉnh/thành hoặc bổ sung bộ lọc.',

@@ -57,13 +57,6 @@ function Guest({r,index,other,label,onChange}:{r:Demo;index:number;other:number;
    })}
  </article>;
 }
-function Comparison({runs}:{runs:Demo[]}){
- return <><h4>So sánh trên cùng danh mục · {runs.length} mẫu</h4>
- <div className="vnScroll"><table><thead><tr><th>Mã mẫu</th><th>Chiều SVD</th><th>α</th><th>NDCG@5 xác thực</th><th>NDCG@5 kiểm tra Hybrid</th></tr></thead>
- <tbody>{runs.map(x=><tr key={x.seed}><th>{x.seed}</th><td>{x.dimensions}</td><td>{x.alpha}</td><td>{percent(x.validationNdcg)}</td><td>{percent(x.metrics.hybrid.ndcg)}</td></tr>)}</tbody></table>
- <table><thead><tr><th>Trung bình các mẫu</th>{Object.values(columns).map(m=><th key={m}>{m}@5</th>)}</tr></thead>
- <tbody>{(Object.keys(names) as (keyof typeof names)[]).map(k=><tr key={k}><th>{names[k]}</th>{(Object.keys(columns) as Metric[]).map(m=><td key={m}>{percent(runs.reduce((a,x)=>a+x.metrics[k][m],0)/runs.length)}</td>)}</tr>)}</tbody></table></div></>
-}
 function Tuning({r}:{r:Demo}){
  const alphas=[...new Set(r.tuning.map(t=>t.alpha))];
  return <details><summary>Cách chọn α · NDCG@5 tốt nhất trên tập xác thực {percent(r.validationNdcg)}</summary>
@@ -81,7 +74,7 @@ function Results({r}:{r:Demo}){
  const max=Math.max(.00001,...keys.map(k=>r.metrics[k][metric]));
  const cos=r.profiles.flatMap(p=>p.top.map(x=>x.cosine)).filter((x):x is number=>x!==null);
  return <>
- <h4>Kết quả kiểm tra Top 5 · Mẫu {r.seed}</h4>
+ <h4>Kết quả kiểm tra Top 5</h4>
  <p>{r.users} hồ sơ · {r.catalogHotels} khách sạn · {r.totalEvents.toLocaleString('vi-VN')} tương tác mô phỏng</p>
  <small>{stats(r.eventCounts)}</small>
  <p>Huấn luyện {r.trainEvents} · Xác thực {r.validationEvents} · Kiểm tra {r.testEvents} tương tác. Hồ sơ hợp lệ lần lượt ở hai tập sau là {r.validationUsers} và {r.evaluatedUsers}.</p>
@@ -96,46 +89,38 @@ function Results({r}:{r:Demo}){
  <small>Điểm nội dung tổng hợp theo lịch sử có trọng số. Mỗi cặp khách sạn được so theo tỉnh thành (45%), giá (30%) và đặc trưng chung như tiện nghi, khu vực cấp huyện và hạng sao (25%).</small>
  <h4>So sánh hai hồ sơ sau khi học lại trên toàn bộ mẫu</h4>
  <p>Hai danh sách có {shared}/5 khách sạn chung. Đây là mức trùng lặp, không đo độ chính xác.</p>
- <small>{r.modelHotels}/107 khách sạn có vector. {cos.length>0&&('Cosine trong Top 5 của toàn bộ hồ sơ từ '+Math.min(...cos).toFixed(4)+' đến '+Math.max(...cos).toFixed(4)+'. '+percent(cos.filter(v=>v>=.99).length/cos.length)+' số cặp có cosine từ 0,99 trở lên.')} Điểm xếp hạng không phải xác suất đặt phòng.</small>
+ <small>{r.modelHotels}/{r.catalogHotels} khách sạn có vector. {cos.length>0&&('Cosine trong Top 5 của toàn bộ hồ sơ từ '+Math.min(...cos).toFixed(4)+' đến '+Math.max(...cos).toFixed(4)+'. '+percent(cos.filter(v=>v>=.99).length/cos.length)+' số cặp có cosine từ 0,99 trở lên.')} Điểm xếp hạng không phải xác suất đặt phòng.</small>
  <div className="vnPair"><Guest r={r} label="A" index={a} other={b} onChange={setA}/><Guest r={r} label="B" index={b} other={a} onChange={setB}/></div>
  <small>Điểm SVD = 50 × (cosine + 1). Nếu thiếu vector, dùng điểm nội dung. Mỗi tỉnh được ưu tiên tối đa 3 vị trí trước khi bổ sung. Thông tin giá và tiện nghi mô tả hoạt động giả lập.</small>
  </>;
 }
 export default function MlDemoV3(){
  const [snapshot,setSnapshot]=useState<Snapshot|null>(null);
- const [runs,setRuns]=useState<Demo[]>([]),[index,select]=useState(0); const r=runs[index]; const [users,setUsers]=useState(100);
- const [mode,setMode]=useState('fixed'),[seed,setSeed]=useState('42');
+ const [r,setResult]=useState<Demo|null>(null); const [users,setUsers]=useState(100);
  const [message,setMessage]=useState(''),[stage,setStage]=useState(''),[seconds,setSeconds]=useState(0);
  const active=useRef<AbortController|null>(null);
  const busy=!!stage;
  useEffect(()=>{if(!busy)return;const timer=setInterval(()=>setSeconds(s=>s+1),1000);return ()=>clearInterval(timer)},[busy]);
  function reset(){
-   active.current?.abort();active.current=null;setSnapshot(null);setRuns([]);select(0);setStage('');setSeconds(0);
-   setUsers(100);setSeed('42');setMode('fixed');
+   active.current?.abort();active.current=null;setResult(null);setStage('');setSeconds(0);
+   setUsers(100);
    setMessage(busy?'Đã ngừng chờ. Máy chủ sẽ tự dọn khi tác vụ kết thúc.':'Đã xóa kết quả khỏi tab hiện tại.');
  }
  async function run(train:boolean){
    if(active.current)return;
    const c=new AbortController();active.current=c;
-   setRuns([]);select(0);setMessage('');setSeconds(0);setStage('Đang kiểm tra danh mục');
+   setResult(null);setMessage('');setSeconds(0);setStage('Đang kiểm tra danh mục');
    try{
      const {data:s}=await http.get<Snapshot>('/management/ml/demo-v3/catalog',{signal:c.signal,timeout:60000});
      if(c.signal.aborted)return;
      setSnapshot(s);
      if(!train||s.count!==107)return;
-     const first=mode!=='random'?Number(seed):crypto.getRandomValues(new Uint32Array(1))[0]>>>1;
-     const batch:Demo[]=[];
-     const size=mode==='batch'?3:1;
-     for(let i=0;i<size;i++){
-     const code=(first+i)%2147483648;
-     setStage('Mẫu '+(i+1)+'/'+size+' · Đã đọc 107 khách sạn · Đang tạo tương tác, huấn luyện và đánh giá V3');
-     const {data}=await http.post<Demo>('/management/ml/demo-v3',{version:s.version,users,seed:code},{signal:c.signal,timeout:145000});
+     setStage('Đã đọc 107 khách sạn · Đang tạo tương tác, huấn luyện và đánh giá V3');
+     const {data}=await http.post<Demo>('/management/ml/demo-v3',{version:s.version,users},{signal:c.signal,timeout:145000});
      if(c.signal.aborted)return;
-     if(data.source!=='synthetic'||data.hotels?.length!==107||data.profiles?.length!==users||data.version!==s.version)throw new Error();
+     if(data.source!=='synthetic'||data.hotels?.length!==107||data.profiles?.length!==users||data.version!==s.version||data.seed!==42)throw new Error();
      if(!data.tuning?.length||data.profiles[0].distinct===undefined)throw new Error();
-     batch.push(data);
-     }
-     setRuns(batch);setMessage('Hoàn tất. Máy chủ đã dọn dữ liệu huấn luyện tạm.');
+     setResult(data);setMessage('Hoàn tất. Máy chủ đã dọn dữ liệu huấn luyện tạm.');
    }catch(e){
      if(c.signal.aborted)return;
      const msg=isAxiosError(e)?e.response?.data?.message:null;
@@ -152,20 +137,17 @@ export default function MlDemoV3(){
   <div className="vnScroll vnAudit"><table><thead><tr><th>Khách sạn</th><th>Ở cấp khách sạn</th><th>Bổ sung từ hạng phòng</th></tr></thead>
   <tbody>{[...snapshot.audit].sort((a,b)=>a.hotel+a.room-b.hotel-b.room).map((x,i)=><tr key={i}><th>{x.name}</th><td>{x.hotel}</td><td>{x.room}</td></tr>)}</tbody></table></div></details>}
   <fieldset disabled={busy} className="vnControls"><label>Số hồ sơ <select value={users} onChange={e=>setUsers(Number(e.target.value))}>{[30,60,100,150,200].map(n=><option key={n}>{n}</option>)}</select></label>
-   <label>Dữ liệu <select value={mode} onChange={e=>setMode(e.target.value)}><option value="fixed">Lặp lại theo mã mẫu</option><option value="batch">So sánh 3 mã liên tiếp</option><option value="random">Tạo mẫu mới mỗi lần</option></select></label>
-   {mode!=='random'&&<label>Mã mẫu <input type="number" min="0" max="2147483647" value={seed} onChange={e=>setSeed(e.target.value)}/></label>}
   </fieldset>
   <div className="vnActions">
-   <button type="button" disabled={busy||snapshot?.count!==107||(mode!=='random'&&(!/^\d+$/.test(seed)||Number(seed)>2147483647))} onClick={()=>void run(true)}>{r?'Huấn luyện lại':'Tạo dữ liệu và huấn luyện V3'}</button>
+   <button type="button" disabled={busy||snapshot?.count!==107} onClick={()=>void run(true)}>{r?'Huấn luyện lại':'Tạo dữ liệu và huấn luyện V3'}</button>
    <button type="button" disabled={busy} onClick={()=>void run(false)}>Tải lại danh mục</button>
    <button type="button" disabled={!r&&!busy} onClick={reset}>{busy?'Ngừng chờ và xóa':'Xóa dữ liệu mô phỏng'}</button>
   </div>
   {busy&&<progress aria-label="Đang xử lý"/>}
   <p role="status">{busy?stage+' · '+seconds+' giây':message}</p>
-  {runs.length>1&&<><Comparison runs={runs}/><label>Xem chi tiết mẫu <select value={index} onChange={e=>select(Number(e.target.value))}>{runs.map((x,i)=><option key={x.seed} value={i}>{x.seed}</option>)}</select></label></>}
   {r&&<><details><summary>Ảnh minh họa các khách sạn demo trong danh mục</summary>{r.hotels.map(h=>{
    const pics=samplePhotos(h.id,h.name);return pics.length?<div key={h.id}><strong>{h.name}</strong><div className="vnPics">{pics.map(x=><img key={x.id} loading="lazy" src={x.url} alt={x.altText}/>)}</div></div>:null
   })}</details><Results key={r.seed} r={r}/></>}
-  <small>Tải lại danh mục, chạy lại, đổi tab quản trị hoặc tải lại trang sẽ xóa kết quả cũ. Cùng mã mẫu, số hồ sơ và danh mục giúp lặp lại thí nghiệm.</small>
+  <small>Tải lại danh mục, chạy lại, đổi tab quản trị hoặc tải lại trang sẽ xóa kết quả cũ. Cùng số hồ sơ, danh mục và cấu hình sẽ tái lập dữ liệu mô phỏng cố định.</small>
  </section>
 }

@@ -1034,7 +1034,10 @@ export class FrontDeskService {
       const rows = await tx.room.findMany({
         where: { hotelId: hotel.id },
         orderBy: [{ floor: "asc" }, { roomNumber: "asc" }],
-        include: { roomType: true },
+        include: { roomType: true, operationsTasks: {
+          where: { blocksRoom: true, status: { in: ["OPEN", "IN_PROGRESS", "REVIEW"] } },
+          select: { id: true, kind: true },
+        } },
       });
       if (rows.length > 1000)
         throw new BadRequestException("Sơ đồ hiện hỗ trợ tối đa 1.000 phòng mỗi khách sạn");
@@ -1139,9 +1142,10 @@ export class FrontDeskService {
               dailyPrice: roomType.dailyPrice?.toFixed(2) ?? null,
               monthlyPrice: roomType.monthlyPrice?.toFixed(2) ?? null,
             },
-            available: room.isActive &&
+            blockingTasks: room.operationsTasks,
+            available: room.isActive && room.status === RoomStatus.AVAILABLE &&
+              room.operationsTasks.length === 0 &&
               roomType.isActive &&
-              !([RoomStatus.MAINTENANCE, RoomStatus.OUT_OF_SERVICE] as RoomStatus[]).includes(room.status) &&
               stays.length === 0,
             stays,
             occupancy: occupancyByRoom.get(room.id) ?? [],

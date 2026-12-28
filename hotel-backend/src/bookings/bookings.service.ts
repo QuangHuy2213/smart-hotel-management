@@ -14,12 +14,11 @@ import {
   PaymentPurpose,
   PaymentStatus,
   Prisma,
-  RoomStatus,
 } from '../generated/prisma/client.js';
 import {
   assertHeldRoomsBookable,
   assertHotelAcceptsBooking,
-  blockingBookingDetailWhere,
+  websiteAvailableRoomWhere,
   bookableHotelWhere,
   writeBookingTransaction,
 } from '../hotel-access/hotel-booking-policy.js';
@@ -230,6 +229,7 @@ export class BookingsService {
               hold: this.formatHold(existingHold),
             };
           }
+          const availableRoomWhere = await websiteAvailableRoomWhere(tx, checkIn, checkOut, roomType.hotelId);
           const nights = this.calculateNights(checkIn, checkOut);
           const allocated = new Map<string, Array<{ id: string }>>();
           const quotes = new Map<string, Awaited<ReturnType<typeof quoteRoomNights>>>();
@@ -240,13 +240,7 @@ export class BookingsService {
               where: {
                 hotelId: type.hotelId,
                 roomTypeId: type.id,
-                isActive: true,
-                status: {
-                  notIn: [RoomStatus.MAINTENANCE, RoomStatus.OUT_OF_SERVICE],
-                },
-                bookingDetails: {
-                  none: blockingBookingDetailWhere(checkIn, checkOut, now),
-                },
+                ...availableRoomWhere,
               },
               orderBy: [{ roomNumber: 'asc' }, { id: 'asc' }],
               take: selection.roomCount,
@@ -588,11 +582,14 @@ export class BookingsService {
   }
   async findMyBookings(userId: string, query: QueryMyBookingsDto) {
     await this.expireOldHolds(userId);
-    const { status, page, limit } = query;
+    const { status, page, limit, group } = query;
     const skip = (page - 1) * limit;
     const where: Prisma.BookingWhereInput = {
       userId,
-      ...(status && { status }),
+      ...(group === 'CURRENT' ? { status: { in: [BookingStatus.PENDING_PAYMENT, BookingStatus.CONFIRMED, BookingStatus.CHECKED_IN] } }
+        : group === 'COMPLETED' ? { status: BookingStatus.CHECKED_OUT }
+        : group === 'CLOSED' ? { status: { in: [BookingStatus.CANCELLED, BookingStatus.EXPIRED, BookingStatus.NO_SHOW] } }
+        : status ? { status } : {}),
     };
     const [bookings, total] = await Promise.all([
       this.prisma.booking.findMany({
@@ -1274,7 +1271,6 @@ export class BookingsService {
     };
     const serializedError = JSON.stringify(error);
     return (prismaError.code === 'P2002' ||
-      prismaError.code === 'P2004' ||
       prismaError.message?.includes('23P01') === true ||
       serializedError.includes('23P01') ||
       serializedError.includes('already reserved') ||

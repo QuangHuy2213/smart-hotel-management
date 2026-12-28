@@ -453,7 +453,18 @@ export default function BookingCheckoutPage() {
 
       setSuccessMessage(response.message || 'Giữ phòng thành công.');
     } catch (requestError: unknown) {
+      const err = requestError as { response?: { status?: number } };
       setError(getErrorMessage(requestError));
+      if (err.response?.status === 409 && await confirmPopup(
+        'Không thể giữ phòng với lựa chọn hiện tại. Quay lại kiểm tra phòng trống và giá mới?',
+        { confirmLabel: 'Kiểm tra lại phòng' },
+      )) {
+        const query = new URLSearchParams({
+          checkIn: draft.criteria.checkIn, checkOut: draft.criteria.checkOut,
+          adults: String(draft.criteria.adults), children: String(draft.criteria.children),
+        });
+        navigate(`/hotels/${encodeURIComponent(draft.hotel.slug)}?${query}#availability-search`);
+      }
     } finally {
       setLoading(false);
     }

@@ -39,9 +39,11 @@ export async function demoCatalog(prisma:PrismaService){
 
 export async function runSyntheticV3(prisma:PrismaService,body:unknown) {
   if(!body || typeof body!=='object')throw new BadRequestException('Thiếu tham số mô phỏng.');
-  const {users,seed,version}=body as Record<string,unknown>;
-  if(typeof users!=='number'||![30,60,100,150,200].includes(users)||typeof seed!=='number'||!Number.isInteger(seed)||seed<0||seed>2147483647)
-    throw new BadRequestException('Số hồ sơ hoặc mã mẫu không hợp lệ.');
+  const {users,version}=body as Record<string,unknown>;
+  // The server owns the fixed simulation seed; old clients cannot change it.
+  const seed=42;
+  if(typeof users!=='number'||![30,60,100,150,200].includes(users))
+    throw new BadRequestException('Số hồ sơ không hợp lệ.');
   const snapshot=await demoCatalog(prisma);
   if(snapshot.count!==107||version!==snapshot.version)throw new ConflictException('Danh mục đã thay đổi hoặc chưa đủ 107 khách sạn. Hãy tải lại danh mục.');
   const {hotels,catalog,places,features}=snapshot;
@@ -65,7 +67,7 @@ export async function runSyntheticV3(prisma:PrismaService,body:unknown) {
     if (res.status === 409) throw new ConflictException('Đang có lượt mô phỏng khác. Vui lòng thử lại sau.');
     if (res.status === 404) throw new ServiceUnavailableException('Dịch vụ Python chưa có /demo-v3. Hãy cập nhật hotel-ml.');
     if (res.status === 403) throw new ServiceUnavailableException('Kiểm tra khóa kết nối giữa backend và ML.');
-    if (res.status===422) throw new ConflictException('Mẫu chưa đủ hồ sơ hợp lệ. Hãy tăng số khách hoặc đổi mã mẫu.');
+    if (res.status===422) throw new ConflictException('Mẫu chưa đủ hồ sơ hợp lệ. Hãy tăng số hồ sơ.');
     if (!res.ok) throw new Error('ML unavailable');
     const r = await res.json() as Record<string,unknown>;
     if (r.source !== 'synthetic' || r.schemaVersion !== 3 || r.status !== 'ok' ||

@@ -819,3 +819,10 @@
     font-size: 10px;
   }
 }
+/* Popup dùng chung: giữ nội dung dịch vụ trong đúng booking, cuộn riêng. */
+.sh-popup-dialog:has(.voy-booking-popup-content) { width: min(1100px, 100%); }
+.voy-booking-popup-content { min-width: 0; }
+.voy-booking-popup-content .gx-page { padding: 0; margin: 0; max-width: none; min-height: 0; }
+.voy-booking-popup-content .gx-heading { margin: 0 0 12px; }
+.voy-booking-popup-content .gx-product-grid { grid-template-columns: repeat(auto-fit, minmax(min(220px,100%),1fr)); }
+.voy-booking-popup-content .admin-booking-products { margin: 0; overflow-x: auto; }

@@ -71,6 +71,9 @@ function asIso(value: string | null) {
 }
 
 export default function RoomOperationsPage() {
+  const initialFilters = new URLSearchParams(window.location.search);
+  const requestedHotel = initialFilters.get("hotelId");
+  const requestedRoom = initialFilters.get("room") ?? "";
   const actorId = useAuthStore((state) => state.user?.id);
   const [hotels, setHotels] = useState<AdminHotel[]>([]);
   const [hotelId, setHotelId] = useState("");
@@ -90,8 +93,8 @@ export default function RoomOperationsPage() {
   const [priority, setPriority] = useState<TaskPriority | "">("");
   const [assigneeId, setAssigneeId] = useState("");
   const [onlyOverdue, setOnlyOverdue] = useState(false);
-  const [search, setSearch] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
+  const [search, setSearch] = useState(requestedRoom);
+  const [appliedSearch, setAppliedSearch] = useState(requestedRoom);
   const [creating, setCreating] = useState(false);
   const [values, setValues] = useState<CreateTask>({ ...EMPTY_CREATE });
   const [detailId, setDetailId] = useState("");
@@ -115,7 +118,7 @@ export default function RoomOperationsPage() {
       }
       if (!controller.signal.aborted) {
         setHotels(rows);
-        setHotelId(rows.find((hotel) => hotel.id === localStorage.getItem(`front-desk-hotel:${actorId}`))?.id ?? rows[0]?.id ?? '');
+        setHotelId(rows.find((hotel) => hotel.id === requestedHotel)?.id ?? rows.find((hotel) => hotel.id === localStorage.getItem(`front-desk-hotel:${actorId}`))?.id ?? rows[0]?.id ?? '');
       }
     })().catch((error: unknown) => {
       if (!controller.signal.aborted)

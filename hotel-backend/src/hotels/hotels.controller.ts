@@ -237,6 +237,26 @@ export class HotelsController {
     return this.hotelsService.findProducts(user, id, query);
   }
 
+  @Get('management/:id/products/demo-template')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.STAFF)
+  previewDemoProducts(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  ) {
+    return this.hotelsService.demoProducts(user, id, false);
+  }
+
+  @Post('management/:id/products/demo-template')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.STAFF)
+  createDemoProducts(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('id', new ParseUUIDPipe({ version: '4' })) id: string,
+  ) {
+    return this.hotelsService.demoProducts(user, id, true);
+  }
+
   @Post('management/:id/products')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.STAFF)

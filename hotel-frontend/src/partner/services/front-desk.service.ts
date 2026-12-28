@@ -223,6 +223,7 @@ export interface FrontDeskRoom {
   isActive: boolean;
   imageUrl: string | null;
   available: boolean;
+  blockingTasks?: { id: string; kind: 'CLEANING' | 'MAINTENANCE' }[];
   roomType: {
     id: string; name: string; isActive: boolean;
     maxAdults: number; maxChildren: number; bedType: string; bedCount: number;

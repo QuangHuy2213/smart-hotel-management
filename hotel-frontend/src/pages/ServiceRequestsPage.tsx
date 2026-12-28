@@ -32,7 +32,7 @@ const transitions: Record<ServiceState, ServiceState[]> = {
   REJECTED: [],
   CANCELLED: [],
 };
-export default function ServiceRequestsPage() {
+export default function ServiceRequestsPage({ fixedBookingId }: { fixedBookingId?: string } = {}) {
   const user = useAuthStore((s) => s.user);
   const customer = user?.role === 'CUSTOMER';
   const staff = user?.role === 'STAFF';
@@ -40,7 +40,7 @@ export default function ServiceRequestsPage() {
   const actorKey = `${user?.id}:${user?.role}`;
   const location = useLocation();
   const [bookingId, setBookingId] = useState(
-    new URLSearchParams(location.search).get('bookingId') ?? '',
+    fixedBookingId ?? new URLSearchParams(location.search).get('bookingId') ?? '',
   );
   const [ownBookings, setOwnBookings] = useState<CustomerBooking[]>([]);
   const [bookingPage, setBookingPage] = useState(1);
@@ -65,12 +65,12 @@ export default function ServiceRequestsPage() {
   } | null>(null);
   const [decisionReason, setDecisionReason] = useState('');
   useEffect(() => {
-    setBookingId(new URLSearchParams(location.search).get('bookingId') ?? '');
+    setBookingId(fixedBookingId ?? new URLSearchParams(location.search).get('bookingId') ?? '');
     setPage(1);
-  }, [location.search]);
+  }, [location.search, fixedBookingId]);
 
   useEffect(() => {
-    if (!customer) return;
+    if (!customer || fixedBookingId) return;
     let active = true;
     void getMyBookings({ page: bookingPage, limit: 20, status: 'CHECKED_IN' })
       .then((result) => {
@@ -88,7 +88,7 @@ export default function ServiceRequestsPage() {
     return () => {
       active = false;
     };
-  }, [customer, bookingPage, actorKey]);
+  }, [customer, bookingPage, actorKey, fixedBookingId]);
   useEffect(() => {
     const controller = new AbortController();
     setLoading(true);
@@ -270,7 +270,7 @@ export default function ServiceRequestsPage() {
 
   return (
     <main className={`gx-page pms-page pms-services voy-services-page ${customer ? 'gx-page--customer' : ''}`}>
-      {customer && <nav className="voy-breadcrumb vn-page-breadcrumb" aria-label="Đường dẫn"><Link to="/">Trang chủ</Link><span aria-hidden="true">/</span><span aria-current="page">Dịch vụ lưu trú</span></nav>}
+      {customer && !fixedBookingId && <nav className="voy-breadcrumb vn-page-breadcrumb" aria-label="Đường dẫn"><Link to="/">Trang chủ</Link><span aria-hidden="true">/</span><span aria-current="page">Dịch vụ lưu trú</span></nav>}
       <header className={`gx-heading${customer ? ' vn-page-heading' : ''}`}>
         <div>
           <h1>
@@ -290,7 +290,7 @@ export default function ServiceRequestsPage() {
           <button disabled={busy || loading} onClick={() => setReload((v) => v + 1)}>
             ↻ Làm mới
           </button>
-          {customer && <Link to="/my-bookings">Đơn đặt phòng của tôi →</Link>}
+          {customer && !fixedBookingId && <Link to="/my-bookings">Đơn đặt phòng của tôi →</Link>}
         </div>
       </header>
       {(staff || admin) && <PmsHighlights busy={loading} label="Tình hình yêu cầu dịch vụ"
@@ -304,11 +304,11 @@ export default function ServiceRequestsPage() {
         <section className="gx-card">
           <div className="gx-card-heading">
             <div>
-              <h2>Bạn đang lưu trú ở đâu?</h2>
+              <h2>{fixedBookingId ? 'Danh mục dịch vụ của đơn này' : 'Bạn đang lưu trú ở đâu?'}</h2>
               <p>Khách chỉ đặt dịch vụ sau khi đã nhận phòng.</p>
             </div>
           </div>
-          <label className="gx-field">
+          {!fixedBookingId && <label className="gx-field">
             Đơn đặt phòng
             <select
               value={bookingId}
@@ -328,8 +328,8 @@ export default function ServiceRequestsPage() {
                 </option>
               ))}
             </select>
-          </label>
-          {bookingPage < bookingPages && (
+          </label>}
+          {!fixedBookingId && bookingPage < bookingPages && (
             <button disabled={busy} onClick={() => setBookingPage((v) => v + 1)}>
               Tải thêm đơn lưu trú
             </button>

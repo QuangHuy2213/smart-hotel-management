@@ -3,6 +3,7 @@ import {
   IsEnum,
   IsInt,
   IsOptional,
+  IsIn,
   Max,
   Min,
 } from 'class-validator';
@@ -14,6 +15,10 @@ export class QueryMyBookingsDto {
     message: 'Trạng thái booking không hợp lệ',
   })
   status?: BookingStatus;
+
+  @IsOptional()
+  @IsIn(['CURRENT', 'COMPLETED', 'CLOSED'])
+  group?: 'CURRENT' | 'COMPLETED' | 'CLOSED';
 
   @IsOptional()
   @Type(() => Number)

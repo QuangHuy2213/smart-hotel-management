@@ -44,6 +44,7 @@ export async function getMyBookings(
       page: params.page ?? 1,
       limit: params.limit ?? 10,
       status: params.status,
+      group: params.group,
     },
   });
 

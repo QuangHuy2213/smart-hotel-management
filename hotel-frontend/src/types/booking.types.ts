@@ -168,4 +168,5 @@ export interface GetMyBookingsParams {
   page?: number;
   limit?: number;
   status?: BookingStatus;
+  group?: 'CURRENT' | 'COMPLETED' | 'CLOSED';
 }

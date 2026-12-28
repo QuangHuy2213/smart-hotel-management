@@ -88,7 +88,8 @@ function roomState(room: FrontDeskRoom): RoomState {
     ['MAINTENANCE', 'OUT_OF_SERVICE'].includes(room.status)) return 'BLOCKED';
   if (room.status === 'OCCUPIED' || room.stays.some((stay) => stay.status === 'CHECKED_IN'))
     return 'OCCUPIED';
-  if (room.status === 'CLEANING') return 'CLEANING';
+  if (room.blockingTasks?.some(task => task.kind === 'MAINTENANCE')) return 'BLOCKED';
+  if (room.status === 'CLEANING' || room.blockingTasks?.length) return 'CLEANING';
   if (room.stays.length) return 'RESERVED';
   return 'READY';
 }
@@ -280,7 +281,10 @@ export default function ReceptionPage() {
       await changeAdminRoomStatus(room.id, 'AVAILABLE');
       notifyPopup(`Phòng ${room.number} đã sẵn sàng.`, { kind: 'success' });
       setReload((value) => value + 1);
-    } catch (error) { notifyPopup(getAdminApiError(error), { kind: 'error' }); }
+    } catch (error) {
+      notifyPopup(getAdminApiError(error), { kind: 'error' });
+      setReload(value => value + 1);
+    }
     finally { cleanLock.current = false; setCleaning(null); }
   }
 
@@ -454,11 +458,12 @@ export default function ReceptionPage() {
                       <footer className="fd-room-footer">
                         <span>{room.roomType.maxAdults} người lớn · {room.roomType.bedCount} giường</span>
                         {stay ? <button type="button" onClick={() => setSelectedStay(stay.id)}>Chi tiết →</button>
-                          : state === 'READY' ? <button type="button" disabled={hotel?.status !== 'ACTIVE'}
+                          : state === 'READY' ? <button type="button" disabled={hotel?.status !== 'ACTIVE' || !room.available}
                             onClick={() => openBooking(room.id)}>＋ Đặt / nhận</button>
-                            : state === 'CLEANING' ? <button type="button" disabled={cleaning !== null}
+                            : state === 'CLEANING' && !room.blockingTasks?.length ? <button type="button" disabled={cleaning !== null}
                               onClick={() => void finishCleaning(room)}>
                               {cleaning === room.id ? 'Đang lưu...' : 'Đã dọn xong'}</button>
+                              : room.blockingTasks?.length ? <Link to={`/partner/room-operations?hotelId=${encodeURIComponent(hotelId)}&room=${encodeURIComponent(room.number)}`}>Xử lý công việc →</Link>
                               : <Link to="/partner/inventory/rooms">Quản lý →</Link>}
                       </footer>
                     </article>;

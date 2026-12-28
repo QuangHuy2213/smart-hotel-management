@@ -1,5 +1,6 @@
 import BookingRepresentativesDialog from '../components/BookingRepresentativesDialog';
-import { notifyPopup, usePopupMessage } from '../components/RealtimeToast';
+import ServiceRequestsPage from './ServiceRequestsPage';
+import { notifyPopup, usePopupMessage, PopupDialog } from '../components/RealtimeToast';
 import '../components/SearchableHotelSelect.css';
 import BookingChangeDialog from '../components/BookingChangeDialog';
 import { useLocation } from 'react-router-dom';
@@ -86,9 +87,10 @@ export default function MyBookingsPage() {
   }, [location.key, location.search]);
   const [qrBookingId, setQrBookingId] = useState<string | null>(null);
   const [productBookingId, setProductBookingId] = useState<string | null>(null);
+  const [serviceBookingId, setServiceBookingId] = useState<string | null>(null);
   const [response, setResponse] = useState<MyBookingsResponse | null>(null);
 
-  const [status, setStatus] = useState<BookingStatus | ''>('');
+  const [group, setGroup] = useState<'CURRENT' | 'COMPLETED' | 'CLOSED'>('CURRENT');
 
   const [page, setPage] = useState(1);
 
@@ -108,7 +110,7 @@ export default function MyBookingsPage() {
       const result = await getMyBookings({
         page,
         limit: 10,
-        status: status || undefined,
+        group,
       });
 
       if (requestId !== requestIdRef.current) {
@@ -127,7 +129,7 @@ export default function MyBookingsPage() {
         setLoading(false);
       }
     }
-  }, [page, status]);
+  }, [page, group]);
 
   useEffect(() => {
     void loadBookings();
@@ -173,9 +175,8 @@ export default function MyBookingsPage() {
     };
   }, [loadBookings]);
 
-  function handleStatusChange(value: string): void {
-    setStatus(value as BookingStatus | '');
-
+  function handleGroupChange(value: typeof group): void {
+    setGroup(value);
     setPage(1);
     setResponse(null);
   }
@@ -199,6 +200,20 @@ export default function MyBookingsPage() {
           bookingId={qrBookingId}
           onClose={() => setQrBookingId(null)}
         />
+      )}
+      {productBookingId && (
+        <PopupDialog title="Sản phẩm & thanh toán dịch vụ" onClose={() => setProductBookingId(null)}>
+          <div className="voy-booking-popup-content">
+            <BookingProductUsagePanel key={productBookingId} bookingId={productBookingId} blocked={false} customerMode />
+          </div>
+        </PopupDialog>
+      )}
+      {serviceBookingId && (
+        <PopupDialog title="Dịch vụ lưu trú" onClose={() => setServiceBookingId(null)}>
+          <div className="voy-booking-popup-content">
+            <ServiceRequestsPage key={serviceBookingId} fixedBookingId={serviceBookingId} />
+          </div>
+        </PopupDialog>
       )}
       <div className="my-bookings-container">
         <header className="my-bookings-header">
@@ -230,39 +245,11 @@ export default function MyBookingsPage() {
         </button>
 
         <nav className="voy-booking-tabs" aria-label="Lọc đơn đặt phòng">
-          {([['', 'Tất cả đơn'], ['CONFIRMED', 'Sắp tới'],
-            ['CHECKED_IN', 'Đang lưu trú'], ['CHECKED_OUT', 'Đã hoàn thành'],
-            ['CANCELLED', 'Đã hủy'], ['PENDING_PAYMENT', 'Chờ thanh toán']
-          ] as const).map(([value, label]) => <button type="button" key={value}
-            aria-pressed={status === value} onClick={() => handleStatusChange(value)}>
+          {([['CURRENT', 'Đơn đặt phòng hiện tại'], ['COMPLETED', 'Đã hoàn tất'],
+            ['CLOSED', 'Đã hủy / hết hạn']] as const).map(([value, label]) => <button type="button" key={value}
+            aria-pressed={group === value} onClick={() => handleGroupChange(value)}>
             {label}</button>)}
         </nav>
-        <section className="booking-filter">
-          <label htmlFor="booking-status">Trạng thái</label>
-
-          <select
-            id="booking-status"
-            value={status}
-            onChange={(event) => handleStatusChange(event.target.value)}
-          >
-            <option value="">Tất cả booking</option>
-
-            <option value="PENDING_PAYMENT">Chờ thanh toán</option>
-
-            <option value="CONFIRMED">Đã xác nhận</option>
-
-            <option value="CHECKED_IN">Đã nhận phòng</option>
-
-            <option value="CHECKED_OUT">Đã trả phòng</option>
-
-            <option value="CANCELLED">Đã hủy</option>
-
-            <option value="EXPIRED">Đã hết hạn</option>
-
-            <option value="NO_SHOW">Không đến</option>
-          </select>
-        </section>
-
         <div className="gx-actions" style={{ marginBottom: 20 }}>
           <Link className="gx-link-button" to="/my-cancellations">
             Hủy phòng & tiền hoàn
@@ -368,10 +355,9 @@ export default function MyBookingsPage() {
                         Hủy phòng / hoàn tiền</Link>
                     </>}
                     {['CHECKED_IN', 'CHECKED_OUT'].includes(booking.status) && <>
-                      <Link to={`/my-services?bookingId=${encodeURIComponent(booking.id)}`}>
-                        {booking.status === 'CHECKED_IN' ? 'Yêu cầu dịch vụ' : 'Lịch sử dịch vụ'}</Link>
-                      <button type="button" onClick={() => setProductBookingId((current) =>
-                        current === booking.id ? null : booking.id)}>Sản phẩm & thanh toán dịch vụ</button>
+                      <button type="button" onClick={() => setServiceBookingId(booking.id)}>
+                        {booking.status === 'CHECKED_IN' ? 'Yêu cầu dịch vụ' : 'Lịch sử dịch vụ'}</button>
+                      <button type="button" onClick={() => setProductBookingId(booking.id)}>Sản phẩm & thanh toán dịch vụ</button>
                     </>}
                     {booking.status === 'CHECKED_OUT' && <Link
                       to={`/hotels/${booking.hotel.slug}?reviewBookingId=${encodeURIComponent(booking.id)}#hotel-reviews`}>
@@ -381,8 +367,6 @@ export default function MyBookingsPage() {
                     <Link to={`/hotels/${encodeURIComponent(booking.hotel.slug)}`}>Xem / đặt lại khách sạn</Link>
                   </div>
                 </footer>
-                {productBookingId === booking.id && <BookingProductUsagePanel
-                  key={booking.id} bookingId={booking.id} blocked={false} customerMode />}
               </article>;
             })}
           </div>

@@ -1,3 +1,4 @@
+import { DEMO_PRODUCTS, productNameKey } from './demo-products.js';
 import { bookableHotelWhere } from '../hotel-access/hotel-booking-policy.js';
 import {
   BadRequestException,
@@ -667,6 +668,38 @@ export class HotelsService {
           description: product.description, imageUrl: product.imageUrl,
         })),
       };
+    });
+  }
+
+  async demoProducts(actor: AuthenticatedUser, hotelId: string, apply: boolean) {
+    await this.writableHotel(actor, hotelId, this.prisma);
+    return this.write(async (tx) => {
+      const hotel = await this.writableHotel(actor, hotelId, tx, true);
+      const module = await tx.hotelModule.findUnique({
+        where: { hotelId_code: { hotelId, code: HotelModuleCode.PRODUCTS } },
+        select: { isEnabled: true },
+      });
+      if (!module?.isEnabled)
+        throw new ConflictException('Khách sạn chưa bật dịch vụ sản phẩm');
+      const existing = await tx.hotelProduct.findMany({ where: { hotelId }, select: { name: true } });
+      const names = new Set(existing.map(row => productNameKey(row.name)));
+      const items = DEMO_PRODUCTS.map(item => ({ ...item, exists: names.has(productNameKey(item.name)) }));
+      let created = 0;
+      if (apply) {
+        for (const { exists, ...item } of items) {
+          if (exists) continue;
+          const product = await tx.hotelProduct.create({ data: {
+            ...item, hotelId, isActive: true,
+            description: 'Sản phẩm mẫu phục vụ demo. Giá và số lượng được cấu hình để thử nghiệm.',
+          } });
+          await tx.auditLog.create({ data: {
+            actorId: actor.id, action: 'HOTEL_PRODUCT_CREATED', entityType: 'HotelProduct',
+            entityId: product.id, afterData: this.productSnapshot(product),
+          } });
+          created++;
+        }
+      }
+      return { hotel: { id: hotel.id, name: hotel.name }, items, created, skipped: items.filter(item => item.exists).length };
     });
   }
 

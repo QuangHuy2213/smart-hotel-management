@@ -18,6 +18,62 @@ export function bookableHotelWhere(): Prisma.HotelWhereInput {
     ],
   };
 }
+/**
+ * Website inventory uses exactly the time interval of the database overlap trigger.
+ * A checked-in guest past their departure still owns the room until checkout.
+ * Read-only: no booking/room/task is changed by a search.
+ */
+export async function websiteAvailableRoomWhere(
+  client: Pick<Prisma.TransactionClient, '$queryRaw'>,
+  checkIn: Date,
+  checkOut: Date,
+  hotelId?: string,
+  provinceCode?: string,
+): Promise<Prisma.RoomWhereInput> {
+  const from = checkIn.toISOString().slice(0, 10);
+  const to = checkOut.toISOString().slice(0, 10);
+  const ids = await client.$queryRaw<{ id: string }[]>(Prisma.sql`
+    SELECT r.id::text AS id
+    FROM public.rooms r
+    JOIN public.hotels h ON h.id = r.hotel_id
+    JOIN public.room_types rt ON rt.id = r.room_type_id AND rt.hotel_id = r.hotel_id
+    WHERE r.is_active AND rt.is_active
+      AND h.status = 'ACTIVE'
+      ${hotelId ? Prisma.sql`AND r.hotel_id = ${hotelId}::uuid` : Prisma.empty}
+      ${provinceCode ? Prisma.sql`AND h.province_code = ${provinceCode}` : Prisma.empty}
+      AND r.status NOT IN ('MAINTENANCE','OUT_OF_SERVICE','CLEANING')
+      AND NOT EXISTS (
+        SELECT 1 FROM public.room_tasks t
+        WHERE t.room_id = r.id AND t.blocks_room
+          AND t.status IN ('OPEN','IN_PROGRESS','REVIEW')
+      )
+      AND (r.status <> 'OCCUPIED' OR EXISTS (
+        SELECT 1 FROM public.booking_details d
+        JOIN public.bookings b ON b.id = d.booking_id
+        WHERE d.room_id = r.id AND b.status = 'CHECKED_IN'
+      ))
+      AND NOT EXISTS (
+        SELECT 1 FROM public.booking_details d
+        JOIN public.bookings b ON b.id = d.booking_id
+        JOIN public.hotels bh ON bh.id = b.hotel_id
+        CROSS JOIN LATERAL (
+          SELECT COALESCE(d.arrival_at, (d.check_in + bh.check_in_time)
+            AT TIME ZONE 'Asia/Ho_Chi_Minh') AS starts_at,
+            COALESCE(d.departure_at, (d.check_out + bh.check_out_time)
+            AT TIME ZONE 'Asia/Ho_Chi_Minh') AS ends_at
+        ) span
+        WHERE d.room_id = r.id
+          AND (b.status IN ('CONFIRMED','CHECKED_IN') OR
+              (b.status = 'PENDING_PAYMENT' AND
+                (b.hold_expires_at IS NULL OR b.hold_expires_at > CURRENT_TIMESTAMP)))
+          AND span.starts_at < ((${to}::date + h.check_out_time) AT TIME ZONE 'Asia/Ho_Chi_Minh')
+          AND (span.ends_at > ((${from}::date + h.check_in_time) AT TIME ZONE 'Asia/Ho_Chi_Minh')
+               OR (b.status = 'CHECKED_IN' AND span.ends_at <= CURRENT_TIMESTAMP))
+      )
+  `);
+  return { id: { in: ids.map(row => row.id) }, isActive: true };
+}
+
 export function blockingBookingDetailWhere(
   checkIn: Date,
   checkOut: Date,

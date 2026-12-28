@@ -757,7 +757,6 @@ export default function ExplorePage() {
                   </div>
                   <strong className="hd-room-offer">{row.offer.name}</strong>
                   <small>
-                    Còn {row.offer.availableRoomCount} phòng cùng hạng ·{" "}
                     {row.offer.maxAdults} người lớn / phòng
                   </small>
                 </div>
@@ -875,10 +874,6 @@ export default function ExplorePage() {
                       ...compared.map((r) => discoveryMoney(r.offer.subtotal)),
                     ],
                     ["Hạng phòng đang so sánh", ...compared.map((r) => r.offer.name)],
-                    [
-                      "Còn phòng cùng hạng",
-                      ...compared.map((r) => String(r.offer.availableRoomCount)),
-                    ],
                     [
                       "Diện tích",
                       ...compared.map((r) =>
