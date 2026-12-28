@@ -1,275 +1,190 @@
-.partner-application {
-  max-width: 960px;
-  margin: 32px auto;
-  padding: 24px;
+/* Trang đăng ký đối tác — các style chỉ áp dụng cho trang này. */
+.voy-partner-application {
+  --vpa-ink: #153b4a;
+  --vpa-muted: #607780;
+  --vpa-border: #dce7e6;
+  --vpa-teal: #007e76;
+  max-width: 1240px;
+  width: calc(100% - 40px);
+  margin: 28px auto 56px;
   display: grid;
-  gap: 20px;
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
+  gap: 18px;
+  color: var(--vpa-ink);
+  font-size: 14px;
+  line-height: 1.65;
 }
 
-.partner-application label {
-  display: grid;
-  gap: 8px;
-  font-weight: 600;
+.voy-partner-application :is(h1, h2, h3, p, dl, dd) {
+  margin: 0;
 }
 
-.partner-application input,
-.partner-application select {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  font: inherit;
-}
-
-.application-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.partner-application button {
-  padding: 10px 16px;
-  background: #155eef;
-  color: #fff;
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.partner-application button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-.partner-application-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.application-error,
-.application-notice {
-  padding: 16px;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-
-.application-error {
-  color: #991b1b;
-  background: #fef2f2;
-}
-
-.application-notice {
-  background: #eff6ff;
-  color: #1e3a8a;
-}
-
-@media (max-width: 640px) {
-  .partner-application {
-    margin: 16px;
-    padding: 16px;
-  }
-
-  .application-grid {
-    grid-template-columns: 1fr;
-  }
-
-}
-
-/* VOYNESTA — consistent interface, October 2026 */
-.partner-application {
-  max-width: 1320px;
-  margin: auto;
-  padding: 26px;
-  color: #183b4c;
-}
-
-.partner-application > header {
-  padding: 30px;
-  border-radius: 18px;
-  background: linear-gradient(115deg, #123c4e, #0f5d62);
-  color: #fff;
-}
-
-.partner-application > header h1 {
-  margin: 10px 0;
-  color: #fff;
-  font-size: clamp(25px, 3vw, 34px);
+.voy-partner-application :is(h1, h2, h3) {
+  color: var(--vpa-ink);
   line-height: 1.4;
+  font-weight: 700;
 }
 
-.partner-application > header p {
-  color: #d4e9ec;
-  max-width: 740px;
+.voy-partner-application h1 { font-size: clamp(23px, 3vw, 30px); letter-spacing: -.025em; }
+.voy-partner-application h2 { font-size: 19px; }
+.voy-partner-application h3 { font-size: 17px; }
+.voy-partner-application p { color: var(--vpa-muted); overflow-wrap: anywhere; }
+
+.voy-partner-application .vpa-heading,
+.voy-partner-application .vpa-card {
+  min-width: 0;
+  padding: 20px 24px;
+  background: #fff;
+  border: 1px solid var(--vpa-border);
+  border-radius: 15px;
 }
 
-.voy-application-eyebrow {
-  color: #9ce0d2;
-  font-size: 12px;
-  font-weight: 750;
-  letter-spacing: .065em;
+.voy-partner-application .vpa-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(110deg, #fff 30%, #f0f8f6);
 }
 
-.partner-application > .partner-application-actions {
-  margin: 20px 0;
+.voy-partner-application .vpa-heading p { margin-top: 5px; }
+.voy-partner-application .vpa-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
+
+.voy-partner-application .vpa-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-decoration: none;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: normal;
+  text-align: center;
 }
 
-.partner-application .voy-application-form {
+.voy-partner-application .vpa-button-primary { background: var(--vpa-teal); color: #fff; border-color: var(--vpa-teal); }
+.voy-partner-application .vpa-button-primary:hover:not(:disabled) { background: #006963; }
+.voy-partner-application .vpa-button-secondary { background: #fff; color: var(--vpa-teal); border-color: #c9dfdc; }
+.voy-partner-application .vpa-button-secondary:hover:not(:disabled) { background: #eef8f5; }
+.voy-partner-application .vpa-button:disabled { opacity: .55; cursor: not-allowed; }
+
+.voy-partner-application .vpa-records { display: grid; gap: 15px; }
+.voy-partner-application .vpa-picker { display: grid; gap: 6px; max-width: 580px; }
+.voy-partner-application label { min-width: 0; color: var(--vpa-ink); font-weight: 600; }
+.voy-partner-application :is(input, select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d3e1e1;
+  border-radius: 8px;
+  background: #f8fbfb;
+  color: var(--vpa-ink);
+  font: inherit;
+  font-weight: 400;
+}
+
+.voy-partner-application :is(input, select):focus-visible {
+  outline: 2px solid #62bcb2;
+  outline-offset: 1px;
+  border-color: var(--vpa-teal);
+}
+
+.voy-partner-application .vpa-record-detail {
+  border-top: 1px solid var(--vpa-border);
+  padding-top: 16px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
-  align-items: start;
-  gap: 24px;
+  gap: 9px;
+}
+
+.voy-partner-application .vpa-record-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.voy-partner-application .vpa-record-heading h2 { overflow-wrap: anywhere; }
+.voy-partner-application .vpa-status {
+  display: inline-flex;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  background: #edf2f3;
+  color: #526771;
+}
+.voy-partner-application .vpa-status[data-status="PENDING"] { background: #faf0d9; color: #8a5a11; }
+.voy-partner-application .vpa-status[data-status="APPROVED"] { background: #e1f3eb; color: #106343; }
+.voy-partner-application .vpa-status[data-status="REJECTED"] { background: #fce8e7; color: #a63333; }
+.voy-partner-application .vpa-status[data-status="SUSPENDED"] { background: #f7eddf; color: #8a541d; }
+
+.voy-partner-application .vpa-record-meta { display: flex; flex-wrap: wrap; gap: 10px 30px; }
+.voy-partner-application .vpa-record-meta > div { min-width: 0; }
+.voy-partner-application dt { font-size: 12px; color: var(--vpa-muted); }
+.voy-partner-application dd { color: var(--vpa-ink); font-weight: 600; overflow-wrap: anywhere; }
+.voy-partner-application .vpa-record-detail > .vpa-button { justify-self: start; }
+.voy-partner-application .vpa-rejection {
+  background: #fff5f4;
+  border: 1px solid #f2d6d2;
+  color: #983c36;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.voy-partner-application .vpa-feedback { font-size: 14px; padding-block: 8px; }
+.voy-partner-application .vpa-form {
+  margin: 0;
   padding: 0;
   border: 0;
-  background: transparent;
   box-shadow: none;
-}
-
-.voy-application-intro {
-  margin-bottom: 20px;
-}
-
-.voy-application-intro h2 {
-  margin: 0 0 7px;
-  color: #173a4a;
-  font-size: 23px;
-}
-
-.voy-application-section {
-  margin-bottom: 22px;
-  padding: 25px;
-  border: 1px solid #d9e6ed;
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 5px 24px #153b4c04;
-}
-
-.voy-application-section > header {
-  display: flex;
+  background: transparent;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 310px);
+  gap: 18px;
   align-items: start;
-  gap: 13px;
-  margin-bottom: 22px;
 }
 
-.voy-application-section > header > b {
+.voy-partner-application .vpa-form-content { min-width: 0; display: grid; gap: 14px; }
+.voy-partner-application .vpa-form-heading { padding: 0 2px; }
+.voy-partner-application .vpa-form-heading p { margin-top: 2px; }
+.voy-partner-application .vpa-section h3 { margin-bottom: 15px; }
+.voy-partner-application .vpa-field-grid {
   display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  color: #076f65;
-  background: #e0f3ec;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
 }
+.voy-partner-application .vpa-field-grid label { display: grid; gap: 6px; align-content: start; font-size: 13px; }
+.voy-partner-application .vpa-field-wide { grid-column: 1 / -1; }
+.voy-partner-application .vpa-required { color: #b84444; }
 
-.voy-application-section h3 {
-  margin: 0 0 5px;
-  color: #163a4b;
-  font-size: 19px;
-}
-
-.voy-application-section p {
-  margin: 0;
-  color: #4d6271;
-}
-
-.voy-application-section label {
-  color: #263f52;
-  font-weight: 650;
-}
-
-.voy-application-section input {
-  min-height: 46px;
-  background: #f1f7fc;
-  border: 1px solid #ccdde6;
+.voy-partner-application .vpa-summary { position: sticky; top: 100px; display: grid; gap: 12px; }
+.voy-partner-application .vpa-summary p { font-size: 13px; }
+.voy-partner-application .vpa-account-note {
+  background: #f4f8f7;
+  border: 1px solid #e0ebe8;
   border-radius: 9px;
-  padding: 11px 13px;
-  color: #143343;
+  padding: 12px;
 }
+.voy-partner-application .vpa-account-note strong { font-size: 13px; color: var(--vpa-ink); }
+.voy-partner-application .vpa-account-note p { margin-top: 4px; }
+.voy-partner-application .vpa-submit { width: 100%; }
 
-.voy-application-summary {
-  position: sticky;
-  top: 95px;
-  padding: 26px;
-  border: 1px solid #cddfe5;
-  border-radius: 15px;
-  background: #fff;
-  box-shadow: 0 8px 26px #133d4b08;
+@media (max-width: 900px) {
+  .voy-partner-application .vpa-form { grid-template-columns: minmax(0, 1fr); }
+  .voy-partner-application .vpa-summary { position: static; }
 }
-
-.voy-application-summary .voy-application-eyebrow {
-  color: #007a72;
-}
-
-.voy-application-summary h2 {
-  margin: 11px 0;
-  color: #183c4c;
-  font-size: 23px;
-  line-height: 1.4;
-}
-
-.voy-application-summary ol {
-  padding-left: 21px;
-  color: #3b5365;
-}
-
-.voy-application-summary li {
-  margin: 13px 0;
-}
-
-.voy-application-commission {
-  display: grid;
-  gap: 7px;
-  margin: 20px 0;
-  padding: 20px;
-  border-radius: 11px;
-  background: #e8f4ef;
-}
-
-.voy-application-commission span {
-  color: #2e5b57;
-  font-weight: 650;
-}
-
-.voy-application-commission strong {
-  color: #086d61;
-  font-size: 34px;
-}
-
-.voy-application-summary > button {
-  width: 100%;
-  padding: 13px;
-  border: 0;
-  border-radius: 8px;
-  background: #007f79;
-  color: #fff;
-  font-weight: 750;
-  cursor: pointer;
-}
-
-@media (max-width: 950px) {
-  .partner-application .voy-application-form {
-    grid-template-columns: 1fr;
-  }
-
-  .voy-application-summary {
-    position: static;
-  }
-
-}
-
 @media (max-width: 600px) {
-  .partner-application {
-    padding: 15px;
-  }
-
-  .partner-application > header,
-  .voy-application-section {
-    padding: 20px;
-  }
-
+  .voy-partner-application { width: calc(100% - 24px); margin: 16px auto 32px; gap: 12px; }
+  .voy-partner-application .vpa-heading,
+  .voy-partner-application .vpa-card { padding: 16px; border-radius: 12px; }
+  .voy-partner-application .vpa-heading { display: grid; }
+  .voy-partner-application .vpa-actions { flex-shrink: 1; }
+  .voy-partner-application .vpa-field-grid { grid-template-columns: minmax(0, 1fr); }
+  .voy-partner-application :is(input, select) { font-size: 16px; }
+  .voy-partner-application .vpa-record-meta { gap: 8px; display: grid; }
 }

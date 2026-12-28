@@ -31,8 +31,8 @@ const fields: {
   { key: 'address', label: 'Địa chỉ', max: 255 },
   { key: 'representativeName', label: 'Người đại diện', max: 120 },
   { key: 'representativePhone', label: 'Điện thoại đại diện', max: 20 },
-  { key: 'businessLicenseUrl', label: 'Link giấy phép kinh doanh', type: 'url', max: 2000 },
-  { key: 'logoUrl', label: 'Link logo', type: 'url', max: 2000 },
+  { key: 'businessLicenseUrl', label: 'Đường dẫn giấy phép kinh doanh', type: 'url', max: 2000 },
+  { key: 'logoUrl', label: 'Đường dẫn logo', type: 'url', max: 2000 },
   { key: 'websiteUrl', label: 'Website', type: 'url', max: 2000 },
 ];
 
@@ -121,85 +121,103 @@ function ApplicationView() {
     ))
   );
 
+  const currentDetail = detail?.id === selected ? detail : null;
+
   return (
-    <main className="partner-application">
-      <header>
-        <h1>{isCustomer ? 'Đăng ký trở thành đối tác' : 'Hồ sơ doanh nghiệp & đăng ký đối tác'}</h1>
-        <p>Gửi hồ sơ để đăng ký quản lý khách sạn trên nền tảng.</p>
+    <main className="voy-partner-application">
+      <header className="vpa-heading">
+        <div>
+          <h1>{isCustomer ? 'Đăng ký đối tác khách sạn' : 'Hồ sơ đối tác'}</h1>
+          <p>Đăng ký hợp tác và quản lý thông tin cơ sở lưu trú trên Voynesta.</p>
+        </div>
+        <div className="vpa-actions">
+          <button type="button" className="vpa-button vpa-button-secondary" disabled={saving || loading || detailLoading} onClick={() => {
+            setError('');
+            setReload((value) => value + 1);
+          }}>Làm mới</button>
+          {loaded && rows.length > 0 && !hasPending && !loading && selected && (
+            <button type="button" className="vpa-button vpa-button-primary" disabled={saving} onClick={() => {
+              setSelected('');
+              setError('');
+              setMessage('');
+            }}>Hồ sơ mới</button>
+          )}
+        </div>
       </header>
-      {isCustomer && (
-        <section className="application-notice">
-          <strong>Quy trình đăng ký đối tác</strong>
-          <p>Gửi hồ sơ → Admin kiểm tra → Admin phê duyệt. Trong thời gian chờ, bạn vẫn là khách hàng và có thể sử dụng các chức năng hiện tại.</p>
-          <p>Khi hồ sơ được duyệt, tài khoản hiện tại chuyển sang STAFF (quản lý khách sạn). Bạn cần đăng xuất và đăng nhập lại; dữ liệu đặt phòng và giao dịch đã có không bị xóa, nhưng quyền truy cập sẽ theo vai trò mới.</p>
+      {loading && <p className="vpa-feedback" role="status">Đang tải hồ sơ...</p>}
+      {!loading && loaded && rows.length > 0 && (
+        <section className="vpa-card vpa-records">
+          <label className="vpa-picker">
+            <span>Hồ sơ của bạn</span>
+            <select value={selected} disabled={saving} onChange={(e) => {
+              setSelected(e.target.value);
+              setError('');
+              setMessage('');
+            }}>
+              <option value="" disabled={hasPending}>Hồ sơ mới</option>
+              {rows.map((row) => (
+                <option key={row.id} value={row.id}>
+                  {row.name} — {APPLICATION_LABELS[row.status]}
+                </option>
+              ))}
+            </select>
+          </label>
+          {detailLoading && <p className="vpa-feedback" role="status">Đang tải thông tin hồ sơ...</p>}
+          {!detailLoading && currentDetail && (
+            <div className="vpa-record-detail">
+              <div className="vpa-record-heading">
+                <h2>{currentDetail.name}</h2>
+                <span className="vpa-status" data-status={currentDetail.status}>
+                  {APPLICATION_LABELS[currentDetail.status]}
+                </span>
+              </div>
+              <dl className="vpa-record-meta">
+                <div><dt>Mã hồ sơ</dt><dd>{currentDetail.code}</dd></div>
+                {['APPROVED', 'SUSPENDED'].includes(currentDetail.status) && (
+                  <div><dt>Hoa hồng</dt><dd>{currentDetail.commissionRate}%</dd></div>
+                )}
+              </dl>
+              {currentDetail.status === 'PENDING' && <p>Hồ sơ của bạn đang được xem xét. Bạn có thể cập nhật thông tin trong thời gian chờ.</p>}
+              {currentDetail.status === 'REJECTED' && (
+                <>
+                  {currentDetail.rejectionReason && (
+                    <p className="vpa-rejection"><strong>Lý do từ chối:</strong> {currentDetail.rejectionReason}</p>
+                  )}
+                  <p>{hasPending ? 'Bạn đang có một hồ sơ khác chờ xét duyệt.' : 'Vui lòng bổ sung thông tin và gửi lại hồ sơ.'}</p>
+                </>
+              )}
+              {currentDetail.status === 'APPROVED' && (isCustomer ? (
+                <p>Hồ sơ đã được chấp thuận. Vui lòng đăng nhập lại để truy cập khu vực quản lý khách sạn.</p>
+              ) : (
+                <Link className="vpa-button vpa-button-primary" to={managementPath('hotels')}>Quản lý khách sạn</Link>
+              ))}
+              {currentDetail.status === 'SUSPENDED' && <p>Hồ sơ đang tạm ngưng. Vui lòng liên hệ bộ phận hỗ trợ đối tác.</p>}
+              {currentDetail.status === 'INACTIVE' && <p>Hồ sơ này không còn hoạt động.</p>}
+            </div>
+          )}
+          {!detailLoading && selected && !currentDetail && <p className="vpa-feedback">Không tải được chi tiết hồ sơ. Vui lòng thử làm mới.</p>}
+          {!selected && hasPending && <p className="vpa-feedback">Bạn đã có hồ sơ chờ duyệt. Vui lòng chọn hồ sơ đó để cập nhật.</p>}
         </section>
       )}
-      <div className="partner-application-actions">
-        <button disabled={saving || loading} onClick={() => {
-          setError('');
-          setReload((value) => value + 1);
-        }}>Làm mới</button>
-        {loaded && !hasPending && !loading && (
-          <button disabled={saving} onClick={() => {
-            setSelected('');
-            setError('');
-            setMessage('');
-          }}>Hồ sơ mới</button>
-        )}
-      </div>
-      {loading && <p role="status">Đang tải danh sách...</p>}
-      {!loading && rows.length > 0 && (
-        <label>
-          Hồ sơ của bạn
-          <select value={selected} disabled={saving} onChange={(e) => {
-            setSelected(e.target.value);
-            setError('');
-            setMessage('');
-          }}>
-            <option value="">Hồ sơ mới</option>
-            {rows.map((row) => (
-              <option key={row.id} value={row.id}>
-                {row.name} — {APPLICATION_LABELS[row.status]}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      {detailLoading && <p role="status">Đang tải hồ sơ...</p>}
-      {!loading && !detailLoading && detail && detail.id === selected && (
-        <section className="application-notice">
-          <strong>{detail.name} · {APPLICATION_LABELS[detail.status]}</strong>
-          <p>Mã: {detail.code} · Hoa hồng: {detail.commissionRate}%</p>
-          {detail.rejectionReason && <p>Lý do từ chối: {detail.rejectionReason}</p>}
-          {detail.status === 'PENDING' && <p>Hồ sơ đang chờ Admin xét duyệt. Bạn có thể cập nhật hồ sơ trong thời gian chờ.</p>}
-          {detail.status === 'REJECTED' && <p>Bạn có thể sửa thông tin và gửi lại khi không có hồ sơ khác đang chờ duyệt.</p>}
-          {detail.status === 'APPROVED' && (isCustomer ? (
-            <p>Hồ sơ đã được duyệt. Hãy đăng xuất rồi đăng nhập lại để cập nhật quyền STAFF.</p>
-          ) : (
-            <Link to={managementPath('hotels')}>Mở quản lý khách sạn</Link>
-          ))}
-          {detail.status === 'SUSPENDED' && <p>Liên hệ ADMIN để khôi phục đối tác.</p>}
-        </section>
-      )}
+      {!loading && !loaded && <p className="vpa-feedback vpa-card">Không tải được danh sách hồ sơ. Vui lòng thử làm mới.</p>}
       {editable && (
         <ApplicationForm
           key={`${selected}:${reload}`}
           initial={selected ? detail : null}
           email={user?.email ?? ''}
+          isCustomer={isCustomer}
           saving={saving}
           onSubmit={submit}
         />
-      )}
-      {!selected && hasPending && !loading && (
-        <p>Bạn đã có hồ sơ chờ duyệt. Chọn hồ sơ đó để cập nhật.</p>
       )}
     </main>
   );
 }
 
-function ApplicationForm({ initial, email, saving, onSubmit }: {
+function ApplicationForm({ initial, email, isCustomer, saving, onSubmit }: {
   initial: ApplicationDetail | null;
   email: string;
+  isCustomer: boolean;
   saving: boolean;
   onSubmit: (body: PartnerApplication) => Promise<void>;
 }) {
@@ -237,53 +255,50 @@ function ApplicationForm({ initial, email, saving, onSubmit }: {
   }
 
   return (
-    <form className="voy-application-form" onSubmit={handleSubmit}>
-      <div className="voy-application-sections">
-        <div className="voy-application-intro">
-          <h2>{initial ? 'Cập nhật hồ sơ đối tác' : 'Thông tin hợp tác'}</h2>
-          <p>Điền thông tin pháp nhân và người đại diện. Các mục có dấu * là bắt buộc.</p>
+    <form className="vpa-form" onSubmit={handleSubmit}>
+      <div className="vpa-form-content">
+        <div className="vpa-form-heading">
+          <h2>{initial ? 'Cập nhật hồ sơ' : 'Thông tin đăng ký'}</h2>
+          <p>Các trường có dấu * là bắt buộc.</p>
         </div>
         {[
-          { title: 'Pháp nhân & giấy phép', description: 'Thông tin doanh nghiệp đứng tên hợp tác.',
-            keys: ['legalName', 'taxCode', 'address', 'businessLicenseUrl'] },
-          { title: 'Tên đối tác & liên hệ', description: 'Tên hiển thị và kênh tiếp nhận trao đổi.',
-            keys: ['name', 'email', 'phone', 'websiteUrl', 'logoUrl'] },
-          { title: 'Người đại diện', description: 'Người liên hệ về hồ sơ đăng ký hợp tác.',
-            keys: ['representativeName', 'representativePhone'] },
-        ].map((group, index) => <section className="voy-application-section" key={group.title}>
-          <header><b>{String(index + 1).padStart(2, '0')}</b><div>
-            <h3>{group.title}</h3><p>{group.description}</p>
-          </div></header>
-          <div className="application-grid">
-            {fields.filter((field) => group.keys.includes(field.key)).map((field) => (
-              <label key={field.key}>
-                {field.label}{field.required ? ' *' : ''}
-                <input type={field.type ?? 'text'} required={field.required}
-                  minLength={field.min} maxLength={field.max} disabled={saving}
-                  value={values[field.key]} placeholder={field.type === 'url' ? 'https://…' : field.label}
-                  onChange={(event) => setValues((current) => ({
-                    ...current, [field.key]: event.target.value,
-                  }))} />
-              </label>
-            ))}
-          </div>
-        </section>)}
+          { title: 'Thông tin đối tác', keys: ['name', 'email', 'phone', 'websiteUrl', 'logoUrl'] },
+          { title: 'Thông tin doanh nghiệp', keys: ['legalName', 'taxCode', 'address', 'businessLicenseUrl'] },
+          { title: 'Người đại diện', keys: ['representativeName', 'representativePhone'] },
+        ].map((group) => (
+          <section className="vpa-card vpa-section" key={group.title}>
+            <h3>{group.title}</h3>
+            <div className="vpa-field-grid">
+              {group.keys.map((key) => {
+                const field = fields.find((item) => item.key === key)!;
+                return (
+                  <label key={field.key} className={['address', 'businessLicenseUrl', 'logoUrl'].includes(field.key) ? 'vpa-field-wide' : undefined}>
+                    <span>{field.label}{field.required && <span className="vpa-required"> *</span>}</span>
+                    <input type={field.type ?? 'text'} required={field.required}
+                      minLength={field.min} maxLength={field.max} disabled={saving}
+                      value={values[field.key]} placeholder={field.type === 'url' ? 'https://…' : field.label}
+                      onChange={(event) => setValues((current) => ({
+                        ...current, [field.key]: event.target.value,
+                      }))} />
+                  </label>
+                );
+              })}
+            </div>
+          </section>
+        ))}
       </div>
-      <aside className="voy-application-summary">
-        <h2>Sẵn sàng hợp tác cùng VOYNESTA</h2>
-        <p>Đã điền {fields.filter((field) => field.required && values[field.key].trim()).length}
-          /{fields.filter((field) => field.required).length} mục bắt buộc.</p>
-        <ol>
-          <li>Gửi hồ sơ doanh nghiệp.</li>
-          <li>ADMIN kiểm tra và phản hồi hồ sơ.</li>
-          <li>Sau khi được duyệt, tạo khách sạn, hạng phòng và cấu hình vận hành.</li>
-        </ol>
-        <div className="voy-application-commission"><span>Hoa hồng ban đầu</span><strong>10%</strong>
-          <small>Tỷ lệ khi phê duyệt do ADMIN quyết định.</small></div>
-        <p>Giấy phép và logo được nhập bằng đường dẫn có sẵn.</p>
-        <button type="submit" disabled={saving}>
+      <aside className="vpa-card vpa-summary">
+        <h2>{initial ? 'Lưu hồ sơ' : 'Gửi hồ sơ'}</h2>
+        <p>Vui lòng kiểm tra thông tin trước khi gửi xét duyệt. Tỷ lệ hoa hồng sẽ được xác nhận khi hồ sơ được chấp thuận.</p>
+        {isCustomer && (
+          <div className="vpa-account-note">
+            <strong>Lưu ý về tài khoản</strong>
+            <p>Sau khi được chấp thuận, tài khoản này sẽ chuyển sang tài khoản quản lý khách sạn. Bạn cần đăng nhập lại; các chức năng chỉ dành cho khách hàng sẽ không còn sử dụng được bằng tài khoản này.</p>
+          </div>
+        )}
+        <button type="submit" className="vpa-button vpa-button-primary vpa-submit" disabled={saving}>
           {saving ? 'Đang gửi…' : initial?.status === 'REJECTED'
-            ? 'Gửi lại để duyệt' : initial ? 'Lưu cập nhật hồ sơ' : 'Gửi hồ sơ xét duyệt →'}
+            ? 'Gửi lại hồ sơ' : initial ? 'Lưu cập nhật' : 'Gửi hồ sơ'}
         </button>
       </aside>
     </form>

@@ -6,6 +6,7 @@ import {
   IsIn,
   IsOptional,
   IsString,
+  IsUUID,
   MaxLength,
   MinLength,
   ValidateNested,
@@ -21,6 +22,16 @@ export class ChatTurnDto {
 }
 
 export class ChatDto {
+  @IsOptional()
+  @IsUUID('4')
+  conversationId?: string;
+
+  // Only a public catalogue slug. Backend always resolves and authorizes it.
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  hotelSlug?: string;
+
   @IsString()
   @MinLength(1)
   @MaxLength(1000)

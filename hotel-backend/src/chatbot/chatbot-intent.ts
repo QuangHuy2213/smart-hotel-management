@@ -2,6 +2,9 @@
 export type Intent =
   | 'search'
   | 'recommend'
+  | 'compare'
+  | 'products'
+  | 'alternatives'
   | 'booking_help'
   | 'payment_help'
   | 'support'
@@ -12,6 +15,9 @@ export type ChatIntent = {
   intent: Intent;
   destination: string;
   hotelName: string;
+  hotelNames: string[];
+  roomTypeName: string;
+  productQuery: string;
   maxPrice: number;
   amenities: string[];
   checkIn: string;
@@ -24,6 +30,9 @@ export type ChatIntent = {
 const intents: Intent[] = [
   'search',
   'recommend',
+  'compare',
+  'products',
+  'alternatives',
   'booking_help',
   'payment_help',
   'support',
@@ -40,6 +49,9 @@ export const intentSchema = {
     },
     destination: { type: 'string' },
     hotelName: { type: 'string' },
+    hotelNames: { type: 'array', items: { type: 'string' } },
+    roomTypeName: { type: 'string' },
+    productQuery: { type: 'string' },
     maxPrice: { type: 'integer' },
     amenities: {
       type: 'array',
@@ -55,6 +67,9 @@ export const intentSchema = {
     'intent',
     'destination',
     'hotelName',
+    'hotelNames',
+    'roomTypeName',
+    'productQuery',
     'maxPrice',
     'amenities',
     'checkIn',
@@ -110,6 +125,9 @@ export function parseIntent(raw: unknown): ChatIntent {
     intent: r.intent as Intent,
     destination: text(r.destination, 100),
     hotelName: text(r.hotelName, 150),
+    hotelNames: Array.isArray(r.hotelNames) ? r.hotelNames.slice(0, 3).map(x => text(x, 150)).filter(Boolean) : [],
+    roomTypeName: text(r.roomTypeName, 100),
+    productQuery: text(r.productQuery, 100),
     maxPrice: bounded(r.maxPrice, 0, 1000000000, 0),
 
     amenities: Array.isArray(r.amenities)

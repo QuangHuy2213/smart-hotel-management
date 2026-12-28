@@ -301,3 +301,18 @@
     padding: 12px 14px;
   }
 }
+
+/* Advice cards: compact and accessible, no layout changes outside chat. */
+.vn-chat-panel { width: min(425px, calc(100vw - 32px)); }
+.vn-chat-ranking { color: #096b66; font-weight: 600; font-size: 11px; }
+.vn-chat-alternative { color: #965f08 !important; font-weight: 600; }
+.vn-chat-products { display: grid; gap: 6px; width: 100%; }
+.vn-chat-product { display: flex; gap: 10px; align-items: center; border: 1px solid #dce9e8; padding: 9px; border-radius: 10px; background: white; font-size: 12px; }
+.vn-chat-product img { flex: none; width: 52px; height: 52px; object-fit: contain; border-radius: 6px; }
+.vn-chat-product > div { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+.vn-chat-product span { color: #087d80; font-weight: 700; }
+.vn-chat-product small { font-size: 11px; }
+.vn-chat-followups { display: flex; flex-wrap: wrap; gap: 5px; }
+.vn-chat-followups button { font: inherit; font-size: 11px; border: 1px solid #b8d9d4; border-radius: 16px; padding: 6px 10px; color: #08736f; background: #fff; cursor: pointer; }
+.vn-chat-followups button:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 520px) { .vn-chat-panel { width: calc(100vw - 24px); } }

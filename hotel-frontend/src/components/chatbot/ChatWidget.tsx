@@ -7,7 +7,7 @@ import {
 
 import type { FormEvent } from 'react';
 
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import axios from 'axios';
 
 import http from '../../api/http';
@@ -25,6 +25,10 @@ type HotelCard = {
   rating: number;
   reasons: string[];
   available?: boolean;
+  roomType?: string;
+  stay?: { checkIn: string; checkOut: string; adults: number; children: number; roomCount: number };
+  alternative?: boolean;
+  priceKnown?: boolean;
 };
 
 type Action =
@@ -40,6 +44,10 @@ type Message = {
   action?: Action;
   criteria?: string;
   localOnly?: boolean;
+  ranking?: string;
+  suggestions?: string[];
+  productHotel?: { name: string; slug: string };
+  products?: { id: string; name: string; unit: string; price: number; inStock: boolean; imageUrl: string | null }[];
 };
 
 type Reply = Omit<Message, 'role'>;
@@ -71,15 +79,26 @@ const actions: Record<
 
 const welcome: Message = {
   role: 'assistant',
-  text: 'Xin chào! Tôi là trợ lý Voynesta. Bạn muốn tìm khách sạn ở đâu, ngân sách bao nhiêu mỗi đêm? Tôi cũng có thể gợi ý theo sở thích của bạn.',
+  text: 'Xin chào! Tôi có thể tư vấn khách sạn theo sở thích, kiểm tra phòng, so sánh khách sạn và xem sản phẩm, dịch vụ. Bạn muốn đến đâu?',
 };
 
 const suggestions = [
   'Gợi ý khách sạn phù hợp với tôi',
   'Tìm khách sạn ở Đà Nẵng dưới 1 triệu',
-  'Tôi muốn tìm phòng có hồ bơi',
+  'Tìm khách sạn tại Nha Trang có hồ bơi',
+  'So sánh 2 khách sạn đầu',
   'Hướng dẫn thanh toán VNPay',
 ];
+
+function newConversationId(): string | undefined {
+  if (typeof globalThis.crypto?.randomUUID === 'function') return globalThis.crypto.randomUUID();
+  if (!globalThis.crypto?.getRandomValues) return undefined;
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 15) | 64;
+  bytes[8] = (bytes[8] & 63) | 128;
+  const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  return [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
+}
 
 const money = (v: number) =>
   new Intl.NumberFormat('vi-VN', {
@@ -110,6 +129,11 @@ function CustomerChat({
   authenticated: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+  const [conversationId, setConversationId] = useState(newConversationId);
+  const slug = location.pathname.match(/^\/hotels\/([^/]+)\/?$/)?.[1];
+  let hotelSlug: string | undefined;
+  try { hotelSlug = slug ? decodeURIComponent(slug) : undefined; } catch { hotelSlug = undefined; }
 
   const [messages, setMessages] =
     useState<Message[]>([welcome]);
@@ -199,6 +223,8 @@ function CustomerChat({
         {
           message: text,
           history,
+          conversationId,
+          ...(hotelSlug ? { hotelSlug } : {}),
         },
         {
           timeout: 60000,
@@ -260,6 +286,7 @@ function CustomerChat({
 
     setBusy(false);
     setMessages([welcome]);
+    setConversationId(newConversationId());
     setDraft('');
 
     field.current?.focus();
@@ -343,14 +370,17 @@ function CustomerChat({
                   </div>
                 )}
 
+                {m.ranking && <small className="vn-chat-ranking">{m.ranking}</small>}
+
                 {/* Danh sách khách sạn */}
                 {m.hotels?.map(h => (
                   <Link
                     className="vn-chat-hotel"
                     key={h.id}
-                    to={`/hotels/${encodeURIComponent(
-                      h.slug,
-                    )}`}
+                    to={`/hotels/${encodeURIComponent(h.slug)}${h.stay ? '?' + new URLSearchParams({
+                      checkIn: h.stay.checkIn, checkOut: h.stay.checkOut, adults: String(h.stay.adults),
+                      children: String(h.stay.children), roomCount: String(h.stay.roomCount),
+                    }).toString() + '#availability-search' : ''}`}
                     onClick={close}
                   >
                     {h.imageUrl &&
@@ -375,7 +405,7 @@ function CustomerChat({
                       </small>
 
                       <span className="vn-chat-price">
-                        {money(h.price)} / phòng / đêm
+                        {h.priceKnown === false ? 'Chưa có giá phù hợp' : `${money(h.price)} / phòng / đêm`}
                       </span>
 
                       <small>
@@ -385,11 +415,12 @@ function CustomerChat({
                             )}/5`
                           : 'Chưa có đánh giá'}
 
-                        {h.available
-                          ? ' · Có phòng lúc kiểm tra'
-                          : ''}
+                        {h.available === true ? ' · Có phòng lúc kiểm tra' : h.available === false ? ' · Không có phòng phù hợp theo lịch' : ''}
+
                       </small>
 
+                      {h.alternative && <small className="vn-chat-alternative">Lựa chọn thay thế</small>}
+                      {h.roomType && <small>Hạng phòng: {h.roomType}</small>}
                       {h.reasons.length > 0 && (
                         <small>
                           {h.reasons.join(' · ')}
@@ -402,6 +433,26 @@ function CustomerChat({
                     </div>
                   </Link>
                 ))}
+
+                {m.productHotel && (
+                  <div className="vn-chat-products">
+                    <Link className="vn-chat-action" to={`/hotels/${encodeURIComponent(m.productHotel.slug)}#hotel-products-title`} onClick={close}>
+                      Xem sản phẩm tại {m.productHotel.name} →
+                    </Link>
+                    {m.products?.map(p => (
+                      <div className="vn-chat-product" key={p.id}>
+                        {p.imageUrl && /^https?:\/\//i.test(p.imageUrl) && <img src={p.imageUrl} alt="" loading="lazy" />}
+                        <div><strong>{p.name}</strong><span>{money(p.price)} / {p.unit}</span>
+                          <small>{p.inStock ? 'Còn hàng' : 'Tạm hết hàng'}</small></div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {m.role === 'assistant' && i === messages.length - 1 && !!m.suggestions?.length && (
+                  <div className="vn-chat-followups">
+                    {m.suggestions.map(s => <button key={s} type="button" disabled={busy} onClick={() => void send(s)}>{s}</button>)}
+                  </div>
+                )}
 
                 {m.action && (
                   <Link
