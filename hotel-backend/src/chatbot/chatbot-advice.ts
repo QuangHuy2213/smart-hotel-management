@@ -117,19 +117,28 @@ export function localAdvice(message: string, previous?: ChatIntent, allowSearch 
   const amenityOnly = new RegExp('^(?:(?:'+modPattern+') )?(?:'+aliasPattern+')(?: (?:va |hoac |nhung )?(?:(?:'+modPattern+') )?(?:'+aliasPattern+'))*$').test(q);
   if (amenityOnly) return applyAmenityEdits({...base,intent:'search'},amenityEdits(message));
   const guestOnly = /^(cho )?\d+ (nguoi lon|tre em|phong)$/.test(q);
+  if (previous?.intent==='travel_advice' && /^(tim|goi y) khach san( phu hop)?$/.test(q)) return {...base,intent:'search'};
   if (!allowSearch && !(previous && (budgetOnly || amenityOnly || guestOnly))) return null;
   if (/\b(so sanh|doi chieu)\b/.test(q))
     return {...base, intent:'compare', hotelName:'', hotelNames:[], productQuery:''};
   if (/\b(san pham|dich vu|co ban|nuoc suoi|do an|an sang|giat ui)\b/.test(q) && /\b(co|xem|liet ke|san pham|dich vu)\b/.test(q))
     return {...base, intent:'products', hotelName:'', hotelNames:[], productQuery:''};
-  if (!/\b(tim|goi y|khach san|phong|ngan sach|duoi|toi da|ho boi|gia)\b/.test(q) && !previous) return null;
+  const travel = allowSearch && /\b(muon di|di du lich|chuyen di|tu van|lich trinh|nghi duong|di choi|di cung|di voi)\b/.test(q)
+    && !/\b(khach san|hang phong|gia phong|phong trong|dat phong|giu phong|thue phong)\b/.test(q);
+  if (!travel && !/\b(tim|goi y|khach san|phong|ngan sach|duoi|toi da|ho boi|gia)\b/.test(q) && !previous) return null;
   // Limited fallback: only accept explicit common criteria; don't silently reinterpret unknown places.
-  const follow = /^(duoi|toi da|ngan sach|khong qua|tam |khoang |tang|giam|co |them |bo |khong |tranh |loai |cho |doi |va |con |\d)/.test(q);
+  const travelSearch = previous?.intent==='travel_advice' && /^(tim|goi y) khach san( phu hop)?$/.test(q);
+  const follow = travelSearch || /^(duoi|toi da|ngan sach|khong qua|tam |khoang |tang|giam|co |them |bo |khong |tranh |loai |cho |doi |va |con |\d)/.test(q);
   let out = {...(follow && previous ? base : parseIntent({intent:'search'})), intent: (/\b(goi y|phu hop voi toi)\b/.test(q) ? 'recommend' : 'search') as ChatIntent['intent']};
-  let recognized = false;
-  const places = ['nha trang','khanh hoa','da nang','ha noi','ho chi minh','sai gon','da lat','lam dong','phu quoc','kien giang','hoi an','quang nam','hue'];
-  const place = places.find(p => q.includes(p));
+  let recognized = Boolean(travelSearch && previous?.destination);
+  const places = ['Nha Trang','Khánh Hòa','Đà Nẵng','Hà Nội','Hồ Chí Minh','Sài Gòn','Đà Lạt','Lâm Đồng','Phú Quốc','Kiên Giang','Hội An','Quảng Nam','Huế'];
+  const place = places.find(p => (' '+q+' ').includes(' '+key(p)+' '));
   if (place) { out.destination = place; recognized = true; }
+  if (travel) {
+    if (!place) return null; // Unknown destination needs clarification, not nationwide search.
+    out.intent='travel_advice';
+    if (/\b(ban gai|ban trai|nguoi yeu|vo|chong|hai nguoi|cap doi)\b/.test(q)) out.adults=2;
+  }
   const digits = normalize(message).match(/(?:duoi|toi da|ngan sach|khong qua|tam|khoang)\s*(\d+(?:[.,]\d+)?(?:[.,]\d{3})?)\s*(trieu|tr\b|k\b|nghin|ngan|vnd|dong|d\b)?/);
   if (digits) {
     const raw = digits[1], suffix = digits[2] || '';
@@ -145,13 +154,30 @@ export function localAdvice(message: string, previous?: ChatIntent, allowSearch 
     const x=m[1].split('/'); return x.length===3 ? x[2]+'-'+x[1].padStart(2,'0')+'-'+x[0].padStart(2,'0') : m[1];
   });
   if (dates.length) {out.checkIn=dates[0];out.checkOut=dates[1]??'';recognized=true;}
-  if (/\bngay mai\b/.test(q) && /\b1 dem\b/.test(q)) {out.checkIn=shiftDay(vietnamToday(),1);out.checkOut=shiftDay(out.checkIn,1);recognized=true;}
+  const tomorrowNights=q.match(/\b(\d{1,2}) dem\b/);
+  if (/\bngay mai\b/.test(q) && tomorrowNights && +tomorrowNights[1]>=1 && +tomorrowNights[1]<=30) {
+    out.checkIn=shiftDay(vietnamToday(),1);out.checkOut=shiftDay(out.checkIn,+tomorrowNights[1]);recognized=true;
+  }
   for (const [re, field, min,max] of [[/(\d+) nguoi lon/, 'adults',1,20],[/(\d+) tre em/, 'children',0,20],[/(\d+) phong/, 'roomCount',1,10]] as const) {
     const m=q.match(re); if(m && +m[1]>=min && +m[1]<=max) {out[field]=+m[1];recognized=true;}
   }
   // Do not interpret an unrecognized location as a nationwide search.
   if (!place && /\b(o|tai) (?!day\b|do\b)/.test(q) && !follow) return null;
   return recognized ? out : null;
+}
+
+// Advice is deterministic and intentionally avoids claims about local attractions,
+// price, opening hours, or available rooms until the real search runs.
+export function localTravelReply(intent:ChatIntent,message:string):string {
+  const q=key(message);
+  const couple=/\b(ban gai|ban trai|nguoi yeu|vo|chong|hai nguoi|cap doi)\b/.test(q);
+  const intro=intent.destination ? 'Với chuyến đi '+intent.destination : 'Với chuyến đi của bạn';
+  const tip=couple
+    ? ', mình gợi ý hai bạn chọn nơi lưu trú thuận tiện di chuyển, ưu tiên phòng riêng, không gian yên tĩnh và kiểm tra chính sách hủy trước khi đặt.'
+    : ', bạn nên chọn khu vực lưu trú thuận tiện di chuyển, xác định ngân sách mỗi đêm và kiểm tra tiện nghi cần thiết trước khi đặt.';
+  const missing=[!intent.checkIn||!intent.checkOut?'ngày nhận và trả phòng':'',!intent.maxPrice?'ngân sách tối đa mỗi đêm':''].filter(Boolean);
+  return intro+tip+' '+(missing.length?'Bạn cho mình biết '+missing.join(' và ')+' nhé.':'Bạn có thể nhắn “Tìm khách sạn” kèm các tiêu chí để kiểm tra lựa chọn trên website.')
+    +' Đây là tư vấn chung; chưa kiểm tra giá hoặc phòng trống.';
 }
 
 export function rankMatches<T extends {id:string}>(items:T[], scores:Map<string,number>):T[] {

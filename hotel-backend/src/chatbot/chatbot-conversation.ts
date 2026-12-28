@@ -2,6 +2,7 @@ import { normalize } from './chatbot-intent.js';
 import { amenityMatches } from './chatbot-advice.js';
 import type { ChatIntent } from './chatbot-intent.js';
 import type { ChatDto } from './chatbot.dto.js';
+import type { GeminiClient } from './chatbot-gemini.js';
 import type { Reply } from './chatbot.service.js';
 
 export type ConversationMode = 'grounded' | 'travel' | 'conversation';
@@ -34,7 +35,6 @@ const schema = {
   properties:{answer:{type:'string'}},
   required:['answer'],
 };
-const retryable=new Set([404,408,429,500,502,503,504]);
 
 export function publicEvidence(result:Reply) {
   return {
@@ -66,14 +66,10 @@ export function validNaturalAnswer(raw:unknown,mode:ConversationMode):string|nul
 }
 
 export async function generateNaturalAnswer(
-  dto:ChatDto,intent:ChatIntent,result:Reply,mode:ConversationMode,
+  dto:ChatDto,intent:ChatIntent,result:Reply,mode:ConversationMode,client:GeminiClient,
 ):Promise<string|null> {
   const apiKey=process.env.GEMINI_API_KEY?.trim();
   if(!apiKey || process.env.CHATBOT_AI_REPLY_ENABLED==='false' || containsSensitiveChat(dto.message))return null;
-  const models=[...new Set([
-    process.env.GEMINI_REPLY_MODEL?.trim() || process.env.GEMINI_MODEL?.trim() || 'gemini-3.5-flash-lite',
-    process.env.GEMINI_FALLBACK_MODEL?.trim() || 'gemini-3.8-flash',
-  ])].filter(x=>/^[a-zA-Z0-9._-]+$/.test(x));
   const evidence=mode==='grounded'?publicEvidence(result):null;
   const instructions=`
 Bạn là trợ lý tư vấn lưu trú Voynesta. Trả lời bằng tiếng Việt dễ hiểu, gần gũi, dùng "mình" và "bạn".
@@ -103,29 +99,9 @@ Chỉ trả lời nội dung thích hợp với chế độ; không lặp lại 
     })}]}],
     generationConfig:{responseMimeType:'application/json',responseJsonSchema:schema,maxOutputTokens:1024},
   });
-  // Separate bounded deadline: a prose failure must never block verified results.
-  const deadline=Date.now()+8000;
-  for(const model of models) {
-    const remaining=deadline-Date.now();
-    if(remaining<500)break;
-    try {
-      const response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{
-        method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':apiKey},body,
-        signal:AbortSignal.timeout(Math.min(remaining,5000)),
-      });
-      if(!response.ok){
-        await response.body?.cancel().catch(()=>undefined);
-        if(!retryable.has(response.status))break;
-        continue;
-      }
-      const data=await response.json() as {candidates?:{content?:{parts?:{text?:string;thought?:boolean}[]}}[]};
-      const raw=data.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text??'').join('')??'';
-      const generated=JSON.parse(raw) as {answer?:unknown};
-      const answer=validNaturalAnswer(generated.answer,mode);
-      if(answer && !(mode==='grounded' && intent.excludedAmenities.some(a=>amenityMatches(answer,a))))return answer;
-    }catch{
-      // No secrets, full prompts or customer data are logged here.
-    }
-  }
-  return null;
+  return client.requestJson(body, 'reply', raw => {
+    if (!raw || typeof raw !== 'object') return null;
+    const answer = validNaturalAnswer((raw as {answer?:unknown}).answer,mode);
+    return answer && !(mode==='grounded' && intent.excludedAmenities.some(a=>amenityMatches(answer,a))) ? answer : null;
+  });
 }

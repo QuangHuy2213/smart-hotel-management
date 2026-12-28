@@ -206,7 +206,7 @@ test('Lỗi Gemini: vẫn trả kết quả xác minh và không gắn nhãn AI 
     const f=fixture();
     override(f.svc,{intent:'search',destination:'Nha Trang',maxPrice:800000});
     const r=await f.msg('Tìm khách sạn');
-    assert.equal(r.responseMode,'system');
+    assert.equal(r.responseMode,'fallback');
     assert.equal(r.aiAdvice,undefined);
     assert.deepEqual(r.hotels.map(h=>h.id),['b','a']);
     assert.equal(r.hotels[0].price,700000);
@@ -219,7 +219,7 @@ test('Gemini sinh giá bịa: bỏ lời tư vấn AI, không đụng giá thậ
     const f=fixture();
     override(f.svc,{intent:'search',destination:'Nha Trang',maxPrice:800000});
     const r=await f.msg('Tìm khách sạn');
-    assert.equal(r.responseMode,'system');
+    assert.equal(r.responseMode,'fallback');
     assert.equal(r.aiAdvice,undefined);
     assert.equal(r.hotels[0].price,700000);
   });
@@ -229,7 +229,7 @@ test('Gemini không thể đưa tiện nghi bị loại trừ trở lại lời 
   await mockGemini(t,'Bạn nên chọn khách sạn có hồ bơi.',async ()=>{
     const f=fixture({catalog:amenityCatalog});
     const r=await f.msg('không có hồ bơi');
-    assert.equal(r.responseMode,'system');
+    assert.equal(r.responseMode,'fallback');
     assert.equal(r.aiAdvice,undefined);
     assert.deepEqual(r.hotels.map(h=>h.id),['b']);
   });
@@ -335,5 +335,114 @@ test('Tắt sinh câu trả lời AI bằng biến cấu hình vẫn dùng đư�
     assert.equal(calls.length,0);
     assert.equal(r.responseMode,'system');
     assert.deepEqual(r.hotels.map(h=>h.id),['b','a']);
+  });
+});
+
+const aiResponse = output => new Response(JSON.stringify({
+  candidates:[{content:{parts:[{text:JSON.stringify(output)}]}}],
+}),{status:200});
+
+async function withMockProvider(handler,run) {
+  const vars=['GEMINI_API_KEY','GEMINI_MODEL','GEMINI_FALLBACK_MODEL','GEMINI_EXTRA_MODELS','GEMINI_REPLY_MODEL','CHATBOT_AI_REPLY_ENABLED'];
+  const old=Object.fromEntries(vars.map(k=>[k,process.env[k]]));
+  const original=globalThis.fetch,calls=[];
+  process.env.GEMINI_API_KEY='fake-local-test-key';
+  process.env.GEMINI_MODEL='gemini-3.5-flash-lite';
+  process.env.GEMINI_FALLBACK_MODEL='gemini-3.8-flash';
+  process.env.GEMINI_EXTRA_MODELS='gemini-3.6-flash';
+  delete process.env.GEMINI_REPLY_MODEL;
+  delete process.env.CHATBOT_AI_REPLY_ENABLED;
+  globalThis.fetch=async (url,opts)=>{
+    const model=url.match(/models\/([^:]+):/)[1];
+    const body=JSON.parse(opts.body);
+    const phase=body.generationConfig.responseJsonSchema.properties.intent?'classify':'reply';
+    calls.push({model,phase});
+    return handler({model,phase,calls});
+  };
+  try { await run(calls); } finally {
+    globalThis.fetch=original;
+    for(const k of vars) if(old[k]===undefined)delete process.env[k];else process.env[k]=old[k];
+  }
+}
+
+test('Hai model lỗi 503: model thứ ba phân loại và tiếp tục sinh lời tư vấn thật',async()=>{
+  await withMockProvider(({model,phase})=>{
+    if(model!=='gemini-3.6-flash')return new Response('',{status:503});
+    return aiResponse(phase==='classify'?parseIntent({intent:'search',destination:'Nha Trang',maxPrice:800000}):{answer:'Bạn muốn kiểm tra phòng theo ngày nào?'});
+  },async calls=>{
+    const f=fixture();const r=await f.msg('Mình muốn tìm nơi lưu trú ở Nha Trang');
+    assert.equal(r.responseMode,'gemini');
+    assert.deepEqual(r.hotels.map(h=>h.id),['b','a']);
+    assert.deepEqual(calls.map(c=>c.model),['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-3.6-flash','gemini-3.6-flash']);
+  });
+});
+
+test('Tất cả model 503: retry một lần, tư vấn cặp đôi, giữ ngữ cảnh để lọc DB thật; không gọi thêm khi cooldown',async()=>{
+  await withMockProvider(()=>new Response('',{status:503}),async calls=>{
+    const f=fixture();
+    const r=await f.msg('Tôi muốn đi Nha Trang với bạn gái, bạn tư vấn giúp tôi.');
+    assert.equal(r.responseMode,'fallback');
+    assert.match(r.text,/Nha Trang/);assert.match(r.text,/hai bạn/);assert.match(r.text,/ngân sách/);
+    assert.equal(r.hotels.length,0);assert.equal(calls.length,4);
+    const next=await f.msg('Dưới 800k');
+    assert.equal(next.responseMode,'fallback');
+    assert.match(next.criteria,/Nha Trang/);assert.match(next.criteria,/2 người lớn/);
+    assert.deepEqual(next.hotels.map(h=>h.id),['b','a']);
+    assert.equal(calls.length,4);
+  });
+});
+
+test('Gemini 429 hết quota: chuyển model, không retry 429',async()=>{
+  await withMockProvider(()=>new Response('',{status:429,headers:{'Retry-After':'60'}}),async calls=>{
+    const f=fixture();const r=await f.msg('Tôi muốn đi Nha Trang với bạn gái, bạn tư vấn giúp tôi.');
+    assert.equal(r.responseMode,'fallback');assert.equal(calls.length,3);
+  });
+});
+
+test('Gemini 403: không thử lại bằng cùng API key, kể cả ở bước sinh trả lời',async()=>{
+  await withMockProvider(()=>new Response('',{status:403}),async calls=>{
+    const f=fixture();const r=await f.msg('Tôi muốn đi Nha Trang với bạn gái, bạn tư vấn giúp tôi.');
+    assert.equal(r.responseMode,'fallback');assert.equal(calls.length,1);
+  });
+});
+
+test('Không đoán điểm đến ngoài danh sách dự phòng',async()=>{
+  const f=fixture();
+  const r=await f.msg('Tôi muốn đi một địa điểm chưa biết, bạn tư vấn giúp tôi.');
+  assert.equal(r.responseMode,'fallback');assert.equal(r.hotels.length,0);
+  assert.equal(f.ranks,0);
+});
+
+test('Khi có đủ thông tin, lệnh tìm khách sạn giữ lại điểm đến và ngân sách của tư vấn trước',async()=>{
+  const f=fixture();
+  await f.msg('Tôi muốn đi Nha Trang với bạn gái, ngân sách dưới 800k');
+  const r=await f.msg('Tìm khách sạn');
+  assert.match(r.criteria,/Nha Trang/);
+  assert.match(r.criteria,/800\.000/);
+  assert.deepEqual(r.hotels.map(h=>h.id),['b','a']);
+});
+
+test('503 tạm thời rồi phục hồi ngay lần retry: AI vẫn được ưu tiên',async()=>{
+  await withMockProvider(({phase,calls})=>{
+    if(calls.length<=3)return new Response('',{status:503});
+    return aiResponse(phase==='classify'?parseIntent({intent:'travel_advice',destination:'Nha Trang',adults:2}):{answer:'Hai bạn có thể chọn nơi lưu trú thuận tiện và yên tĩnh. Bạn muốn đi ngày nào?'});
+  },async calls=>{
+    const f=fixture();const r=await f.msg('Tôi muốn đi Nha Trang với bạn gái, bạn tư vấn giúp tôi.');
+    assert.equal(r.responseMode,'gemini');
+    assert.match(r.text,/Hai bạn/);
+    assert.equal(calls.length,5);
+    assert.equal(calls[3].model,calls[0].model);
+    assert.equal(calls[4].model,calls[0].model);
+  });
+});
+
+test('Model không tồn tại 404: chuyển model mà không retry model lỗi',async()=>{
+  await withMockProvider(({model,phase})=>{
+    if(model==='gemini-3.5-flash-lite')return new Response('',{status:404});
+    return aiResponse(phase==='classify'?parseIntent({intent:'search',destination:'Nha Trang',maxPrice:800000}):{answer:'Bạn muốn kiểm tra phòng theo ngày nào?'});
+  },async calls=>{
+    const f=fixture();const r=await f.msg('Mình muốn tìm nơi lưu trú ở Nha Trang');
+    assert.equal(r.responseMode,'gemini');
+    assert.deepEqual(calls.map(c=>c.model),['gemini-3.5-flash-lite','gemini-3.8-flash','gemini-3.8-flash']);
   });
 });

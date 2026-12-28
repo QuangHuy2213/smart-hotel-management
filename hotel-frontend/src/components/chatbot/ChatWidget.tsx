@@ -41,7 +41,7 @@ type Message = {
   role: 'user' | 'assistant';
   text: string;
   aiAdvice?: string;
-  responseMode?: 'gemini' | 'system';
+  responseMode?: 'gemini' | 'system' | 'fallback';
   hotels?: HotelCard[];
   action?: Action;
   criteria?: string;
@@ -356,7 +356,7 @@ function CustomerChat({
               >
                 <span className="vn-chat-speaker">
                   {m.role === 'assistant'
-                    ? (m.responseMode === 'gemini' ? 'Voynesta AI' : 'Voynesta')
+                    ? (m.responseMode === 'gemini' ? 'Voynesta AI' : m.responseMode === 'fallback' ? 'Voynesta · Dự phòng' : 'Voynesta')
                     : 'Bạn'}
                 </span>
 
@@ -366,6 +366,10 @@ function CustomerChat({
                 <div className="vn-chat-bubble">
                   {m.text}
                 </div>
+
+                {m.responseMode === 'fallback' && (
+                  <div className="vn-chat-criteria">AI chưa sẵn sàng cho câu trả lời này. Đang sử dụng tư vấn dự phòng của hệ thống.</div>
+                )}
 
                 {m.criteria && (
                   <div className="vn-chat-criteria">
