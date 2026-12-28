@@ -335,7 +335,8 @@ export class PartnersService {
             role: UserRole.CUSTOMER,
             status: UserStatus.ACTIVE,
           },
-          data: { role: UserRole.STAFF },
+          // Thu hồi phiên CUSTOMER cũ khi cấp quyền quản lý.
+          data: { role: UserRole.STAFF, tokenVersion: { increment: 1 } },
         });
         this.assertChanged(promoted.count);
         await tx.auditLog.create({
@@ -345,7 +346,7 @@ export class PartnersService {
             entityType: 'User',
             entityId: user.id,
             beforeData: { role: UserRole.CUSTOMER },
-            afterData: { role: UserRole.STAFF, partnerId: id },
+            afterData: { role: UserRole.STAFF, partnerId: id, sessionsRevoked: true },
           },
         });
       }

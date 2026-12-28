@@ -113,20 +113,27 @@ function ApplicationView() {
     }
   }
 
+  const isCustomer = user?.role === 'CUSTOMER';
   const hasPending = rows.some((row) => row.status === 'PENDING');
   const editable = loaded && !loading && !detailLoading && (
     !selected ? !hasPending : Boolean(detail && detail.id === selected && (
-      detail.status === 'PENDING' || detail.status === 'REJECTED'
+      detail.status === 'PENDING' || (detail.status === 'REJECTED' && !hasPending)
     ))
   );
 
   return (
     <main className="partner-application">
       <header>
-        <span className="voy-application-eyebrow">VOYNESTA · CỔNG HỢP TÁC KHÁCH SẠN</span>
-        <h1>Hồ sơ doanh nghiệp & đăng ký đối tác</h1>
+        <h1>{isCustomer ? 'Đăng ký trở thành đối tác' : 'Hồ sơ doanh nghiệp & đăng ký đối tác'}</h1>
         <p>Gửi hồ sơ để đăng ký quản lý khách sạn trên nền tảng.</p>
       </header>
+      {isCustomer && (
+        <section className="application-notice">
+          <strong>Quy trình đăng ký đối tác</strong>
+          <p>Gửi hồ sơ → Admin kiểm tra → Admin phê duyệt. Trong thời gian chờ, bạn vẫn là khách hàng và có thể sử dụng các chức năng hiện tại.</p>
+          <p>Khi hồ sơ được duyệt, tài khoản hiện tại chuyển sang STAFF (quản lý khách sạn). Bạn cần đăng xuất và đăng nhập lại; dữ liệu đặt phòng và giao dịch đã có không bị xóa, nhưng quyền truy cập sẽ theo vai trò mới.</p>
+        </section>
+      )}
       <div className="partner-application-actions">
         <button disabled={saving || loading} onClick={() => {
           setError('');
@@ -140,8 +147,6 @@ function ApplicationView() {
           }}>Hồ sơ mới</button>
         )}
       </div>
-      
-      
       {loading && <p role="status">Đang tải danh sách...</p>}
       {!loading && rows.length > 0 && (
         <label>
@@ -166,19 +171,20 @@ function ApplicationView() {
           <strong>{detail.name} · {APPLICATION_LABELS[detail.status]}</strong>
           <p>Mã: {detail.code} · Hoa hồng: {detail.commissionRate}%</p>
           {detail.rejectionReason && <p>Lý do từ chối: {detail.rejectionReason}</p>}
-          {detail.status === 'APPROVED' && (
-            <>
-              <p>Nếu tài khoản còn hiển thị CUSTOMER, hãy đăng xuất rồi đăng nhập lại để cập nhật quyền STAFF.</p>
-              <Link to={managementPath('hotels')}>Mở quản lý khách sạn</Link>
-            </>
-          )}
+          {detail.status === 'PENDING' && <p>Hồ sơ đang chờ Admin xét duyệt. Bạn có thể cập nhật hồ sơ trong thời gian chờ.</p>}
+          {detail.status === 'REJECTED' && <p>Bạn có thể sửa thông tin và gửi lại khi không có hồ sơ khác đang chờ duyệt.</p>}
+          {detail.status === 'APPROVED' && (isCustomer ? (
+            <p>Hồ sơ đã được duyệt. Hãy đăng xuất rồi đăng nhập lại để cập nhật quyền STAFF.</p>
+          ) : (
+            <Link to={managementPath('hotels')}>Mở quản lý khách sạn</Link>
+          ))}
           {detail.status === 'SUSPENDED' && <p>Liên hệ ADMIN để khôi phục đối tác.</p>}
         </section>
       )}
       {editable && (
         <ApplicationForm
           key={`${selected}:${reload}`}
-          initial={detail}
+          initial={selected ? detail : null}
           email={user?.email ?? ''}
           saving={saving}
           onSubmit={submit}
@@ -264,7 +270,6 @@ function ApplicationForm({ initial, email, saving, onSubmit }: {
         </section>)}
       </div>
       <aside className="voy-application-summary">
-        <span className="voy-application-eyebrow">HỒ SƠ CỦA BẠN</span>
         <h2>Sẵn sàng hợp tác cùng VOYNESTA</h2>
         <p>Đã điền {fields.filter((field) => field.required && values[field.key].trim()).length}
           /{fields.filter((field) => field.required).length} mục bắt buộc.</p>

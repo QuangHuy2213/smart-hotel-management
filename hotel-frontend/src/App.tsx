@@ -313,7 +313,7 @@ function App() {
           <Route
             path="/partner-application"
             element={
-              <ProtectedRoute allowedRoles={['STAFF']}>
+              <ProtectedRoute allowedRoles={['CUSTOMER', 'STAFF']}>
                 <PartnerApplicationPage />
               </ProtectedRoute>
             }
