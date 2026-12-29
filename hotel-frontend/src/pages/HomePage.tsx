@@ -1119,7 +1119,7 @@ export function HomePage() {
             <Link to="/compare">So sánh trước khi chọn →</Link></div>
         </div>
         <div className="sh-shell sh-footer-bottom"><span>© {new Date().getFullYear()} VOYNESTA</span>
-          <span>Tiếng Việt · VND</span><a href="#home-heading">Về đầu trang ↑</a></div>
+          <a href="#home-heading">Về đầu trang ↑</a></div>
       </footer>
 
       {guestsOpen && <PopupDialog title="Số khách mỗi phòng & số phòng" onClose={() => setGuestsOpen(false)}>
