@@ -35,3 +35,56 @@
 .vnDemo mark{background:#096c63;color:white;border-radius:4px;padding:3px 6px}
 .vnDemo .vnPics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 16px}
 .vnDemo .vnPics img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+
+/* Compact demo: the primary actions and outcomes stay visible. */
+.vnDemo .vnDisclaimer { font-size:13px; margin:0 0 16px; }
+.vnDemo .vnRunCard { display:flex; flex-wrap:wrap; align-items:center; gap:14px 20px; padding:14px; border:1px solid #d7e8e5; border-radius:12px; background:#f5faf9; }
+.vnDemo .vnRunStatus { display:grid; gap:2px; flex:0 1 auto; }
+.vnDemo .vnRunStatus span,.vnDemo .vnRunStatus small { font-size:12px; color:#415a69; margin:0; }
+.vnDemo .vnRunStatus strong { font-size:24px; line-height:1.2; color:#076961; font-variant-numeric:tabular-nums; }
+.vnDemo .vnControls,.vnDemo .vnActions { margin:0; }
+.vnDemo .vnActions { flex:1 1 300px; align-items:center; }
+.vnDemo .vnActions button,.vnDemo select { min-height:44px; }
+.vnDemo .vnStatus { font-size:13px; margin:12px 0; }
+.vnDemo progress { margin-top:12px; }
+.vnDemo .vnResults { display:grid; gap:14px; margin-top:20px; min-width:0; }
+.vnDemo .vnResultHeading { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+.vnDemo .vnResultHeading h3,.vnDemo .vnResultHeading h4 { margin:0; }
+.vnDemo .vnResultHeading span { font-size:12px; color:#526a75; }
+.vnDemo .vnResultHeading label { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:13px; }
+.vnDemo .vnKpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.vnDemo .vnKpis>div { border:1px solid #d7e8e5; background:#f5faf9; border-radius:10px; padding:12px; min-width:0; }
+.vnDemo .vnKpis small { font-size:12px; margin:0 0 4px; }
+.vnDemo .vnKpis strong { color:#076961; font-size:clamp(17px,2.5vw,24px); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.vnDemo .vnResultCard { min-width:0; border:1px solid #d7e8e5; padding:clamp(12px,2vw,20px); border-radius:12px; }
+.vnDemo .vnBar>div>div { background:#769aa2; }
+.vnDemo .vnBarHybrid>div>div { background:#08776f; }
+.vnDemo .vnBarHybrid strong { color:#076961; }
+.vnDemo .vnPair { margin:12px 0 0; }
+.vnDemo .vnGuestSelect { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-weight:600; }
+.vnDemo .vnBudget { font-size:14px; font-weight:600; margin:4px 0; }
+.vnDemo .vnBudget small { font-weight:400; margin:0; }
+.vnDemo .vnAmenities { font-size:13px; margin:4px 0; }
+.vnDemo .vnHotel { grid-template-columns:64px minmax(0,1fr); padding:10px 0; gap:10px; }
+.vnDemo .vnPhoto { height:64px; }
+.vnDemo .vnHotel>div:last-child { min-width:0; }
+.vnDemo .vnHotel>div>small { margin:2px 0; }
+.vnDemo .vnInlineDetails { background:none; border:0; border-radius:0; margin:4px 0; padding:0; font-size:12px; }
+.vnDemo .vnInlineDetails summary { font-weight:500; }
+.vnDemo .vnExtras { margin-bottom:0; }
+@media(max-width:600px) {
+ .vnDemo .vnRunCard { align-items:stretch; gap:12px; }
+ .vnDemo .vnRunStatus,.vnDemo .vnControls { flex:1 1 130px; }
+ .vnDemo .vnControls select { width:100%; }
+ .vnDemo .vnActions { flex-basis:100%; }
+ .vnDemo .vnActions button:first-child { flex-basis:100%; }
+ .vnDemo .vnActions button:not(:first-child) { flex:1 1 120px; }
+ .vnDemo .vnKpis>div { padding:9px; }
+ .vnDemo .vnBar { grid-template-columns:76px minmax(0,1fr) 62px; font-size:12px; }
+ .vnDemo .vnGuest { padding:12px; }
+ .vnDemo .vnPics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:380px) {
+ .vnDemo .vnKpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .vnDemo .vnKpis>div:last-child { grid-column:1/-1; }
+}

@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { confirmPopup, notifyPopup } from './RealtimeToast';
 import '../styles/guest-experience.css';
@@ -106,9 +106,27 @@ export function CompareHotelButton({
 export function HotelCompareBar() {
   const hotels = useCompareHotels();
   const location = useLocation();
-  if (!hotels.length || location.pathname === '/compare') return null;
+  const barRef = useRef<HTMLElement>(null);
+  const visible = hotels.length > 0 && location.pathname !== '/compare';
+  useEffect(() => {
+    if (!visible || !barRef.current) return;
+    const bar = barRef.current;
+    const measure = () => {
+      document.documentElement.style.setProperty('--voy-compare-height', `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    observer?.observe(bar);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', measure);
+      document.documentElement.style.removeProperty('--voy-compare-height');
+    };
+  }, [visible]);
+  if (!visible) return null;
   return (
-    <aside className="gx-compare-bar" aria-label="Khách sạn đã chọn so sánh">
+    <aside ref={barRef} className="gx-compare-bar" aria-label="Khách sạn đã chọn so sánh">
       <div className="gx-compare-bar-title">
         <strong>So sánh khách sạn</strong>
         <span>{hotels.length}/4 đã chọn</span>

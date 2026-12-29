@@ -106,8 +106,16 @@ export default function PartnerLayout() {
     const close = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setSidebarOpen(false);
     };
+    const desktop = window.matchMedia('(min-width: 1200px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setSidebarOpen(false);
+    };
     window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      window.removeEventListener('keydown', close);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
   }, [sidebarOpen]);
 
   async function signOut() {
@@ -208,7 +216,7 @@ export default function PartnerLayout() {
             </div>
           </div>
           <div className="admin-topbar-actions">
-            <button type="button" className="partner-quick-lookup" onClick={() => setLookupOpen(true)}><ManagementIcon name="search" /> Tra cứu booking</button>
+            <button type="button" className="partner-quick-lookup" aria-label="Tra cứu booking" onClick={() => setLookupOpen(true)}><ManagementIcon name="search" /> Tra cứu booking</button>
             <span className="admin-role-badge">HOTEL PARTNER</span>
             <NotificationsBell key={`${user.id}:${user.role}`} />
           </div>

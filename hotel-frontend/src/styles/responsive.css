@@ -1,0 +1,222 @@
+/* VOYNESTA responsive layer. Loaded after the application styles.
+   Preserve desktop presentation and avoid clipping horizontally wide data tables.
+   Breakpoints: compact management <=1199px, compact guest <=1100px,
+   tablet <=900px, phone <=600px, narrow phone <=360px. */
+#root { min-inline-size: 0; }
+body { min-inline-size: 320px; }
+img:not(.leaflet-container img), video { max-inline-size: 100%; }
+fieldset { min-inline-size: 0; }
+.site-header .site-header__menu-toggle { display: none; }
+.admin-topbar-left, .admin-topbar-heading, .admin-page-content,
+.admin-page-content > *, .checkout-layout > *, .hotel-stay-layout > *,
+.fd-dialog-body > *, .fd-content-layout > *, .gx-account-layout > * {
+  min-inline-size: 0;
+}
+body :is(.admin-page-content, .booking-checkout-page, .hotel-detail-page,
+  .gx-page, .sh-popup-dialog) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  max-inline-size: 100%;
+}
+
+/* The comparison tray may grow with selected hotels. Reserve its measured
+   height so the footer and the closed chat launcher remain reachable. */
+body:has(.gx-compare-bar) { padding-bottom: calc(var(--voy-compare-height, 145px) + 24px); }
+body:has(.gx-compare-bar) .vn-chat-widget:not(:has(.vn-chat-panel)) {
+  bottom: calc(var(--voy-compare-height, 145px) + 32px);
+}
+
+/* Keep the wide table's columns and sticky cells intact; scroll only its wrapper. */
+body :is(.admin-booking-table-scroll, .admin-hotels-table-scroll,
+  .admin-dashboard-table-scroll, .admin-payments-table-wrap, .admin-reviews-table-wrap,
+  .admin-rt-table-wrap, .room-board-table-wrap, .finance-table-wrap, .biz-table-wrap,
+  .hotel-work-table-scroll, .hotel-calendar-scroll, .fd-cashbook-table-scroll,
+  .fd-reservation-table-scroll, .fd-room-lines-scroll, .fd-timeline-scroll,
+  .ml-table-wrap, .vd-table, .vnScroll, .hd-admin-table, .hd-compare-scroll,
+  .gx-compare-scroll, .invoice-table-scroll) {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Tablet landscape is too narrow for the persistent management sidebar.
+   The existing React sidebar state, overlay and Escape handler stay in use. */
+@media screen and (max-width: 1199px) {
+  body:has(.admin-layout .admin-sidebar--open) { overflow: hidden; }
+  body .admin-layout .admin-main-wrapper { margin-left: 0; width: 100%; min-width: 0; }
+  body .admin-layout .admin-sidebar {
+    inset: 12px auto 12px 12px;
+    width: min(280px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    height: calc(100dvh - 24px);
+    visibility: hidden;
+    transform: translateX(calc(-100% - 24px));
+    transition: transform .2s, visibility .2s;
+  }
+  body .admin-layout .admin-sidebar.admin-sidebar--open { visibility: visible; transform: none; }
+  body .admin-layout .admin-sidebar-overlay {
+    display: block; position: fixed; inset: 0; z-index: 99;
+    background: #0b263b80; border: 0; cursor: pointer;
+  }
+  body .admin-layout .admin-menu-toggle {
+    display: grid; place-items: center; flex: 0 0 44px;
+    width: 44px; height: 44px; border: 1px solid #dbe5ec;
+    border-radius: 9px; background: #fff; color: #183848; padding: 0;
+    font-size: 22px; cursor: pointer;
+  }
+  body .admin-layout .admin-sidebar-close {
+    display: grid; place-items: center; min-height: 44px; min-width: 44px;
+    margin-left: auto; border: 0; background: transparent; color: inherit; font-size: 24px;
+  }
+  body .admin-layout .admin-topbar { margin: 10px 12px 0; top: 8px; padding-inline: 14px; }
+  body .admin-layout .admin-topbar-left { flex: 1 1 auto; }
+  body .admin-layout .admin-topbar-actions { flex: 0 0 auto; }
+  body .admin-layout .admin-sidebar-nav { min-height: 0; overflow-y: auto; }
+  body .admin-layout .admin-sidebar--open .admin-nav-link,
+  body .admin-layout .admin-sidebar--open .management-group-toggle { min-height: 44px; }
+  body .admin-layout .admin-page-content > :is(main, .biz-page, .pms-page) { width: 100%; min-width: 0; }
+}
+
+/* Guest header: actual disclosure menu (not a tiny row of overflowing links). */
+@media screen and (max-width: 1100px) {
+  body .site-header {
+    flex-wrap: wrap; justify-content: space-between; gap: 6px 10px;
+    padding: 10px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+    min-height: 64px;
+  }
+  body .site-header .site-header__brand { flex: 0 1 auto; min-width: 0; gap: 6px; }
+  body .site-header .site-header__actions { margin-left: auto; gap: 6px; min-width: 0; }
+  body .site-header .site-header__menu-toggle {
+    display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px;
+    padding: 0; background: #e7f2f2; border: 1px solid #d1e5e5;
+    border-radius: 10px; color: #0b3445; cursor: pointer;
+  }
+  body .site-header .site-header__nav {
+    display: none; order: 3; flex: 1 0 100%; min-width: 0;
+    flex-direction: column; align-items: stretch; justify-content: flex-start;
+    gap: 2px; padding: 6px 0; border-top: 1px solid #dce8ed;
+    max-height: min(65dvh, 480px); overflow-y: auto;
+  }
+  body .site-header .site-header__nav.site-header__nav--open { display: flex; }
+  body .site-header .site-header__nav .site-header__link {
+    display: flex; width: 100%; min-height: 44px; white-space: normal; padding: 10px 12px;
+    justify-content: space-between; align-items: center; font-size: 14px;
+  }
+  body .site-header .site-header__nav .site-header__desktop-label { display: inline; }
+  body .site-header .site-header__nav .site-header__mobile-label { display: none; }
+  body .site-header .site-header__nav .site-header__dropdown-panel {
+    position: static; inset: auto; transform: none; width: 100%; max-width: none;
+    max-height: none; box-shadow: none; margin: 4px 0;
+  }
+  body .site-header .site-header__nav .site-header__dropdown-panel a { display: flex; align-items: center; min-height: 44px; }
+  body .site-header .site-header__login { min-height: 44px; }
+  body .site-header .site-header__account-summary { min-height: 44px; }
+  body .site-header .site-header__welcome { display: none; }
+}
+
+@media screen and (max-width: 900px) {
+  body .booking-checkout-page .checkout-layout { grid-template-columns: minmax(0, 1fr); }
+  body .booking-checkout-page .booking-summary-card { position: static; min-width: 0; }
+  body .hotel-detail-page .hotel-stay-layout { grid-template-columns: minmax(0, 1fr); }
+  body .hotel-detail-page .hotel-stay-layout > aside { position: static; }
+  body .admin-layout .fd-cashbook-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  body .sh-popup-dialog :is(.voy-desk-booking .fd-dialog-body, .voy-stay-detail .fd-stay-scroll > .fd-dialog-body) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  body .sh-popup-dialog :is(.fd-payment-summary, .fd-summary-panel) { position: static; min-width: 0; }
+  body .admin-layout .admin-page-content :is(.pms-stats, .admin-dashboard-metrics, .finance-cards) {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media screen and (max-width: 600px) {
+  /* Prevent iOS auto-zoom on text entry without disabling user zoom. */
+  body :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { font-size: 16px !important; }
+  body .site-header .site-header__brand .voynesta-wordmark { font-size: 16px; letter-spacing: .035em; }
+  body .site-header .site-header__brand .voynesta-wordmark small { display: none; }
+  body .site-header .site-header__logo.voynesta-logo-mark { width: 34px; height: 34px; }
+  body .site-header .site-header__login { padding-inline: 10px; white-space: nowrap; }
+  body .site-header .site-header__account-menu .site-header__dropdown-panel {
+    position: fixed; top: 64px; right: 12px; left: 12px; width: auto; max-width: none;
+    max-height: calc(100dvh - 76px); overflow-y: auto;
+  }
+  body .site-header .hotel-notification__panel,
+  body .admin-layout .admin-bell-panel {
+    position: fixed; inset: 68px 10px auto; width: auto; max-width: none;
+    max-height: calc(100dvh - 80px); overflow-y: auto;
+  }
+
+  body .admin-layout .admin-topbar { margin: 6px 8px 0; top: 5px; padding: 8px; gap: 6px; }
+  body .admin-layout .admin-topbar-left, body .admin-layout .admin-topbar-actions { gap: 5px; }
+  body .admin-layout .admin-topbar-eyebrow { display: none; }
+  body .admin-layout .admin-topbar-heading > strong { white-space: normal; max-width: none; font-size: 13px; overflow-wrap: anywhere; }
+  body .admin-layout .admin-role-badge { display: none; }
+  body .admin-layout .admin-page-content > :is(main,.biz-page,.pms-page) { padding: 14px 10px 28px; }
+  body .admin-layout .partner-quick-lookup { min-width: 44px; min-height: 44px; padding: 7px; font-size: 0; gap: 0; }
+  body .admin-layout .partner-quick-lookup svg { width: 20px; height: 20px; }
+  body .admin-layout .admin-page-content :is(.admin-booking-filters,.admin-hotels-filter,.admin-payments-filters,.admin-reviews-filters,.admin-rt-filters,.finance-filters,.settlement-filters,.hotel-work-toolbar,.biz-filters,.fd-list-filters,.fd-cashbook-filters) {
+    display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+  }
+  body .admin-layout .admin-page-content :is(.admin-booking-filters,.admin-hotels-filter,.admin-payments-filters,.admin-reviews-filters,.admin-rt-filters,.finance-filters,.settlement-filters,.hotel-work-toolbar,.biz-filters,.fd-list-filters,.fd-cashbook-filters) > * {
+    width: 100%; min-width: 0; max-width: 100%;
+  }
+  body .admin-layout .admin-page-content :is(.pms-stats,.admin-dashboard-metrics,.finance-cards,.fd-summary-strip,.fd-cashbook-metrics) {
+    grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px;
+  }
+  body .admin-layout .admin-page-content .fd-room-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  body .admin-layout .admin-page-content .fd-room-grid > * { min-width: 0; overflow-wrap: anywhere; }
+  body .admin-layout .admin-page-content :is(.pms-stat, .admin-dashboard-metric, .finance-cards article) { min-width: 0; overflow-wrap: anywhere; }
+  body .admin-layout .admin-page-content :is(.pms-stat,.admin-dashboard-metric,.finance-cards article) strong { font-size: clamp(17px, 5vw, 25px); }
+  body .admin-layout .admin-page-content :is(.hotel-work-heading,.finance-heading,.biz-heading,.admin-booking-heading,.admin-hotels-header,.fd-board-heading) { flex-wrap: wrap; min-width: 0; gap: 10px; }
+  body .admin-layout .admin-page-content :is(.hotel-work-heading,.finance-heading,.biz-heading,.admin-booking-heading,.admin-hotels-header,.fd-board-heading) > * { min-width: 0; max-width: 100%; }
+  body .admin-layout .admin-page-content :is(.fd-list-filters,.fd-list-date-filter,.fd-toolbar) { flex-wrap: wrap; min-width: 0; }
+
+  body .booking-checkout-page .checkout-progress { gap: 6px; }
+  body .booking-checkout-page .checkout-progress li { min-width: 0; padding-inline: 6px; }
+  body .booking-checkout-page .checkout-progress li span { white-space: normal; overflow-wrap: anywhere; }
+  body .booking-checkout-page :is(.booking-room-guest-grid,.payment-buttons) { grid-template-columns: minmax(0,1fr); flex-direction: column; }
+  body .booking-checkout-page .payment-buttons > * { width: 100%; min-height: 44px; }
+  body .booking-checkout-page :is(.checkout-form-card,.booking-summary-card) { min-width: 0; }
+  body .booking-checkout-page .checkout-voucher-input { flex-wrap: wrap; }
+  body .booking-checkout-page .checkout-voucher-input input { flex: 1 1 140px; min-width: 0; }
+  body .hotel-detail-page .hotel-heading { flex-wrap: wrap; }
+  body .hotel-detail-page .hotel-heading h1 { overflow-wrap: anywhere; }
+  body .hotel-detail-page .hotel-stay-layout > * { min-width: 0; }
+  body .sh-trip-search > * { min-width: 0; max-width: 100%; }
+
+  body .sh-popup-dialog {
+    max-width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  body .sh-popup-dialog .sh-popup-body { min-width: 0; min-height: 0; }
+  body .sh-popup-dialog :is(.sh-popup-actions,.fd-dialog-footer) { flex-wrap: wrap; gap: 8px; }
+  body .sh-popup-dialog :is(.sh-popup-actions,.fd-dialog-footer) > * { min-width: 0; max-width: 100%; }
+  body .sh-popup-dialog :is(.fd-dialog-footer > div,.sh-popup-actions) button { min-height: 44px; }
+  body .sh-popup-dialog .voy-stay-detail .fd-products-tab .admin-booking-products-form { grid-template-columns: minmax(0,1fr); }
+  body .sh-popup-dialog .voy-stay-detail .fd-stay-tabs { flex-wrap: wrap; }
+  body .sh-popup-dialog .voy-stay-detail .fd-stay-tabs button { min-height: 44px; }
+  body .sh-popup-dialog .voy-stay-detail > .fd-dialog-footer > div { flex-wrap: wrap; }
+  body :is(.sh-popup-dialog,.admin-layout,.booking-checkout-page) :is(button:not([aria-label]),a):focus-visible { outline-offset: 2px; }
+
+  body .vn-chat-widget { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); gap: 8px; }
+  body .vn-chat-widget .vn-chat-panel { width: min(425px,calc(100vw - 20px)); height: min(620px,calc(100dvh - 88px)); min-height: 0; }
+  body .vn-chat-widget .vn-chat-launch { min-height: 44px; }
+  body .vn-chat-widget .vn-chat-messages { min-height: 0; }
+  body .gx-compare-bar { bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100% - 20px); }
+  body:has(.gx-compare-bar) { padding-bottom: calc(var(--voy-compare-height, 145px) + 18px); }
+  body:has(.gx-compare-bar) .vn-chat-widget:not(:has(.vn-chat-panel)) {
+    bottom: calc(var(--voy-compare-height, 145px) + max(20px, env(safe-area-inset-bottom)));
+  }
+  /* While chat is open, it may temporarily overlay the comparison tray. */
+  body .gx-compare-bar .gx-compare-picks { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; }
+  body .gx-compare-bar .gx-compare-picks > div { flex-shrink: 0; }
+}
+@media screen and (max-width: 360px) {
+  body .site-header .site-header__brand .voynesta-wordmark { font-size: 14px; }
+  body .site-header .site-header__logo.voynesta-logo-mark { width: 28px; height: 28px; }
+  body .site-header .site-header__actions { gap: 4px; }
+  body .admin-layout .admin-page-content .fd-room-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body .admin-layout .admin-sidebar { transition: none; }
+}

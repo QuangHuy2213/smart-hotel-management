@@ -1,3 +1,4 @@
+import MlDatasetPanel from './MlDatasetPanel';
 import MlDemoV3 from './MlDemoV3';
 import { useEffect, useState } from 'react';
 import http from '../../api/http';
@@ -22,6 +23,31 @@ type Status = { enabled: boolean; model: { version: string; dimensions: number; 
 const ALGORITHMS: Record<string,string> = { popularity: 'Phổ biến', content: 'Content-based', svd: 'SVD', hybrid: 'Hybrid (thực nghiệm)' };
 const METRICS: [Metric,string][] = [['precision','Precision'],['recall','Recall'],['ndcg','NDCG'],['hitRate','Hit Rate'],['coverage','Coverage']];
 const fmt = (n: number | null | undefined) => n == null ? '—' : n.toLocaleString('vi-VN');
+type MlTab = 'dataset'|'quality'|'catalog'|'v3'|'public'|'history'|'active'|'train'|'versions'|'advanced'|'match'|'preview'|'demo';
+const SECTIONS: { label: string; options: { id: MlTab; label: string }[] }[] = [
+  { label: 'Dataset', options: [
+    { id: 'dataset', label: 'Tổng quan dataset' },
+    { id: 'quality', label: 'Chất lượng dữ liệu' },
+    { id: 'catalog', label: 'Danh mục khách sạn' },
+  ] },
+  { label: 'Huấn luyện', options: [
+    { id: 'demo', label: 'Mô phỏng V3 (dữ liệu giả lập)' },
+    { id: 'train', label: 'Huấn luyện dữ liệu thật' },
+    { id: 'versions', label: 'Quản lý phiên bản' },
+    { id: 'active', label: 'Mô hình đang nạp' },
+  ] },
+  { label: 'Đánh giá', options: [
+    { id: 'v3', label: 'Đánh giá V3 (dữ liệu thật)' },
+    { id: 'public', label: 'Benchmark công khai ViHoRec' },
+    { id: 'advanced', label: 'Đánh giá mở rộng' },
+    { id: 'history', label: 'Lịch sử đánh giá' },
+    { id: 'match', label: 'Đối chiếu danh mục' },
+  ] },
+  { label: 'Cá nhân hóa', options: [
+    { id: 'preview', label: 'Kiểm thử cá nhân hóa thực tế' },
+  ] },
+];
+
 function ReportView({ report }: { report: Report }) {
   const [metric,setMetric] = useState<Metric>('ndcg');
   const rows = Object.entries(report.metrics);
@@ -47,7 +73,8 @@ export default function MlDashboardPanel({reload}: {reload:number}) {
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState(false);
   const [refresh,setRefresh]=useState(0);
-  const [tab,setTab]=useState<'quality'|'catalog'|'v3'|'public'|'history'|'active'|'train'|'versions'|'advanced'|'match'|'preview'|'demo'>('quality');
+  const [tab,setTab]=useState<MlTab>('dataset');
+  const section = SECTIONS.find(item => item.options.some(option => option.id === tab)) ?? SECTIONS[0];
   useEffect(()=>{
     if (tab !== 'v3' && tab !== 'active') return;
     const controller=new AbortController(); setLoading(true); setError(false); setData(null);
@@ -56,12 +83,31 @@ export default function MlDashboardPanel({reload}: {reload:number}) {
   },[reload,refresh,tab]);
   const reportTab = tab === 'v3' || tab === 'active';
   return <section className="ml-dashboard" aria-label="Quản lý Machine Learning">
-    <header className="ml-heading"><div><h2>Quản lý mô hình gợi ý</h2><p>{tab==='demo'?'Dữ liệu mô phỏng · Chỉ trong phiên này':'Dữ liệu thật · Theo dõi kết quả thực nghiệm'}</p></div><button hidden={tab==='demo'} type="button" onClick={()=>setRefresh(v=>v+1)} disabled={reportTab && loading}>Cập nhật</button></header>
+    <div className="ml-tabs ml-main-tabs" aria-label="Chức năng Machine Learning">
+      {SECTIONS.map(item => (
+        <button key={item.label} type="button" aria-pressed={section === item}
+          onClick={() => { if (section !== item) setTab(item.options[0].id); }}>
+          {item.label}
+        </button>
+      ))}
+    </div>
+    <div className="ml-compact-toolbar">
+      {section.options.length > 1 ? (
+        <label><span>Nội dung</span>
+          <select aria-label="Nội dung Machine Learning" value={tab}
+            onChange={event => {
+              const next = section.options.find(option => option.id === event.target.value);
+              if (next) setTab(next.id);
+            }}>
+            {section.options.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
+          </select>
+        </label>
+      ) : <span className="ml-compact-context">Kiểm thử với hồ sơ khách hàng thật</span>}
+      {tab !== 'demo' && tab !== 'preview' && <button type="button" onClick={()=>setRefresh(v=>v+1)} disabled={reportTab && loading}>Cập nhật</button>}
+    </div>
     {reportTab && loading && <p role="status">Đang tải trạng thái mô hình…</p>}
     {reportTab && error && <p role="alert">Không tải được dữ liệu. Kiểm tra Backend và quyền ADMIN.</p>}
-    <div className="ml-tabs" aria-label="Nguồn dữ liệu"><button type="button" aria-pressed={tab==='quality'} onClick={()=>setTab('quality')}>Chất lượng dữ liệu</button><button type="button" aria-pressed={tab==='catalog'} onClick={()=>setTab('catalog')}>Danh mục khách sạn</button><button type="button" aria-pressed={tab==='v3'} onClick={()=>setTab('v3')}>Đánh giá V3</button><button type="button" aria-pressed={tab==='public'} onClick={()=>setTab('public')}>Thực nghiệm công khai</button><button type="button" aria-pressed={tab==='history'} onClick={()=>setTab('history')}>Lịch sử đánh giá</button><button type="button" aria-pressed={tab==='active'} onClick={()=>setTab('active')}>Mô hình đang nạp</button>{([
-      ['train','Huấn luyện'],['demo','Mô phỏng V3'],['advanced','Đánh giá mở rộng'],['match','Đối chiếu dữ liệu'],['versions','Quản lý phiên bản'],['preview','Kiểm thử cá nhân hóa']
-    ] as const).map(([id,label])=><button key={id} type="button" aria-pressed={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</div>
+    {tab==='dataset' && <MlDatasetPanel reload={reload+refresh} onOpen={setTab}/>}
     {(tab==='quality'||tab==='catalog'||tab==='history') && <MlDataQualityPanel reload={reload+refresh} section={tab}/>}
     {tab==='demo' && <MlDemoV3/>}
     {tab==='public' && <MlPublicBenchmarkPanel reload={reload+refresh}/>}

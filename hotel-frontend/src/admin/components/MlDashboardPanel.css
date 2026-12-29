@@ -32,3 +32,79 @@
 .ml-protocol summary {cursor:pointer;color:#087e74;}
 @media(max-width:800px){.ml-dashboard {padding:15px}.ml-model,.ml-stats {grid-template-columns:repeat(2,minmax(0,1fr))}.ml-bar-row{grid-template-columns:100px 1fr 63px}}
 @media(max-width:450px){.ml-model{grid-template-columns:1fr}.ml-heading{align-items:flex-start}.ml-bar-row{grid-template-columns:85px 1fr 58px;font-size:12px}}
+
+
+/* Four primary navigation items; specific reports stay in one compact selector. */
+.ml-dashboard .ml-main-tabs {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.ml-dashboard .ml-main-tabs button { min-height: 44px; white-space: normal; }
+.ml-dashboard .ml-compact-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #dce8e7;
+}
+.ml-dashboard .ml-compact-toolbar label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  color: #526a75;
+  font-size: 13px;
+}
+.ml-dashboard .ml-compact-toolbar select {
+  width: min(100%, 355px);
+  min-height: 44px;
+  border: 1px solid #cddedc;
+  border-radius: 9px;
+  padding: 8px 12px;
+  color: #173b49;
+  background: #fff;
+  font: inherit;
+}
+.ml-dashboard .ml-compact-toolbar > button { flex-shrink: 0; min-height: 44px; }
+.ml-dashboard .ml-compact-context { color: #526a75; font-size: 14px; }
+@media (max-width: 650px) {
+  .ml-dashboard .ml-main-tabs { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ml-dashboard .ml-compact-toolbar label { flex: 1; }
+  .ml-dashboard .ml-compact-toolbar select { width: 100%; max-width: 100%; }
+}
+@media (max-width: 380px) {
+  .ml-dashboard .ml-compact-toolbar { flex-wrap: wrap; }
+  .ml-dashboard .ml-compact-toolbar label { flex-basis: 100%; }
+}
+
+/* Dataset is the first step before training and evaluation. */
+.ml-dataset { display:grid; gap:12px; min-width:0; }
+.ml-dataset h3,.ml-dataset h4 { margin:0; color:#173b49; }
+.ml-dataset h3 { font-size:20px; }
+.ml-dataset h4 { font-size:16px; }
+.ml-dataset-card { min-width:0; border:1px solid #dce8e7; border-radius:12px; padding:16px; }
+.ml-dataset-heading { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:8px; }
+.ml-dataset-heading a { color:#087e74; font-size:13px; }
+.ml-dataset-card p { margin:8px 0; font-size:14px; }
+.ml-dataset .ml-dataset-stats { grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:10px; }
+.ml-dataset-stats strong { overflow-wrap:anywhere; }
+.ml-dataset-split { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:12px 0; }
+.ml-dataset-split>div { background:#f5f9fa; border-radius:8px; padding:9px; display:grid; gap:4px; min-width:0; }
+.ml-dataset-split span { color:#526a75; font-size:12px; }
+.ml-dataset-split strong { font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.ml-dataset-sources { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.ml-dataset-sources article { display:flex; flex-direction:column; align-items:flex-start; }
+.ml-dataset-card button { min-height:44px; margin-top:10px; }
+.ml-dataset-sources button { margin-top:auto; }
+.ml-dataset .ml-protocol { margin-bottom:12px; }
+.ml-dataset .ml-table-wrap td { text-align:left; }
+@media(max-width:650px) {
+ .ml-dataset-sources { grid-template-columns:1fr; }
+ .ml-dataset-card { padding:12px; }
+ .ml-dataset .ml-dataset-stats { gap:6px; }
+ .ml-dataset .ml-dataset-stats>div { padding:8px; }
+ .ml-dataset .ml-dataset-stats strong { font-size:clamp(15px,4vw,22px); }
+}

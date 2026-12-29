@@ -1,5 +1,5 @@
 import VoynestaLogo from './VoynestaLogo';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { FocusEvent, PointerEvent, SyntheticEvent } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import type { Socket } from 'socket.io-client';
@@ -50,6 +50,8 @@ export default function SiteHeader({ socket }: SiteHeaderProps) {
     isStaff = user?.role === 'STAFF';
   const isManagement = user?.role === 'ADMIN' || isStaff;
   const root = useRef<HTMLElement>(null);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const closeTimers = useRef(new Map<HTMLDetailsElement, number>());
 
   function cancelClose(element: HTMLDetailsElement) {
@@ -111,6 +113,7 @@ export default function SiteHeader({ socket }: SiteHeaderProps) {
   };
 
   useEffect(() => {
+    setMobileMenuOpen(false);
     root.current
       ?.querySelectorAll<HTMLDetailsElement>('details[open]')
       .forEach((element) => {
@@ -144,6 +147,30 @@ export default function SiteHeader({ socket }: SiteHeaderProps) {
       timers.clear();
     };
   }, []);
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const desktop = window.matchMedia('(min-width: 1101px)');
+    const onResize = () => {
+      if (desktop.matches) setMobileMenuOpen(false);
+    };
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setMobileMenuOpen(false);
+      menuToggle.current?.focus();
+    };
+    const onOutside = (event: MouseEvent) => {
+      if (!root.current?.contains(event.target as Node)) setMobileMenuOpen(false);
+    };
+    desktop.addEventListener('change', onResize);
+    document.addEventListener('keydown', onEscape);
+    document.addEventListener('click', onOutside);
+    return () => {
+      desktop.removeEventListener('change', onResize);
+      document.removeEventListener('keydown', onEscape);
+      document.removeEventListener('click', onOutside);
+    };
+  }, [mobileMenuOpen]);
+
   async function logout() {
     if (
       !(await confirmPopup('Bạn muốn đăng xuất khỏi VOYNESTA?', {
@@ -168,6 +195,7 @@ export default function SiteHeader({ socket }: SiteHeaderProps) {
           event.target instanceof Element &&
           event.target.closest('a[href]')
         ) {
+          setMobileMenuOpen(false);
           root.current
             ?.querySelectorAll<HTMLDetailsElement>('details[open]')
             .forEach((element) => {
@@ -185,7 +213,7 @@ export default function SiteHeader({ socket }: SiteHeaderProps) {
           <small>Your Journey, Your Stay.</small>
         </span>
       </NavLink>
-      <nav className="site-header__nav" aria-label="Điều hướng chính">
+      <nav id="site-primary-nav" className={`site-header__nav${mobileMenuOpen ? ' site-header__nav--open' : ''}`} aria-label="Điều hướng chính">
         <NavLink className="site-header__link" to="/" end>
           Trang chủ
         </NavLink>
@@ -269,6 +297,15 @@ export default function SiteHeader({ socket }: SiteHeaderProps) {
             Đăng nhập
           </NavLink>
         )}
+        <button ref={menuToggle} type="button" className="site-header__menu-toggle"
+          aria-label={mobileMenuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
+          aria-expanded={mobileMenuOpen} aria-controls="site-primary-nav"
+          onClick={() => setMobileMenuOpen((open) => !open)}>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+            strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+            {mobileMenuOpen ? <path d="M6 6l12 12M18 6L6 18"/> : <path d="M4 6h16M4 12h16M4 18h16"/>}
+          </svg>
+        </button>
       </div>
     </header>
   );

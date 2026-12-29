@@ -138,8 +138,16 @@ export default function AdminLayout() {
     const close = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setSidebarOpen(false);
     };
+    const desktop = window.matchMedia('(min-width: 1200px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setSidebarOpen(false);
+    };
     window.addEventListener('keydown', close);
-    return () => window.removeEventListener('keydown', close);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      window.removeEventListener('keydown', close);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
   }, [sidebarOpen]);
 
   async function signOut() {
